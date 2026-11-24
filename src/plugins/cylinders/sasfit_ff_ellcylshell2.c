@@ -22,10 +22,11 @@
 #define P param->p[MAXPAR-5]
 
 scalar ell_cylshell2_avg(scalar theta, scalar phi, sasfit_param *param) {
-    scalar x[2];
-    x[0]=theta;
-    x[1]=phi;
-    return A_ellcyl(x,2,param);
+    // 2026-11-24: sasfit_orient_avg already averages uniformly in cos(theta); A_ellcyl added sin(theta)/(4 pi)
+    // (result ~1/(4 pi) too small for epsilon != 1, discontinuous at epsilon = 1)
+    ALPHA=theta;
+    THETA=phi;
+    return AcylSHell(param);
 }
 
 scalar sasfit_ff_ellcylshell2(scalar q, sasfit_param * param)
@@ -85,16 +86,17 @@ scalar sasfit_ff_ellcylshell2_v(scalar x, sasfit_param * param, int dist)
 	// insert your code here
 
 	switch (dist) {
+    // 2026-11-24: the shell covers both caps, length L + 2t
     case 0: // R	param->p[0]
-        return M_PI*(x+T)*(x*EPSILON+T)*L;
+        return M_PI*(x+T)*(x*EPSILON+T)*(L+2*T);
     case 1: // T	param->p[1]
-        return M_PI*(R+x)*(R*EPSILON+x)*L;
+        return M_PI*(R+x)*(R*EPSILON+x)*(L+2*x);
     case 2: // EPSILON	param->p[2]
-        return M_PI*(R+T)*(R*x+T)*L;
+        return M_PI*(R+T)*(R*x+T)*(L+2*T);
     case 3: // L	param->p[3]
-        return M_PI*(R+T)*(R*EPSILON+T)*x;
+        return M_PI*(R+T)*(R*EPSILON+T)*(x+2*T);
     default:
-        return M_PI*(R+T)*(R*EPSILON+T)*L;
+        return M_PI*(R+T)*(R*EPSILON+T)*(L+2*T);
 	}
 }
 

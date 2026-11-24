@@ -48,7 +48,7 @@ scalar Torus_kernel_int_theta(scalar theta,  sasfit_param *param)
     int_r_delta	= 0;
     int_r=0;
 	ATOT = A;
-    int_r	= sasfit_integrate(R-ATOT, R+ATOT, Torus_kernel_int_r, param);
+    int_r	= sasfit_integrate(GSL_MAX(0,R-ATOT), R+ATOT, Torus_kernel_int_r, param);   // 2026-11-24: r >= 0 (as the shell)
     if (!(DA == 0.0 || ETASH == ETASOL)) {
         ATOT = A+DA;
         int_r_delta	= sasfit_integrate(GSL_MAX(0,R-ATOT), R+ATOT, Torus_kernel_int_r, param);

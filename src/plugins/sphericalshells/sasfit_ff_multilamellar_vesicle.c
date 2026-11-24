@@ -112,10 +112,10 @@ scalar sasfit_ff_multilamellar_vesicle_v(scalar x, sasfit_param * param, int dis
 
 	// insert your code here
 	switch (dist) {
-	    case 0: return  x  + (N+1)*T_SH + N*T_SOL;
-	    case 1: return  R_C+ (N+1)*   x + N*T_SOL;
-	    case 2: return  R_C+ (N+1)*T_SH + N*x;
-	    default: return R_C+ (N+1)*T_SH + N*T_SOL;
+	    case 0: return 4./3.*M_PI*gsl_pow_3(x  + (N+1)*T_SH + N*T_SOL);
+	    case 1: return 4./3.*M_PI*gsl_pow_3(R_C+ (N+1)*   x + N*T_SOL);
+	    case 2: return 4./3.*M_PI*gsl_pow_3(R_C+ (N+1)*T_SH + N*x);
+	    default: return 4./3.*M_PI*gsl_pow_3(R_C+ (N+1)*T_SH + N*T_SOL); // volume (was the radius)
 	}
 }
 

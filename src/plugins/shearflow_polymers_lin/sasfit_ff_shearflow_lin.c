@@ -47,14 +47,42 @@ void calc_QFVG(sasfit_param *param)
     }
 
 }
+// Two-stage form factor P = 2 int_0^1 (1-x) exp(-g(x)) dx, g = b x (x < f), g = b f + c (x-f) (x > f), in closed form
+// with E1(z) = (1-exp(-z))/z and E2(z) = int_0^1 t exp(-z t) dt (series for small z). The former expression
+// 2(e^(-bf)/c + (1-e^(-bf))(1/b-1/b^2) + ...) lost digits for small q (rel. error ~1e-5 at q Rg = 0.005), 0/0 at q = 0.
+static scalar two_stage_E1(scalar z) {
+    scalar sum = 0.0, term = 1.0;
+    int k;
+    if (fabs(z) >= 0.1) return -expm1(-z)/z;
+    for (k = 0; k < 14; k++) {  // sum_k (-z)^k/(k+1)!
+        if (k > 0) term *= -z/(k+1);
+        sum += term;
+    }
+    return sum;
+}
+static scalar two_stage_E2(scalar z) {
+    scalar sum = 0.0, term = 1.0;
+    int k;
+    if (fabs(z) >= 0.1) return (-expm1(-z) - z*exp(-z))/(z*z);
+    for (k = 0; k < 14; k++) {  // sum_k (-z)^k/(k! (k+2))
+        if (k > 0) term *= -z/k;
+        sum += term/(k+2);
+    }
+    return sum;
+}
+static scalar two_stage(scalar b, scalar c, scalar f) {
+    scalar L = 1.0-f;
+    return 2.0*f*(two_stage_E1(b*f) - f*two_stage_E2(b*f))
+         + 2.0*exp(-b*f)*L*L*(two_stage_E1(c*L) - two_stage_E2(c*L));
+}
+
 scalar sasfit_ff_shearflow_lin_core(sasfit_param *param)
 {
-    scalar b,c,expbnu;
+    scalar b,c;
     b= gsl_pow_2(RG*ALPHA*QF)+gsl_pow_2(RG*BETA *QV)+gsl_pow_2(RG*GAMMA *QG);
     c= gsl_pow_2(RG*A    *QF)+gsl_pow_2(RG*B    *QV)+gsl_pow_2(RG*C     *QG);
-    expbnu = exp(-b*FP);
 
-    return 2*(expbnu/c+(1-expbnu)*(1/b-1/(b*b))+expbnu/(c*c)*(exp(-c*(1-FP))-1)+expbnu*(1/b-1/c)*FP);
+    return two_stage(b,c,FP);
 
 }
 

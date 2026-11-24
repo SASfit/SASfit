@@ -38,7 +38,19 @@ scalar sasfit_ff_worm_ps1_sd_ellcylsh(scalar q, sasfit_param * param)
 
 	// insert your code here	
 
-	Pcs=sasfit_ff_pcs_ellcylsh(q,param);
+	// 2026-11-24: Pcs needs its own parameter layout (R0, sigma_R0, epsilon, t0, sigma_t0, -, -, eta_core,
+	// eta_shell, eta_solv); before, this vector was passed, so that lb was read as sigma_t0
+	sasfit_init_param( &subParam );
+	subParam.p[0] = R0;
+	subParam.p[1] = SIGMA_R0;
+	subParam.p[2] = EPSILON;
+	subParam.p[3] = T;
+	subParam.p[4] = 0.0;
+	subParam.p[7] = ETA_CORE;
+	subParam.p[8] = ETA_SHELL;
+	subParam.p[9] = ETA_SOLV;
+	Pcs=sasfit_ff_pcs_ellcylsh(q,&subParam);
+	SASFIT_CHECK_SUB_ERR(param, subParam);
 
 	sasfit_init_param( &subParam );
 	subParam.p[0] = LLB;

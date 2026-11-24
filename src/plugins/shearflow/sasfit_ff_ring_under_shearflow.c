@@ -76,7 +76,7 @@ scalar sasfit_ff_ring_under_shearflow(scalar q, sasfit_param * param)
 	// insert your code here
 
 	PSI = sasfit_param_override_get_psi(PSI_DEG*M_PI/180.) - THETA0_DEG*M_PI/180.;
-    DTHETA0 = DELTA_THETA0DEG*M_PI/360.;
+    DTHETA0 = DELTA_THETA0DEG*M_PI/180.;  // full opening angle: sector theta_0 +- Delta_theta_0/2 (was +-/4)
 	cubxmin[0]=0;
 	cubxmax[0]=1;
 	cubxmin[1]= -DTHETA0/2;

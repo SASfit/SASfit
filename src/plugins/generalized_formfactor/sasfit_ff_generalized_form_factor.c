@@ -17,9 +17,27 @@
 
 #define Q   	param->p[MAXPAR-1]
 
+static scalar gFF_one(scalar x, sasfit_param * param) {
+	if (x == 0) return 0.0;
+	return pow(x*Q,2*NU-BETA)*pow(4,-NU)*gsl_pow_2(gsl_sf_hyperg_0F1(NU+1,-Q*x*Q*x/4.)/gsl_sf_gamma(NU+1))*pow(x,2*ALPHA);
+}
+
+static scalar gFF_core(scalar x, sasfit_param * param) {
+	sasfit_param subParam;
+	scalar LNdistr;
+	sasfit_init_param( &subParam );
+	subParam.p[0] = 1.0;
+	subParam.p[1] = SIGMA_A;
+	subParam.p[2] = 1.0;
+	subParam.p[3] = A;
+	LNdistr = sasfit_sd_LogNorm(x, &subParam);
+	SASFIT_CHECK_SUB_ERR(param, subParam);
+	return LNdistr*gFF_one(x, param);
+}
+
 scalar sasfit_ff_generalized_form_factor(scalar q, sasfit_param * param)
 {
-    scalar i0, m2;
+    scalar i0, m2, Astart, Aend;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
@@ -37,7 +55,9 @@ scalar sasfit_ff_generalized_form_factor(scalar q, sasfit_param * param)
     }
     if (SIGMA_A==0) {
         i0=pow(A*q,2*NU-BETA)*pow(4,-NU)*gsl_pow_2(gsl_sf_hyperg_0F1(NU+1,-Q*A*Q*A/4.)/gsl_sf_gamma(NU+1));
-    } else {
+    } else { // log-normal distribution of a (median a, width sigma_a); was uninitialised
+        find_LogNorm_int_range(2*ALPHA+2*NU-BETA,A,SIGMA_A,&Astart,&Aend,param);
+        return sasfit_integrate(Astart, Aend, &gFF_core, param)*ETA*ETA;
     }
 
 	return i0*m2*ETA*ETA;

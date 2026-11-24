@@ -7,8 +7,9 @@
 #include <sasfit_error_ff.h>
 
 // define shortcuts for local parameters/variables
-#define R_PRINCIPLE	param->p[0]*NU
-#define R_EQUATORIAL	param->p[1]
+// 2026-11-24: the equatorial radius is distributed (was the polar one, as in _rp_t)
+#define R_PRINCIPLE	param->p[0]
+#define R_EQUATORIAL	param->p[1]*NU
 #define T	param->p[3]*NU
 #define RP param->p[0]
 #define RE param->p[1]

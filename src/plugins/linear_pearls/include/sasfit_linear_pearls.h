@@ -53,9 +53,12 @@
  * \defgroup ff_linear_pearls linear string of spheres
  * \ingroup ff_plugins_spheres_shells
  *
- * \brief \<some brief description of linear_pearls function\>
+ * \brief linear string of N touching or separated spheres (centre distance edge_sep + 2 R_pearl)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * \f[I(q) = (\Delta\eta V)^2 \psi^2(qR) \left[N + 2\sum_{k=1}^{N-1}(N-k)\frac{\sin(qdk)}{qdk}\right]\f]
+ * with \f$V = \frac{4}{3}\pi R^3\f$, \f$d\f$ = edge_sep + 2 R_pearl, so that
+ * \f$I(0) = (\Delta\eta\, N V)^2\f$ (SASfit convention; before 2026-11-18 the intensity was divided by
+ * \f$N V\f$ as in SASview). Non-integer N interpolates linearly between floor(N) and floor(N)+1.
  *
  * \note Default (Size) Distribution: \ref delta
  *
@@ -76,6 +79,9 @@
  *       <td>\b eta_sol</td>
  *       <td>scattering length density of solvent</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R = 5 [0, inf); edge_sep = 2 [0, inf); num_pearls = 5 [0, inf); eta = 1; eta_sol = 0
  */
 
 

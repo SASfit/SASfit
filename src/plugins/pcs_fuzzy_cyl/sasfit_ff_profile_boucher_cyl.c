@@ -25,7 +25,7 @@ scalar sasfit_ff_profile_boucher_cyl(scalar r, sasfit_param * param)
 
 	// insert your code here
 	if (fabs(r)>R) return 0;
-	return DETA*pow(1-gsl_pow_2(abs(r)/R),ALPHA*0.5-2);
+	return DETA*pow(1-gsl_pow_2(fabs(r)/R),ALPHA*0.5-2);
 }
 
 scalar sasfit_ff_profile_boucher_cyl_f(scalar q, sasfit_param * param)

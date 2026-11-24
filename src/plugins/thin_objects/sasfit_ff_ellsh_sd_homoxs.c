@@ -78,9 +78,22 @@ scalar sasfit_ff_ellsh_sd_homoxs_f(scalar q, sasfit_param * param)
 
 scalar sasfit_ff_ellsh_sd_homoxs_v(scalar q, sasfit_param * param, int dist)
 {
+	scalar v[5], S, ae;
+	int k;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
-
-	// insert your code here
-	return 0.0;
+	// 2026-11-24: mean shell volume <S(R)> t = S(R0, epsilon) exp(2 sigma_R0^2) |t| with p[dist] replaced by q
+	// (before: 0)
+	for (k = 0; k < 5; k++) v[k] = param->p[k];
+	if (dist >= 0 && dist < 5) v[dist] = q;
+	if (v[4] < 1.) {
+		ae = acos(v[4]);
+		S = 2.*M_PI*(1.+v[4]*gsl_atanh(sin(ae))/sin(ae));
+	} else if (v[4] > 1.) {
+		ae = acos(1./v[4]);
+		S = 2.*M_PI*(1.+v[4]*ae/tan(ae));
+	} else {
+		S = 4.*M_PI;
+	}
+	return S*v[2]*v[2]*exp(2.0*v[3]*v[3])*fabs(v[0]);
 }
 

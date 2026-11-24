@@ -39,6 +39,8 @@
 #include "sasfit_ribbon.h"
 
 //
+// 1F2(1/2; 3/2, 2; -x^2) by the Neumann series of odd Bessel functions (sasfit_ff_ribbon_mono.c)
+scalar ribbon_f1f2(scalar x);
 // add local defines here:
 // #define P0 param->p[0]
 //

@@ -52,16 +52,10 @@ scalar sasfit_ff_triax_ellip_shell_core(sasfit_param * param)
 	u_sh = Q*sqrt(( pow((A+T)*cos(X*M_PI/2.),2.) + pow((B+T)*sin(X*M_PI/2.),2.) ) * (1.-Y*Y) + pow((C+T)*Y,2.));
 
 	f_c  = 4./3.*M_PI*A*B*C*(ETA_C-ETA_SH);
-	if (u_c != 0.0)
-	{
-		f_c  = f_c * 3*(sin(u_c) -u_c *cos(u_c) )/pow(u_c ,3);
-	}
+	f_c  = f_c * triax_ellip_shell_phi(u_c);
 
 	f_sh  = 4./3.*M_PI*(A+T)*(B+T)*(C+T)*(ETA_SH-ETA_SOL);
-	if (u_sh != 0.0)
-	{
-		f_sh  = f_sh * 3*(sin(u_sh)-u_sh*cos(u_sh))/pow(u_sh,3);
-	}
+	f_sh  = f_sh * triax_ellip_shell_phi(u_sh);
 
 	return LNDISTR*gsl_sf_pow_int(f_sh+f_c, lround(P));
 }
@@ -174,7 +168,7 @@ scalar sasfit_ff_triax_ellip_shell(scalar q, sasfit_param * param)
 
 	ierr=sasfit_cubature(ndim,
 			cubxmin,cubxmax,
-			&sasfit_ff_triax_ellip_shell_cub_core, param,
+			&triax_ellip_shell_cubature, &cparam, // 2026-11-24: was sasfit_ff_triax_ellip_shell_cub_core (read x[2] for ndim = 2, no log-normal weight)
 			sasfit_eps_get_aniso(),
 			&res, &err);
     return res;
@@ -223,7 +217,7 @@ scalar sasfit_ff_triax_ellip_shell_f(scalar q, sasfit_param * param)
 
 	ierr=sasfit_cubature(ndim,
 			cubxmin,cubxmax,
-			&sasfit_ff_triax_ellip_shell_cub_core, param,
+			&triax_ellip_shell_cubature, &cparam, // 2026-11-24: was sasfit_ff_triax_ellip_shell_cub_core (read x[2] for ndim = 2, no log-normal weight)
 			sasfit_eps_get_aniso(),
 			&res, &err);
     return res;
@@ -231,39 +225,7 @@ scalar sasfit_ff_triax_ellip_shell_f(scalar q, sasfit_param * param)
 
 scalar sasfit_ff_triax_ellip_shell_v(scalar x, sasfit_param * param, int dist)
 {
-	scalar V,nu1,nu2,nu3,TT3,TT2;
 	SASFIT_ASSERT_PTR(param);
-	nu1=exp(0.5*SIGMA*SIGMA*1*1);
-	nu2=exp(0.5*SIGMA*SIGMA*2*2);
-	nu3=exp(0.5*SIGMA*SIGMA*3*3);
-	TT3= gsl_pow_3(TT);
-	TT2=gsl_pow_2(TT);
-
-	V =  TT3*nu3
-		+TT2*(CC+BB+AA)*nu2
-		+TT*(BB*CC+AA*CC+AA*BB)*nu1
-		+AA*BB*CC;
-	V=V*4./3.*M_PI;
-	return V;
-
-	switch ( dist )
-	{
-		case 0:
-			V = (x + T) * (B + T) * (C + T);
-			break;
-		case 1:
-			V = (A + T) * (x + T) * (C + T);
-			break;
-		case 2:
-			V = (A + T) * (B + T) * (x + T);
-			break;
-		case 3:
-			V = (A + x) * (B + x) * (C + x);
-			break;
-		default:
-			V = (A + T) * (B + T) * (C + T);
-			break;
-	}
-	return 4.0/3.0 * M_PI * x;
+	return triax_ellip_shell_mean_volume(x, param, dist, 0, 0, 0, 1);
 }
 

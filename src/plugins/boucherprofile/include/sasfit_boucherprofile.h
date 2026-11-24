@@ -58,6 +58,9 @@
  *       <td>\b Delta_eta</td>
  *       <td>scattering contrast</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R = 10 [0, inf); alpha = 4 (2, inf); Delta_eta = 1
  */
 
 /**
@@ -104,6 +107,9 @@ sasfit_boucherprofile_DLLEXP scalar sasfit_ff_boucher_sphere_v(scalar q, sasfit_
  *       <td>\b Delta_eta</td>
  *       <td>scattering contrast</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R = 10; alpha = 4; Delta_eta = 1
  */
 
 /**
@@ -151,6 +157,9 @@ sasfit_boucherprofile_DLLEXP scalar sasfit_ff_boucher_profiles_v(scalar q, sasfi
  *       <td>\b Delta_eta</td>
  *       <td>average scattering contrast</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R = 10 [0, inf); alpha = 4; Delta_eta = 1
  */
 
 /**
@@ -197,6 +206,9 @@ sasfit_boucherprofile_DLLEXP scalar sasfit_ff_boucher_sphere2_v(scalar q, sasfit
  *       <td>\b Delta_eta</td>
  *       <td>average scattering contrast</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R = 10; alpha = 4 (2, inf); Delta_eta = 1
  */
 
 /**

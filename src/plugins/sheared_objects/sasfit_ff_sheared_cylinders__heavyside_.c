@@ -37,18 +37,13 @@ scalar sasfit_ff_sheared_cylinders__heavyside_(scalar q, sasfit_param * param)
 		find_LogNorm_int_range(6,1,SIGMA,&NUMIN, &NUMAX, param);
 	}
 
-    if (KAPPA == 0 || fabs(KAPPA) <= 1./M_PI_2) {
-        cubxmin[0]=0;
-        cubxmax[0]=M_PI_2;
-    } else if (KAPPA > 0 && KAPPA < 1./M_PI_2) {
-        cubxmin[0]=0;
+    // theta range where the distribution is nonzero (cone 1/kappa around the axis, or band 1/|kappa| at the equator)
+    cubxmin[0]=0;
+    cubxmax[0]=M_PI_2;
+    if (KAPPA >= 0.1 && 1./KAPPA < M_PI_2) {
         cubxmax[0]=1./KAPPA;
-    } else if (KAPPA < 0 && KAPPA > -1./M_PI_2){
-        cubxmin[0]=-1./KAPPA;
-        cubxmax[0]=M_PI_2;
-    } else {
-        cubxmin[0]=0;
-        cubxmax[0]=M_PI_2;
+    } else if (KAPPA <= -0.1 && -1./KAPPA < M_PI_2) {
+        cubxmin[0]=M_PI_2+1./KAPPA;
     }
 //	cubxmin[0]=0;
 //	cubxmax[0]=M_PI_2;
@@ -62,10 +57,11 @@ scalar sasfit_ff_sheared_cylinders__heavyside_(scalar q, sasfit_param * param)
 	cparam.ndim=ndim;
 	cparam.func = &alignedCylShell;
 	cparam.gam = &gamOthers;
+	cparam.gam2 = NULL;
 	cparam.p1 = &pHeavysidePi;
 
     ierr = sasfit_cubature(ndim,cubxmin,cubxmax,&partly_aligned_sasfit_cubature,&cparam,sasfit_eps_get_aniso(), &sum,&err);
-    return sum;
+    return 4*sum; // theta in [0,pi/2], phi in [0,pi]: a quarter of the sphere
 }
 
 scalar sasfit_ff_sheared_cylinders__heavyside__f(scalar q, sasfit_param * param)

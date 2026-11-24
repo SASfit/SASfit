@@ -59,8 +59,8 @@ scalar sasfit_ff_f_funct_homo_polym(scalar q, sasfit_param * param)
     switch (lround(APPROX)) {
         case 0: return I0/(1+X*X/3);
         case 1: return I0*ALPHA*F*phi/(1-ALPHA*(F-1)*phi) * (1-ALPHA*(F-1))/(ALPHA*F);
-        case 2: return sasfit_integrate(0,GSL_POSINF,&Paf_Gauss,param);
-        case 3: return sasfit_integrate(0,GSL_POSINF,&Paf_exact,param);
+        case 2: return I0*sasfit_integrate(0,GSL_POSINF,&Paf_Gauss,param); // I0 missing before 2026-11-24
+        case 3: return I0*sasfit_integrate(0,GSL_POSINF,&Paf_exact,param); // I0 missing before 2026-11-24
         default: sasfit_err("approximation: %d unknown!\n",lround(APPROX));
     }
     return 0.0;

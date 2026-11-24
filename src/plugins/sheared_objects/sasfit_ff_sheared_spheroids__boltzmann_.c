@@ -46,10 +46,11 @@ scalar sasfit_ff_sheared_spheroids__boltzmann_(scalar q, sasfit_param * param)
 	cparam.ndim=ndim;
 	cparam.func = &alignedEllSh;
 	cparam.gam = &gamOthers;
+	cparam.gam2 = NULL;
 	cparam.p1 = &pBoltzmann;
 
     ierr = sasfit_cubature(ndim,cubxmin,cubxmax,&partly_aligned_sasfit_cubature,&cparam,sasfit_eps_get_aniso(), &sum,&err);
-    return sum;
+    return 4*sum; // theta in [0,pi/2], phi in [0,pi]: a quarter of the sphere
 }
 
 scalar sasfit_ff_sheared_spheroids__boltzmann__f(scalar q, sasfit_param * param)

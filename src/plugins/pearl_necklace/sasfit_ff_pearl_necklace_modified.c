@@ -36,11 +36,7 @@ scalar sasfit_ff_pearl_necklace_mod(scalar q, sasfit_param * param)
 	ql = q*L;
 	qA = q*A;
 	Mr=NP-1.0;
-	if (qR==0.0) {
-        Fpsi = 1;
-	} else {
-        Fpsi=3.*(sin(qR)-qR*cos(qR))/gsl_pow_3(qR);
-	}
+	Fpsi = Psi(qR);
 	Ppsi=gsl_pow_2(Fpsi);
 	if (ql == 0.0) {
         LA=1.0;
@@ -56,21 +52,14 @@ scalar sasfit_ff_pearl_necklace_mod(scalar q, sasfit_param * param)
 	}
 
 
-    if (q==0) {
-        beta = 1.0;
-    } else if (A==2*R) {
-        if (R==0) {
-            beta = 1;
-        } else {
-            beta = sin(q*R)/(q*R);
-        }
-    } else {
-        beta=(gsl_sf_Si(q*(A-R))-gsl_sf_Si(qR))/(ql);
-    }
-    Sp=2*pow(BETA_S,2)*Ppsi*((NP/(1-sinqA_qA))-(NP/2)-((1-pow(fabs(sinqA_qA),NP))/pow(1-sinqA_qA,2))*sinqA_qA);
-    Sr=pow(BETA_R,2)*(Mr*(2*LA-pow(sinql2_ql2,2))+(2*Mr*pow(beta,2)/(1-sinqA_qA))- 2*pow(beta,2)*(1-pow(fabs(sinqA_qA),Mr))/pow(1-sinqA_qA,2));
-    Sm=BETA_R*beta*BETA_S*Fpsi*4*(((NP-1)/(1-sinqA_qA))-((1-pow(fabs(sinqA_qA),NP-1))/pow(1-sinqA_qA,2))*sinqA_qA);
-	return (Sp+Sr+Sm)/pow(Mr*BETA_R+NP*BETA_S,2);
+    beta = LambdaExt(qR,ql,param);
+	// pn_geo_real: the closed forms N/(1-s)-s(1-|s|^N)/(1-s)^2 etc. as series for s -> 1 (0/0 at q = 0 before)
+    Sp=2*pow(BETA_S,2)*Ppsi*(pn_geo_real(NP,1,sinqA_qA)-NP/2);
+    Sr=pow(BETA_R,2)*(Mr*(2*LA-pow(sinql2_ql2,2))+2*pow(beta,2)*pn_geo_real(Mr,0,sinqA_qA));
+    Sm=BETA_R*beta*BETA_S*Fpsi*4*pn_geo_real(NP-1,1,sinqA_qA);
+	// SASfit convention I(0) = (m*beta_r + n*beta_s)^2 (beta = excess scattering lengths); was normalised to P(0) = 1
+	// until 2026-11-18
+	return Sp+Sr+Sm;
 }
 
 scalar sasfit_ff_pearl_necklace_mod_f(scalar q, sasfit_param * param)

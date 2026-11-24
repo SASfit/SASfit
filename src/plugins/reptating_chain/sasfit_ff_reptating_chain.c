@@ -42,8 +42,24 @@ scalar HKernel(scalar y, sasfit_param * param) {
 	return y*y*y*(exp(BETA*(y-1))+exp(BETA*(y-1)-ALPHA*y))*H(ALPHA,y,param);
 }
 scalar D(scalar x) {
-	if (x == 0) return 1;
-	return 2*(x-1+exp(-x))/(x*x);
+	// Debye function 2(x-1+exp(-x))/x^2; for small x the series sum_k 2(-x)^k/(k+2)! (the closed form loses
+	// all digits by cancellation, relative error ~1e-16/x^2)
+	scalar sum, fact, term;
+	int k;
+	if (fabs(x) < 0.2) {
+		sum = 0.0;
+		fact = 2.0;
+		term = 1.0;
+		for (k = 0; k < 14; k++) {
+			if (k > 0) {
+				fact *= k+2;
+				term *= -x;
+			}
+			sum += 2.0*term/fact;
+		}
+		return sum;
+	}
+	return 2*(x+expm1(-x))/(x*x);
 }
 scalar sasfit_ff_reptating_chain(scalar q, sasfit_param * param)
 {
@@ -55,8 +71,8 @@ scalar sasfit_ff_reptating_chain(scalar q, sasfit_param * param)
 	SASFIT_CHECK_COND1((RG < 0.0), param, "Rg(%lg) < 0",RG); // modify condition to your needs
 	SASFIT_CHECK_COND1((LAMBDA < 1.0), param, "lambda(%lg) < 1",LAMBDA); // modify condition to your needs
 	SASFIT_CHECK_COND1((T_TAU < 0.0), param, "t/tau(%lg) < 0",T_TAU); // modify condition to your needs
-	SASFIT_CHECK_COND1((THETA_0 < 0.0), param, "theta_0(%lg) < 0",THETA_0); // modify condition to your needs
-	SASFIT_CHECK_COND1((PSI < 0.0), param, "psi(%lg) < 0",PSI); // modify condition to your needs
+	// theta_0 and psi may have any value (only psi - theta_0 matters); the former check of psi < 0 read the
+	// scratch value PSI of the previous call before it was set below
 
 	// insert your code here
 	
@@ -65,14 +81,13 @@ scalar sasfit_ff_reptating_chain(scalar q, sasfit_param * param)
 	q_ll = q*cos(Dpsi);
 	q_perp = q*sin(Dpsi);
 	ALPHA = gsl_pow_2(q*RG);
+	if (LAMBDA == 1) return I0*D(ALPHA);  // before L3 = 0 is divided by; I0 was not applied before
 	L3 = sqrt(gsl_pow_3(LAMBDA)-1);
 	E= 1./2.*(LAMBDA+gsl_asinh(L3)/sqrt(LAMBDA)/L3); 
 	BETA = (gsl_pow_2(LAMBDA*q_ll)+ gsl_pow_2(q_perp)/LAMBDA)*RG*RG/E;
 	
-	if (LAMBDA == 1) return D(ALPHA);
-		
-	return D(ALPHA)+1./6.*(ALPHA-BETA)*(1.+exp(-ALPHA))*H(ALPHA,1,param)
-				   +1./6.*gsl_pow_2(ALPHA-BETA)*sasfit_integrate(0.0,1.0,&HKernel,param);
+	return I0*(D(ALPHA)+1./6.*(ALPHA-BETA)*(1.+exp(-ALPHA))*H(ALPHA,1,param)
+				   +1./6.*gsl_pow_2(ALPHA-BETA)*sasfit_integrate(0.0,1.0,&HKernel,param));
 
 	return D(BETA)-4/(M_PI*M_PI)*T_TAU*(ALPHA/BETA-1)*(1-exp(-BETA));
 	return D(ALPHA)+16/(M_PI*M_PI) * (ALPHA-BETA)/(ALPHA*ALPHA+M_PI*M_PI)*(1+exp(-ALPHA))*exp(-T_TAU);

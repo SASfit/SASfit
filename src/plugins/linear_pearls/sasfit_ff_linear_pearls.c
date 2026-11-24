@@ -71,8 +71,9 @@ scalar sasfit_ff_linear_pearls_kernel(scalar q, scalar NN, sasfit_param * param)
 		structure_factor += 2.0 * (NN - (scalar)num) * gsl_sf_sinc(q/M_PI * separation * (scalar)num) ;
 	}
 
-	// form factor
-	return structure_factor * gsl_pow_2(contrast_pearl * pearl_vol * psi) / tot_vol ;
+	// form factor, SASfit convention I(0) = (Delta eta * V_total)^2 with V_total = NN*pearl_vol
+	// (was divided by tot_vol, i.e. the SASview convention I(0) = Delta eta^2 * V_total; changed 2026-11-18)
+	return structure_factor * gsl_pow_2(contrast_pearl * pearl_vol * psi) ;
 }
 
 

@@ -64,6 +64,9 @@
  *       <td>\b p4</td>
  *       <td>p4 * q^4 (4th order)</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      p0 = 1; p1 = 0; p2 = 0; p3 = 0; p4 = 0
  */
 
 /**
@@ -110,6 +113,9 @@ sasfit_polynom_DLLEXP scalar sasfit_ff_polynom_v(scalar q, sasfit_param * p, int
  *       <td>\b I_scaling</td>
  *       <td>intensity scaling</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      I_bckgr = 0; x_min = 0; I_scaling = 1
  */
 
 /**

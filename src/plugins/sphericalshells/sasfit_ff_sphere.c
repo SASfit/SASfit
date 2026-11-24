@@ -26,8 +26,8 @@ scalar sasfit_ff_sphere_f(scalar q, sasfit_param * param)
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	// insert your code here
-	if (q*R<1e-4) {
-		return ETA*4.0/3.0*M_PI*R*R*R*(1 - gsl_pow_2(q*R)/10. + gsl_pow_4(q*R)/280. - gsl_pow_6(q*R)/15120.);
+	if (q*R<0.05) { // series: the closed form loses digits by cancellation for small q R
+		return ETA*4.0/3.0*M_PI*R*R*R*(1 - gsl_pow_2(q*R)/10. + gsl_pow_4(q*R)/280. - gsl_pow_6(q*R)/15120. + gsl_pow_8(q*R)/1330560.);
 	} else {
 		return ETA*4.0*M_PI*(sin(q*R) - q*R*cos(q*R))/gsl_pow_3(q);
 	}

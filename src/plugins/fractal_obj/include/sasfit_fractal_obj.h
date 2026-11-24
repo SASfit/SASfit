@@ -241,6 +241,9 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_sq_mass_fractal__exp_cut_off__v(scalar q
  *       <td>\b I0</td>
  *       <td>I0: forward scattering</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); D = 2 (0, inf); I0 = 1
  */
 
 /**
@@ -287,6 +290,9 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_fisher_burford_v(scalar q, sasfit_par
  *       <td>\b I0</td>
  *       <td>I0: forward scattering</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); D = 2 (1, inf); I0 = 1
  */
 
 /**
@@ -333,6 +339,9 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_massfractexp_v(scalar q, sasfit_param
  *       <td>\b I0</td>
  *       <td>I0: forward scattering</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); D = 2 (1, inf); I0 = 1
  */
 
 /**
@@ -382,6 +391,9 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_massfractgauss_v(scalar q, sasfit_par
  *       <td>\b alpha</td>
  *       <td>alpha: exponent in cutoff function\nalpha=1 -> MassFractExp; alpa=2 -> MassFractGauss"</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      xi = 10 (0, inf); D = 2 (1, 3); I0 = 1; alpha = 1 (0, inf)
  */
 
 /**
@@ -428,6 +440,9 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_aggregate__exp__x_a__cut_off__v(scala
  *       <td>\b I0</td>
  *       <td>I0: forward scattering</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); D = 2 (0, inf); I0 = 1
  */
 
 /**
@@ -474,6 +489,9 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_aggregate__overlapsph_cut_off__v(scal
  *       <td>\b I0</td>
  *       <td>I0: forward scattering</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); D = 2 (0, inf); I0 = 1
  */
 
 /**
@@ -520,6 +538,9 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_dlcaggregation_v(scalar q, sasfit_par
  *       <td>\b I0</td>
  *       <td>I0: forward scattering</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); D = 2 (0, inf); I0 = 1
  */
 
 /**
@@ -581,6 +602,9 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_rlcaggregation_v(scalar q, sasfit_par
  *       <td>\b D</td>
  *       <td>D: (2h+d) next neighbour center-to-center distance</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R = 20 [0, inf); t = 2 [0, inf); h = 1 [0, inf); n = 5 [1, inf); eta_c = 1; eta_l = 2; sigma = 1 (0, inf); D = 8 [0, inf)
  */
 
 /**
@@ -633,6 +657,9 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_stackdiscs_v(scalar q, sasfit_param *
  *       <td>\b eta_sh</td>
  *       <td>eta_sh: scattering length density of shell</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R = 5 [0, inf); dR = 1 [0, inf); L = 2; eta_c = 1; eta_sh = 2
  */
 
 /**
@@ -691,6 +718,9 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_dumbbellshell_v(scalar q, sasfit_para
  *       <td>\b eta_2</td>
  *       <td>eta2: SLD of second sphere</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R1 = 5 [0, inf); dummy = 0; R2 = 3 [0, inf); dummy = 0; eta_0 = 0; eta_1 = 1; eta_2 = 2
  */
 
 /**
@@ -750,6 +780,9 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_two_attached_spheres_v(scalar q, sasf
  *       <td>\b eta_2</td>
  *       <td>eta2: SLD of second sphere</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R1 = 5 [0, inf); sigma1 = 0.1; R2 = 3 [0, inf); sigma2 = 0.1; eta_0 = 0; eta_1 = 1; eta_2 = 2
  */
 
 /**
@@ -818,6 +851,9 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_two_attached_spheres_w_distr_v(scalar
  *       <td>\b n</td>
  *       <td>n: number of double shell spheres in the chain\nn>0</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R_c = 5 [0, inf); DR1 = 1 [0, inf); DR2 = 1 [0, inf); L = 2; eta_c = 1; eta_1 = 2; eta_2 = 1.5; eta_sol = 0; x_sol_sh2 = 0 [0, 1]; n = 3 [0, inf)
  */
 
 /**
@@ -847,9 +883,12 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_doubleshellchain_v(scalar q, sasfit_p
  * \defgroup ff_tetrahedrondoubleshell TetrahedronDoubleShell
  * \ingroup ff_clusters
  *
- * \brief \<some brief description of TetrahedronDoubleShell function\>
+ * \brief cluster of up to 5 identical double-shell spheres
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Centre distance R12 = 2(R_c+DR1+DR2)+L. Spheres 1-4 form a regular tetrahedron; sphere 5 sits on the face
+ * (1,2,3) opposite to sphere 4 (two face-sharing tetrahedra), so the pair (4,5) is sqrt(8/3) R12 apart
+ * (sqrt(6/3) before 2026-11-18, which is not realisable in 3D).
+ * \f$I(0) = n^2 (\sum \Delta\eta_i V_i)^2\f$; non-integer n interpolates linearly between floor(n) and floor(n)+1.
  *
  * \note Default (Size) Distribution: \ref delta
  *
@@ -885,6 +924,9 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_doubleshellchain_v(scalar q, sasfit_p
  *       <td>\b n</td>
  *       <td>n: number of double shell spheres in the chain\n 1<=n<=5</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R_c = 5 [0, inf); DR1 = 1 [0, inf); DR2 = 1 [0, inf); L = 2; eta_c = 1; eta_1 = 2; eta_2 = 1.5; eta_sol = 0; x_sol_sh2 = 0 [0, 1]; n = 4 (0, 5]
  */
 
 /**

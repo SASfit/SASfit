@@ -58,6 +58,9 @@
  *       <td>\b Deta</td>
  *       <td>scattering length density contrast</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R = 10 [0, inf); alpha = 2 (-3, inf); Deta = 1
  */
 
 /**
@@ -104,6 +107,9 @@ sasfit_powerlaw_DLLEXP scalar sasfit_ff_profile__power_law_v(scalar q, sasfit_pa
  *       <td>\b Deta</td>
  *       <td>scattering length density contrast</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R = 10 [0, inf); alpha = 2 (-3, inf); Deta = 1
  */
 
 /**

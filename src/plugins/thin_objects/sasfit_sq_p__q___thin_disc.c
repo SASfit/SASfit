@@ -31,7 +31,19 @@ scalar disc_core(scalar x, sasfit_param * param)
 	  IP = 2.0*gsl_pow_2(M_PI*x/Q)*(1.0-2*gsl_sf_bessel_J1(2.0*u)/(2*u));
 	}
 	*/
-	IP= 2.0*gsl_pow_2(M_PI*x/Q)*(1.0-gsl_sf_hyperg_0F1(2,-0.25*gsl_pow_2(2*u)));
+	// 2026-11-24: 2 (pi x/Q)^2 (1 - 2J1(2u)/(2u)) was 0/0 = NaN at Q = 0 and cancelled for small u:
+	// pi^2 x^4 g(u), g = sum_k 2 (-1)^(k+1) u^(2k-2)/(k!(k+1)!) below u = 0.1
+	if (fabs(u) < 0.1) {
+		scalar g = 0.0, t = 1.0, u2 = u*u;
+		int k;
+		for (k = 1; k < 12; k++) {
+			g += t;
+			t = -t*u2/((k+1.0)*(k+2.0));
+		}
+		IP = gsl_pow_2(M_PI*x*x)*g;
+	} else {
+		IP= 2.0*gsl_pow_2(M_PI*x/Q)*(1.0-gsl_sf_hyperg_0F1(2,-0.25*gsl_pow_2(2*u)));
+	}
 	if (SIGMA == 0) return IP;
 
 	subParam.p[0] = 1.0;

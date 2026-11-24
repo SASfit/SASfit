@@ -40,7 +40,7 @@ scalar sasfit_ff_dozierstar(scalar q, sasfit_param * param)
 	} else { // q != 0
 		if (mu==0)
 		{
-			return I0 + 4*M_PI*ALPHA * atan(q*xi)/(q*xi);
+			return I0*exp(-RG*RG*q*q/3.0) + 4*M_PI*ALPHA * atan(q*xi)/(q*xi); // as for nu != 1
 		} else {
 			return I0*exp(-RG*RG*q*q/3.0)
 				+ (4.0*M_PI*ALPHA) / (q*xi)

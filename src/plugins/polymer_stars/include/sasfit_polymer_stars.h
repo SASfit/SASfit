@@ -64,6 +64,9 @@
  *       <td>\b f</td>
  *       <td>number of branches</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      I0 = 1; Rg = 10 [0, inf); dummy = 0; dummy = 0; f = 6 [0.666667, inf)
  */
 
 /**
@@ -116,6 +119,9 @@ sasfit_polymer_stars_DLLEXP scalar sasfit_ff_benoitstar_v(scalar q, sasfit_param
  *       <td>\b f</td>
  *       <td></td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      I0 = 1; Rg = 10 [0, inf); dummy = 0; dummy = 0; f = 6 [0, inf)
  */
 
 /**
@@ -168,6 +174,9 @@ sasfit_polymer_stars_DLLEXP scalar sasfit_ff_polydispersestar_v(scalar q, sasfit
  *       <td>\b f</td>
  *       <td>number of branches</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      I0 = 1; Rg = 10 [0, inf); nu = 0.588 (0, inf); dummy = 0; f = 6 [1, inf)
  */
 
 /**
@@ -221,6 +230,9 @@ sasfit_polymer_stars_DLLEXP scalar sasfit_ff_gauss_exvol_star_v(scalar q, sasfit
  *       <td>\b f</td>
  *       <td>f: number of arms, correlation length xi inside star or equivalently the radius of the outermost blobs can be calculated by xi=2Rg/sqrt(f)</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      I0 = 1 [0, inf); Rg = 10 [0, inf); alpha = 0.1 [0, inf); nu = 0.588 (0, inf); f = 6 [1, inf)
  */
 
 /**
@@ -274,6 +286,9 @@ sasfit_polymer_stars_DLLEXP scalar sasfit_ff_dozierstar_v(scalar q, sasfit_param
  *       <td>f: number of arms, correlation length xi inside star or equivalently the radius of the outermost blobs can be calculated by xi=2Rg/sqrt(f)</td>
  *      </tr><tr>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      I0 = 1 [0, inf); Rg = 10 [0, inf); dummy = 0; nu = 0.588 [0, inf); f = 6 [1, inf)
  */
 
 /**
@@ -326,6 +341,9 @@ sasfit_polymer_stars_DLLEXP scalar sasfit_ff_dozierstar2_v(scalar q, sasfit_para
  *       <td>\b f</td>
  *       <td>f: number of arms</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      I0 = 1; L = 10 [0, inf); dummy = 0; dummy = 0; f = 6 [1, inf)
  */
 
 /**

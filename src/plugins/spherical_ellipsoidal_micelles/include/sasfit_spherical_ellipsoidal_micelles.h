@@ -79,6 +79,9 @@
  *       <td>\b dummy</td>
  *       <td>dummy</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Nagg = 50 [0, inf); V_core = 5 [0, inf); V_brush = 5 [0, inf); eta_core = 1; eta_brush = 0.5; eta_solv = 0; xsolv_core = 0 [0, 1); Rg = 2 [0, inf); d = 1 [0, inf); dummy = 0
  */
 
 /**
@@ -146,6 +149,9 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_chains_rw__
  *       <td>\b dummy</td>
  *       <td>dummy</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R_core = 5 [0, inf); n_agg = 0.3 (0, inf); V_brush = 5 [0, inf); eta_core = 1; eta_brush = 0.5; eta_solv = 0; xsolv_core = 0 [0, 1); Rg = 2 [0, inf); d = 1 [0, inf); dummy = 0
  */
 
 /**
@@ -210,6 +216,9 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_chains_rw__
  *       <td>\b d</td>
  *       <td>value should be around 1, non-penetration of the chains into the core is mimicked by d~1 for R_core>>Rg</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R_core = 5 [0, inf); V_core = 5 (0, inf); V_brush = 5 [0, inf); eta_core = 1; eta_brush = 0.5; eta_solv = 0; xsolv_core = 0 [0, 1); Rg = 2 [0, inf); d = 1 (0, inf); dummy = 0
  */
 
 /**
@@ -833,7 +842,10 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_2nd_r__a_rc
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>stretching factor of the ellipsoid (R,R,epsilon*R)</td>
- *      </tr>
+ *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Nagg = 50 [0, inf); V_core = 5 (0, inf); V_brush = 5 [0, inf); eta_core = 1; eta_brush = 0.5; eta_solv = 0; xsolv_core = 0 [0, 1); Rg = 2 [0, inf); d = 1 [0, inf); epsilon = 1.5 (0, inf)
  */
 
 /**
@@ -900,7 +912,10 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_ell_chains_rw__nag
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>stretching factor of the ellipsoid (R,R,epsilon*R)</td>
- *      </tr>
+ *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R_core = 5 [0, inf); n_agg = 0.3 (0, inf); V_brush = 5 [0, inf); eta_core = 1; eta_brush = 0.5; eta_solv = 0; xsolv_core = 0 [0, 1); Rg = 2 [0, inf); d = 1 [0, inf); epsilon = 1.5 (0, inf)
  */
 
 /**
@@ -967,7 +982,10 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_ell_chains_rw__v(s
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>stretching factor of the ellipsoid (R,R,epsilon*R)</td>
- *      </tr>
+ *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R_core = 5 [0, inf); V_core = 5 (0, inf); V_brush = 5 [0, inf); eta_core = 1; eta_brush = 0.5; eta_solv = 0; xsolv_core = 0 [0, 1); Rg = 2 [0, inf); d = 1 [0, inf); epsilon = 1.5 (0, inf)
  */
 
 /**

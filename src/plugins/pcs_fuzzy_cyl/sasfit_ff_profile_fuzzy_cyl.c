@@ -9,49 +9,42 @@
 // define shortcuts for local parameters/variables
 #define R	fabs(param->p[0])
 #define DUMMY1	param->p[1]
-#define SIGMA	fabs(param->p[2])
+#define SIGMA	fabs(param->p[3])
 #define DUMMY4	param->p[4]
 #define DUMMY5	param->p[5]
 #define DUMMY6	param->p[6]
 #define ETA_CYL	param->p[7]
 #define ETA_SOL	param->p[8]
-#define DETA ETA_CYL-ETA_SOL
+#define DETA (ETA_CYL-ETA_SOL)
 
 #define X   param->p[MAXPAR-1]
 
-scalar profile_fuzzy_cyl_OOURA(scalar Q, void *pam) {
-    sasfit_param * param;
-    param = (sasfit_param *) pam;
-    return sasfit_ff_fuzzy_cyl_f(Q,param)*gsl_sf_bessel_J0(Q*X)*Q;
+// disc of radius R convolved with a 2D Gaussian of width SIGMA, evaluated at distance X:
+// integrand (s/sigma^2) exp(-(X-s)^2/(2 sigma^2)) I0_scaled(X s/sigma^2) over 0 <= s <= R
+scalar profile_fuzzy_cyl_kernel(scalar s, sasfit_param *param) {
+    return s/gsl_pow_2(SIGMA)*exp(-0.5*gsl_pow_2((X-s)/SIGMA))*gsl_sf_bessel_I0_scaled(X*s/gsl_pow_2(SIGMA));
 }
 
 scalar sasfit_ff_profile_fuzzy_cyl(scalar r, sasfit_param * param)
 {
-    int lenaw = 4000;
-    scalar *aw;
-    scalar res, err;
+    scalar a, b;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	SASFIT_CHECK_COND1((R < 0.0), param, "R(%lg) < 0",R); // modify condition to your needs
+	SASFIT_CHECK_COND1((param->p[0] < 0.0), param, "R(%lg) < 0",param->p[0]); // modify condition to your needs
 
 	// insert your code here
 	X = fabs(r);
-	if (SIGMA <= R/10) {
-	    if (SIGMA == 0) {
-            if (X<=R) {
-                return ETA_CYL;
-            } else {
-                return ETA_SOL;
-            }
-	    }
-	    return 0.5*(1-gsl_sf_erf((X-R)/(M_SQRT2*SIGMA))) * DETA + ETA_SOL;
-	} else {
-        aw = (scalar *)malloc((lenaw)*sizeof(scalar));
-        sasfit_intdeoini(lenaw, 0, sasfit_eps_get_nriq(), aw);
-        sasfit_intdeo(&profile_fuzzy_cyl_OOURA, 0.0, X<R?R:X, aw, &res, &err,param);
-        free(aw);
-        return res/(2*M_PI)*DETA +ETA_SOL;
-	}
+    if (SIGMA == 0) {
+        if (X<=R) {
+            return ETA_CYL;
+        } else {
+            return ETA_SOL;
+        }
+    }
+    a = GSL_MAX(0.0, X-12*SIGMA);
+    b = GSL_MIN(R, X+12*SIGMA);
+    if (b <= a) return ETA_SOL;
+    return sasfit_integrate(a, b, &profile_fuzzy_cyl_kernel, param)*DETA + ETA_SOL;
 }
 
 scalar sasfit_ff_profile_fuzzy_cyl_f(scalar q, sasfit_param * param)

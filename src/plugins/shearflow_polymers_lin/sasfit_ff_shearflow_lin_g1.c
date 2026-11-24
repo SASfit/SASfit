@@ -25,6 +25,7 @@ scalar sasfit_ff_shearflow_lin_g1(scalar q, sasfit_param * param)
 	VARPHI = sasfit_param_override_get_psi(VARPHI_DEG*M_PI/180.);
     THETA = 0;
     PSI = 0;
+	if (DELTA_PHI_DEG == 0) return I0*sasfit_ff_shearflow_lin_g1_phi(PHI0_DEG*M_PI/180., param);  // was 0/0
 	return I0*sasfit_integrate((PHI0_DEG-DELTA_PHI_DEG/2.)*M_PI/180.,
                             (PHI0_DEG+DELTA_PHI_DEG/2.)*M_PI/180.,
                             &sasfit_ff_shearflow_lin_g1_phi,

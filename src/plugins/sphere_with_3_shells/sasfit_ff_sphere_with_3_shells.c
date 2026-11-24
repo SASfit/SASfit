@@ -36,8 +36,8 @@ scalar sasfit_ff_sphere_with_3_shells(scalar q, sasfit_param * param)
 scalar SF(scalar q,scalar r) {
 	scalar qr;
 	qr=q*r;
-	if (qr == 0.0) {
-		return 4./3. * M_PI * gsl_pow_3(r);
+	if (fabs(qr) < 0.05) { // series: the closed form loses digits by cancellation for small q r
+		return 4./3. * M_PI * gsl_pow_3(r) * (1 - qr*qr/10. + gsl_pow_4(qr)/280. - gsl_pow_6(qr)/15120. + gsl_pow_8(qr)/1330560.);
 	} else {
 		return 4./3. * M_PI * gsl_pow_3(r) * 3.0*(sin(qr)-qr*cos(qr))/gsl_pow_3(qr);
 	}

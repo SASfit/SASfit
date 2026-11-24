@@ -11,6 +11,21 @@
 #define ALPHA	param->p[1]
 #define DETA	param->p[2]
 #define BETA	(3+ALPHA)
+// sum_n (a)_n (b)_n / n! z^(-n), stopped before the terms grow (asymptotic series)
+static scalar ggs_asym(scalar a, scalar b, scalar z)
+{
+	scalar t = 1.0, s = 1.0, tn;
+	int n;
+	for (n = 0; n < 60; n++) {
+		tn = t*(a+n)*(b+n)/((n+1)*z);
+		if (fabs(tn) >= fabs(t) || tn == 0) break;
+		t = tn;
+		s += t;
+		if (fabs(t) < 1e-17*fabs(s)) break;
+	}
+	return s;
+}
+
 scalar sasfit_ff_gen__gauss__sphere(scalar q, sasfit_param * param)
 {
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
@@ -24,7 +39,7 @@ scalar sasfit_ff_gen__gauss__sphere(scalar q, sasfit_param * param)
 
 scalar sasfit_ff_gen__gauss__sphere_f(scalar q, sasfit_param * param)
 {
-    scalar V, F11, gammar;
+    scalar V, F11, z;
 	int status;
 	gsl_sf_result gslres;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
@@ -61,16 +76,13 @@ scalar sasfit_ff_gen__gauss__sphere_f(scalar q, sasfit_param * param)
                                     *exp(-0.5*gsl_pow_2(RG*q)/BETA-gsl_sf_lngamma(BETA/2.)+gsl_sf_lngamma(1+ALPHA/2.))
                                 );
 */
-        F11=sqrt(F11)/V;
-
-		F11 = gsl_pow_6(RG)*gsl_pow_3(M_PI)
-		      *exp(-gsl_pow_2(q*RG)/BETA
-				   -2*ALPHA*log(RG*q)
-				   -2*gsl_sf_lngamma(BETA/2)
-				   -ALPHA*log(BETA)
-				   +(2-ALPHA)*log(2)
-			      );
-
+        // fallback (2026-11-23): asymptotic expansion of 1F1(a; 3/2; -z), a = b/2, z = (q Rg)^2/(2b),
+        //   Gamma(3/2)/Gamma(3/2-a) z^(-a) sum_n (a)_n (a-1/2)_n/n! z^(-n)
+        //   + cos(pi alpha/2) Gamma(3/2)/Gamma(a) e^(-z) z^(a-3/2) sum_n (3/2-a)_n (1-a)_n/n! (-z)^(-n)   (series stopped at the smallest term)
+        // (was: sqrt of an uninitialised F11, then the square of the Gaussian term only)
+        z = gsl_pow_2(q*RG)/(2*BETA);
+        F11 = 0.5*sqrt(M_PI)*(gsl_sf_gammainv(1.5-BETA/2.)*exp(-0.5*BETA*log(z))*ggs_asym(BETA/2., BETA/2.-0.5, z)
+                              + cos(M_PI*ALPHA/2.)*exp(-z+0.5*(BETA-3)*log(z)-gsl_sf_lngamma(BETA/2.))*ggs_asym(1.5-BETA/2., 1-BETA/2., -z));
 	}
 	return DETA*V* F11;
 }

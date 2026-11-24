@@ -40,7 +40,6 @@ scalar sasfit_ff_spinodal2(scalar q, sasfit_param * param)
     b = gsl_pow_2(2*g*(1-d)/(1-gsl_pow_2(g)));
 	c = d/(b-d*(1-d));
 	a = (1+c)*(1+gsl_pow_2(d)/b);
-    sasfit_out("a:%lf, b:%lf, c:%lf\n",a,b,c);
     if (g==1) {
         return IMAX;
     } else {

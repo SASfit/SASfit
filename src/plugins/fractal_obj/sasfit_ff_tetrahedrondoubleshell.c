@@ -38,7 +38,7 @@ scalar sasfit_ff_tetrahedrondoubleshell(scalar q, sasfit_param * param)
 	{
 		R[i][i] = 0.0;
 	}
-	R[3][4] = sqrt(6.0/3.0)*R12;
+	R[3][4] = sqrt(8.0/3.0)*R12; // tips of two face-sharing tetrahedra (was sqrt(6/3): not realisable in 3D)
 	R[4][3] = R[3][4];
 
 	Deta2 = (1.0-X_SOL_SH2)*(ETA_2-ETA_SOL);

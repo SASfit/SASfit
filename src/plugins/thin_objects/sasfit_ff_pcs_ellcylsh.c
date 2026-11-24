@@ -180,6 +180,9 @@ scalar sasfit_ff_pcs_ellcylsh(scalar q, sasfit_param * param)
 			&cparam,
 			sasfit_eps_get_nriq(),
 			&fval, &ferr);
+    // 2026-11-24: the angle alpha is uniformly distributed in [0, pi/2]: average, not integral
+    // (before: pi/2 too large for epsilon != 1, discontinuous at epsilon = 1)
+    if (EPSILON != 1) fval = fval*M_2_PI;
     return fval;
 }
 

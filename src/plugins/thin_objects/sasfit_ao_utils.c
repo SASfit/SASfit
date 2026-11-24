@@ -10,8 +10,21 @@
 scalar fRg2(scalar cl,scalar lb)
 // the radius of gyration of ideal semiflexible chains.
 {
-	scalar nb;
+	scalar nb, g, t;
+	int m;
 	nb = cl/lb;
+	if (nb < 1.0) { // series 0.75 sum_{m>=4} (-2)^m nb^(m-3)/m! (the closed form cancels for L << lb; 2026-11-23)
+		g = 0.0;
+		t = 0.5*nb;
+		m = 4;
+		while (1) {
+			g += t;
+			m++;
+			t *= -2.0*nb/m;
+			if (fabs(t) < 1e-17*fabs(g) || m > 80) break;
+		}
+		return cl*lb/6.0*g;
+	}
 	return cl*lb/6.0*(1.-1.5/nb
 		               +1.5/gsl_pow_2(nb)
 					   -0.75/gsl_pow_3(nb)
@@ -37,11 +50,18 @@ scalar IDebye(scalar q, scalar Rg)
 {
 	scalar u;
 	u = gsl_pow_2(q*Rg);
-	if (u < 0.01) {
-		return 1.-1./3.*u;
+	if (u < 0.05) { // series (1 - u/3 below 0.01 was 8e-6 off; 2026-11-23)
+		return 1.0-u/3.0*(1.0-u/4.0*(1.0-u/5.0*(1.0-u/6.0*(1.0-u/7.0*(1.0-u/8.0)))));
 	} else {
-		return 2.0*(exp(-u)+u-1.0)/gsl_pow_2(u);
+		return 2.0*(gsl_expm1(-u)+u)/gsl_pow_2(u);
 	}
+}
+
+scalar SB_term(scalar u)
+// 4/15 + 7/(15u) - (11/15 + 7/(15u)) exp(-u) without the cancellation of 7/(15u)(1 - exp(-u)) for small u
+{
+	if (u == 0.0) return 0.0;
+	return 4./15. - 11./15.*exp(-u) - 7./15.*gsl_expm1(-u)/u;
 }
 
 scalar S_SB(scalar q, scalar Rg, sasfit_param *param)
@@ -51,7 +71,7 @@ scalar S_SB(scalar q, scalar Rg, sasfit_param *param)
 	scalar u, nb;
 	nb = L/B;
 	u = gsl_pow_2(q*Rg);
-	return IDebye(q,Rg)+(4./15.+7./(15*u)-(11./15.+7./(15.*u))*exp(-u))/nb;
+	return IDebye(q,Rg)+SB_term(u)/nb;
 }
 
 scalar S_EXV(scalar q, scalar Rg, sasfit_param *param)

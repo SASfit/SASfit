@@ -8,7 +8,7 @@
 
 // define shortcuts for local parameters/variables
 #define RG	param->p[0]
-#define DUMMY	param->p[1]
+#define I0	param->p[1]
 #define PSI_DEG	param->p[2]
 #define XI	param->p[3]
 #define BX	param->p[4]
@@ -27,7 +27,7 @@ scalar r1expQRn2(scalar x,void *pam){
 }
 
 scalar gsl_r1expQRn2(scalar x,sasfit_param * param){
-	return (1-x)*exp(-gsl_pow_2(Q*RG)*r1expQRn2(x,param)*r1expQRn2(1-x,param));
+	return 2*(1-x)*exp(-gsl_pow_2(Q*RG)*r1expQRn2(x,param)*r1expQRn2(1-x,param));
 }
 
 scalar sasfit_ff_ring_under_shearflow1(scalar q, sasfit_param * param)
@@ -46,7 +46,7 @@ scalar sasfit_ff_ring_under_shearflow1(scalar q, sasfit_param * param)
 	Q = q;
 
 	sum = sasfit_integrate(0,1,&gsl_r1expQRn2,param);
-    return sum;
+    return I0*sum;
 }
 
 scalar sasfit_ff_ring_under_shearflow1_f(scalar q, sasfit_param * param)

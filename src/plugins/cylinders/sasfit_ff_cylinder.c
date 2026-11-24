@@ -47,6 +47,7 @@ scalar sasfit_ff_cylinder(scalar q, sasfit_param * param)
 scalar sasfit_ff_cylinder_f(scalar q, sasfit_param * param)
 {
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
+	Q=q;   // 2026-11-24: Q was not set (the amplitude used the q of a previous call)
 
 	// insert your code here
     return sasfit_integrate(0.0,1.0, &cylinder_kernel_f, param);

@@ -70,6 +70,9 @@
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      a = 10 [0, inf); sigma_a = 0 [0, inf); alpha = 1 (0, inf); beta = 1 [0, inf); gamma = 0; nu = 0.5 [0, inf); eta = 1
  */
 
 /**
@@ -128,6 +131,9 @@ sasfit_generalized_formfactor_DLLEXP scalar sasfit_ff_generalized_form_factor_v(
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      a = 10 [0, inf); sigma_a = 0 [0, inf); dummy = 0; dim = 3; s = 0 [0, 3]; p = 4; eta = 1
  */
 
 /**
@@ -187,6 +193,9 @@ sasfit_generalized_formfactor_DLLEXP scalar sasfit_ff_lesser_generalized_form_fa
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      a = 10 [0, inf); sigma_a = 0 [0, inf); alpha = 3; dummy = 0; s = 0 [0, 3]; p = 4; eta = 1
  */
 
 /**

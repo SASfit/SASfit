@@ -37,7 +37,7 @@ scalar sasfit_sq_p__q___worm_ps2_(scalar q, sasfit_param * param)
 		Slocal = a1/(L*B*q*q)+M_PI/(L*q);
 		SSB = S_SB(q,sqrt(Rg2),param);
 		S =   SSB    *     exp(-pow(q*B/q1,p1))
-			+ Slocal * (1.-exp(-pow(q*B/q1,p1)));
+			+ Slocal * (-gsl_expm1(-pow(q*B/q1,p1)));
 	} else {
 		a1 = 0.0625;
 		a2 = 11.7;
@@ -47,7 +47,7 @@ scalar sasfit_sq_p__q___worm_ps2_(scalar q, sasfit_param * param)
 		SDebye = IDebye(q,sqrt(Rg2));
 		Slocal = a1/(L*B*q*q)+M_PI/(L*q);
 		S =   SDebye *     exp(-pow(q*B/q2,p2))
-			+ Slocal * (1.-exp(-pow(q*B/q2,p2)));
+			+ Slocal * (-gsl_expm1(-pow(q*B/q2,p2)));
 	}
 	return L*L*S;
 }

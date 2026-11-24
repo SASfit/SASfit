@@ -30,7 +30,6 @@
 scalar sasfit_ff_magnetic_shell_cross(scalar q, sasfit_param * param)
 {
 
-    PSI=M_PI_2;
 	MAGNETIC_SHELL_HEADER;
 
 	subParam.p[0] = R + D_R;
@@ -45,8 +44,9 @@ scalar sasfit_ff_magnetic_shell_cross(scalar q, sasfit_param * param)
 	SASFIT_CHECK_SUB_ERR(param, subParam);
 
 
-    PSI2D = sasfit_param_override_get_psi ( PSI/180.0*M_PI );
-    sin2 = pow(sin(PSI2D),2.0);
+    // psi = 90 deg (q perpendicular to the field). Before 2026-11-23: PSI = M_PI_2 was written into the
+    // caller's parameter psi and then read as degrees (sin^2 = 7.5e-4 instead of 1).
+    sin2 = 1.0;
 	res = POL*4.0*knuc*kmag*sin2;
 
 	return res;

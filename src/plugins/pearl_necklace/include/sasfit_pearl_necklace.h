@@ -41,9 +41,12 @@
  * \defgroup ff_pearl_necklace Pearl Necklace
  * \ingroup ff_devel
  *
- * \brief \<some brief description of Pearl Necklace function\>
+ * \brief pearl necklace (Schweins & Huber): Np pearls joined by Np-1 freely jointed rods
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Pearls of radius R (excess scattering length beta_s) and rods of length l (beta_r) between the pearl surfaces,
+ * rod axes through the pearl centres (pearl centres l+2R apart).
+ * I(0) = (m beta_r + N beta_s)^2 with m the number of rods (SASfit convention I(0) = (Delta eta V)^2; normalised to
+ * P(0) = 1 until 2026-11-18). Non-integer Np interpolates linearly between floor(Np) and floor(Np)+1.
  *
  * \note Default (Size) Distribution: \ref delta
  *
@@ -73,6 +76,9 @@
  *       <td>\b dummy</td>
  *       <td>dummy</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R = 5 [0, inf); dummy = 0; dummy = 0; l = 10 [0, inf); beta_r = 1 [0, inf); beta_s = 1 [0, inf); Np = 5 [1, inf); dummy = 0
  */
 
 /**
@@ -103,9 +109,13 @@ sasfit_pearl_necklace_DLLEXP scalar sasfit_ff_pearl_necklace_v(scalar q, sasfit_
  * \defgroup ff_pearl_necklace_ext Pearl Necklace (ext)
  * \ingroup ff_devel
  *
- * \brief \<some brief description of Pearl Necklace (ext) function\>
+ * \brief pearl necklace with g rods between neighbouring pearls
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * N pearls (radius R, excess scattering length beta_s); between neighbouring pearls g freely jointed rods of
+ * length l (excess scattering length beta_r each). The first rod starts on the surface of a pearl and the last
+ * rod ends on the surface of the next one, both with their axes through the pearl centres; g = 1 is the
+ * original pearl necklace (pearl centres l+2R apart). I(0) = (g(Np-1) beta_r + Np beta_s)^2 (SASfit convention;
+ * normalised to P(0) = 1 until 2026-11-18). Non-integer Np and g interpolate bilinearly. (Rewritten 2026-11-18; the former formula did not reduce to the original for g = 1.)
  *
  * \note Default (Size) Distribution: \ref delta
  *
@@ -133,8 +143,11 @@ sasfit_pearl_necklace_DLLEXP scalar sasfit_ff_pearl_necklace_v(scalar q, sasfit_
  *       <td>number of pearls</td>
  *      </tr><tr>
  *       <td>\b g</td>
- *       <td>number of monomers between pearls</td>
+ *       <td>number of rods (monomers) between neighbouring pearls</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R = 5 [0, inf); dummy = 0; dummy = 0; l = 10 [0, inf); beta_r = 1 [0, inf); beta_s = 1 [0, inf); Np = 5 [1, inf); g = 1 [1, inf)
  */
 
 /**
@@ -164,9 +177,9 @@ sasfit_pearl_necklace_DLLEXP scalar sasfit_ff_pearl_necklace_ext_v(scalar q, sas
  * \defgroup ff_pearl_necklace_mod Pearl Necklace (mod)
  * \ingroup ff_devel
  *
- * \brief \<some brief description of Pearl Necklace (mod) function\>
+ * \brief pearl necklace as Pearl Necklace, with the geometric sums continued analytically to real Np
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * I(0) = ((Np-1) beta_r + Np beta_s)^2 (SASfit convention; normalised to P(0) = 1 until 2026-11-18).
  *
  * \note Default (Size) Distribution: \ref delta
  *
@@ -196,6 +209,9 @@ sasfit_pearl_necklace_DLLEXP scalar sasfit_ff_pearl_necklace_ext_v(scalar q, sas
  *       <td>\b g</td>
  *       <td>number of monomers between pearls</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R = 5 [0, inf); dummy = 0; dummy = 0; l = 10 [0, inf); beta_r = 1 [0, inf); beta_s = 1 [0, inf); Np = 5 [0, inf); dummy = 0
  */
 
 /**

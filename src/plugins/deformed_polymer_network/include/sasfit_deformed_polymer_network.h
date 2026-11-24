@@ -73,6 +73,9 @@
  *       <td>\b delta</td>
  *       <td>deforming direction (deg)</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      I0 = 1; Rg = 10 [0, inf); d0 = 5 [0, inf); nu = 0.5 (0, inf); lambda = 1.5 (0, inf); dummy = 0; psi = 0; delta = 0
  */
 
 /**
@@ -134,6 +137,9 @@ sasfit_deformed_polymer_network_DLLEXP scalar sasfit_ff_we__deformed_polym__netw
  *       <td>\b delta</td>
  *       <td>deforming direction (deg)</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      I0 = 1; Rg = 10 [0, inf); d0 = 5 [0, inf); nu = 0.5 [0, inf); lambda = 1.5 (0, inf); gamma = 1.5 [1, inf); psi = 0; delta = 0
  */
 
 /**
@@ -196,6 +202,9 @@ sasfit_deformed_polymer_network_DLLEXP scalar sasfit_ff_hsh__deformed_polym__net
  *       <td>\b delta</td>
  *       <td>deforming direction (deg)</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      I0 = 1; Rg = 10 [0, inf); d0 = 5 [0, inf); nu = 0.5 (0, inf); lambda = 1.5 (0, inf); dummy = 0; psi = 0; delta = 0
  */
 
 /**
@@ -257,6 +266,9 @@ sasfit_deformed_polymer_network_DLLEXP scalar sasfit_ff_we__deformed_ringpolym__
  *       <td>\b delta</td>
  *       <td>deforming dirfection (deg)</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      I0 = 1; Rg = 10 [0, inf); d0 = 5 [0, inf); nu = 0.5 [0, inf); lambda = 1.5 (0, inf); gamma = 1.5 [1, inf); psi = 0; delta = 0
  */
 
 /**

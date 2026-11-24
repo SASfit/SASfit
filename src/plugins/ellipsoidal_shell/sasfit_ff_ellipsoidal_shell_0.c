@@ -142,6 +142,6 @@ scalar sasfit_ff_ellipsoidal_shell_0_f(scalar q, sasfit_param * param)
 
 scalar sasfit_ff_ellipsoidal_shell_0_v(scalar q, sasfit_param * param, int dist)
 {
-	return 4./3.*M_PI*R_PRINCIPLE*gsl_pow_2(R_EQUATORIAL);
+	return 4./3.*M_PI*(R_PRINCIPLE+T)*gsl_pow_2(R_EQUATORIAL+T);   // 2026-11-24: outer volume (was the core)
 }
 

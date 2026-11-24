@@ -66,6 +66,9 @@
  *       <td>\b m</td>
  *       <td>m: potential law at large q-values (m>=s1)</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      G2 = 1 [0, inf); s2 = 0.5 [0, 3); Rg2 = 20 [0, inf); s1 = 1.5 [0, 3); Rg1 = 3 [0, inf); m = 4 [0, inf)
  */
 
 /**
@@ -112,6 +115,9 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_generalized_guinier_porod_law_v(s
  *       <td>\b Ra</td>
  *       <td>radius of gyration</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      I0 = 1; a = 1 [0, 3); Ra = 2 [0, inf)
  */
 
 /**
@@ -167,6 +173,9 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_extended_guinier_law_v(scalar q, 
  *       <td>\b P</td>
  *       <td>4<P<3: suface fractal, P<3: mass fractal, P>4 diffuse interface, P=2 for Gaussian polymer, P=1 for rod-like Kuhn steps</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      G = 1 [0, inf); B = 0.001 [0, inf); Rg_i = 10 [0, inf); Rg_i+1 = 1 [0, inf); k = 1 [0, inf); P = 4 [0, inf)
  */
 
 /**
@@ -231,6 +240,9 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_beaucage_exppowlaw_2_v(scalar q, 
  *       <td>\b Ps</td>
  *       <td></td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      G = 1 [0, inf); B = 0.001 [0, inf); Gs = 0.1 [0, inf); Bs = 0.001 [0, inf); Rg = 10 [0, inf); Rsub = 1 [0, inf); Rs = 1 [0, inf); P = 4 [0, inf); Ps = 4 [0, inf)
  */
 
 /**
@@ -277,6 +289,9 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_beaucage_exppowlaw_v(scalar q, sa
  *       <td>\b gamma</td>
  *       <td>the exponent gamma is equal to d+1 for off-critical concentration mixtures\nand 2d for critical concentration mixtures (d:dimension)</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Imax = 1 [0, inf); Qmax = 0.3 [0, inf); gamma = 2
  */
 
 /**
@@ -329,6 +344,9 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_spinodal_v(scalar q, sasfit_param
  *       <td>\b model to calculate gamma(phi)</td>
  *       <td> 1: plates, 2: rods, 3: spheres, otherwise gamma is input parameter </td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Imax = 1; Qmax = 0.3 [0, inf); phi/gamma = 0.8 (0, inf); d = 0.1; model to calculate gamma(phi) = 0 [0, 3]
  */
 
 /**
@@ -378,6 +396,9 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_spinodal2_v(scalar q, sasfit_para
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      xi = 5 [0, inf); dummy = 0; dummy = 0; eta = 1
  */
 
 /**
@@ -427,6 +448,9 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_debye_anderson_brumberger_v(scala
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      xi = 5 [0, inf); H = 0.5 (-1.5, inf); dummy = 0; eta = 1
  */
 
 /**
@@ -477,6 +501,9 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_g_dab_v(scalar q, sasfit_param * 
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      xi = 5 [0, inf); H = 0.5 (-1.5, inf); epsilon = 1.5 (0, inf); eta = 1
  */
 
 /**
@@ -520,6 +547,9 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_def_g_dab_v(scalar q, sasfit_para
  *       <td>\b xi</td>
  *       <td>correlation length</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      I0 = 1 [0, inf); xi = 5 [0, inf)
  */
 
 /**
@@ -572,6 +602,9 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_ornstein_zernike_v(scalar q, sasf
  *       <td>\b p</td>
  *       <td>I(Q)=I0/(1+(|q-q0|*xi)^m)^p</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      I0 = 1 [0, inf); xi = 10 [0, inf); q0 = 0.3 [0, inf); m = 2 [0, inf); p = 1 [0, inf)
  */
 
 /**
@@ -618,6 +651,9 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_broad_peak_v(scalar q, sasfit_par
  *       <td>\b d</td>
  *       <td>characteristic domain size (the periodicity)</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      eta = 1 [0, inf); xi = 10 [0, inf); d = 20 [0, inf)
  */
 
 /**

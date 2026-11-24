@@ -31,17 +31,11 @@ scalar sasfit_ff_fuzzysphere_f(scalar q, sasfit_param * param)
 	
 	u = fabs(q*R);
 	v=fabs(q*SIGMA);
-	// insert your code here
-	if (u==0) {
-		return sasfit_ff_fuzzysphere_v(R,param,1)
-			* exp(-0.5*gsl_pow_2(v))
-			* (ETA_SPH-ETA_SOL);
-	} else {
-		return sasfit_ff_fuzzysphere_v(R,param,1)
-			* 3*(sin(u)-u*cos(u))/gsl_pow_3(u)
-			* exp(-0.5*gsl_pow_2(v))
-			* (ETA_SPH-ETA_SOL);
-	}
+	// stable for small q R (2026-11-23): fz_phi uses the series below q R = 1
+	return sasfit_ff_fuzzysphere_v(R,param,1)
+		* fz_phi(u)
+		* exp(-0.5*gsl_pow_2(v))
+		* (ETA_SPH-ETA_SOL);
 }
 
 scalar sasfit_ff_fuzzysphere_v(scalar q, sasfit_param * param, int dist)

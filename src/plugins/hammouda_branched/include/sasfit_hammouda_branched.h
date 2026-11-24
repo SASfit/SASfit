@@ -61,6 +61,9 @@
  *       <td>\b I0</td>
  *       <td>forward scattering I(q=0)</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); vm = 0.588 (0, inf); c = 1.5 (0, inf); I0 = 1
  */
 
 /**

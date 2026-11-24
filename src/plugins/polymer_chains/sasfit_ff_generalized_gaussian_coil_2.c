@@ -29,13 +29,8 @@ scalar sasfit_ff_generalized_gaussian_coil_2(scalar q, sasfit_param * param)
 	beta = B_P - V*ETA_S;
 	i0 = beta*beta;
 
-	if (q*RG<0.1) return i0*exp(-q*q*RG*RG/3);
-    return i0*
-	       (pow(u,1/(2.*NU)) * gsl_sf_gamma(1.0/(2.*NU))
-		                     - gsl_sf_gamma(1.0/NU)
-		  - pow(u,1/(2.*NU)) * gsl_sf_gamma_inc(1.0/(2.*NU),u) +
-                               gsl_sf_gamma_inc(1.0/NU,u)
-			)/(NU*pow(u,1/NU));
+    // exact for all u: (1/nu)[u^-a gamma(a,u) - u^-2a gamma(2a,u)], a = 1/(2 nu) (was exp(-q^2Rg^2/3) for q Rg < 0.1)
+    return i0*(lower_gamma_ratio(1.0/(2.*NU),u) - lower_gamma_ratio(1.0/NU,u))/NU;
 }
 
 scalar sasfit_ff_generalized_gaussian_coil_2_f(scalar q, sasfit_param * param)
@@ -49,8 +44,7 @@ scalar sasfit_ff_generalized_gaussian_coil_2_f(scalar q, sasfit_param * param)
 	i0 = beta*beta;
 	 u = (2.0*NU+1.0)*(2.0*NU+2.0)*q*q*RG*RG/6.0;
 
-	if (q*RG<0.1) return sqrt(i0)*(1-u/(1+2*NU)+u*u/(2*(1+4*NU)));
-	return sqrt(i0)*(gsl_sf_gamma(1.0/(2.*NU))-gsl_sf_gamma_inc(1.0/(2.*NU),u)) /(2*NU*pow(u,1/(2*NU)));
+	return sqrt(i0)*lower_gamma_ratio(1.0/(2.*NU),u)/(2*NU);
 }
 
 scalar sasfit_ff_generalized_gaussian_coil_2_v(scalar x, sasfit_param * param, int dist)

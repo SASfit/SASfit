@@ -22,6 +22,22 @@
 #define R_OUT		R_CORE+D+SIGMA_SHIN+W_SH+SIGMA_OUT
 #define R_SHIN		R_CORE+D
 
+typedef struct {
+	scalar rad, sigma, contrast;
+} microgel_prof;
+
+// parabolic transition: 1 inside rad-sigma, 0 outside rad+sigma (as radial_profile_of_coreshellmicrogel)
+static double microgel_rho(double r, void *pp)
+{
+	microgel_prof *p = (microgel_prof *) pp;
+	double rad = p->rad, s = p->sigma;
+	r = fabs(r);
+	if (r <= rad-s) return p->contrast;
+	if (r <= rad) return p->contrast*(1.0-0.5*gsl_pow_2((r-rad+s)/s));
+	if (r <= rad+s) return p->contrast*0.5*gsl_pow_2((rad-r+s)/s);
+	return 0.0;
+}
+
 scalar ampl(scalar q, scalar rad, scalar sigma, scalar contrast)
 {
 	scalar u,v,w,t,s,Vol;
@@ -37,6 +53,17 @@ scalar ampl(scalar q, scalar rad, scalar sigma, scalar contrast)
 	// insert your code here
 	
 	if (Vol==0) return 0;
+
+	// small q sigma (2026-11-23): the closed forms divide by q^3 ... q^5 (and the series in sigma stopped at
+	// sigma^4); for q sigma < 2 the inner sphere (stable phi) plus the two transition zones by Gauss-Legendre
+	if (fabs(sigma)*q < 2.0) {
+		microgel_prof pr;
+		pr.rad = fabs(rad); pr.sigma = fabs(sigma); pr.contrast = contrast;
+		if (pr.sigma == 0) return fz_sphere(q, pr.rad, contrast);
+		return (pr.rad > pr.sigma ? fz_sphere(q, pr.rad-pr.sigma, contrast) : 0.0)
+			+ fz_zone(q, pr.rad-pr.sigma, pr.rad, microgel_rho, &pr)
+			+ fz_zone(q, pr.rad, pr.rad+pr.sigma, microgel_rho, &pr);
+	}
 
 	if (sigma*q<1e-3) {
 		if (q==0) {

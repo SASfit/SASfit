@@ -47,7 +47,8 @@ scalar sasfit_ff_rc_exp_sh_cyl_f(scalar q, sasfit_param * param)
 
 	// insert your code here
 	Q=q;
-    return sasfit_integrate(0,RC+T,&rc_exp_cyl,param);
+    // split at the SLD step at RC (core -> shell); one adaptive integral over the step lost up to 1e-5
+    return sasfit_integrate(0,RC,&rc_exp_cyl,param)+sasfit_integrate(RC,RC+T,&rc_exp_cyl,param);
 }
 
 scalar sasfit_ff_rc_exp_sh_cyl_v(scalar x, sasfit_param * param, int dist)
@@ -56,8 +57,8 @@ scalar sasfit_ff_rc_exp_sh_cyl_v(scalar x, sasfit_param * param, int dist)
 
 	// insert your code here
 	switch (dist) {
-	    case 1:     return M_PI*gsl_pow_2(x+T);
-	    case 2:     return M_PI*gsl_pow_2(RC+x);
+	    case 0:     return M_PI*gsl_pow_2(x+T);
+	    case 1:     return M_PI*gsl_pow_2(RC+x);
         default:    return M_PI*gsl_pow_2(RC+T);
     }
 }

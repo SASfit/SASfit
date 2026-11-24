@@ -25,7 +25,7 @@
 
 scalar sasfit_ff_comb_random(scalar q, sasfit_param * param)
 {
-    scalar X,X2,X4,Comb;
+    scalar X,X2,X4,Comb,a,b,ha;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
@@ -39,21 +39,14 @@ scalar sasfit_ff_comb_random(scalar q, sasfit_param * param)
     X= q*RG;
     X2=X*X;
     X4=X2*X2;
-
     if (X2==0) return I0;
-
-	Comb = 2*I0/X4 *
-            (
-                 X2
-               + expm1(-X2*K)
-               - expm1(-X2*(1-K)/F)*F*(1+2*expm1(-X2*K)/(X2*K))
-               + gsl_pow_2(expm1(-X2*(1-K)/F)) * F*(F-1)*(X2*K+expm1(-X2*K))/gsl_pow_2(X2*K)
-             );
-    if (gsl_isnan(Comb)) {
-        return I0*2/X2;
-    } else {
-        return Comb;
-    }
+    // 2026-11-24: same closed form with positive terms (the direct form cancelled O(X^2) terms and returned
+    // 2 I0/X^2 for its NaN, e.g. at K = 0)
+    a = X2*(1-K)/F;
+    b = X2*K;
+    ha = hbp_h(a);
+    Comb = F*a*a*hbp_g(a) + hbp_g(b)*(b*b + 2*F*a*b*ha + F*(F-1)*gsl_pow_2(a*ha));
+    return 2*I0*Comb/X4;
 }
 
 scalar sasfit_ff_comb_random_f(scalar q, sasfit_param * param)

@@ -48,8 +48,8 @@ scalar sasfit_ff_we__deformed_polym__netw_(scalar q, sasfit_param * param)
 	SASFIT_CHECK_COND1((NU <= 0.0), param, "nu(%lg) <= 0",NU); // modify condition to your needs
 	SASFIT_CHECK_COND1((LAMBDA < 0.0), param, "lambda(%lg) < 0",LAMBDA); // modify condition to your needs
 	SASFIT_CHECK_COND1((DUMMY < 0.0), param, "dummy(%lg) < 0",DUMMY); // modify condition to your needs
-	SASFIT_CHECK_COND1((PSI < 0.0), param, "psi(%lg) < 0",PSI); // modify condition to your needs
-	SASFIT_CHECK_COND1((DELTA < 0.0), param, "delta(%lg) < 0",DELTA); // modify condition to your needs
+	// psi and delta may have any value (only psi - delta matters); the former check of psi < 0 read the scratch
+	// value PSI of the previous call before it was set below
 
 	// insert your code here
 	Q=q;

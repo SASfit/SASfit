@@ -31,6 +31,7 @@ scalar hphi(scalar q, sasfit_param * param) {
 
 scalar hPsi2(scalar q, int j, sasfit_param * param) {
 	scalar a;
+	if (j==0) return gsl_pow_2(gsl_sf_bessel_J0(q*D*0.5));
 	a = 2*M_PI*j/(P*q);
 	if (1.0<=a*a) return 0.0;
 	return gsl_pow_2(gsl_sf_bessel_Jn(j,q*D*0.5*sqrt(1-a*a)));
@@ -51,7 +52,7 @@ scalar sasfit_ff_beads_helix(scalar q, sasfit_param * param)
 
 	// insert your code here
 	V = 4./3. * M_PI *gsl_pow_3(R);
-	prefactor = gsl_pow_2(N*H/P*V *(ETA_B-ETA_SOLV)*hphi(q,param));
+	prefactor = gsl_pow_2(N/P*V *(ETA_B-ETA_SOLV)*hphi(q,param));
 	sum = hPsi2(q,0,param);
 	sumold=sum;
 	twice=0;

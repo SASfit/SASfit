@@ -24,7 +24,7 @@ double f (double x, void *Sparam) {
 	param = Spam->param;
 	Rg = Spam->RG;
 	u = gsl_pow_2(Rg*x);
-    res = L*L*(S_EXV(x,Rg,param) + CLB*(4./15.+7./(15*u)-(11./15.+7./(15.*u))*exp(-u))*LB/L);
+    res = L*L*(S_EXV(x,Rg,param) + CLB*SB_term(u)*LB/L);
     return res;
 }
 
@@ -35,7 +35,8 @@ void S_fdf(scalar *S, scalar *Sp, Sdiff_param *Sparam) {
   F.function = &f;
   F.params = Sparam;
   *S = f(Sparam->q0_B, Sparam);
-  gsl_deriv_central (&F, Sparam->q0_B, 1e-8, Sp, &abserr);
+  // relative step (the absolute step 1e-8 gave dS/dq with ~1e-8 relative error; 2026-11-23)
+  gsl_deriv_central (&F, Sparam->q0_B, 1e-3*Sparam->q0_B, Sp, &abserr);
  }
 
 
@@ -152,7 +153,7 @@ B*L)/(RG*RG*RG*RG)/L/(p1-p2);
 			}
 			if (q*B<=q0) {
 				u = gsl_pow_2(RG*q);
-				return L*L*(S_EXV(q,RG,param) + CLB*(4./15.+7./(15*u)-(11./15.+7./(15.*u))*exp(-u))*B/L);
+				return L*L*(S_EXV(q,RG,param) + CLB*SB_term(u)*B/L);
 			} else {
 				p1 = 4.12;
 				p2 = 4.42;

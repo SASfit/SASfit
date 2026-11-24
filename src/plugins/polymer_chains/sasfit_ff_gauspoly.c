@@ -28,17 +28,18 @@ scalar sasfit_ff_gauspoly(scalar q, sasfit_param * param)
 	w = MW/MN-1.0;
 	k = u/(1.0 + 2.0*w);
 
-	if ((u < 1e-6) && (w < 1e-6)) {
-        return I0*(1-u/3.+1/12.*u*u*(1+w-2*w*w));
+	if (k*(1.0+w) < 0.25) { // Taylor series: the closed form loses digits by cancellation for small k
+		scalar term = (1.0+w)/2.0, sum = term;
+		int n;
+		for (n = 3; n < 60; n++) {
+			term *= -(1.0+(n-1)*w)*k/n;
+			sum += term;
+			if (fabs(term) < 1e-17*fabs(sum)) break;
+		}
+		return I0*2.0*sum/(1.0+w);
 	}
-	if ((u < 1e-6) ) {
-        return I0*(1-u/3.+gsl_pow_3(u)*(1+3*w)*(1+4*w)/(60.*gsl_pow_2(1+2*w))+gsl_pow_2(u)*(1+3*w)/(12+24*w));
-	}
-	if ((w < 1e-6) ) {
-        return I0*((24 + w*(72 + 12*u*(4 + u) + 24*w + u*(48 + u*(36 + u*(16 + 3*u)))*w) -
-                    24*exp(u)*(1 + w*(3 + w) + u*(-1 + (-1 + w)*w)))/(12.*exp(u)*u*u));
-	}
-	return I0*2.0*(pow(1+w*k,-1.0/w)+k-1.0)/((1+w)*k*k);
+	if (w == 0) return I0*2.0*(exp(-k)+k-1.0)/(k*k);
+	return I0*2.0*(exp(-log1p(w*k)/w)+k-1.0)/((1+w)*k*k);
 }
 
 scalar sasfit_ff_gauspoly_f(scalar q, sasfit_param * param)

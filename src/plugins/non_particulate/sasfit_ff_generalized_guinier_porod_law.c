@@ -33,7 +33,13 @@ scalar sasfit_ff_generalized_guinier_porod_law(scalar q, sasfit_param * param)
 	SASFIT_CHECK_COND2((M < S1), param, "m(%lg)<s1(%lg)",M,S1); // modify condition to your needs
 
 	// insert your code here
-	Q2 = sqrt((S1-S2)/(2./(3.-S2)*RG2*RG2-2./(3.-S1)*RG1*RG1));
+	if (S1 == S2) {
+		Q2 = 0.0;
+	} else {
+		D = 2./(3.-S2)*RG2*RG2-2./(3.-S1)*RG1*RG1;
+		SASFIT_CHECK_COND2((D <= 0.0), param, "Rg2^2/(3-s2)(%lg) <= Rg1^2/(3-s1)(%lg)",RG2*RG2/(3.-S2),RG1*RG1/(3.-S1));
+		Q2 = sqrt((S1-S2)/D);
+	}
 	G1 = G2*exp(Q2*Q2*(RG1*RG1/(3.-S1)-RG2*RG2/(3.-S2)))*pow(Q2,S1-S2);
 	Q1 = 1./RG1*sqrt((M-S1)*(3.-S1)/2.);
 	D=G1*exp(-Q1*Q1*RG1*RG1/(3.-S1))*pow(Q1,M-S1);

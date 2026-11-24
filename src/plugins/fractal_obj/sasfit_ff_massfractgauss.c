@@ -27,7 +27,8 @@ scalar sasfit_ff_massfractgauss(scalar q, sasfit_param * param)
 	if (RG == 0) return I0;
 
 	xi = sqrt(4.0*RG*RG/D);
-	status = gsl_sf_hyperg_1F1_e((3-D)/2.0, 1.5, pow(q*RG,2.0)/D, &pFq_1F1);
+	// Kummer: exp(-x) 1F1((3-D)/2;3/2;x) = 1F1(D/2;3/2;-x), no overflow for large x (was the error branch)
+	status = gsl_sf_hyperg_1F1_e(D/2.0, 1.5, -pow(q*RG,2.0)/D, &pFq_1F1);
 	tmp = status;
 	if (status && (q*xi >= 10))
 	{
@@ -39,11 +40,11 @@ scalar sasfit_ff_massfractgauss(scalar q, sasfit_param * param)
 		sasfit_param_set_err(param, DBGINFO("%s,q=%lf\n%s"), gsl_strerror(status), q,"could not calc MassFractGauss");
 		return SASFIT_RETURNVAL_ON_ERROR;
 	} else {
-		return I0 * exp(-q*q*RG*RG/D)*pFq_1F1.val;
+		return I0 * pFq_1F1.val;
 	}
 
 	SASFIT_CHECK_COND1((status==1), param, "could not calc MassFractGauss",tmp);
-	return I0 * exp(-q*q*RG*RG/D) * pFq_1F1.val;
+	return I0 * pFq_1F1.val;
 }
 
 scalar sasfit_ff_massfractgauss_f(scalar q, sasfit_param * param)

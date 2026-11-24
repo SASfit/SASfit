@@ -42,7 +42,7 @@ int shearflow_kernel_cub(unsigned ndim, const double *x, void *pam,
 	}
 	if (ndim==2) {
         PSI = sasfit_param_override_get_psi(PSI_DEG*M_PI/180.) - THETA0_DEG*M_PI/180. - x[1];
-        fval[0]=gsl_fexpQRn2(x[0],param)/(2*DTHETA0);
+        fval[0]=gsl_fexpQRn2(x[0],param)/DTHETA0;  // mean over the sector (was divided by 2*DTHETA0)
 	} else {
 	    PSI = sasfit_param_override_get_psi(PSI_DEG*M_PI/180.) - THETA0_DEG*M_PI/180.;
 	    fval[0]=gsl_fexpQRn2(x[0],param);
@@ -73,14 +73,14 @@ scalar sasfit_ff_polymer_under_shearflow(scalar q, sasfit_param * param)
 
 	PSI = sasfit_param_override_get_psi(PSI_DEG*M_PI/180.) - THETA0_DEG*M_PI/180.;
 	Q = q;
-    DTHETA0 = DELTA_THETA0DEG*M_PI/360.;
+    DTHETA0 = DELTA_THETA0DEG*M_PI/180.;  // full opening angle: sector theta_0 +- Delta_theta_0/2 (was +-/4)
 	cubxmin[0]=0;
 	cubxmax[0]=1;
 	cubxmin[1]= -DTHETA0/2;
 	cubxmax[1]=  DTHETA0/2;
     if (DTHETA0 == 0) {
         ierr  = sasfit_cubature(1,cubxmin,cubxmax,shearflow_kernel_sasfit_cubature,param,sasfit_eps_get_nriq(), &sum,&err);
-        sum = sum/DTHETA0;
+        // no average for Delta_theta_0 = 0 (was divided by DTHETA0 = 0)
     } else {
         ierr  = sasfit_cubature(2,cubxmin,cubxmax,shearflow_kernel_sasfit_cubature,param,sasfit_eps_get_nriq(), &sum,&err);
     }

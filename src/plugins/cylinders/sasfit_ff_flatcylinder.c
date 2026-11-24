@@ -12,6 +12,26 @@
 #define L	param->p[2]
 #define ETA	param->p[3]
 
+
+static void porod_flat_coeffs(scalar a, scalar b, scalar *c)
+{   /* small-q series of the flat-cylinder formula, a = L, b = 2R (batch 7, 2026-11-24) */
+    c[0] = 1;
+    c[1] = -1.0/360.0*(4*pow(a, 4) + 10*pow(a, 2)*pow(b, 2) + 15*pow(b, 4))/pow(b, 2);
+    c[2] = (1.0/5760.0)*(2*pow(a, 6) + 8*pow(a, 4)*pow(b, 2) + 4*pow(a, 2)*pow(b, 4) + 5*pow(b, 6))/pow(b, 2);
+    c[3] = -1.0/29030400.0*(152*pow(a, 8) + 900*pow(a, 6)*pow(b, 2) + 1008*pow(a, 4)*pow(b, 4) + 300*pow(a, 2)*pow(b, 6) + 315*pow(b, 8))/pow(b, 2);
+    c[4] = (1.0/696729600.0)*(34*pow(a, 10) + 280*pow(a, 8)*pow(b, 2) + 540*pow(a, 6)*pow(b, 4) + 360*pow(a, 4)*pow(b, 6) + 70*pow(a, 2)*pow(b, 8) + 63*pow(b, 10))/pow(b, 2);
+    c[5] = -1.0/5579410636800.0*(1748*pow(a, 12) + 19110*pow(a, 10)*pow(b, 2) + 56056*pow(a, 8)*pow(b, 4) + 64350*pow(a, 6)*pow(b, 6) + 28028*pow(a, 4)*pow(b, 8) + 3822*pow(a, 2)*pow(b, 10) + 3003*pow(b, 12))/pow(b, 2);
+    c[6] = (1.0/2678117105664000.0)*(3958*pow(a, 14) + 55440*pow(a, 12)*pow(b, 2) + 229320*pow(a, 10)*pow(b, 4) + 400400*pow(a, 8)*pow(b, 6) + 300300*pow(a, 6)*pow(b, 8) + 91728*pow(a, 4)*pow(b, 10) + 9240*pow(a, 2)*pow(b, 12) + 6435*pow(b, 14))/pow(b, 2);
+}
+
+static scalar porod_poly(const scalar *c, scalar q)
+{
+    scalar u = q*q, s = 0.0;
+    int k;
+    for (k = 6; k >= 0; k--) s = s*u + c[k];
+    return s;
+}
+
 scalar sasfit_ff_flatcylinder(scalar q, sasfit_param * param)
 {
     scalar mu,sigma,G1mu,G1sig,xi,I1sig,I0sig,I1mu,I0mu, Omega, Sum,V;
@@ -29,7 +49,11 @@ scalar sasfit_ff_flatcylinder(scalar q, sasfit_param * param)
 
 	sigma = L*q;
 	mu = 2.0*R*q;
-	if (q==0) return V*V*ETA*ETA;
+	if (q*GSL_MAX(L,2.0*R) < 0.3) {   // 2026-11-24: series (the closed form lost digits for small q)
+		scalar c[7];
+		porod_flat_coeffs(L, 2.0*R, c);
+		return ETA*ETA*V*V*porod_poly(c, q);
+	}
 
 	G1sig = 2.0/sigma * gsl_sf_bessel_J1(sigma);
 	G1mu  = 2.0/mu    * gsl_sf_bessel_J1(mu);
@@ -59,15 +83,14 @@ scalar sasfit_ff_flatcylinder_f(scalar q, sasfit_param * param)
 {
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	// insert your code here
-	return M_PI*gsl_pow_2(R)*L;
+	// 2026-11-24: _f and _v were swapped (the amplitude returned the volume)
+	return 0.0;
 }
 
 scalar sasfit_ff_flatcylinder_v(scalar q, sasfit_param * param, int dist)
 {
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	// insert your code here
-	return 0.0;
+	return M_PI*gsl_pow_2(R)*L;
 }
 

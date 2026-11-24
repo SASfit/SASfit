@@ -33,8 +33,8 @@ scalar sasfit_ff_gauss_exvol_star(scalar q, sasfit_param * param)
 	F1f=sasfit_ff_generalized_gaussian_coil_f(q,&subParam);
 
 
-	VERSION = 0;
-	if (VERSION==1) {
+	// version 1 (Pib = F1f^2) is switched off; p[3] is not overwritten any more
+	if (0) {
 		Pib = F1f*F1f;
 	} else {
 	    subParam.p[0] = pow(2,NU)*RG;

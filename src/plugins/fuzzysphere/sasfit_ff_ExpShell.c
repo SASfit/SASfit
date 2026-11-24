@@ -28,11 +28,32 @@ scalar sasfit_ff_expshell(scalar q, sasfit_param * param)
 }
 
 
+typedef struct {
+	scalar R1, dR, ein, eout, alpha, esol;
+} expshell_prof;
+
+static double expshell_rho(double r, void *pp)
+{
+	expshell_prof *p = (expshell_prof *) pp;
+	double x = (r-p->R1)/p->dR;
+	if (p->alpha < 0) return p->ein + (p->eout-p->ein)*x*exp((1.0-x)*p->alpha) - p->esol;
+	return p->eout + (p->ein-p->eout)*(1.0-x)*exp(-x*p->alpha) - p->esol;
+}
+
 scalar sasfit_ff_expshell_f(scalar q, sasfit_param * param)
 {
+	expshell_prof pr;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	// insert your code here
+	// small q (2026-11-23): the closed forms below divide by q^3 ... q^5 and lose digits for q (R+DR) < 5;
+	// there the shell integral is done by Gauss-Legendre quadrature (at most 3 panels, exact to rounding)
+	if (q*(fabs(R)+fabs(DR)) < 5.0) {
+		if (DR == 0) return fz_sphere(q, R, ETA_CORE-ETA_SOL);
+		pr.R1 = R; pr.dR = DR; pr.alpha = ALPHA; pr.esol = ETA_SOL;
+		pr.ein  = (1.0-X_IN_SOLV)*ETA_SH  + X_IN_SOLV*ETA_SOL;
+		pr.eout = (1.0-X_OUT_SOLV)*ETA_SH + X_OUT_SOLV*ETA_SOL;
+		return fz_sphere(q, R, ETA_CORE-ETA_SOL) + fz_zone(q, R, R+DR, expshell_rho, &pr);
+	}
 
 	if (ALPHA < 0) // alpha < 0
 	{

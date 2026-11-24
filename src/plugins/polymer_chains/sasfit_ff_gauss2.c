@@ -25,11 +25,7 @@ scalar sasfit_ff_gauss2(scalar q, sasfit_param * param)
 	beta = B_P - V*ETA_S;
 	I0=beta*beta;
 	u = gsl_pow_2(q*RG);
-	if (u < 1e-6) {
-        return I0*(1-u/3.+gsl_pow_2(u)/12.-gsl_pow_3(u)/60.+gsl_pow_4(u)/360.);
-    } else {
-        return I0*2.0 * (u-1.0+exp(-u))/(u*u);
-    }
+	return I0*debye_stable(u); // series for small u (the closed form loses digits there)
 }
 
 scalar sasfit_ff_gauss2_f(scalar q, sasfit_param * param)
@@ -41,11 +37,7 @@ scalar sasfit_ff_gauss2_f(scalar q, sasfit_param * param)
 	beta = B_P - V*ETA_S;
 	I0=beta*beta;
 	u = gsl_pow_2(q*RG);
-	if (u < 1e-6) {
-        return sqrt(I0)*(1-u/2.+u*u/6.-u*u*u/24.+u*u*u*u/120.);
-    } else {
-        return sqrt(I0)*(1-exp(u))/u;
-    }
+	return sqrt(I0)*debye_amplitude(u); // (1-exp(-u))/u (was (1-exp(+u))/u)
 }
 
 scalar sasfit_ff_gauss2_v(scalar q, sasfit_param * param, int dist)

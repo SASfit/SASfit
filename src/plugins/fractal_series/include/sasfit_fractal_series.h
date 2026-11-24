@@ -60,6 +60,9 @@
  *       <td>\b Rg_max</td>
  *       <td>maximum radius of gyration</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      N = 1 [0, inf); Rg_min = 1 [0, inf); fd1 = 2 (0, inf); Rg_max = 100 [0, inf)
  */
 
 /**
@@ -162,6 +165,9 @@ sasfit_fractal_series_DLLEXP scalar sasfit_sd_fractal_series1_v(scalar q, sasfit
  *       <td>\b xmax</td>
  *       <td>maximum size</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      N = 1 [0, inf); xmin = 1 [0, inf); fd1 = 2 [0, inf); x12 = 10 [0, inf); fd2 = 2.5 [0, inf); xmax = 100 [0, inf)
  */
 
 /**
@@ -276,6 +282,9 @@ sasfit_fractal_series_DLLEXP scalar sasfit_sd_fractal_series2_v(scalar q, sasfit
  *       <td>\b xmax</td>
  *       <td>maximum size</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      N = 1 [0, inf); xmin = 1 (0, inf); fd1 = 2 (0, inf); x12 = 5 (0, inf); fd2 = 2.5 (0, inf); x23 = 20 (0, inf); fd3 = 2 (0, inf); xmax = 100 (0, inf)
  */
 
 /**

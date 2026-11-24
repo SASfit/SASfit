@@ -126,12 +126,12 @@ scalar sasfit_ff_spheroid_R_v(scalar x, sasfit_param * param, int dist)
 	// insert your code here
 	switch (dist) {
     case 0:
-        Vol = 4./.3*M_PI*gsl_pow_2(x)*(R_PRINCIPLE);
+        Vol = 4./3.*M_PI*gsl_pow_2(x)*(R_PRINCIPLE);
         break;
     case 1:
-        Vol = 4./.3*M_PI*gsl_pow_2(R_EQUATORIAL)*(x);
+        Vol = 4./3.*M_PI*gsl_pow_2(R_EQUATORIAL)*(x);
         break;
-    default: Vol=4./.3*M_PI*gsl_pow_2(R_EQUATORIAL)*(R_PRINCIPLE);
+    default: Vol=4./3.*M_PI*gsl_pow_2(R_EQUATORIAL)*(R_PRINCIPLE);
 	}
 	return Vol;
 }

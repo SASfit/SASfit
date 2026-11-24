@@ -70,6 +70,9 @@
  *       <td>\b scale</td>
  *       <td>scale=0: no structure factor\n scale=1: with structure factor</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R = 5 [0, inf); +-Delta_q_perp = 0.05 [0, inf); eta = 1 [0, inf); R0 = 1; xi = 0; D = 2 (1, inf); scale = 0
  */
 
 /**

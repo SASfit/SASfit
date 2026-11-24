@@ -12,6 +12,26 @@
 #define C	param->p[2]
 #define I0	param->p[3]
 
+
+/* u^-a gamma(a,u) = sum_n (-u)^n/(n! (a+n)) (series for u < 2, else via the regularised incomplete gamma
+ * function P(a,u)); no cancellation for small u (the forms Gamma(a)-Gamma(a,u) lose all digits there) */
+static scalar lower_gamma_ratio(scalar a, scalar u) {
+	scalar term, s;
+	int n;
+	if (u <= 0) return 1.0/a;
+	if (u < 2.0) {
+		term = 1.0;
+		s = 1.0/a;
+		for (n = 1; n < 60; n++) {
+			term *= -u/n;
+			s += term/(a+n);
+			if (fabs(term/(a+n)) < 1e-17*fabs(s)) break;
+		}
+		return s;
+	}
+	return exp(gsl_sf_lngamma(a) - a*log(u))*gsl_sf_gamma_inc_P(a,u);
+}
+
 scalar sasfit_ff_fract_branched_polym(scalar q, sasfit_param * param)
 {
 	scalar ub, norm_inv;
@@ -29,9 +49,8 @@ scalar sasfit_ff_fract_branched_polym(scalar q, sasfit_param * param)
 	norm_inv = I0*0.5*(C*C+C);
 	gamma=gsl_sf_gamma;
 	gamma_inc=gsl_sf_gamma_inc;
-	if (q*RG<0.01) return I0*exp(-q*q*RG*RG/3);
-	return (  (gamma(0.5*  C     / VM) - gamma_inc(0.5*  C     / VM,ub)) / (VM*pow(ub, 0.5*  C    / VM))
-	        - (gamma(0.5* (C+1.) / VM) - gamma_inc(0.5* (C+1.) / VM,ub)) / (VM*pow(ub, 0.5* (C+1) / VM))) * norm_inv;
+	// exact for all q (was exp(-q^2Rg^2/3) for q Rg < 0.01 and Gamma-Gamma_inc, which loses all digits for small ub)
+	return (lower_gamma_ratio(0.5*C/VM,ub) - lower_gamma_ratio(0.5*(C+1.)/VM,ub))/VM * norm_inv;
 }
 
 scalar sasfit_ff_fract_branched_polym_f(scalar q, sasfit_param * param)

@@ -72,19 +72,28 @@ scalar XI(scalar Q, scalar R, scalar H, scalar alpha)
 
 scalar sasfit_ff_P18(scalar Q, scalar Rg)
 {
-    scalar u;
+    // Debye function; series up to u = 0.5 (was 1e-6: 2(u-1+exp(-u))/u^2 cancels for small u)
+    scalar u, t, s;
+    int k;
     u = Q*Q * Rg*Rg;
-	if (u < 1e-6) {
-        return (1-u/3.+gsl_pow_2(u)/12.-gsl_pow_3(u)/60.+gsl_pow_4(u)/360.);
+	if (u < 0.5) {
+        t = 1.0;
+        s = 0.0;
+        for (k = 0; k < 18; k++) {
+            s += t;
+            t *= -u/(k+3.);
+        }
+        return s;
     } else {
-        return 2.0 * (u-1.0+exp(-u))/(u*u);
+        return 2.0 * (u+gsl_expm1(-u))/(u*u);
     }
 }
 
 scalar f1(scalar q, scalar r)
 {
 	scalar u = q*r;
-    if (fabs(u)<1e-4) return (1 - gsl_pow_2(u)/10. + gsl_pow_4(u)/280. - gsl_pow_6(u)/15120.);
+    // series below 0.05 (cancellation in sin(u)-u cos(u), was 1e-4)
+    if (fabs(u)<0.05) return (1 - gsl_pow_2(u)/10. + gsl_pow_4(u)/280. - gsl_pow_6(u)/15120. + gsl_pow_8(u)/1330560.);
 	return 3*(sin(u)-u*cos(u))/gsl_pow_3(u);
 }
 
@@ -137,12 +146,14 @@ scalar sasfit_ff_ellip_rwbrush(scalar q, sasfit_param * param)
 	if (VV[EPSILON] < 1.0)
 	{
 		ae = acos(VV[EPSILON]);
-		s = 2.*M_PI*VV[RC]*VV[RC]*(1.+VV[EPSILON]*gsl_atanh(sin(ae))/sin(ae));
+		// oblate spheroid: 2 pi a^2 (1 + eps^2 atanh(e)/e), e = sin(ae) (the factor was eps instead of eps^2)
+		s = 2.*M_PI*VV[RC]*VV[RC]*(1.+gsl_pow_2(VV[EPSILON])*gsl_atanh(sin(ae))/sin(ae));
 	}
 	else if (VV[EPSILON] > 1.0)
 	{
 		ae = acos(1.0/VV[EPSILON]);
-		s = 2.*M_PI*VV[RC]*VV[RC]*(1.0+VV[EPSILON]*ae/tan(ae));
+		// prolate spheroid: 2 pi a^2 (1 + eps arcsin(e)/e), e = sin(ae), arcsin(e) = ae (was ae/tan(ae))
+		s = 2.*M_PI*VV[RC]*VV[RC]*(1.0+VV[EPSILON]*ae/sin(ae));
 	} else
 	{
 		s = 4.*M_PI*VV[RC]*VV[RC];
@@ -184,12 +195,14 @@ scalar sasfit_ff_ellip_rwbrush_nagg(scalar q, sasfit_param * param)
 	VV[NAGG]	= VV[PARAM0];
 	VV[V_CORE]	= VV[PARAM1];
 	SASFIT_CHECK_COND1((VV[V_CORE] < 0.0), param, "V_core(%lg) < 0",VV[V_CORE]);
-	VV[R]  = pow(fabs(VV[NAGG]*(VV[V_CORE]/(1.0-VV[XSOLV_CORE]))/(4/3*M_PI*VV[EPSILON])), 1.0/3.0);
+	VV[R]  = pow(fabs(VV[NAGG]*(VV[V_CORE]/(1.0-VV[XSOLV_CORE]))/(4./3.*M_PI*VV[EPSILON])), 1.0/3.0); // was 4/3 = 1 (integer division)
 
 	ELLIP_RWBRUSH_BODY;
 }
 
-scalar sasfit_ff_sphere_f(scalar q, sasfit_param * param)
+// local copies of the sphere form factor: static and renamed (were sasfit_ff_sphere*, the names of the
+// sphere plugin, which clash when plugins are linked together)
+static scalar sem_sphere_f(scalar q, sasfit_param * param)
 {
 	scalar L_ETA, L_R;
 	L_R = param->p[0];
@@ -198,21 +211,21 @@ scalar sasfit_ff_sphere_f(scalar q, sasfit_param * param)
 
     SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
     SASFIT_CHECK_COND1((L_R < 0.0), param, "R(%lg) < 0",L_R);
-    if (q*L_R<1e-4) return L_ETA*4.0/3.0*M_PI*gsl_pow_3(L_R)*(1 - gsl_pow_2(q*L_R)/10. + gsl_pow_4(q*L_R)/280. - gsl_pow_6(q*L_R)/15120.);
+    if (q*L_R<0.05) return L_ETA*4.0/3.0*M_PI*gsl_pow_3(L_R)*(1 - gsl_pow_2(q*L_R)/10. + gsl_pow_4(q*L_R)/280. - gsl_pow_6(q*L_R)/15120. + gsl_pow_8(q*L_R)/1330560.);
     return L_ETA*4.0*M_PI*(sin(q*L_R) - q*L_R*cos(q*L_R))/gsl_pow_3(q);
 }
 
 
-scalar sasfit_ff_sphere(scalar q, sasfit_param * param)
+static scalar sem_sphere(scalar q, sasfit_param * param)
 {
     scalar res;
 
-    res = sasfit_ff_sphere_f(q, param);
+    res = sem_sphere_f(q, param);
 
     return gsl_pow_2(res);
 }
 
-scalar sasfit_ff_sphere_v(scalar x, sasfit_param * param, int distr)
+static scalar sem_sphere_v(scalar x, sasfit_param * param, int distr)
 {
     SASFIT_ASSERT_PTR(param);
 
@@ -225,9 +238,9 @@ scalar sasfit_ff_sphere_v(scalar x, sasfit_param * param, int distr)
 scalar Fone(scalar q, scalar R)
 {
 	scalar F;
-	if( fabs(q*R) <= 1e-4 )
+	if( fabs(q*R) < 0.05 ) // series (cancellation in sin(qR)-qR cos(qR), was 1e-4)
 	{
-		F = (1 - gsl_pow_2(q*R)/10. + gsl_pow_4(q*R)/280. - gsl_pow_6(q*R)/15120.);
+		F = (1 - gsl_pow_2(q*R)/10. + gsl_pow_4(q*R)/280. - gsl_pow_6(q*R)/15120. + gsl_pow_8(q*R)/1330560.);
 	} else {
 		F = 3.0*(sin(q*R) - q*R*cos(q*R))/pow(q*R, 3.0);
 	}
@@ -288,14 +301,20 @@ scalar Ssc(scalar q, scalar Rc, scalar R, scalar s)
 
 scalar Ptwentyone(scalar x) // is identical to "F_Debye"
 {
-	scalar P;
-	if(x == 0.0)
+	// series up to x = 0.5 (x+expm1(-x) cancels for small x)
+	scalar t, s;
+	int k;
+	if (fabs(x) < 0.5)
 	{
-		P = 1.0;
-	} else {
-		P = 2*(x+gsl_expm1(-x))/gsl_pow_2(x);
+		t = 1.0;
+		s = 0.0;
+		for (k = 0; k < 18; k++) {
+			s += t;
+			t *= -x/(k+3.);
+		}
+		return s;
 	}
-	return P;
+	return 2*(x+gsl_expm1(-x))/gsl_pow_2(x);
 }
 
 scalar sasfit_Pthirtynine(scalar q, sasfit_param * param)
@@ -386,7 +405,7 @@ scalar sasfit_ff_Sphere_RWbrush(scalar q, sasfit_param * param)
 			Nagg = n_agg*S;
 
 			if (Rc == 0) return 0;
-			if (Nagg == 0.0) return pow(V*(1.-xsolv_core)*(eta_core-eta_solv)*3.*(sin(q*R)-q*R*cos(q*R))/pow(q*R,3.),2.);
+			if (Nagg == 0.0) return pow(V*(1.-xsolv_core)*(eta_core-eta_solv)*Fone(q,R),2.);
 
 			rs = V/Nagg * (eta_core  - eta_solv)*(1.-xsolv_core);
 			break;
@@ -416,7 +435,6 @@ scalar sasfit_ff_Sphere_RWbrush(scalar q, sasfit_param * param)
 
 	rc = V_brush * (eta_brush - eta_solv);
 
-    sasfit_out("q=%lf,62=%d, R=%lf, Rg=%lf, d=%lf, Nagg=%lf, rc=%lf,rs=%lf\n",q,param->kernelSelector,R,Rg,d,Nagg,rc,rs);
 	sasfit_init_param( &subParam );
 	subParam.p[0] = R;
 	subParam.p[1] = Rg;
@@ -471,7 +489,8 @@ scalar sasfit_ff_Sphere_R_ma_Profile(scalar q, sasfit_param * param)
 			V = 4./3. * M_PI * pow(Rc,3.);
 			S = 4.*M_PI*Rc*Rc;
 			Nagg = n_agg*S;
-			if (Nagg == 0.0) return Pc;
+			// no chains: the core alone (returned Pc without contrast and volume before 2026-11-23)
+			if (Nagg == 0.0) return gsl_pow_2(V*(1.-xsolv_core)*(rho_c-rho_solv))*Pc;
 			Vc = V / Nagg*(1.-xsolv_core);
 			break;
 		case SPHERE_2ND_RMA_RC:
@@ -505,6 +524,7 @@ scalar sasfit_ff_Sphere_R_ma_Profile(scalar q, sasfit_param * param)
 			// which can happen if the scattering curve is weakly dependent on this parameter or
 			// if this function is not the right choice to describe the scattering curve
 			SASFIT_CHECK_COND1((Nagg < 0.0), param, "Nagg(%lg) < 0",Nagg);
+			SASFIT_CHECK_COND1((xsolv_core >= 1.0), param, "xsolv_core(%lg) >= 1",xsolv_core);
 			V = Nagg*Vc/(1.-xsolv_core);
 			Rc = pow(V*3./4./M_PI,1./3.);
 			Fc = sasfit_sphere_fc(q, Rc) * smoothie;
@@ -592,15 +612,28 @@ scalar sasfit_ff_Sphere_R_ma_Profile_v(scalar q, sasfit_param * param, int distr
 		else if ( distr == 7 ) q = param->p[0] + q;
 		else                   q = param->p[0] + param->p[7];
 
-		return sasfit_ff_sphere_v(q, param, 0);
+		return sem_sphere_v(q, param, 0);
 	}
 }
 
 scalar fRg2(scalar cl,scalar lb)
 // the radius of gyration of ideal semiflexible chains.
 {
-	scalar nb;
+	scalar nb, g, t;
+	int m;
 	nb = cl/lb;
+	if (nb < 1.0) { // series 0.75 sum_{m>=4} (-2)^m nb^(m-3)/m! (the closed form cancels for L << lb; 2026-11-23)
+		g = 0.0;
+		t = 0.5*nb;
+		m = 4;
+		while (1) {
+			g += t;
+			m++;
+			t *= -2.0*nb/m;
+			if (fabs(t) < 1e-17*fabs(g) || m > 80) break;
+		}
+		return cl*lb/6.0*g;
+	}
 	return cl*lb/6.0*(1.-1.5/nb
 		               +1.5/gsl_pow_2(nb)
 					   -0.75/gsl_pow_3(nb)
@@ -654,7 +687,9 @@ scalar sasfit_sphere_SAWbrush(scalar q, sasfit_param * param)
 			V = 4./3. * M_PI * pow(Rc,3.);
 			S = 4.*M_PI*Rc*Rc;
 			Nc = n_agg*S;
-			rhos = V/(1.-xsolv_core) * (eta_core  - eta_solv);
+			// core volume without solvent: V (1 - xsolv_core), as in the _rc and _nagg variants
+			// (was V/(1 - xsolv_core) before 2026-11-23)
+			rhos = V*(1.-xsolv_core) * (eta_core  - eta_solv);
 			break;
 		case SPHERE_SAW_RC:
 			Rc		= param->p[0];
@@ -667,6 +702,7 @@ scalar sasfit_sphere_SAWbrush(scalar q, sasfit_param * param)
 		case SPHERE_SAW_NAGG:
 			Nagg		= param->p[0];
 			V_core		= param->p[1];
+			SASFIT_CHECK_COND1((xsolv_core >= 1.0), param, "xsolv_core(%lg) >= 1",xsolv_core);
 
 			V = (Nagg*V_core)/(1.-xsolv_core);
 			Rc = pow(V*3./4./M_PI,1./3.);

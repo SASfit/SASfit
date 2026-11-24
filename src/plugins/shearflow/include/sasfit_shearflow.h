@@ -70,6 +70,9 @@
  *       <td>\b Delta_theta_0</td>
  *       <td>opening angle of aperture sector</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); Wi = 1 [0, inf); nu = 0.5; I0 = 1; theta_0 = 0; psi = 0; Delta_theta_0 = 0
  */
 
 /**
@@ -111,8 +114,8 @@ sasfit_shearflow_DLLEXP scalar sasfit_ff_polymer_under_shearflow_v(scalar q, sas
  *       <td>\b Rg</td>
  *       <td>Radius of gyration</td>
  *      </tr><tr>
- *       <td>\b dummy</td>
- *       <td></td>
+ *       <td>\b I0</td>
+ *       <td>forward scattering intensity</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between q and shear direction</td>
@@ -126,6 +129,9 @@ sasfit_shearflow_DLLEXP scalar sasfit_ff_polymer_under_shearflow_v(scalar q, sas
  *       <td>\b Bz</td>
  *       <td>z-direction</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); I0 = 1; psi = 0; xi = 1.5 [1, 2]; Bx = 0.5 [-1, inf); Bz = 0 [-1, inf)
  */
 
 /**
@@ -193,6 +199,9 @@ sasfit_shearflow_DLLEXP scalar sasfit_ff_polymer_under_shearflow1_v(scalar q, sa
  *       <td>\b Delta_theta_0</td>
  *       <td>opening angle of aperture sector</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); f = 0.5 [0, 1]; alpha = 1; beta = 0.5; gamma = 1; delta = 0.5; I0 = 1; theta_0 = 0; psi = 0; Delta_theta_0 = 0
  */
 
 /**
@@ -252,6 +261,9 @@ sasfit_shearflow_DLLEXP scalar sasfit_ff_polymer_under_shearflow2_v(scalar q, sa
  *       <td>\b Delta theta_0</td>
  *       <td>opening angle of aperture sector</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); Wi = 1 [0, inf); nu = 0.5 (0, inf); I0 = 1; theta_0 = 0; psi = 0; Delta_theta_0 = 0
  */
 
 /**
@@ -293,8 +305,8 @@ sasfit_shearflow_DLLEXP scalar sasfit_ff_ring_under_shearflow_v(scalar q, sasfit
  *       <td>\b Rg</td>
  *       <td>Radius of gyration</td>
  *      </tr><tr>
- *       <td>\b dummy</td>
- *       <td></td>
+ *       <td>\b I0</td>
+ *       <td>forward scattering intensity</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between q and shear direction</td>
@@ -308,6 +320,9 @@ sasfit_shearflow_DLLEXP scalar sasfit_ff_ring_under_shearflow_v(scalar q, sasfit
  *       <td>\b Bz</td>
  *       <td>z-direction</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); I0 = 1; psi = 0; xi = 1.5 [1, 2]; Bx = 0.5; Bz = 0
  */
 
 /**
@@ -375,6 +390,9 @@ sasfit_shearflow_DLLEXP scalar sasfit_ff_ring_under_shearflow1_v(scalar q, sasfi
  *       <td>\b Delta_theta_0</td>
  *       <td>opening angle of aperture sector</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); f = 0.5; alpha = 1; beta = 0.5; gamma = 1; delta = 0.5; I0 = 1; theta_0 = 0; psi = 0; Delta_theta_0 = 0
  */
 
 /**

@@ -108,6 +108,9 @@ sasfit_polymer_rings_DLLEXP scalar sasfit_ff_ringpolymerCasassa_v(scalar q, sasf
  *       <td>\b I0</td>
  *       <td>forward scattering I(Q=0)</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); dummy = 0; nu = 0.5 (0, inf); I0 = 1
  */
 
 /**
@@ -156,6 +159,9 @@ sasfit_polymer_rings_DLLEXP scalar sasfit_ff_ringpolymerBZ_v(scalar q, sasfit_pa
  *       <td>\b I0</td>
  *       <td>forward scattering I(Q=0)</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); dummy = 0; nu = 0.5 (0, inf); I0 = 1
  */
 
 /**

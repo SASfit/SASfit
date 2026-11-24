@@ -41,34 +41,43 @@
  * \defgroup peaks_ribbon_w_sd ribbon_w_sd
  * \ingroup ff_plugins_polyhedra
  *
- * \brief \<some brief description of ribbon_w_sd function\>
+ * \brief ribbon (thin rod of length C, rectangular cross section A x B, A << B) with Schulz distributions of A and B
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * \f[I(q) = \eta^2 C^2 P_\mathrm{rod}(qC)\,\langle a^2 j_0^2(qa/2)\rangle\,\langle b^2 F(qb/2)\rangle,\quad
+ *   F(x) = {}_1F_2(\tfrac12;\tfrac32,2;-x^2)\f]
+ * (F = in-plane orientation average of the width factor). Schulz averages: closed form for A;
+ * \f$\langle b^2 F\rangle = 2\int_0^1 K(w)\,\mathrm{Re}[k(k+1)\theta^2(1-iq\theta w)^{-(k+2)}]\,dw\f$,
+ * \f$K(w)=\frac{2}{\pi}[\ln\frac{1+\sqrt{1-w^2}}{w}-\sqrt{1-w^2}]\f$, \f$k=B^2/\sigma_B^2\f$, \f$\theta=\sigma_B^2/B\f$
+ * (exact; until 2026-11-18 the 3F2 was evaluated with sasfit_pfq and replaced by the asymptote 2B/q at large q).
+ * \f$I(0) = \eta^2 C^2 (A^2+\sigma_A^2)(B^2+\sigma_B^2)\f$.
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b A</td>
- *       <td></td>
+ *       <td>thickness of the ribbon (mean for ribbon_w_sd)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
- *       <td></td>
+ *       <td>standard deviation of A (Schulz)</td>
  *      </tr><tr>
  *       <td>\b B</td>
- *       <td></td>
+ *       <td>width of the ribbon (mean for ribbon_w_sd)</td>
  *      </tr><tr>
  *       <td>\b sigma_B</td>
- *       <td></td>
+ *       <td>standard deviation of B (Schulz)</td>
  *      </tr><tr>
  *       <td>\b C</td>
- *       <td></td>
+ *       <td>length of the ribbon (thin rod)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
  *      </tr><tr>
  *       <td>\b eta</td>
- *       <td></td>
+ *       <td>scattering length density contrast</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      A = 2 (0, inf); sigma_a = 0.5 (0, inf); B = 20 [0, inf); sigma_B = 4 [0, inf); C = 200 [0, inf); dummy = 0; eta = 1
  */
 
 /**
@@ -98,35 +107,41 @@ sasfit_ribbon_DLLEXP scalar sasfit_peaks_ribbon_w_sd_v(scalar q, sasfit_param * 
  * \defgroup ff_ribbon_mono ribbon_mono
  * \ingroup ff_plugins_polyhedra
  *
- * \brief \<some brief description of ribbon_mono function\>
+ * \brief ribbon (thin rod of length C, rectangular cross section A x B, A << B)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * \f[I(q) = \eta^2 C^2 P_\mathrm{rod}(qC)\,(AB)^2 j_0^2(qA/2)\,F(qB/2),\quad
+ *   F(x) = {}_1F_2(\tfrac12;\tfrac32,2;-x^2) = \frac{1}{x}\Big[J_1(2x)+2\sum_{k\ge1}J_{2k+1}(2x)\Big]\f]
+ * (Miller recurrence, exact; until 2026-11-18 sasfit_pfq for qB/2 <= 3 and the asymptote 2/(qB) above,
+ * errors up to 2.3 %). \f$I(0) = (\eta ABC)^2\f$, volume ABC.
  *
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b A</td>
- *       <td></td>
+ *       <td>thickness of the ribbon (mean for ribbon_w_sd)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
  *      </tr><tr>
  *       <td>\b B</td>
- *       <td></td>
+ *       <td>width of the ribbon (mean for ribbon_w_sd)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
  *      </tr><tr>
  *       <td>\b C</td>
- *       <td></td>
+ *       <td>length of the ribbon (thin rod)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
  *      </tr><tr>
  *       <td>\b eta</td>
- *       <td></td>
+ *       <td>scattering length density contrast</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      A = 2 [0, inf); dummy = 0; B = 20 [0, inf); dummy = 0; C = 200 [0, inf); dummy = 0; eta = 1
  */
 
 /**

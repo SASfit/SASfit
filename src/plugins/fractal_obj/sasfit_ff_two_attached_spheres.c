@@ -50,6 +50,6 @@ scalar sasfit_ff_two_attached_spheres_v(scalar q, sasfit_param * param, int dist
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	// insert your code here
-	return 4/.3*M_PI*(gsl_pow_3(R1) + gsl_pow_3(R2));
+	return 4./3.*M_PI*(gsl_pow_3(R1) + gsl_pow_3(R2)); // was 4/.3
 }
 

@@ -26,10 +26,10 @@ scalar sasfit_ff_deformed_ring_polymer__bmb_(scalar q, sasfit_param * param)
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
 	SASFIT_CHECK_COND1((RG_LL < 0.0), param, "Rg_ll(%lg) < 0",RG_LL); // modify condition to your needs
 	SASFIT_CHECK_COND1((RG_PERP < 0.0), param, "Rg_perp(%lg) < 0",RG_PERP); // modify condition to your needs
-	SASFIT_CHECK_COND1((NU < 0.0), param, "nu(%lg) < 0",NU); // modify condition to your needs
+	SASFIT_CHECK_COND1((NU <= 0.0), param, "nu(%lg) <= 0",NU); // modify condition to your needs
 	SASFIT_CHECK_COND1((I0 < 0.0), param, "I0(%lg) < 0",I0); // modify condition to your needs
-	SASFIT_CHECK_COND1((THETA_0 < 0.0), param, "theta_0(%lg) < 0",THETA_0); // modify condition to your needs
-	SASFIT_CHECK_COND1((PSI < 0.0), param, "psi(%lg) < 0",PSI); // modify condition to your needs
+	// theta_0 and psi may have any value (only psi - theta_0 matters); the former check of psi < 0 read the
+	// scratch value PSI of the previous call before it was set here
 
 	// insert your code here
     PSI = sasfit_param_override_get_psi(PSIDEG*M_PI/180.);
@@ -38,10 +38,16 @@ scalar sasfit_ff_deformed_ring_polymer__bmb_(scalar q, sasfit_param * param)
 	q_perp = q*sin(Dpsi);
     beta = (gsl_pow_2(RG_LL*q_ll)+ gsl_pow_2(RG_PERP*q_perp));
 
+	sasfit_init_param(&subParam);  // was uninitialised (random error status, scratch values)
 	subParam.p[0] = sqrt(gsl_pow_2(RG_LL*cos(Dpsi))+gsl_pow_2(RG_PERP*sin(Dpsi)));
 	subParam.p[2] = NU;
 	subParam.p[3] = I0;
-	return sasfit_ff_ringpolymerBMB(q,&subParam);
+	u = sasfit_ff_ringpolymerBMB(q,&subParam);
+	if (subParam.errStatus) {  // pass errors of the ring function on instead of losing them
+		sasfit_param_set_err(param, "%s", subParam.errStr);
+		return 0.0;
+	}
+	return u;
 }
 
 scalar sasfit_ff_deformed_ring_polymer__bmb__f(scalar q, sasfit_param * param)

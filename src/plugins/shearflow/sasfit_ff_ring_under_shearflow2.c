@@ -102,9 +102,10 @@ scalar sasfit_ff_ring_under_shearflow2(scalar q, sasfit_param * param)
 
     if (DELTA_THETA0 == 0) {
         ierr  = sasfit_cubature(1,cubxmin,cubxmax,rshearflow2_kernel_sasfit_cubature,param,sasfit_eps_get_nriq(), &sum,&err);
-        sum = sum/DELTA_THETA0;
+        // no average for Delta_theta_0 = 0 (was divided by DELTA_THETA0 = 0)
     } else {
         ierr  = sasfit_cubature(2,cubxmin,cubxmax,rshearflow2_kernel_sasfit_cubature,param,sasfit_eps_get_nriq(), &sum,&err);
+        sum = sum/DELTA_THETA0;  // mean over the sector (the integral was not divided by its width)
     }
 
     return I0*sum;

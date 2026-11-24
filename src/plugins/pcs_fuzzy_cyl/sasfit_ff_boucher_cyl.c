@@ -71,7 +71,7 @@ scalar sasfit_ff_boucher_cyl_f(scalar q, sasfit_param * param)
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	// insert your code here
-
+	Q=q;
 	P=1;
     if (SIGMA_R == 0.0) {
 		Pcs=boucher_cyl(R,param);

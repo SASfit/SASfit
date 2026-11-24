@@ -12,8 +12,9 @@
 #define T	param->p[3]
 
 scalar sasfit_ff_spheroid_V_core(sasfit_param * param) {
-	A = R_EQUATORIAL;
-	B = V/(A*A)*3./(4.0*M_PI);
+	// 2026-11-24: A is the polar, B the equatorial radius (R_equatorial was put into A: volume != V)
+	B = R_EQUATORIAL;
+	A = V/(B*B)*3./(4.0*M_PI);
 	TNU = 0;
 	return LNDISTR*gsl_sf_pow_int(F_EllSh(param),lround(P));
 }

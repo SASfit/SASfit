@@ -76,6 +76,9 @@
  *       <td>\b eta_sol</td>
  *       <td>scattering length density of solvent</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      R_core = 5 [0, inf); t_sh1 = 2 [0, inf); t_sh2 = 2 [0, inf); t_sh3 = 2 [0, inf); eta_core = 1; eta_sh1 = 0.8; eta_sh2 = 0.6; eta_sh3 = 0.4; eta_sol = 0
  */
 
 /**

@@ -95,7 +95,7 @@ e30:          if (L == 0)  BIV0=BIV;
 
 scalar pMaierSaupe(scalar x,scalar y, sasfit_param * param) {
     scalar norm,u,p,theta,intfrac;
-    theta=abs(modf(x/M_PI,&intfrac)*M_PI);
+    theta=fabs(modf(x/M_PI,&intfrac)*M_PI);
     if (KAPPA == 0) return 0.25/M_PI;
     if (KAPPA < 0) {
 		u = sqrt(-KAPPA);
@@ -110,7 +110,7 @@ scalar pMaierSaupe(scalar x,scalar y, sasfit_param * param) {
 
 scalar pGauss(scalar x,scalar y, sasfit_param * param) {
     scalar c,p,theta,k,intfrac;
-    theta = abs(modf(x/M_PI,&intfrac)*M_PI);
+    theta = fabs(modf(x/M_PI,&intfrac)*M_PI);
     if (KAPPA == 0) return 1./(4.*M_PI);
     if (KAPPA > 0) {
         c =  2*gsl_sf_dawson(1./(2.*KAPPA))/KAPPA
@@ -143,10 +143,10 @@ scalar pBoltzmann(scalar x,scalar y, sasfit_param * param) {
 
 scalar pOnsager(scalar x,scalar y, sasfit_param * param) {
     scalar c,p,Lv1,theta,intfrac;
-    theta=abs(modf(x/M_PI,&intfrac)*M_PI);
+    theta=fabs(modf(x/M_PI,&intfrac)*M_PI);
     if (KAPPA == 0) return 0.25/M_PI;
     if (KAPPA > 10 ) {
-        p = 0.5*KAPPA*exp(gsl_sf_lncosh(KAPPA*cos(x))-gsl_sf_lnsinh(KAPPA));
+        p = 0.5*KAPPA*exp(gsl_sf_lncosh(KAPPA*cos(theta))-gsl_sf_lnsinh(KAPPA));
     } else if (KAPPA > 0 && KAPPA <= 10){
         p = 0.5*KAPPA*cosh(KAPPA*cos(theta))/sinh(KAPPA);
     } else if (KAPPA < 0) {
@@ -173,7 +173,7 @@ scalar pHayterPenfold(scalar x,scalar y, sasfit_param * param) {
 
 scalar pHeavysidePi(scalar x,scalar y, sasfit_param * param) {
     scalar c,k,theta,intfrac;
-    theta=abs(modf(x/M_PI,&intfrac)*M_PI);
+    theta=fabs(modf(x/M_PI,&intfrac)*M_PI);
 
     if (fabs(KAPPA)<0.1) return 0.25/M_PI;
 
@@ -204,7 +204,7 @@ scalar pLegendre(scalar x,scalar y, sasfit_param * param) {
     scalar pdistr, Sl[7], Pl[7], P2, P4, P6,theta,intfrac;
 	int l;
 
-    theta=abs(modf(x/M_PI,&intfrac)*M_PI);
+    theta=fabs(modf(x/M_PI,&intfrac)*M_PI);
 
     P2 = fabs(param->p[8]);
     P4 = fabs(param->p[9]);
@@ -219,7 +219,6 @@ scalar pLegendre(scalar x,scalar y, sasfit_param * param) {
 	Sl[6]=P6;
 
 	pdistr=0.5;
-    gsl_sf_legendre_Pl_array(7,cos(theta),Pl);
 	for (l=1;l<=6;l++) {
 		pdistr = pdistr+(l+0.5)*Sl[l]*gsl_sf_legendre_Pl(l,cos(theta));
 	}
@@ -282,10 +281,17 @@ scalar alignedCylShell(sasfit_cubature_g *gam, sasfit_param * param)
     gama = (*gam)(psi, THETA, PHI);
     return gsl_sf_pow_int(  (ETA_CORE-ETA_SHELL)*M_PI*gsl_pow_2(R)  *L
                                                 *gsl_sf_hyperg_0F1(2,-0.25*gsl_pow_2(Q* R   *sin(gama)))
-                                                *2*gsl_sf_bessel_j0(Q*L*cos(gama)/2.)+
+                                                *gsl_sf_bessel_j0(Q*L*cos(gama)/2.)+
                             (ETA_SHELL-ETA_SOLV)*M_PI*gsl_pow_2(R+T)*L
                                                 *gsl_sf_hyperg_0F1(2,-0.25*gsl_pow_2(Q*(R+T)*sin(gama)))
-                                                *2*gsl_sf_bessel_j0(Q*L*cos(gama)/2.) ,lround(P));
+                                                *gsl_sf_bessel_j0(Q*L*cos(gama)/2.) ,lround(P));
+}
+
+/* |A|^2 for the orientation gam, plus gam2 if set (Hayter-Penfold: q directions with +cos(phi) and -cos(phi)) */
+static scalar kernel_sum(cubature_param *cparam, sasfit_param *param) {
+    scalar f = (cparam->func)(cparam->gam,param);
+    if (cparam->gam2 != NULL) f += (cparam->func)(cparam->gam2,param);
+    return f;
 }
 
 scalar partly_aligned_sasfit_cubature(const double *x, size_t ndim, void *pam) {
@@ -330,7 +336,7 @@ int partly_aligned_cubature(unsigned ndim, const double *x, void *pam,
 	NR=NU;
 	NT=NU;
 	NL=NU;
-    fval[0] = sin(THETA)* LNDISTR * (cparam->p1)(THETA,PHI,param) * (cparam->func)(cparam->gam,param);
+    fval[0] = sin(THETA)* LNDISTR * (cparam->p1)(THETA,PHI,param) * kernel_sum(cparam,param);
     return 0;
 }
 
@@ -369,7 +375,7 @@ int partly_aligned_cubature_u_phi(unsigned ndim, const double *x, void *pam,
 	NR=NU;
 	NT=NU;
 	NL=NU;
-    fval[0] = LNDISTR * (cparam->p1)(THETA,PHI,param) * (cparam->func)(cparam->gam,param);
+    fval[0] = LNDISTR * (cparam->p1)(THETA,PHI,param) * kernel_sum(cparam,param);
     return 0;
 }
 

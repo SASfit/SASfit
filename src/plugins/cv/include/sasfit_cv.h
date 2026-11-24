@@ -55,6 +55,9 @@
  *       <td>\b x0</td>
  *       <td>match point</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      m = 1; x0 = 0
  */
 
 /**

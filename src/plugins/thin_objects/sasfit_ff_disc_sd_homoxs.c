@@ -39,7 +39,8 @@ scalar sasfit_ff_disc_sd_homoxs(scalar q, sasfit_param * param)
 	Pcs = sasfit_ff_pcs_homogeneousplate(q,&subParam);
 
 
-	subParam.p[0] = D/2.;
+	// 2026-11-24: the disc radius is R0 (header, ff_disc_sd_bilayergauss); before, half of it was used
+	subParam.p[0] = D;
 	subParam.p[1] = 0.0;
 	subParam.p[2] = SIGMA_D;
 

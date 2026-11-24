@@ -40,5 +40,8 @@
 scalar Lambda(scalar, sasfit_param *);
 scalar LambdaExt(scalar, scalar, sasfit_param *);
 scalar Psi(scalar);
+scalar pn_sum_u(int, scalar);
+scalar pn_sum_geo(int, scalar);
+scalar pn_geo_real(scalar, int, scalar);
 #endif // end of file
 

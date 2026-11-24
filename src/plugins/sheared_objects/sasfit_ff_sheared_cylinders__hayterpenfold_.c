@@ -46,11 +46,12 @@ scalar sasfit_ff_sheared_cylinders__hayterpenfold_(scalar q, sasfit_param * para
 	cparam.cubxmax=cubxmax;
 	cparam.ndim=ndim;
     cparam.gam = &gamHPplus;
+	cparam.gam2 = &gamHPminus;
 	cparam.func = &alignedCylShell;
 	cparam.p1 = &pHayterPenfold;
 
     ierr = sasfit_cubature(ndim,cubxmin,cubxmax,&partly_aligned_sasfit_cubature,&cparam,sasfit_eps_get_aniso(), &sum,&err);
-    return sum;
+    return 2*sum; // theta in [0,pi/2], phi in [0,pi], both q orientations: half of the sphere
 }
 
 scalar sasfit_ff_sheared_cylinders__hayterpenfold__f(scalar q, sasfit_param * param)

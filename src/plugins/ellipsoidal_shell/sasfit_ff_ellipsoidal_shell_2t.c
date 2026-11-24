@@ -141,6 +141,8 @@ scalar sasfit_ff_ellipsoidal_shell_2t_f(scalar q, sasfit_param * param)
 
 scalar sasfit_ff_ellipsoidal_shell_2t_v(scalar q, sasfit_param * param, int dist)
 {
+	// 2026-11-24: was 0; all lengths scale with nu: <(RP+T)(RE+T)^2 nu^3>
+	return 4./3.*M_PI*(param->p[0]+param->p[3])*gsl_pow_2(param->p[1]+param->p[3])*exp(4.5*SIGMA*SIGMA);
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	// insert your code here

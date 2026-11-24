@@ -74,6 +74,7 @@ typedef struct
 	sasfit_param *param;
 	sasfit_cubature_f *func; //!< Selects the kernel function to use, when used with gsl functions.
 	sasfit_cubature_g *gam;
+	sasfit_cubature_g *gam2; //!< second orientation of q (Hayter-Penfold: gamHPminus), NULL if not used
 	sasfit_cubature_p *p1; //!< Selects the kernel function to use, when used with gsl functions.
 	sasfit_cubature_p *p2; //!< Selects the kernel function to use, when used with gsl functions.
 	sasfit_cubature_p *p3; //!< Selects the kernel function to use, when used with gsl functions.

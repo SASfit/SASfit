@@ -65,9 +65,10 @@ scalar sasfit_ff_doubleshellchain(scalar q, sasfit_param * param)
 	}
 	ftmp2=0.0;
 	if (w!=0) {
+        // full (NN+1) x (NN+1) pair sum (only the last row was summed before)
         for (i=0; i < NN+1 ;i++)
         {
-            for (j=NN; j < NN+1 ;j++)
+            for (j=0; j < NN+1 ;j++)
             {
                 R12 = fabs(j-i)*(2.0*(R_C+DR1+DR2)+L);
                 if (q*R12 <= 0)

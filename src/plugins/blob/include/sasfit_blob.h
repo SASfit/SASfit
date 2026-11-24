@@ -61,6 +61,9 @@
  *       <td>\b c_nu</td>
  *       <td>scaling parameter</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); nu = 0.588 (0.333333, 1]; f = 6 (0, inf); c_nu = 1
  */
 
 /**
@@ -110,6 +113,9 @@ sasfit_blob_DLLEXP scalar sasfit_ff_blob__star__v(scalar q, sasfit_param * p, in
  *       <td>\b c_nu</td>
  *       <td>scaling parameter</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 (0, inf); nu = 0.588 (0.333333, 1]; xi = 2 (0, inf); c_nu = 1 [0, inf)
  */
 
 /**
@@ -159,6 +165,9 @@ sasfit_blob_DLLEXP scalar sasfit_ff_blob__dendrimer__v(scalar q, sasfit_param * 
  *       <td>\b c_P</td>
  *       <td>scaling parameter</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 (0, inf); P = 2; dummy = 0; c_P = 1
  */
 
 /**

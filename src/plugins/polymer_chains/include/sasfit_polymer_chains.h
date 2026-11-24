@@ -58,6 +58,9 @@
  *       <td>\b I0</td>
  *       <td>forward scattering I(Q=0)</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); dummy = 0; I0 = 1
  */
 
 /**
@@ -113,6 +116,9 @@ sasfit_polymer_chains_DLLEXP scalar sasfit_ff_gauss_v(scalar q, sasfit_param * p
  *       <td>\b eta_s</td>
  *       <td>scattering length density of solvent in \[cm^-2\]</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10; dummy = 0; b_p = 1; V = 0 [0, inf); dummy = 0; eta_s = 0
  */
 
 /**
@@ -168,6 +174,9 @@ sasfit_polymer_chains_DLLEXP scalar sasfit_ff_gauss2_v(scalar q, sasfit_param * 
  *       <td>\b eta_s</td>
  *       <td>scattering length density of solvent</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); dummy = 0; b_p = 1e-10; Mw = 100000 [0, inf); rho_p = 1 (0, inf); eta_s = 0
  */
 
 /**
@@ -217,6 +226,9 @@ sasfit_polymer_chains_DLLEXP scalar sasfit_ff_gauss3_v(scalar q, sasfit_param * 
  *       <td>\b I0</td>
  *       <td>forward scattering I(Q=0)</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); Mw = 20000 [0, inf); Mn = 10000 (0, inf); I0 = 1
  */
 
 /**
@@ -263,6 +275,9 @@ sasfit_polymer_chains_DLLEXP scalar sasfit_ff_gauspoly_v(scalar q, sasfit_param 
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); nu = 0.588 (0, inf); I0 = 1
  */
 
 /**
@@ -318,6 +333,9 @@ sasfit_polymer_chains_DLLEXP scalar sasfit_ff_generalized_gaussian_coil_v(scalar
  *       <td>\b eta_s</td>
  *       <td>scattering length density of solvent in \[cm^-2\]</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); nu = 0.588 (0, inf); b_p = 1; V = 0 [0, inf); dummy = 0; eta_s = 0
  */
 
 /**
@@ -373,6 +391,9 @@ sasfit_polymer_chains_DLLEXP scalar sasfit_ff_generalized_gaussian_coil_2_v(scal
  *       <td>\b eta_s</td>
  *       <td>scattering length density of solvent</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10 [0, inf); nu = 0.588 (0, inf); b_p = 1e-10; Mw = 100000 [0, inf); rho_p = 1 (0, inf); eta_s = 0
  */
 
 /**

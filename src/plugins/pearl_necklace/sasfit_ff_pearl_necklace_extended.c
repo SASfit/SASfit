@@ -17,29 +17,46 @@
 #define NP	param->p[6]
 #define G param->p[7]
 
-scalar PN(scalar q, scalar F, scalar P, int g, int n, sasfit_param *param) {
-    scalar qR,ql,qA, LA, beta, Sss, Srr, Srs, gamma,gammag, sinql2_ql2, sinqA2_qA2,A;
-    int k,m;
+// N pearls; between neighbouring pearls g freely jointed rods of length l. The first rod starts on the surface of
+// pearl k with its axis through the centre of pearl k, the last rod ends on the surface of pearl k+1 with its axis
+// through that centre, i.e. the bonds have the lengths R+l, l, ..., l, l+R (one bond l+2R for g = 1, which is the
+// original pearl necklace). Freely jointed bonds: every pair term is a product of sin(qL)/(qL) over the bonds in
+// between; the double sum is done by a backward recursion (O(N g)).
+// Rewritten 2026-11-18: the former formula used rods of length A = l+2R with Lambda(qA) in the rod-rod terms and did
+// not reduce to the original pearl necklace for g = 1.
+static scalar PN(scalar q, scalar F, scalar P, int g, int n, sasfit_param *param) {
+    scalar qR, ql, lam, be, rod, S, acc, bL, bin, bout;
+    int k, j;
 
-    A=L+2.*R;
 	qR = q*R;
 	ql = q*L;
-	qA = q*A;
-	LA = Lambda(qA,param);
-	sinqA2_qA2 = gsl_sf_bessel_j0(qA/2);
-	gamma=gsl_sf_bessel_j0(qA);
-    beta = LambdaExt(qR,ql,param);
-
-    m=g*(n-1);
-    gammag = gsl_pow_int(gamma,g);
-    Sss = 2*gsl_pow_2(BETA_S)*P*(n/2.+n*gammag/(1-gammag)-(1-gsl_pow_int(gammag,n))*gammag/gsl_pow_2(1-gammag));
-    Srr = gsl_pow_2(BETA_R)*(m*(2*LA-sinqA2_qA2*sinqA2_qA2)
-                             +2*LA*LA*(m/(1-gamma)-(1-gsl_pow_int(gamma,m))/gsl_pow_2(1-gamma)));
-    Srs = (n-1)*(1-gsl_pow_int(gamma,m))/(1-gamma);
-    for (k=g;k<m;k++) Srs=Srs-gsl_pow_int(gamma,k)*floor(k/g);
-    Srs = Srs*4*BETA_S*beta*BETA_R*F;
-    return (Sss+Srr+Srs)/gsl_pow_2(m*BETA_R+n*BETA_S);
-};
+	lam = Lambda(ql,param);
+    be = LambdaExt(qR,ql,param);
+    rod = 2*lam-gsl_pow_2(gsl_sf_bessel_j0(ql/2));
+    S = n*gsl_pow_2(BETA_S)*P + g*(n-1)*gsl_pow_2(BETA_R)*rod;
+    acc = 0.0;
+    for (k=n-1;k>=0;k--) {
+        S += 2*BETA_S*F*acc;
+        acc += BETA_S*F;
+        if (k==0) break;
+        for (j=g-1;j>=0;j--) {
+            if (g==1) {
+                bL = L+2*R; bin = be; bout = be;
+            } else if (j==0) {
+                bL = R+L; bin = be; bout = lam;
+            } else if (j==g-1) {
+                bL = L+R; bin = lam; bout = be;
+            } else {
+                bL = L; bin = lam; bout = lam;
+            }
+            S += 2*BETA_R*bout*acc;
+            acc = BETA_R*bin + gsl_sf_bessel_j0(q*bL)*acc;
+        }
+    }
+    // SASfit convention I(0) = (m*beta_r + n*beta_s)^2 (beta = excess scattering lengths); was normalised to P(0) = 1
+    // until 2026-11-18
+    return S;
+}
 
 scalar sasfit_ff_pearl_necklace_ext(scalar q, sasfit_param * param)
 {

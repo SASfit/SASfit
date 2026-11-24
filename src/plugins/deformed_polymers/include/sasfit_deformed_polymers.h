@@ -67,6 +67,9 @@
  *       <td>\b psi</td>
  *       <td>angle between q and horizontal direction</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg_ll = 12 [0, inf); Rg_perp = 8 [0, inf); nu = 0.5 (0, inf); I0 = 1 [0, inf); theta_0 = 0; psi = 0
  */
 
 /**
@@ -122,6 +125,9 @@ sasfit_deformed_polymers_DLLEXP scalar sasfit_ff_deformed_ring_polymer__bmb__v(s
  *       <td>\b psi</td>
  *       <td>angle between q and horizontal direction</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg_ll = 12 [0, inf); Rg_perp = 8 [0, inf); nu = 0.5 (0, inf); I0 = 1 [0, inf); theta_0 = 0; psi = 0
  */
 
 /**
@@ -177,6 +183,9 @@ sasfit_deformed_polymers_DLLEXP scalar sasfit_ff_deformed_generalized_gaussian_c
  *       <td>\b psi</td>
  *       <td>angle between q and horizontal direction</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg_ll = 12 [0, inf); Rg_perp = 8 [0, inf); nu = 0.5 (0, inf); I0 = 1 [0, inf); theta_0 = 0; psi = 0
  */
 
 /**

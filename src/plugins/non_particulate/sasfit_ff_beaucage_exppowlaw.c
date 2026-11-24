@@ -43,8 +43,9 @@ scalar sasfit_ff_beaucage_exppowlaw(scalar q, sasfit_param * param)
 	ks 	= 1.;
 	xsub 	= q*RSUB;
 
-	tmp  = gsl_pow_3( gsl_sf_erf(x *k /sqrt(6.))) / q;
-	qsub = gsl_pow_3( gsl_sf_erf(xs*ks/sqrt(6.))) / q;
+	// erf(x/sqrt(6))^3/q -> 0 for q -> 0 (was 0/0 = NaN at q = 0)
+	tmp  = (q == 0.0) ? 0.0 : gsl_pow_3( gsl_sf_erf(x *k /sqrt(6.))) / q;
+	qsub = (q == 0.0) ? 0.0 : gsl_pow_3( gsl_sf_erf(xs*ks/sqrt(6.))) / q;
 
 	return   G* exp(-x *x /3.0)   + B *exp(-xsub*xsub/3.)*pow(tmp,P) +
                  GS*exp(-xs*xs/3.0) + BS*  pow(qsub,PS);

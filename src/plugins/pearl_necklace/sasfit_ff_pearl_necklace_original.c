@@ -29,7 +29,7 @@ scalar sasfit_ff_pearl_necklace(scalar q, sasfit_param * param)
 	SASFIT_CHECK_COND1((L < 0.0), param, "L(%lg) < 0",L); // modify condition to your needs
 	SASFIT_CHECK_COND1((BETA_R < 0.0), param, "beta_r(%lg) < 0",BETA_R); // modify condition to your needs
 	SASFIT_CHECK_COND1((BETA_S < 0.0), param, "beta_s(%lg) < 0",BETA_S); // modify condition to your needs
-	SASFIT_CHECK_COND1((NP < 0.0), param, "Np(%lg) < 0",NP); // modify condition to your needs
+	SASFIT_CHECK_COND1((NP < 1.0), param, "Np(%lg) < 1",NP); // modify condition to your needs
 
 	// insert your code here
 
@@ -48,19 +48,20 @@ scalar sasfit_ff_pearl_necklace(scalar q, sasfit_param * param)
 	n = lround(floor(NP));
 	w = NP-n;
 	m=n-1;
-    Sss = 2*gsl_pow_2(BETA_S)*Ppsi*(n/2.+n*gamma/(1-gamma)-(1-gsl_pow_int(gamma,n))*gamma/gsl_pow_2(1-gamma));
-    Srr = gsl_pow_2(BETA_R)*(m*(2*LA-sinql2_ql2*sinql2_ql2)
-                             +2*beta*beta*(m/(1-gamma)-(1-gsl_pow_int(gamma,m))/gsl_pow_2(1-gamma)));
-    Srs = 4*BETA_S*beta*BETA_R*Fpsi*(m/(1-gamma)-(1-gsl_pow_int(gamma,m))*gamma/gsl_pow_2(1-gamma));
-	res = (1-w)*(Sss+Srr+Srs)/gsl_pow_2(m*BETA_R+n*BETA_S);
+	// finite geometric sums instead of the closed forms (which gave 0/0 at q = 0 and cancel for small qA)
+    Sss = 2*gsl_pow_2(BETA_S)*Ppsi*(n/2.+gamma*pn_sum_u(n-1,gamma));
+    Srr = gsl_pow_2(BETA_R)*(m*(2*LA-sinql2_ql2*sinql2_ql2)+2*beta*beta*pn_sum_u(m-1,gamma));
+    Srs = 4*BETA_S*beta*BETA_R*Fpsi*pn_sum_u(m,gamma);
+	// SASfit convention I(0) = (m*beta_r + n*beta_s)^2 (beta = excess scattering lengths); was normalised to P(0) = 1
+	// until 2026-11-18
+	res = (1-w)*(Sss+Srr+Srs);
 	if (w!=0) {
         n++;
         m++;
-        Sss = 2*gsl_pow_2(BETA_S)*Ppsi*(n/2.+n*gamma/(1-gamma)-(1-gsl_pow_int(gamma,n))*gamma/gsl_pow_2(1-gamma));
-        Srr = gsl_pow_2(BETA_R)*(m*(2*LA-sinql2_ql2*sinql2_ql2)
-                             +2*beta*beta*(m/(1-gamma)-(1-gsl_pow_int(gamma,m))/gsl_pow_2(1-gamma)));
-        Srs = 4*BETA_S*beta*BETA_R*Fpsi*(m/(1-gamma)-(1-gsl_pow_int(gamma,m))*gamma/gsl_pow_2(1-gamma));
-        res = res+w*(Sss+Srr+Srs)/gsl_pow_2(m*BETA_R+n*BETA_S);
+        Sss = 2*gsl_pow_2(BETA_S)*Ppsi*(n/2.+gamma*pn_sum_u(n-1,gamma));
+        Srr = gsl_pow_2(BETA_R)*(m*(2*LA-sinql2_ql2*sinql2_ql2)+2*beta*beta*pn_sum_u(m-1,gamma));
+        Srs = 4*BETA_S*beta*BETA_R*Fpsi*pn_sum_u(m,gamma);
+        res = res+w*(Sss+Srr+Srs);
 	}
 	return res;
 }

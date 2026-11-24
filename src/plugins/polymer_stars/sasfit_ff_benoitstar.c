@@ -26,7 +26,14 @@ scalar sasfit_ff_benoitstar(scalar q, sasfit_param * param)
 	u = q*q*RG*RG;
 	if (u==0) return I0;
 	v = u*F/(3.0*F-2.0);
-	return I0*(2.0/(F*v*v)*(-1.0+v+exp(-v)+(F-1.0)*pow(1.0-exp(-v),2.0)/2.0));
+	// v-1+exp(-v) and 1-exp(-v) without cancellation for small v
+	if (v < 0.05) {
+		scalar term = v*v/2., a = term;
+		int n;
+		for (n = 3; n < 14; n++) { term *= -v/n; a += term; }
+		return I0*(2.0/(F*v*v)*(a+(F-1.0)*gsl_pow_2(expm1(-v))/2.0));
+	}
+	return I0*(2.0/(F*v*v)*(v+expm1(-v)+(F-1.0)*gsl_pow_2(expm1(-v))/2.0));
 }
 
 scalar sasfit_ff_benoitstar_f(scalar q, sasfit_param * param)

@@ -36,7 +36,7 @@ volume fraction $f_p$ as a parameter has been implemented.
 Using the volume fraction as a scaling parameter requires that the intensity is
 given in units of cm$^{-1}$ and the scattering vector in nm$^{-1}$. Furthermore
 the scattering contrast needs to be supplied in units of cm$^{-2}$. More details
-about absolute intensity can be found in chapter \ref{ch:absint}.
+about absolute intensity can be found in chapter \ref{sec:absint}.
 The volume fraction $f_p$ can be obtained from the \texttt{LogNorm}-distribution
 (eq.\ \ref{eq:LogNorm}) by integrating over the particle volume $V_P$. In case
 of spheres we get
@@ -200,7 +200,7 @@ cm$^{-2}$.}
 c_i &= \frac{1}{\sqrt{2\pi}\sigma_i \mu_i^{1-p_i}}\exp\!\left(-\tfrac{1}{2}\sigma_i^2(1-p_i)^{2}\right)\\
 \mathrm{biLogNorm}(x) &=
 \begin{cases}
-0, & x \le x_0,\\ 
+0, & x \le x_0,\\
 \sum_{i=0}^1 \frac{N_i\,c_i}{(x-x_0)^{-p_i}}\exp\!\left(-\frac{\ln^2\left(\dfrac{x-x_0}{\mu_i}\right)}{2 \sigma_i^2}\right)
 , & x > x_0.
 \end{cases}
@@ -212,7 +212,7 @@ c_i &= \frac{1}{\sqrt{2\pi}\sigma_i \mu_i^{1-p_i}}\exp\!\left(-\tfrac{1}{2}\sigm
 c &= \frac{1}{\sqrt{2\pi} \sigma} \\
 \mathrm{LN}_\mathrm{sh}(x) &=
 \begin{cases}
-0, & x \le x_0,\\ 
+0, & x \le x_0,\\
 \frac{N\,c}{x - x_0}\exp\left(-\frac{\ln^2\left(\frac{x - x_0}{\mu}\right)}{2 \sigma^2}\right)
 , & x > x_0.
 \end{cases}

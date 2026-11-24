@@ -104,5 +104,9 @@ scalar sasfit_ff_linsh_cyl_v(scalar q, sasfit_param * param, int dist)
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	// insert your code here
-	return 0;
+	switch (dist) {
+	    case 0:     return M_PI*gsl_pow_2(q+DR);
+	    case 2:     return M_PI*gsl_pow_2(R+q);
+	    default:    return M_PI*gsl_pow_2(R+DR);
+	}
 }

@@ -139,6 +139,9 @@ sasfit_guwelop_DLLEXP scalar sasfit_sd_p_guwelop_v(scalar q, sasfit_param * p, i
  *       <td>\b lambda</td>
  *       <td></td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      eta = 1; dummy = 0; bu = 50; dummy = 0; theta = 1; alpha = 2 (0, inf); beta = 1 (0, inf); gamma = 1 (0, inf); lambda = 5 (0, inf)
  */
 
 /**
@@ -203,6 +206,9 @@ sasfit_guwelop_DLLEXP scalar sasfit_ff_guwelop_sphere_v(scalar q, sasfit_param *
  *       <td>\b lambda</td>
  *       <td></td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      eta = 1; dummy = 0; bu = 50; dummy = 0; theta = 1; alpha = 2 (0, inf); beta = 1 (0, inf); gamma = 1 (0, inf); lambda = 5 (0, inf)
  */
 
 /**
@@ -267,6 +273,9 @@ sasfit_guwelop_DLLEXP scalar sasfit_ff_guwelop_cyl_Pcs_v(scalar q, sasfit_param 
  *       <td>\b lambda</td>
  *       <td></td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      eta = 1; dummy = 0; bu = 50; dummy = 0; theta = 1; alpha = 2 (0, inf); beta = 1 (0, inf); gamma = 1 (0, inf); lambda = 5 (0, inf)
  */
 
 /**
@@ -331,6 +340,9 @@ sasfit_guwelop_DLLEXP scalar sasfit_ff_guwelop_planar_Pcs_v(scalar q, sasfit_par
  *       <td>\b lambda</td>
  *       <td></td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      eta = 1; dummy = 0; bu = 50; dummy = 0; theta = 1; alpha = 2 (0, inf); beta = 1 (0, inf); gamma = 1 (0, inf); lambda = 5 (0, inf)
  */
 
 /**

@@ -7,8 +7,9 @@
 #include <sasfit_error_ff.h>
 
 // define shortcuts for local parameters/variables
-#define R_PRINCIPLE	param->p[0]*NU
-#define R_EQUATORIAL	param->p[1]
+// 2026-11-24: the equatorial radius is distributed (was the polar one, as in _rp)
+#define R_PRINCIPLE	param->p[0]
+#define R_EQUATORIAL	param->p[1]*NU
 #define T	param->p[3]
 #define RP param->p[0]
 #define RE param->p[1]
@@ -154,7 +155,7 @@ scalar sasfit_ff_ellipsoidal_shell_re_v(scalar q, sasfit_param * param, int dist
 	T2 = gsl_pow_2(TT);
 	RE2 = gsl_pow_2(RE);
 
-	V = (TT+RP)*nu2+RE*(2*T2+2*RE*RP*TT)*nu1+T3+RP*T2;
+	V = (TT+RP)*RE2*nu2+2*RE*TT*(RP+TT)*nu1+T3+RP*T2;   // 2026-11-24: (RP+T)(RE nu+T)^2
 	// insert your code here
 	return 4./3.*M_PI*V;
 }

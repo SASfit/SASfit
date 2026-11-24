@@ -67,6 +67,9 @@
  *       <td>\b psi</td>
  *       <td>q-direction on the detector plane</td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      I0 = 1 [0, inf); Rg = 10 [0, inf); lambda = 1.5 [1, inf); t/tau = 0.1 [0, inf); theta_0 = 0; psi = 0
  */
 
 /**

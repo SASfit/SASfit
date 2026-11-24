@@ -308,7 +308,9 @@ scalar sasfit_sphere_fc(scalar Q, scalar R)
     u4=u2*u2;
 
 
-	if (fabs(u) <= 1.0e-4)
+	// Pade approximant (rel. error < 1e-16 for u <= 0.1); was used only up to 1e-4, but
+	// 3(sin(u)-u cos(u))/u^3 loses digits by cancellation up to u ~ 0.1 (5e-11 at u = 1e-3)
+	if (fabs(u) <= 0.1)
 	{
 		return   (1. - (211.*u2)/2860. + (2647.*u4)/2162160.)
                 /(1. + (15. *u2)/572.  + (17.  *u4)/61776.);
@@ -319,18 +321,22 @@ scalar sasfit_sphere_fc(scalar Q, scalar R)
 
 scalar sasfit_gauss_fc(scalar Q, scalar R)
 {
-	scalar u,res,u2,u3,u4;
+	// Debye function 2(exp(-u)+u-1)/u^2, u = (QR)^2: the series is used up to u = 0.5 (was 1e-4),
+	// since expm1(-u)+u loses digits by cancellation for small u (rel. error 2e-12 at u = 1e-4)
+	scalar u, t, s;
+	int k;
 	u = Q*Q * R*R;
-    u2=u*u;
-    u3=u2*u;
-    u4=u2*u2;
-	if (fabs(u) <= 1.0e-4)
+	if (fabs(u) < 0.5)
 	{
-		res = 1.0-u/3.+u2/12.-u3/60.+u4/360.;
-	} else {
-        res = 2 * (gsl_expm1(-u) + u) / u2;
+		t = 1.0;
+		s = 0.0;
+		for (k = 0; k < 18; k++) {
+			s += t;
+			t *= -u/(k+3.);
+		}
+		return s;
 	}
-	return res;
+	return 2 * (gsl_expm1(-u) + u) / (u*u);
 }
 
 scalar sasfit_g(scalar fp, scalar A)

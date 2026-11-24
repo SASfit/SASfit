@@ -19,8 +19,8 @@
 scalar FFPhiKratky(scalar qperp, sasfit_param * param) {
 	scalar P,P16, q;
 	q = sqrt(qperp*qperp+Q*Q);
-	if (q*R == 0) {
-		P = gsl_pow_2(ETA*4.*M_PI/3.*gsl_pow_3(R));
+	if (fabs(q*R) < 0.05) { // series: the closed form loses digits by cancellation for small q R
+		P = gsl_pow_2(ETA*4.*M_PI/3.*gsl_pow_3(R)*(1 - gsl_pow_2(q*R)/10. + gsl_pow_4(q*R)/280. - gsl_pow_6(q*R)/15120. + gsl_pow_8(q*R)/1330560.));
 	} else {
 		P= gsl_pow_2(ETA*4.*M_PI/3.*gsl_pow_3(R)* 3.*(sin(q*R)-q*R*cos(q*R))/gsl_pow_3(q*R));
 	}
@@ -50,6 +50,7 @@ scalar sasfit_ff_kratkysphere(scalar q, sasfit_param * param)
 	// insert your code here
 	Q=q;
 
+	if (DELTA_Q_PERP == 0) return FFPhiKratky(0.0, param); // no smearing (was 0/0)
 	return sasfit_integrate(0,DELTA_Q_PERP,FFPhiKratky,param)/DELTA_Q_PERP;
 }
 

@@ -97,6 +97,9 @@
  *       <td>\b I0</td>
  *       <td></td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10; fp = 0.5 [0, 1]; alpha = 1; beta = 0.5; gamma = 1; A = 1; B = 0.5; C = 0; phi = 0; theta = 0; psi = 0; varphi = 0; - = 0; - = 0; - = 0; I0 = 1
 
  */
 
@@ -183,6 +186,9 @@ sasfit_shearflow_polymers_lin_DLLEXP scalar sasfit_ff_shearflow_lin_v(scalar q, 
  *       <td>\b I0</td>
  *       <td></td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10; fp = 0.5 [0, 1]; alpha = 1; beta = 0.5; gamma = 1; A = 1; B = 0.5; C = 0; - = 0; - = 0; - = 0; varphi = 0; phi_0 = 0; Delta_phi = 0 [0, inf); - = 0; I0 = 1
  */
 
 /**
@@ -268,6 +274,9 @@ sasfit_shearflow_polymers_lin_DLLEXP scalar sasfit_ff_shearflow_lin_g1_v(scalar 
  *       <td>\b I0</td>
  *       <td></td>
  *      </tr></table>
+ *
+ * \par Default values and domains:
+ *      Rg = 10; fp = 0.5 [0, 1]; alpha = 1; beta = 0.5; gamma = 1; A = 1; B = 0.5; C = 0; psi_0 = 0; P2 = 0; P4 = 0; varphi = 0; - = 0; - = 0; theta_0 = 0; I0 = 1
  */
 
 /**

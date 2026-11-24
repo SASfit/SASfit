@@ -22,10 +22,11 @@
 #define P param->p[MAXPAR-5]
 
 scalar ell_cylshell1_avg(scalar theta, scalar phi, sasfit_param *param) {
-    scalar x[2];
-    x[0]=theta;
-    x[1]=phi;
-    return A_ellcyl(x,2,param);
+    // 2026-11-24: sasfit_orient_avg already averages uniformly in cos(theta); A_ellcyl added sin(theta)/(4 pi)
+    // (result ~1/(4 pi) too small for epsilon != 1, discontinuous at epsilon = 1)
+    ALPHA=theta;
+    THETA=phi;
+    return AcylSHell(param);
 }
 
 scalar sasfit_ff_ellcylshell1(scalar q, sasfit_param * param)

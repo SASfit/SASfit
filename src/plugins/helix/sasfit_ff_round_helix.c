@@ -49,7 +49,7 @@ scalar sasfit_ff_round_helix(scalar q, sasfit_param * param)
 	beta1 = R1*R1*M_PI*(ETA_1-ETA_SOLV);
 	beta2 = R2*R2*M_PI*(ETA_2-ETA_SOLV);
 	twice = 0;
-	for (n=0;n<q*P/(2*M_PI);n++) {
+	for (n=0;n==0 || n<q*P/(2*M_PI);n++) {
 		Qperp = sqrt(fabs(q*q-gsl_pow_2(2*M_PI*n/P)));
 		a1n = gsl_sf_bessel_Jn(n,DELTA1*Qperp)*twoJ1x_x(R1*Qperp)*beta1;
 		a2n = gsl_sf_bessel_Jn(n,DELTA2*Qperp)*twoJ1x_x(R2*Qperp)*beta2;

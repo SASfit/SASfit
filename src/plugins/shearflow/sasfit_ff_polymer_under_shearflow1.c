@@ -8,12 +8,12 @@
 
 // define shortcuts for local parameters/variables
 #define RG	param->p[0]
-#define DUMMY	param->p[1]
+#define I0	param->p[1]
 #define XI	param->p[3]
 #define BX	param->p[4]
 #define BZ	param->p[5]
 #define THETA0_DEG	param->p[6]
-#define PSI_DEG	param->p[7]
+#define PSI_DEG	param->p[2]  // as in the parameter list of the header (was p[7], so psi had no effect)
 #define DELTA_THETA0DEG param->p[8]
 #define Q   param->p[MAXPAR-1]
 #define PSI	param->p[MAXPAR-2]
@@ -50,7 +50,7 @@ scalar sasfit_ff_polymer_under_shearflow1(scalar q, sasfit_param * param)
 	Q = q;
 
 	sum = sasfit_integrate(0,1,&gsl_f1expQRn2,param);
-    return sum;
+    return I0*sum;
 }
 
 scalar sasfit_ff_polymer_under_shearflow1_f(scalar q, sasfit_param * param)

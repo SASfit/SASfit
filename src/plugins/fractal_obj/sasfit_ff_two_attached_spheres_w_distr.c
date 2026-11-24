@@ -34,7 +34,7 @@ scalar two_attached_spheres_v(const double *x, size_t ndim, void *pam) {
 	subParam.p[0] = 1;
 	subParam.p[1] = SIGMA2;
 	subParam.p[2] = 1;
-	subParam.p[3] = R1_MU;
+	subParam.p[3] = R2_MU; // was R1_MU
 	LNDISTR2 = sasfit_sd_LogNorm(x[1], &subParam);
 	return LNDISTR1*LNDISTR2*sasfit_ff_two_attached_spheres_v(Q,param,0);
 }
@@ -55,7 +55,7 @@ scalar two_attached_spheres_f(const double *x, size_t ndim, void *pam) {
 	subParam.p[0] = 1;
 	subParam.p[1] = SIGMA2;
 	subParam.p[2] = 1;
-	subParam.p[3] = R1_MU;
+	subParam.p[3] = R2_MU; // was R1_MU
 	LNDISTR2 = sasfit_sd_LogNorm(x[1], &subParam);
 	return LNDISTR1*LNDISTR2*sasfit_ff_two_attached_spheres_f(Q,param);
 }

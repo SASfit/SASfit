@@ -44,6 +44,6 @@ scalar sasfit_ff_cylshell2_v(scalar q, sasfit_param * param, int dist)
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	// insert your code here
-	return M_PI*gsl_pow_2(R+T)*(L+T);
+	return M_PI*gsl_pow_2(R+T)*(L+2*T);   // 2026-11-24: caps on both ends (was L+T)
 }
 

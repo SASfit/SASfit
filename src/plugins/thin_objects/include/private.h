@@ -95,6 +95,7 @@ typedef struct
 scalar fRg2(scalar, scalar);
 scalar falpha2(scalar, scalar);
 scalar IDebye(scalar, scalar);
+scalar SB_term(scalar);
 scalar S_SB(scalar, scalar, sasfit_param *);
 scalar S_EXV(scalar, scalar, sasfit_param *);
 scalar fcorr (scalar, scalar, sasfit_param *);

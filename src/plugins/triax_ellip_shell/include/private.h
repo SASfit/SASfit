@@ -68,5 +68,7 @@ typedef struct
 #define ETA_SOL	param->p[7]
 
 scalar triax_ellip_shell_cubature(const double *x, size_t ndim, void *pam);
+scalar triax_ellip_shell_phi(scalar u);
+scalar triax_ellip_shell_mean_volume(scalar x, sasfit_param *param, int dist, int sa, int sb, int sc, int st);
 #endif // end of file
 

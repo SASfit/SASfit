@@ -26,18 +26,8 @@
 #define ALPHA	param->p[MAXPAR-6]
 
 void pitchangle(sasfit_param * param) {
-    scalar x;
-    x = R2/P/(2*M_PI);
-    if (gsl_posinf()==x) ALPHA =  M_PI_2;
-    if (gsl_neginf()==x) ALPHA = -M_PI_2;
-	if (fabs(P) < 1e-6) {
-		ALPHA = M_PI_2
-		       - x
-			   + gsl_pow_3(x)/3.
-		       - gsl_pow_5(x)/5.;
-	} else {
-		ALPHA = atan(x);
-	}
+    // pitch angle of the big helix: tan(alpha) = R2/A = 2 pi R2/P (cos(alpha) = A/sqrt(R2^2+A^2))
+    ALPHA = atan2(R2, P/(2*M_PI));
 }
 
 scalar r2(scalar g1, scalar g2, void * pam) {
@@ -49,7 +39,7 @@ sasfit_param *param;
                                 + R1*R1*(cos(N*g2)*cos(N*g1)
                                         + sin(N*g2)*sin(N*g1)*gsl_pow_2(cos(ALPHA))))
 		 - 2*sin(g1-g2) * ( R2*R1*cos(ALPHA)*(sin(N*g2)-sin(N*g1))
-                           -R1*R1*cos(ALPHA)*sin(g1-g2))
+                           -R1*R1*cos(ALPHA)*sin(N*(g1-g2)))
 		 - 2*R1*R1*sin(N*g1)*sin(N*g2)*gsl_pow_2(sin(ALPHA))
 		 + 2*A*R1*sin(ALPHA)*(sin(N*g2)-sin(N*g1))*(g1-g2);
 }

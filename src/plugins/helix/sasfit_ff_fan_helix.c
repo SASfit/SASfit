@@ -35,7 +35,7 @@ scalar gn2(scalar q, int n, sasfit_param * param)
 	scalar qn,b,u,BessInt;
 	b=2*M_PI*R/P;
 	u=q*R;
-	if (u==0.0) return 0.0;
+	if (u==0.0) return (n==0 ? gsl_pow_2(0.5*R*R*(1.0-A*A)) : 0.0);
 	qn=n*b/u;
 	GSL_MIN(qn,1.0);
 	Q=q;
@@ -80,7 +80,7 @@ scalar sasfit_ff_fan_helix(scalar q, sasfit_param * param)
 		}
 		sumold=sum;
 	}
-	return thinrod_helix(q,H)*sum*gsl_pow_2(sasfit_ff_fan_helix_v(R,param,0)*(ETA_H-ETA_SOLV));
+	return thinrod_helix(q,H)*sum*gsl_pow_2(R*R*(1.0-A*A)*OMEGA*(ETA_H-ETA_SOLV));
     // thinrod_helix(q,H) is replacing pi/(q*H) in original paper to account for finite length of helix
     // lim_{q->infty} thinrod_helix(q,H) = H^2  * pi/(q*H) = H*pi/q
 }

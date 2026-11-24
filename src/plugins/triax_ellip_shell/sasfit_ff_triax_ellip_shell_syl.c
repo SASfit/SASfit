@@ -64,16 +64,10 @@ scalar sasfit_ff_triax_ellip_shell_syl_core(scalar y, sasfit_param * param)
 	u_sh = q*sqrt(( pow((A+T)*cos(x*M_PI/2.),2.) + pow((b+T)*sin(x*M_PI/2.),2.) ) * (1.-y*y) + pow((c+T)*y,2.));
 
 	f_c  = 4./3.*M_PI*A*b*c*(ETA_C-eta_sh);
-	if (u_c != 0.0)
-	{
-		f_c  = f_c * 3*(sin(u_c) -u_c *cos(u_c) )/pow(u_c ,3);
-	}
+	f_c  = f_c * triax_ellip_shell_phi(u_c);
 
 	f_sh  = 4./3.*M_PI*(A+T)*(b+T)*(c+T)*(eta_sh-ETA_SOL);
-	if (u_sh != 0.0)
-	{
-		f_sh  = f_sh * 3*(sin(u_sh)-u_sh*cos(u_sh))/pow(u_sh,3);
-	}
+	f_sh  = f_sh * triax_ellip_shell_phi(u_sh);
 
 	return pow(f_sh+f_c, p);
 }

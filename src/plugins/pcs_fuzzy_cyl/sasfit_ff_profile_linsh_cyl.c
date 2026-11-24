@@ -10,10 +10,10 @@
 #define R	param->p[0]
 #define L	param->p[1]
 #define DR	param->p[2]
-#define ETAC	param->p[3]
-#define ETASHI	param->p[4]
-#define ETASHO	param->p[5]
-#define ETASOL	param->p[6]
+#define ETAC	param->p[5]
+#define ETASHI	param->p[6]
+#define ETASHO	param->p[7]
+#define ETASOL	param->p[8]
 
 scalar sasfit_ff_profile_linsh_cyl(scalar r, sasfit_param * param)
 {

@@ -26,6 +26,7 @@ scalar sasfit_ff_porodcylinder_v2(scalar q, sasfit_param * param)
 	// insert your code here
     if (R == 0.0) return 0.0;
 	if (NU == 0.0) return 0.0;
+	sasfit_init_param( &subParam );   // 2026-11-24: was uninitialised
 	subParam.p[0] = R;
     subParam.p[1] = DUMMY;
     subParam.p[2] =	NU*R;

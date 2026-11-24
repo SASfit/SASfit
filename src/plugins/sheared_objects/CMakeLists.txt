@@ -16,6 +16,7 @@ set(SOURCE_${PRJ_NAME}
 	sasfit_ff_sheared_cylinders__gauss_.c
 	sasfit_ff_sheared_cylinders__hayterpenfold_.c
 	sasfit_ff_sheared_cylinders__onsager_.c
+	sasfit_ff_sheared_cylinders__legendre_.c
 
 	sasfit_ff_sheared_spheroids__maier_saupe_.c
 	sasfit_ff_sheared_spheroids__heavyside_.c

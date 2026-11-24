@@ -26,6 +26,7 @@ scalar sasfit_ff_dead_leaves_model(scalar q, sasfit_param * param)
     aw = (scalar *)malloc((lenaw)*sizeof(scalar));
     sasfit_intdeoini(lenaw, GSL_DBL_MIN, sasfit_eps_get_nriq(), aw);
     sasfit_intdeo(&gammaDeadLeaves,0,q, aw, &res, &err, param);
+    free(aw); // 2026-11-23: was not freed
     return SCALE*res;
 }
 
