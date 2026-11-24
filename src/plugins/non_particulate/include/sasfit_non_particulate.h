@@ -50,25 +50,34 @@
  *      <table border="0"><tr>
  *       <td>\b G2</td>
  *       <td>scaling factor</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b s2</td>
  *       <td>s2: potential law for the small q-region, dimensionality parameter: (3>s1>=s2)</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;3)</td>
  *      </tr><tr>
  *       <td>\b Rg2</td>
- *       <td>radius of gyration (larger dimension, Rg1<Rg2) </td>
+ *       <td>radius of gyration (larger dimension, Rg1<Rg2)</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b s1</td>
  *       <td>s1: potential law in intermediate q-range, dimensionality parameter: (3>s1>=s2)</td>
+ *       <td>(default=1.5)</td>
+ *       <td>[0;3)</td>
  *      </tr><tr>
  *       <td>\b Rg1</td>
  *       <td>radius of gyration (smaller dimension, Rg1<Rg2)</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b m</td>
  *       <td>m: potential law at large q-values (m>=s1)</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      G2 = 1 [0, inf); s2 = 0.5 [0, 3); Rg2 = 20 [0, inf); s1 = 1.5 [0, 3); Rg1 = 3 [0, inf); m = 4 [0, inf)
  */
 
 /**
@@ -108,16 +117,19 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_generalized_guinier_porod_law_v(s
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>scakling factor</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
- *       <td>dimensionality parameter: a=0:sphere, a=1:rod, a=2:lamellar </td>
+ *       <td>dimensionality parameter: a=0:sphere, a=1:rod, a=2:lamellar</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;3)</td>
  *      </tr><tr>
  *       <td>\b Ra</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      I0 = 1; a = 1 [0, 3); Ra = 2 [0, inf)
  */
 
 /**
@@ -157,25 +169,34 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_extended_guinier_law_v(scalar q, 
  *      <table border="0"><tr>
  *       <td>\b G</td>
  *       <td>Guinier prefactor</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
  *       <td>prefactor specific to the type of power-law</td>
+ *       <td>(default=0.001)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg_i</td>
  *       <td>size of large structure</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg_i+1</td>
  *       <td>size of small structure</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b k</td>
  *       <td>scaling parameter, should be close to 1</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b P</td>
  *       <td>4<P<3: suface fractal, P<3: mass fractal, P>4 diffuse interface, P=2 for Gaussian polymer, P=1 for rod-like Kuhn steps</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      G = 1 [0, inf); B = 0.001 [0, inf); Rg_i = 10 [0, inf); Rg_i+1 = 1 [0, inf); k = 1 [0, inf); P = 4 [0, inf)
  */
 
 /**
@@ -215,34 +236,49 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_beaucage_exppowlaw_2_v(scalar q, 
  *      <table border="0"><tr>
  *       <td>\b G</td>
  *       <td>Guinier prefactor</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
  *       <td>prefactor specific to the type of power-law</td>
+ *       <td>(default=0.001)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Gs</td>
  *       <td>Guinier prefactor</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Bs</td>
  *       <td>prefactor specific to the type of power-law</td>
+ *       <td>(default=0.001)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>size of large-scale polymer coil</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rsub</td>
  *       <td>size of small-scale Kuhn steps - size of subunits of large-scale polymer</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rs</td>
  *       <td>size of small-scale Kuhn steps - size of subunits of large-scale polymer</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b P</td>
  *       <td>Ps should be equal 1 for rod-like Kuhn steps</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Ps</td>
  *       <td></td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      G = 1 [0, inf); B = 0.001 [0, inf); Gs = 0.1 [0, inf); Bs = 0.001 [0, inf); Rg = 10 [0, inf); Rsub = 1 [0, inf); Rs = 1 [0, inf); P = 4 [0, inf); Ps = 4 [0, inf)
  */
 
 /**
@@ -282,16 +318,19 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_beaucage_exppowlaw_v(scalar q, sa
  *      <table border="0"><tr>
  *       <td>\b Imax</td>
  *       <td>scattering intensity at peak position I(Q=Qmax)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Qmax</td>
  *       <td>position of peak maximum</td>
+ *       <td>(default=0.3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>the exponent gamma is equal to d+1 for off-critical concentration mixtures\nand 2d for critical concentration mixtures (d:dimension)</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Imax = 1 [0, inf); Qmax = 0.3 [0, inf); gamma = 2
  */
 
 /**
@@ -331,22 +370,29 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_spinodal_v(scalar q, sasfit_param
  *      <table border="0"><tr>
  *       <td>\b Imax</td>
  *       <td>scattering intensity at peak position I(Q=Qmax)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Qmax</td>
  *       <td>position of peak maximum</td>
+ *       <td>(default=0.3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi/gamma</td>
  *       <td>a measure for the width of the scaling curve</td>
+ *       <td>(default=0.8)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>d~0.06</td>
+ *       <td>(default=0.1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b model to calculate gamma(phi)</td>
- *       <td> 1: plates, 2: rods, 3: spheres, otherwise gamma is input parameter </td>
+ *       <td>1: plates, 2: rods, 3: spheres, otherwise gamma is input parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;3]</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Imax = 1; Qmax = 0.3 [0, inf); phi/gamma = 0.8 (0, inf); d = 0.1; model to calculate gamma(phi) = 0 [0, 3]
  */
 
 /**
@@ -386,19 +432,24 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_spinodal2_v(scalar q, sasfit_para
  *      <table border="0"><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      xi = 5 [0, inf); dummy = 0; dummy = 0; eta = 1
  */
 
 /**
@@ -438,19 +489,24 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_debye_anderson_brumberger_v(scala
  *      <table border="0"><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b H</td>
  *       <td>Hurst exponent</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-1.5;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      xi = 5 [0, inf); H = 0.5 (-1.5, inf); dummy = 0; eta = 1
  */
 
 /**
@@ -491,19 +547,24 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_g_dab_v(scalar q, sasfit_param * 
  *      <table border="0"><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b H</td>
  *       <td>Hurst exponent</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-1.5;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>stretching factor</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      xi = 5 [0, inf); H = 0.5 (-1.5, inf); epsilon = 1.5 (0, inf); eta = 1
  */
 
 /**
@@ -543,13 +604,14 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_def_g_dab_v(scalar q, sasfit_para
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering I(Q=0)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      I0 = 1 [0, inf); xi = 5 [0, inf)
  */
 
 /**
@@ -589,22 +651,29 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_ornstein_zernike_v(scalar q, sasf
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b q0</td>
  *       <td>peak position which is related to the d-spacing as q0 = 2pi/d</td>
+ *       <td>(default=0.3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b m</td>
  *       <td>I(Q)=I0/(1+(|q-q0|*xi)^m)^p</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b p</td>
  *       <td>I(Q)=I0/(1+(|q-q0|*xi)^m)^p</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      I0 = 1 [0, inf); xi = 10 [0, inf); q0 = 0.3 [0, inf); m = 2 [0, inf); p = 1 [0, inf)
  */
 
 /**
@@ -644,16 +713,19 @@ sasfit_non_particulate_DLLEXP scalar sasfit_ff_broad_peak_v(scalar q, sasfit_par
  *      <table border="0"><tr>
  *       <td>\b eta</td>
  *       <td>correlation length</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>characteristic domain size (the periodicity)</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      eta = 1 [0, inf); xi = 10 [0, inf); d = 20 [0, inf)
  */
 
 /**

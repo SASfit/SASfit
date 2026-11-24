@@ -51,37 +51,54 @@
  *      <table border="0"><tr>
  *       <td>\b Nagg</td>
  *       <td>aggregation number of copolymer molecules per micelle</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_core</td>
  *       <td>molecular volume of the copolymer block unit inside core in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
  *       <td>molecular volume of the copolymer block unit in corona in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of spherical core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of a Gaussian chain in corona</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
  *       <td>amount of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>gyration radius of polymer chains in the corona</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>value should be around 1, non-penetration of the chains into the core is mimicked by d~1 for R_core>>Rg</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Nagg = 50 [0, inf); V_core = 5 [0, inf); V_brush = 5 [0, inf); eta_core = 1; eta_brush = 0.5; eta_solv = 0; xsolv_core = 0 [0, 1); Rg = 2 [0, inf); d = 1 [0, inf); dummy = 0
  */
 
 /**
@@ -121,37 +138,54 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_chains_rw__
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n_agg</td>
  *       <td>specific aggregation number, number of chains per surface area</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
  *       <td>molecular volume of the copolymer block unit in corona in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of spherical core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of a Gaussian chain in corona</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
  *       <td>amount of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>gyration radius of polymer chains in the corona</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>value should be around 1, non-penetration of the chains into the core is mimicked by d~1 for R_core>>Rg</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R_core = 5 [0, inf); n_agg = 0.3 (0, inf); V_brush = 5 [0, inf); eta_core = 1; eta_brush = 0.5; eta_solv = 0; xsolv_core = 0 [0, 1); Rg = 2 [0, inf); d = 1 [0, inf); dummy = 0
  */
 
 /**
@@ -191,34 +225,49 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_chains_rw__
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_core</td>
  *       <td>molecular volume of the copolymer block unit inside core in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
  *       <td>molecular volume of the copolymer block unit in corona in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of spherical core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of a Gaussian chain in corona</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
  *       <td>amount of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>gyration radius of polymer chains in the corona</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>value should be around 1, non-penetration of the chains into the core is mimicked by d~1 for R_core>>Rg</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R_core = 5 [0, inf); V_core = 5 (0, inf); V_brush = 5 [0, inf); eta_core = 1; eta_brush = 0.5; eta_solv = 0; xsolv_core = 0 [0, 1); Rg = 2 [0, inf); d = 1 (0, inf); dummy = 0
  */
 
 /**
@@ -258,30 +307,48 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_chains_rw__
  *      <table border="0"><tr>
  *       <td>\b Nagg</td>
  *       <td>aggregation number of copolymer molecules per micelle</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_core</td>
  *       <td>molecular volume of the copolymer block unit inside core in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=400)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
  *       <td>molecular volume of the copolymer block unit in corona in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=400)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of spherical core</td>
+ *       <td>(default=6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of a Gaussian chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
  *       <td>amount of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length</td>
+ *       <td>(default=40)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -322,30 +389,48 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_chains_saw_
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n_agg</td>
  *       <td>specific aggregation number, number of chains per surface area</td>
+ *       <td>(default=0.02)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
  *       <td>molecular volume of the copolymer block unit in corona in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=400)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of spherical core</td>
+ *       <td>(default=6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of a Gaussian chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
  *       <td>amount of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length</td>
+ *       <td>(default=40)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -386,30 +471,48 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_chains_saw_
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_core</td>
  *       <td>molecular volume of the copolymer block unit inside core in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=400)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
  *       <td>molecular volume of the copolymer block unit in corona in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=400)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of spherical core</td>
+ *       <td>(default=6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of a Gaussian chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
  *       <td>amount of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length</td>
+ *       <td>(default=40)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -450,40 +553,64 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_chains_saw_
  *      <table border="0"><tr>
  *       <td>\b Nagg</td>
  *       <td>aggregation number of copolymer molecules per micelle</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_core</td>
  *       <td>molecular volume of the copolymer block unit inside core in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=400)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
  *       <td>molecular volume of the copolymer block unit in corona in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=400)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of spherical core</td>
+ *       <td>(default=6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of a Gaussian chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>exponent of radial profile (r^-alpha), alpha=2: polyelectrolyte, alpha=4/3: star-like polymer, alpha=0: compact shell</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L (RG)</td>
  *       <td>contour length of polymer in shell</td>
+ *       <td>(default=40)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b (nu)</td>
  *       <td>Kuhn length of polymer in shell</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
  *       <td>amount of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b exvol</td>
  *       <td>excluded volume parameter \n exvol = 0 without excluded volume, exvol = 1 with excluded volume, otherwise use of generalized Gaussian coil</td>
- *      </tr>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
+ *      </tr></table>
  */
 
 /**
@@ -523,40 +650,64 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_r__a_nagg_v
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n_agg</td>
  *       <td>specific aggregation number, number of chains per surface area</td>
+ *       <td>(default=0.02)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
  *       <td>molecular volume of the copolymer block unit in corona in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=400)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of spherical core</td>
+ *       <td>(default=6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of a Gaussian chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>exponent of radial profile (r^-alpha), alpha=2: polyelectrolyte, alpha=4/3: star-like polymer, alpha=0: compact shell</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b L/Rg </td>
+ *       <td>\b L/Rg</td>
  *       <td>contour length of polymer in shell or gyration radius</td>
+ *       <td>(default=40)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b b/nu </td>
+ *       <td>\b b/nu</td>
  *       <td>Kuhn length of polymer in shell or Flory exponent</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
  *       <td>amount of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b exvol</td>
  *       <td>excluded volume parameter \n exvol = 0 without excluded volume, exvol = 1 with excluded volume, otherwise use of generalized Gaussian coil</td>
- *      </tr>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
+ *      </tr></table>
  */
 
 /**
@@ -596,40 +747,64 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_r__a_v(scal
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_core</td>
  *       <td>molecular volume of the copolymer block unit inside core in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=400)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
  *       <td>molecular volume of the copolymer block unit in corona in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=400)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of spherical core</td>
+ *       <td>(default=6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of a Gaussian chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>exponent of radial profile (r^-alpha), alpha=2: polyelectrolyte, alpha=4/3: star-like polymer, alpha=0: compact shell</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b L/Rg </td>
+ *       <td>\b L/Rg</td>
  *       <td>contour length of polymer in shell or gyration radius</td>
+ *       <td>(default=40)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b b/nu </td>
+ *       <td>\b b/nu</td>
  *       <td>Kuhn length of polymer in shell or Flory exponent</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
  *       <td>amount of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b exvol</td>
  *       <td>excluded volume parameter \n exvol = 0 without excluded volume, exvol = 1 with excluded volume, otherwise use of generalized Gaussian coil</td>
- *      </tr>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
+ *      </tr></table>
  */
 
 /**
@@ -815,37 +990,54 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_2nd_r__a_rc
  *      <table border="0"><tr>
  *       <td>\b N_agg</td>
  *       <td>aggregation number of copolymer molecules per micelle</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_core</td>
  *       <td>molecular volume of the copolymer block unit inside core in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
  *       <td>molecular volume of the copolymer block unit in corona in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of ellipsoidal core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of a Gaussian chain in corona</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
  *       <td>amount of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>gyration radius of polymer chains in the corona</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>value should be around 1, non-penetration of the chains into the core is mimicked by d~1 for R_core>>Rg</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>stretching factor of the ellipsoid (R,R,epsilon*R)</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Nagg = 50 [0, inf); V_core = 5 (0, inf); V_brush = 5 [0, inf); eta_core = 1; eta_brush = 0.5; eta_solv = 0; xsolv_core = 0 [0, 1); Rg = 2 [0, inf); d = 1 [0, inf); epsilon = 1.5 (0, inf)
  */
 
 /**
@@ -885,37 +1077,54 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_ell_chains_rw__nag
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n_agg</td>
  *       <td>specific aggregation number, number of chains per surface area</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
  *       <td>molecular volume of the copolymer block unit in corona in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of ellipsoidal core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of a Gaussian chain in corona</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
  *       <td>amount of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>gyration radius of polymer chains in the corona</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>value should be around 1, non-penetration of the chains into the core is mimicked by d~1 for R_core>>Rg</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>stretching factor of the ellipsoid (R,R,epsilon*R)</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R_core = 5 [0, inf); n_agg = 0.3 (0, inf); V_brush = 5 [0, inf); eta_core = 1; eta_brush = 0.5; eta_solv = 0; xsolv_core = 0 [0, 1); Rg = 2 [0, inf); d = 1 [0, inf); epsilon = 1.5 (0, inf)
  */
 
 /**
@@ -955,37 +1164,54 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_ell_chains_rw__v(s
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_core</td>
  *       <td>molecular volume of the copolymer block unit inside core in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
  *       <td>molecular volume of the copolymer block unit in corona in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of ellipsoidal core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of a Gaussian chain in corona</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
  *       <td>amount of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>gyration radius of polymer chains in the corona</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>value should be around 1, non-penetration of the chains into the core is mimicked by d~1 for R_core>>Rg</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>stretching factor of the ellipsoid (R,R,epsilon*R)</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R_core = 5 [0, inf); V_core = 5 (0, inf); V_brush = 5 [0, inf); eta_core = 1; eta_brush = 0.5; eta_solv = 0; xsolv_core = 0 [0, 1); Rg = 2 [0, inf); d = 1 [0, inf); epsilon = 1.5 (0, inf)
  */
 
 /**

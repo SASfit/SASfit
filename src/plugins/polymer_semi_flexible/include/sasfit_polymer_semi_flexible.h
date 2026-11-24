@@ -51,15 +51,23 @@
  *      <table border="0"><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length</td>
+ *       <td>(default=200)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b exvol</td>
  *       <td>excluded volume parameter \n exvol < 1 without excluded volume, exvol >= 1 with excluded volume</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -100,15 +108,23 @@ sasfit_polymer_semi_flexible_DLLEXP scalar sasfit_ff_worms_ps1__v(scalar q, sasf
  *      <table border="0"><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length</td>
+ *       <td>(default=200)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -149,15 +165,23 @@ sasfit_polymer_semi_flexible_DLLEXP scalar sasfit_ff_worms_ps2__v(scalar q, sasf
  *      <table border="0"><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length</td>
+ *       <td>(default=200)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b exvol</td>
  *       <td>excluded volume parameter \n exvol < 1 without excluded volume, exvol >= 1 with excluded volume</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -198,15 +222,23 @@ sasfit_polymer_semi_flexible_DLLEXP scalar sasfit_ff_worms_ps3__v(scalar q, sasf
  *      <table border="0"><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length</td>
+ *       <td>(default=200)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -247,15 +279,23 @@ sasfit_polymer_semi_flexible_DLLEXP scalar sasfit_ff_kholodenko_worm_v(scalar q,
  *      <table border="0"><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length</td>
+ *       <td>(default=200)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -296,15 +336,23 @@ sasfit_polymer_semi_flexible_DLLEXP scalar sasfit_ff_freely_joined_chain_of_rods
  *      <table border="0"><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn Length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length</td>
+ *       <td>(default=200)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

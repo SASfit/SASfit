@@ -51,21 +51,33 @@
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b q</td>
  *       <td>shape q<2</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;2)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>rate lambda>0</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>shape kappa>0</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shift</td>
  *       <td>shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -106,21 +118,33 @@ sasfit_q_distribution_DLLEXP scalar sasfit_ff_q_weibull__area__v(scalar q, sasfi
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b q</td>
  *       <td>shape q<2</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;2)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>rate lambda>0</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>shape kappa>0</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shift</td>
  *       <td>shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -161,21 +185,33 @@ sasfit_q_distribution_DLLEXP scalar sasfit_ff_q_weibull__ampl__v(scalar q, sasfi
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b q</td>
  *       <td>shape q<3</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;3)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>beta>0</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b shift</td>
  *       <td>shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -216,21 +252,33 @@ sasfit_q_distribution_DLLEXP scalar sasfit_ff_q_gaussian__area__v(scalar q, sasf
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b q</td>
  *       <td>shape q<3</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;3)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>beta>0</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b shift</td>
  *       <td>shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -271,21 +319,33 @@ sasfit_q_distribution_DLLEXP scalar sasfit_ff_q_gaussian__ampl__v(scalar q, sasf
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b q</td>
  *       <td>shape q<2</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;2)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>lambda>0</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b shift</td>
  *       <td>shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -326,21 +386,33 @@ sasfit_q_distribution_DLLEXP scalar sasfit_ff_q_exponential__area__v(scalar q, s
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b q</td>
  *       <td>shape q<2</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;2)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>lambda>0</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b shift</td>
  *       <td>shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

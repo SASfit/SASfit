@@ -56,28 +56,39 @@
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>thickness of the ribbon (mean for ribbon_w_sd)</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>standard deviation of A (Schulz)</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
  *       <td>width of the ribbon (mean for ribbon_w_sd)</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_B</td>
  *       <td>standard deviation of B (Schulz)</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b C</td>
  *       <td>length of the ribbon (thin rod)</td>
+ *       <td>(default=200)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      A = 2 (0, inf); sigma_a = 0.5 (0, inf); B = 20 [0, inf); sigma_B = 4 [0, inf); C = 200 [0, inf); dummy = 0; eta = 1
  */
 
 /**
@@ -120,28 +131,39 @@ sasfit_ribbon_DLLEXP scalar sasfit_peaks_ribbon_w_sd_v(scalar q, sasfit_param * 
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>thickness of the ribbon (mean for ribbon_w_sd)</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
  *       <td>width of the ribbon (mean for ribbon_w_sd)</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b C</td>
  *       <td>length of the ribbon (thin rod)</td>
+ *       <td>(default=200)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      A = 2 [0, inf); dummy = 0; B = 20 [0, inf); dummy = 0; C = 200 [0, inf); dummy = 0; eta = 1
  */
 
 /**

@@ -11,7 +11,8 @@
 
 scalar exp_kappa(scalar x, sasfit_param * param) {
     if (KAPPA == 0) return exp(x);
-    if (KAPPA > 0 && KAPPA < 1) return pow(sqrt(1+gsl_pow_2(KAPPA*x))+KAPPA*x,1./KAPPA);
+    // exp(asinh(kappa x)/kappa) for every kappa != 0: the form (sqrt(1+kappa^2 x^2)+kappa x)^(1/kappa) used for
+    // 0 < kappa < 1 before 2026-11-24 cancels for large negative x (tails of the densities)
     return exp(gsl_asinh(KAPPA*x)/KAPPA);
 }
 

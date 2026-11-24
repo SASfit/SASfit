@@ -51,24 +51,38 @@
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>shift parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>kappa: 0 <= kappa < 1</td>
+ *       <td>(default=0.3)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>alpha: shape parameter: alpha >0</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>beta: rate parameter: beta>0</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>nu: 0 < nu < 1/kappa</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -109,24 +123,38 @@ sasfit_kappa_generalized_distribution_DLLEXP scalar sasfit_ff_kappa_generalized_
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>shift parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>kappa: 0 <= kappa < 1</td>
+ *       <td>(default=0.3)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>alpha: shape parameter: alpha > 0</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>beta: rate parameter: beta>0</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
- *       <td>nu: 0 < nu < 1/kappa </td>
+ *       <td>nu: 0 < nu < 1/kappa</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -167,24 +195,38 @@ sasfit_kappa_generalized_distribution_DLLEXP scalar sasfit_ff_kappa_generalized_
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>shift parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>kappa: 0 <= kappa < 1</td>
+ *       <td>(default=0.3)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>alpha: shape parameter: alpha >0</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>beta: rate parameter: beta>0</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>lambda > 0</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -225,24 +267,38 @@ sasfit_kappa_generalized_distribution_DLLEXP scalar sasfit_ff_kappa_logistic_dis
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>shift parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>kappa: 0 <= kappa < 1</td>
+ *       <td>(default=0.3)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>alpha: shape parameter: alpha > 0</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>beta: rate parameter: beta>0</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>lambda > 0</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 

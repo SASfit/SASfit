@@ -23,7 +23,7 @@ scalar sasfit_ff_kappa_generalized_gamma_distribution__area_(scalar x, sasfit_pa
 	// insert your code here
 	z = (x-XI)/SIGMA;
 	if (x<XI) return 0.0;
-	if (KAPPA == 0) return A*fabs(ALPHA)*pow(BETA,NU)/gsl_sf_gamma(NU)*pow(z,ALPHA*NU-1)*exp_kappa(-BETA*pow(z,ALPHA),param);
+	if (KAPPA == 0) return A/SIGMA*fabs(ALPHA)*pow(BETA,NU)/gsl_sf_gamma(NU)*pow(z,ALPHA*NU-1)*exp_kappa(-BETA*pow(z,ALPHA),param);
 	return A/SIGMA*(1+KAPPA*NU)*pow(2*KAPPA*BETA,NU)*ALPHA*
 	        pow(z,ALPHA*NU-1)*exp_kappa(-BETA*pow(z,ALPHA),param)*
 	        exp(gsl_sf_lngamma(1./(2*KAPPA)+NU/2)-gsl_sf_lngamma(1./(2*KAPPA)-NU/2)-gsl_sf_lngamma(NU));

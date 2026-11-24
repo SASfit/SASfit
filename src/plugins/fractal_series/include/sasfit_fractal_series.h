@@ -50,19 +50,24 @@
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>number density</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg_min</td>
  *       <td>minimum radius of gyration</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b fd1</td>
  *       <td>fractal dimension</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg_max</td>
  *       <td>maximum radius of gyration</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      N = 1 [0, inf); Rg_min = 1 [0, inf); fd1 = 2 (0, inf); Rg_max = 100 [0, inf)
  */
 
 /**
@@ -149,25 +154,34 @@ sasfit_fractal_series_DLLEXP scalar sasfit_sd_fractal_series1_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>number density</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmin</td>
  *       <td>minimum size</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b fd1</td>
  *       <td>first fractal dimension</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b x12</td>
  *       <td></td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b fd2</td>
  *       <td>second fractal dimension</td>
+ *       <td>(default=2.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmax</td>
  *       <td>maximum size</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      N = 1 [0, inf); xmin = 1 [0, inf); fd1 = 2 [0, inf); x12 = 10 [0, inf); fd2 = 2.5 [0, inf); xmax = 100 [0, inf)
  */
 
 /**
@@ -260,31 +274,44 @@ sasfit_fractal_series_DLLEXP scalar sasfit_sd_fractal_series2_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>number density</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmin</td>
  *       <td>minimum size</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b fd1</td>
  *       <td>first fractal dimension</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b x12</td>
  *       <td>first intermediate size where fractal dimension changes</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b fd2</td>
  *       <td>second fractal dimension</td>
+ *       <td>(default=2.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b x23</td>
  *       <td>second intermediat size  where fractal dimension changes</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b fd3</td>
  *       <td>third fractal dimension</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmax</td>
  *       <td>maximum size</td>
+ *       <td>(default=100)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      N = 1 [0, inf); xmin = 1 (0, inf); fd1 = 2 (0, inf); x12 = 5 (0, inf); fd2 = 2.5 (0, inf); x23 = 20 (0, inf); fd3 = 2 (0, inf); xmax = 100 (0, inf)
  */
 
 /**

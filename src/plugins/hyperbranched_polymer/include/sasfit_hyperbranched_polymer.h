@@ -51,15 +51,23 @@
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>fractal dimension</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;3]</td>
  *      </tr><tr>
  *       <td>\b C</td>
- *       <td> 1/C is the number of branching points per macromolecule</td>
+ *       <td>1/C is the number of branching points per macromolecule</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -101,18 +109,28 @@ sasfit_hyperbranched_polymer_DLLEXP scalar sasfit_ff_fract_hyperbranched_polym_v
  *      <table border="0"><tr>
  *       <td>\b sigma</td>
  *       <td>sigma^2: mean-square distance between two units directly connected by a link</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b f</td>
  *       <td>functionality</td>
+ *       <td>(default=3)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
- *       <td> fraction of functionalities which have reacted</td>
+ *       <td>fraction of functionalities which have reacted</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b type</td>
- *       <td>type: 0 Zimm approx, 1:includes local structure at large q, 2: 3: </td>
+ *       <td>type: 0 Zimm approx, 1:includes local structure at large q, 2: 3:</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;3]</td>
  *      </tr></table>
  */
 
@@ -154,15 +172,23 @@ sasfit_hyperbranched_polymer_DLLEXP scalar sasfit_ff_f_funct_homo_polym_v(scalar
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b zeta</td>
  *       <td>functionality</td>
+ *       <td>(default=10)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
- *       <td> density of side chains</td>
+ *       <td>density of side chains</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -204,15 +230,23 @@ sasfit_hyperbranched_polymer_DLLEXP scalar sasfit_ff_comb_regular_v(scalar q, sa
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>radius of gyration of a linear chain with the same number of polymer units</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b zeta</td>
  *       <td>functionality</td>
+ *       <td>(default=10)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
- *       <td> density of side chains</td>
+ *       <td>density of side chains</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -254,15 +288,23 @@ sasfit_hyperbranched_polymer_DLLEXP scalar sasfit_ff_comb_random_v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>radius of gyration of a linear chain with the same number of polymer units</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b zeta</td>
  *       <td>functionality</td>
+ *       <td>(default=10)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
- *       <td> density of side chains</td>
+ *       <td>density of side chains</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -304,15 +346,23 @@ sasfit_hyperbranched_polymer_DLLEXP scalar sasfit_ff_comb_hetero_v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>radius of gyration of a linear chain with the same number of polymer units</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b g</td>
- *       <td> generation of tri-dendrimer</td>
+ *       <td>generation of tri-dendrimer</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;9]</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

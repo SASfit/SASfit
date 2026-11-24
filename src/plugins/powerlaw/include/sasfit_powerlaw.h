@@ -51,16 +51,19 @@
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>power law in radial profile</td>
+ *       <td>(default=2)</td>
+ *       <td>(-3;+inf)</td>
  *      </tr><tr>
  *       <td>\b Deta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R = 10 [0, inf); alpha = 2 (-3, inf); Deta = 1
  */
 
 /**
@@ -100,16 +103,19 @@ sasfit_powerlaw_DLLEXP scalar sasfit_ff_profile__power_law_v(scalar q, sasfit_pa
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>power law in radial profile</td>
+ *       <td>(default=2)</td>
+ *       <td>(-3;+inf)</td>
  *      </tr><tr>
  *       <td>\b Deta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R = 10 [0, inf); alpha = 2 (-3, inf); Deta = 1
  */
 
 /**

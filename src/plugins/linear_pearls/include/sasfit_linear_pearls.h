@@ -66,22 +66,29 @@
  *      <table border="0"><tr>
  *       <td>\b R_pearl</td>
  *       <td>Radius of the pearls</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b edge_sep</td>
  *       <td>Length of the string segment - surface to surface</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b num_pearls</td>
  *       <td>Number of the pearls</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density of pearls</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R = 5 [0, inf); edge_sep = 2 [0, inf); num_pearls = 5 [0, inf); eta = 1; eta_sol = 0
  */
 
 

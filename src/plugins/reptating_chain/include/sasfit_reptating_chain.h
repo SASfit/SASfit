@@ -51,25 +51,34 @@
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unstreched polymer</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>streching factor</td>
+ *       <td>(default=1.5)</td>
+ *       <td>[1;+inf)</td>
  *      </tr><tr>
  *       <td>\b t/tau</td>
  *       <td>ralaxation time in units of Rouse time</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta_0</td>
  *       <td>stretching direction in the detector plane</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>q-direction on the detector plane</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      I0 = 1 [0, inf); Rg = 10 [0, inf); lambda = 1.5 [1, inf); t/tau = 0.1 [0, inf); theta_0 = 0; psi = 0
  */
 
 /**

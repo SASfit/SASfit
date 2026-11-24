@@ -51,21 +51,33 @@
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>start of peak</td>
+ *       <td>(default=0.1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>start of plateau</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>end of plateau</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>end of peak</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c0</td>
- *       <td>background </td>
+ *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -106,21 +118,33 @@ sasfit_peak_trapezoidal_DLLEXP scalar sasfit_ff_trapez__area_v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>center of peak</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b wp</td>
  *       <td>width of plateau</td>
+ *       <td>(default=0.4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b we</td>
  *       <td>width of left or right edge</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -161,21 +185,33 @@ sasfit_peak_trapezoidal_DLLEXP scalar sasfit_ff_symm__trapez__area_v(scalar q, s
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>center of peak</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b w1</td>
  *       <td>1st width parameter</td>
+ *       <td>(default=0.4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b w2</td>
  *       <td>wnd width parameter</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>smooth parameter</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b c0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -216,30 +252,48 @@ sasfit_peak_trapezoidal_DLLEXP scalar sasfit_ff_smoothed_symm_trapez_area_v(scal
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>start of peak</td>
+ *       <td>(default=0.1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>start of plateau</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>end of plateau</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>end of peak</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>boundary ratio parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n1</td>
  *       <td>shape parameter of left edge</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n3</td>
  *       <td>shape parameter of right edge</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b c0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -280,30 +334,48 @@ sasfit_peak_trapezoidal_DLLEXP scalar sasfit_ff_general__trapez__area_v(scalar q
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>center of peak</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b wp</td>
  *       <td>width of plateau</td>
+ *       <td>(default=0.4)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b we</td>
  *       <td>width of left or right edge</td>
+ *       <td>(default=0.2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b n1</td>
  *       <td>shape parameter of left and right edge</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -344,21 +416,33 @@ sasfit_peak_trapezoidal_DLLEXP scalar sasfit_ff_symm__general__trapez__area_v(sc
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>start of peak</td>
+ *       <td>(default=0.1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>start of plateau</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>end of plateau</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>end of peak</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -399,21 +483,33 @@ sasfit_peak_trapezoidal_DLLEXP scalar sasfit_ff_trapez__ampl__v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>centere of peak</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b wp</td>
  *       <td>width of plateau</td>
+ *       <td>(default=0.4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b we</td>
  *       <td>width of left or right edge</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -454,21 +550,33 @@ sasfit_peak_trapezoidal_DLLEXP scalar sasfit_ff_symm__trapez__ampl__v(scalar q, 
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>ampl</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>center of peak</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b w1</td>
  *       <td>1st width parameter</td>
+ *       <td>(default=0.4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b w2</td>
  *       <td>wnd width parameter</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>smooth parameter</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b c0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -509,30 +617,48 @@ sasfit_peak_trapezoidal_DLLEXP scalar sasfit_ff_smoothed_symm_trapez_ampl_v(scal
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>start of peak</td>
+ *       <td>(default=0.1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>start of plateau</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>end of plateau</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>end of peak</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>boundary ratio parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n1</td>
  *       <td>shape parameter of left edge</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n3</td>
  *       <td>shape parameter of right edge</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b c0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -573,30 +699,48 @@ sasfit_peak_trapezoidal_DLLEXP scalar sasfit_ff_general__trapez__ampl__v(scalar 
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>center of peak</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b wp</td>
  *       <td>width of plateau</td>
+ *       <td>(default=0.4)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b we</td>
  *       <td>width of left or right edge</td>
+ *       <td>(default=0.2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b n1</td>
  *       <td>shape parameter of left and right edge</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

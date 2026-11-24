@@ -36,7 +36,7 @@ scalar sasfit_sd_n_u_gl___f(scalar x, sasfit_param * param)
 	if (x>BU) return N;
     z= (x-BL)/(BU-BL);
 	// insert your code here
-	return 0.5*(1+gsl_sf_erf((pow(z,LAMBDA3)-pow(1-z,LAMBDA4))/(LAMBDA2*sqrt(2))));
+	return N*0.5*(1+gsl_sf_erf((pow(z,LAMBDA3)-pow(1-z,LAMBDA4))/(LAMBDA2*sqrt(2))));
 }
 
 scalar sasfit_sd_n_u_gl___v(scalar q, sasfit_param * param, int dist)

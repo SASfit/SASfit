@@ -51,55 +51,84 @@
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td></td>
+ *       <td>(default=10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b fp</td>
  *       <td></td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td></td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
  *       <td></td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b C</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi (deg)</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta (deg)</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi (deg)</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b varphi (deg)</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy(</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10; fp = 0.5 [0, 1]; alpha = 1; beta = 0.5; gamma = 1; A = 1; B = 0.5; C = 0; phi = 0; theta = 0; psi = 0; varphi = 0; - = 0; - = 0; - = 0; I0 = 1
 
  */
 
@@ -140,55 +169,84 @@ sasfit_shearflow_polymers_lin_DLLEXP scalar sasfit_ff_shearflow_lin_v(scalar q, 
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td></td>
+ *       <td>(default=10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b fp</td>
  *       <td></td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td></td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
  *       <td></td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b C</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b varphi (deg)</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi_0 (deg)</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta_phi (deg)</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10; fp = 0.5 [0, 1]; alpha = 1; beta = 0.5; gamma = 1; A = 1; B = 0.5; C = 0; - = 0; - = 0; - = 0; varphi = 0; phi_0 = 0; Delta_phi = 0 [0, inf); - = 0; I0 = 1
  */
 
 /**
@@ -228,55 +286,84 @@ sasfit_shearflow_polymers_lin_DLLEXP scalar sasfit_ff_shearflow_lin_g1_v(scalar 
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td></td>
+ *       <td>(default=10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b fp</td>
  *       <td></td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td></td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
  *       <td></td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b C</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi_0 (deg)</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b P2</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b P4</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b varphi (deg)</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta_0 (deg)</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10; fp = 0.5 [0, 1]; alpha = 1; beta = 0.5; gamma = 1; A = 1; B = 0.5; C = 0; psi_0 = 0; P2 = 0; P4 = 0; varphi = 0; - = 0; - = 0; theta_0 = 0; I0 = 1
  */
 
 /**

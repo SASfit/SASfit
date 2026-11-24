@@ -52,33 +52,53 @@
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>external helix radius</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
  *       <td>0<a<1, aR : inner helix radius</td>
+ *       <td>(default=0.3)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b omega</td>
  *       <td>angular of the sector of material</td>
+ *       <td>(default=60)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>angle between the two sectors of a double helix</td>
+ *       <td>(default=180)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b P</td>
  *       <td>helix period</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b H</td>
  *       <td>helix length</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_h</td>
  *       <td>scattering length density of helix</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -119,33 +139,53 @@ sasfit_helix_DLLEXP scalar sasfit_ff_fan_helix_v(scalar q, sasfit_param * p, int
  *      <table border="0"><tr>
  *       <td>\b r1</td>
  *       <td>radius of first strand thickness</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_1</td>
  *       <td>distance of first strand to center axis</td>
+ *       <td>(default=1.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b r2</td>
  *       <td>radius of second strand thickness</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_2</td>
  *       <td>distance of second strand to center axis</td>
+ *       <td>(default=1.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>angle between the two strands</td>
+ *       <td>(default=180)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b P</td>
  *       <td>helix period</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b H</td>
  *       <td>helix length</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_1</td>
  *       <td>scattering length density of first strand</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_2</td>
  *       <td>scattering length density of second strand</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -186,33 +226,53 @@ sasfit_helix_DLLEXP scalar sasfit_ff_round_helix_v(scalar q, sasfit_param * p, i
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius of monomer units/beads</td>
+ *       <td>(default=0.4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
  *       <td>mean diameter of the heli</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n</td>
  *       <td>number of monomers per turn</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b P</td>
  *       <td>helix period</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b H</td>
  *       <td>helix length</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_b</td>
  *       <td>scattering length density of beads</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -253,33 +313,53 @@ sasfit_helix_DLLEXP scalar sasfit_ff_beads_helix_v(scalar q, sasfit_param * p, i
  *      <table border="0"><tr>
  *       <td>\b R1</td>
  *       <td>radius of monomer units/beads</td>
+ *       <td>(default=1.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b P</td>
  *       <td>helix period</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b H</td>
  *       <td>helix length</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -320,33 +400,53 @@ sasfit_helix_DLLEXP scalar sasfit_ff_superhelices_straight_v(scalar q, sasfit_pa
  *      <table border="0"><tr>
  *       <td>\b R1</td>
  *       <td>radius primary turns</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R2</td>
  *       <td>radius of secondary turns</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b N</td>
  *       <td>number of primary turns per secondary turn</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b P</td>
  *       <td>helix period</td>
+ *       <td>(default=6)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b turns</td>
  *       <td>number of secondary turns</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

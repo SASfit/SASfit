@@ -48,35 +48,56 @@
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
+ *      <table border="0"><tr>
  *       <td>\b R_polar</td>
  *       <td>length of polar semi axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_equatorial</td>
  *       <td>length of equatorial semi axes</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of compact core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of compact shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_core</td>
  *       <td>volume fraction of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b x_shell</td>
  *       <td>volume fraction of solvent in shell</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 
@@ -114,35 +135,56 @@ sasfit_ellipsoidal_shell_DLLEXP scalar sasfit_ff_ellipsoidal_shell_0_v(scalar q,
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
+ *      <table border="0"><tr>
  *       <td>\b R_polar</td>
  *       <td>length of polar semi axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_equatorial</td>
  *       <td>length of equatorial semi axes</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of LogNormal size distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of compact core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of compact shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_core</td>
  *       <td>volume fraction of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b x_shell</td>
  *       <td>volume fraction of solvent in shell</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 
@@ -180,35 +222,56 @@ sasfit_ellipsoidal_shell_DLLEXP scalar sasfit_ff_ellipsoidal_shell_0t_v(scalar q
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
+ *      <table border="0"><tr>
  *       <td>\b R_polar</td>
  *       <td>length of polar semi axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_equatorial</td>
  *       <td>length of equatorial semi axes</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of LogNormal size distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of compact core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of compact shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_core</td>
  *       <td>volume fraction of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b x_shell</td>
  *       <td>volume fraction of solvent in shell</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 
@@ -246,35 +309,56 @@ sasfit_ellipsoidal_shell_DLLEXP scalar sasfit_ff_ellipsoidal_shell_rp_v(scalar q
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
+ *      <table border="0"><tr>
  *       <td>\b R_polar</td>
  *       <td>length of polar semi axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_equatorial</td>
  *       <td>length of equatorial semi axes</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of LogNormal size distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of compact core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of compact shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_core</td>
  *       <td>volume fraction of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b x_shell</td>
  *       <td>volume fraction of solvent in shell</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 
@@ -312,35 +396,56 @@ sasfit_ellipsoidal_shell_DLLEXP scalar sasfit_ff_ellipsoidal_shell_rp_t_v(scalar
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
+ *      <table border="0"><tr>
  *       <td>\b R_polar</td>
  *       <td>length of polar semi axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_equatorial</td>
  *       <td>length of equatorial semi axes</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of LogNormal size distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of compact core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of compact shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_core</td>
  *       <td>volume fraction of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b x_shell</td>
  *       <td>volume fraction of solvent in shell</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 
@@ -378,35 +483,56 @@ sasfit_ellipsoidal_shell_DLLEXP scalar sasfit_ff_ellipsoidal_shell_re_v(scalar q
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
+ *      <table border="0"><tr>
  *       <td>\b R_polar</td>
  *       <td>length of polar semi axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_equatorial</td>
  *       <td>length of equatorial semi axes</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of LogNormal size distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of compact core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of compact shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_core</td>
  *       <td>volume fraction of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b x_shell</td>
  *       <td>volume fraction of solvent in shell</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 
@@ -444,35 +570,56 @@ sasfit_ellipsoidal_shell_DLLEXP scalar sasfit_ff_ellipsoidal_shell_re_t_v(scalar
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
+ *      <table border="0"><tr>
  *       <td>\b R_polar</td>
  *       <td>length of polar semi axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_equatorial</td>
  *       <td>length of equatorial semi axes</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of LogNormal size distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of compact core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of compact shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_core</td>
  *       <td>volume fraction of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b x_shell</td>
  *       <td>volume fraction of solvent in shell</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 
@@ -513,33 +660,53 @@ sasfit_ellipsoidal_shell_DLLEXP scalar sasfit_ff_ellipsoidal_shell_2_v(scalar q,
  *      <table border="0"><tr>
  *       <td>\b R_polar</td>
  *       <td>length of polar semi axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_equatorial</td>
  *       <td>length of equatorial semi axes</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of LogNormal size distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of compact core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of compact shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_core</td>
  *       <td>volume fraction of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b x_shell</td>
  *       <td>volume fraction of solvent in shell</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 
@@ -577,29 +744,46 @@ sasfit_ellipsoidal_shell_DLLEXP scalar sasfit_ff_ellipsoidal_shell_2t_v(scalar q
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
+ *      <table border="0"><tr>
  *       <td>\b R_polar</td>
  *       <td>length of polar semi axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_equatorial</td>
  *       <td>length of equatorial semi axes</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of spheroid</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -637,29 +821,46 @@ sasfit_ellipsoidal_shell_DLLEXP scalar sasfit_ff_spheroid_R_v(scalar q, sasfit_p
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
+ *      <table border="0"><tr>
  *       <td>\b V</td>
  *       <td>volume of ellipsoid</td>
+ *       <td>(default=1000)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_equatorial</td>
  *       <td>length of equatorial semi axes</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of spheroid</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -697,29 +898,46 @@ sasfit_ellipsoidal_shell_DLLEXP scalar sasfit_ff_spheroid_V_v(scalar q, sasfit_p
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
+ *      <table border="0"><tr>
  *       <td>\b nu</td>
  *       <td>nu assymetry factor,  nu*R_equatorial = length of polar semi axis</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_equatorial</td>
  *       <td>length of equatorial semi axes</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of spheroid</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

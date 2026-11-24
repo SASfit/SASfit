@@ -98,19 +98,24 @@ sasfit_polymer_rings_DLLEXP scalar sasfit_ff_ringpolymerCasassa_v(scalar q, sasf
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu = (1+epsilon)/2</td>
  *       <td>excluded volume parameter</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering I(Q=0)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); dummy = 0; nu = 0.5 (0, inf); I0 = 1
  */
 
 /**
@@ -149,19 +154,24 @@ sasfit_polymer_rings_DLLEXP scalar sasfit_ff_ringpolymerBZ_v(scalar q, sasfit_pa
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu = (1+epsilon)/2</td>
  *       <td>excluded volume parameter</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering I(Q=0)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); dummy = 0; nu = 0.5 (0, inf); I0 = 1
  */
 
 /**

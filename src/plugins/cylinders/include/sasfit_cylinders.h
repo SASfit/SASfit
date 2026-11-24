@@ -51,15 +51,23 @@
  *      <table border="0"><tr>
  *       <td>\b L</td>
  *       <td>length of rod</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -100,15 +108,23 @@ sasfit_cylinders_DLLEXP scalar sasfit_ff_rod_v(scalar q, sasfit_param * p, int d
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>disc radius</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -149,15 +165,23 @@ sasfit_cylinders_DLLEXP scalar sasfit_ff_disc_v(scalar q, sasfit_param * p, int 
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>cylinder radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>cylinder length</td>
+ *       <td>(default=40)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -198,15 +222,23 @@ sasfit_cylinders_DLLEXP scalar sasfit_ff_porodcylinder_v(scalar q, sasfit_param 
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>cylinder radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>cylinder length L=nu*R</td>
+ *       <td>(default=8)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -247,15 +279,23 @@ sasfit_cylinders_DLLEXP scalar sasfit_ff_porodcylinder_v2_v(scalar q, sasfit_par
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>cylinder radius</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>cylinder length</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -296,15 +336,23 @@ sasfit_cylinders_DLLEXP scalar sasfit_ff_longcylinder_v(scalar q, sasfit_param *
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>cylinder radius</td>
+ *       <td>(default=40)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>cylinder length</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -345,15 +393,23 @@ sasfit_cylinders_DLLEXP scalar sasfit_ff_flatcylinder_v(scalar q, sasfit_param *
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>cylinder radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>cylinder length</td>
+ *       <td>(default=40)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -394,21 +450,33 @@ sasfit_cylinders_DLLEXP scalar sasfit_ff_cylinder_v(scalar q, sasfit_param * p, 
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>cylinder radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>cylinder length</td>
+ *       <td>(default=200)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -449,24 +517,38 @@ sasfit_cylinders_DLLEXP scalar sasfit_ff_longcylshell_v(scalar q, sasfit_param *
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>cylinder radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>stretching factor of ellipsoid</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>cylinder length</td>
+ *       <td>(default=40)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>ing length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -507,24 +589,38 @@ sasfit_cylinders_DLLEXP scalar sasfit_ff_ellcylshell1_v(scalar q, sasfit_param *
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>cylinder radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>stretching factor of ellipsoid</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>cylinder length</td>
+ *       <td>(default=40)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>ing length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -565,24 +661,38 @@ sasfit_cylinders_DLLEXP scalar sasfit_ff_ellcylshell2_v(scalar q, sasfit_param *
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>cylinder radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>cylinder length</td>
+ *       <td>(default=40)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>ing length density of shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -623,24 +733,38 @@ sasfit_cylinders_DLLEXP scalar sasfit_ff_cylshell1_v(scalar q, sasfit_param * p,
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>cylinder radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>cylinder length</td>
+ *       <td>(default=40)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>ing length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -748,24 +872,38 @@ sasfit_cylinders_DLLEXP scalar sasfit_ff_alignedcylshell_v(scalar q, sasfit_para
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>distance from the center of the tube to the center of the torus</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
  *       <td>radius of the tube core</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta_a</td>
  *       <td>shell thickness of tube shell</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>stretching factor of elliptical torus cross-section</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_c</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

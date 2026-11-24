@@ -55,7 +55,10 @@ scalar sasfit_sd_metalog_log_clipped_v(scalar u, sasfit_param * param, int dist)
         case DISTRIBUTION_QUANTILE_DENS:
                 y = u;
                 qy =  mLog(10, y, &param->p[4], 10, param);
-                return qy;
+                // mk/mLog/mLogit return the density f(Q(y)) = 1/q(y); before 2026-11-24 it was returned here
+                // and its reciprocal (= q(y)) was used as the probability density
+                if (!(qy > 0) || !gsl_finite(qy) || qy >= GSL_DBL_MAX) return GSL_POSINF;
+                return 1.0/qy;
         case DISTRIBUTION_PROBABILITY:
                 x = u;
                 p0tmp=N;

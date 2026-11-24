@@ -112,27 +112,43 @@ sasfit_triax_ellip_shell_DLLEXP scalar sasfit_ff_carved_triax_ellip_shell_v(scal
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>semi-axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>semi-axis</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>semi-axis</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of LogNorm size distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_c</td>
  *       <td>core scattering length density</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>shell scattering length density</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>solvent scattering length density</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -173,30 +189,48 @@ sasfit_triax_ellip_shell_DLLEXP scalar sasfit_ff_triax_ellip_shell_v(scalar q, s
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>semi-axis</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_b</td>
  *       <td>b = a + delta_b</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_c</td>
  *       <td>c = b + delta_c</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_c</td>
  *       <td>core scattering length density</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh_dry</td>
  *       <td>scattering length density of the polar part and solvation of the shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>solvent scattering length density</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b v_pol_ap</td>
  *       <td>v_pol/v_ap</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -409,27 +443,43 @@ sasfit_ff_triax_ellip_shell_sq_baba_ahmed_2_v(scalar q, sasfit_param * p, int di
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>semi-axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>semi-axis</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>semi-axis</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of LogNorm size distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_c</td>
  *       <td>core scattering length density</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>shell scattering length density</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>solvent scattering length density</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -470,27 +520,43 @@ sasfit_triax_ellip_shell_DLLEXP scalar sasfit_ff_triax_ellip_shell_1_v(scalar q,
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>semi-axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>semi-axis</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>semi-axis</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of LogNorm size distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_c</td>
  *       <td>core scattering length density</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>shell scattering length density</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>solvent scattering length density</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -531,27 +597,43 @@ sasfit_triax_ellip_shell_DLLEXP scalar sasfit_ff_triax_ellip_shell_t_v(scalar q,
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>semi-axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>semi-axis</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>semi-axis</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of LogNorm size distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_c</td>
  *       <td>core scattering length density</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>shell scattering length density</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>solvent scattering length density</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -592,27 +674,43 @@ sasfit_triax_ellip_shell_DLLEXP scalar sasfit_ff_triax_ellip_shell_1t_v(scalar q
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>semi-axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>semi-axis</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>semi-axis</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of LogNorm size distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_c</td>
  *       <td>core scattering length density</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>shell scattering length density</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>solvent scattering length density</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -653,27 +751,43 @@ sasfit_triax_ellip_shell_DLLEXP scalar sasfit_ff_triax_ellip_shell_2_v(scalar q,
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>semi-axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>semi-axis</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>semi-axis</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of LogNorm size distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_c</td>
  *       <td>core scattering length density</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>shell scattering length density</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>solvent scattering length density</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -714,27 +828,43 @@ sasfit_triax_ellip_shell_DLLEXP scalar sasfit_ff_triax_ellip_shell_2t_v(scalar q
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>semi-axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>semi-axis</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>semi-axis</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of LogNorm size distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_c</td>
  *       <td>core scattering length density</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>shell scattering length density</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>solvent scattering length density</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -776,27 +906,43 @@ sasfit_triax_ellip_shell_DLLEXP scalar sasfit_ff_triax_ellip_shell_3_v(scalar q,
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>semi-axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>semi-axis</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>semi-axis</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of LogNorm size distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_c</td>
  *       <td>core scattering length density</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>shell scattering length density</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>solvent scattering length density</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

@@ -234,16 +234,19 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_sq_mass_fractal__exp_cut_off__v(scalar q
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>Rg: radius of gyration (xi^2=Rg^2/3)</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
  *       <td>D: fractal dimension</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>I0: forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); D = 2 (0, inf); I0 = 1
  */
 
 /**
@@ -283,16 +286,19 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_fisher_burford_v(scalar q, sasfit_par
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>Rg: radius of gyration (xi^2=2Rg^2/(D(D+1)))</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
  *       <td>D: fractal dimension</td>
+ *       <td>(default=2)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>I0: forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); D = 2 (1, inf); I0 = 1
  */
 
 /**
@@ -332,16 +338,19 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_massfractexp_v(scalar q, sasfit_param
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>Rg: radius of gyration (xi^2=4Rg^2/D)</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
  *       <td>D: fractal dimension</td>
+ *       <td>(default=2)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>I0: forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); D = 2 (1, inf); I0 = 1
  */
 
 /**
@@ -381,19 +390,24 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_massfractgauss_v(scalar q, sasfit_par
  *      <table border="0"><tr>
  *       <td>\b xi</td>
  *       <td>xi: size of fractal aggregate</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
  *       <td>D: fractal dimension</td>
+ *       <td>(default=2)</td>
+ *       <td>(1;3)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>I0: forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>alpha: exponent in cutoff function\nalpha=1 -> MassFractExp; alpa=2 -> MassFractGauss"</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      xi = 10 (0, inf); D = 2 (1, 3); I0 = 1; alpha = 1 (0, inf)
  */
 
 /**
@@ -433,16 +447,19 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_aggregate__exp__x_a__cut_off__v(scala
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>Rg: radius of gyration (xi^2=Rg^2(D+2)(D+5)/(2D(D+1))</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
  *       <td>D: fractal dimension</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>I0: forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); D = 2 (0, inf); I0 = 1
  */
 
 /**
@@ -482,16 +499,19 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_aggregate__overlapsph_cut_off__v(scal
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>Rg: radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
  *       <td>D: fractal dimension</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>I0: forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); D = 2 (0, inf); I0 = 1
  */
 
 /**
@@ -531,16 +551,19 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_dlcaggregation_v(scalar q, sasfit_par
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>Rg: radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
  *       <td>D: fractal dimension</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>I0: forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); D = 2 (0, inf); I0 = 1
  */
 
 /**
@@ -580,31 +603,44 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_rlcaggregation_v(scalar q, sasfit_par
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>R: radius of discs</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>t: core thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b h</td>
  *       <td>h: layer thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n</td>
  *       <td>n: number of stacking</td>
+ *       <td>(default=5)</td>
+ *       <td>[1;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_c</td>
  *       <td>eta_c: scattering contrast of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_l</td>
  *       <td>eta_l: scattering contrast of layer</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>sigma: Gaussian standard deviation of stacking parameter D</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
  *       <td>D: (2h+d) next neighbour center-to-center distance</td>
+ *       <td>(default=8)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R = 20 [0, inf); t = 2 [0, inf); h = 1 [0, inf); n = 5 [1, inf); eta_c = 1; eta_l = 2; sigma = 1 (0, inf); D = 8 [0, inf)
  */
 
 /**
@@ -644,22 +680,29 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_stackdiscs_v(scalar q, sasfit_param *
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>R: core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dR</td>
  *       <td>dR: shell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>L: surface to surface distance\n2(R+dR)+L: center to center distance</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_c</td>
  *       <td>eta_c: scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>eta_sh: scattering length density of shell</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R = 5 [0, inf); dR = 1 [0, inf); L = 2; eta_c = 1; eta_sh = 2
  */
 
 /**
@@ -699,28 +742,39 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_dumbbellshell_v(scalar q, sasfit_para
  *      <table border="0"><tr>
  *       <td>\b R1</td>
  *       <td>R1: radius of first sphere</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R2</td>
  *       <td>R2: radius of second sphere</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_0</td>
  *       <td>eta0: SLD of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_1</td>
  *       <td>eta1: SLD of first sphere</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_2</td>
  *       <td>eta2: SLD of second sphere</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R1 = 5 [0, inf); dummy = 0; R2 = 3 [0, inf); dummy = 0; eta_0 = 0; eta_1 = 1; eta_2 = 2
  */
 
 /**
@@ -761,28 +815,39 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_two_attached_spheres_v(scalar q, sasf
  *      <table border="0"><tr>
  *       <td>\b R1</td>
  *       <td>R1: radius of first sphere</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma1</td>
  *       <td>width of lognormal distribution for R1</td>
+ *       <td>(default=0.1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R2</td>
  *       <td>R2: radius of second sphere</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma2</td>
  *       <td>width of lognormal distribution for R2</td>
+ *       <td>(default=0.1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_0</td>
  *       <td>eta0: SLD of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_1</td>
  *       <td>eta1: SLD of first sphere</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_2</td>
  *       <td>eta2: SLD of second sphere</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R1 = 5 [0, inf); sigma1 = 0.1; R2 = 3 [0, inf); sigma2 = 0.1; eta_0 = 0; eta_1 = 1; eta_2 = 2
  */
 
 /**
@@ -823,37 +888,54 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_two_attached_spheres_w_distr_v(scalar
  *      <table border="0"><tr>
  *       <td>\b R_c</td>
  *       <td>R_c: core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b DR1</td>
  *       <td>DR1: thickness of inner shell</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b DR2</td>
  *       <td>DR2: thickness of outer shell</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>L: surface to surface distance\n2(R_c+DR1+DR2)+L: center to center distance</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_c</td>
  *       <td>eta_c: scattering length density core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_1</td>
  *       <td>eta_1: scattering length density of innet shell</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_2</td>
  *       <td>eta_2: scattering length density of outer shell</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>eta_sol: scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_sol_sh2</td>
  *       <td>x_sol_sh2: amount of solvent in shell 2</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b n</td>
  *       <td>n: number of double shell spheres in the chain\nn>0</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R_c = 5 [0, inf); DR1 = 1 [0, inf); DR2 = 1 [0, inf); L = 2; eta_c = 1; eta_1 = 2; eta_2 = 1.5; eta_sol = 0; x_sol_sh2 = 0 [0, 1]; n = 3 [0, inf)
  */
 
 /**
@@ -896,37 +978,54 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_ff_doubleshellchain_v(scalar q, sasfit_p
  *      <table border="0"><tr>
  *       <td>\b R_c</td>
  *       <td>R_c: core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b DR1</td>
  *       <td>DR1: thickness of inner shell</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b DR2</td>
  *       <td>DR2: thickness of outer shell</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>L: surface to surface distance\n2(R_c+DR1+DR2)+L: center to center distance</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_c</td>
  *       <td>eta_c: scattering length density core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_1</td>
  *       <td>eta_1: scattering length density of innet shell</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_2</td>
  *       <td>eta_2: scattering length density of outer shell</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>eta_sol: scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_sol_sh2</td>
  *       <td>x_sol_sh2: amount of solvent in shell 2</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b n</td>
  *       <td>n: number of double shell spheres in the chain\n 1<=n<=5</td>
+ *       <td>(default=4)</td>
+ *       <td>(0;5]</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R_c = 5 [0, inf); DR1 = 1 [0, inf); DR2 = 1 [0, inf); L = 2; eta_c = 1; eta_1 = 2; eta_2 = 1.5; eta_sol = 0; x_sol_sh2 = 0 [0, 1]; n = 4 (0, 5]
  */
 
 /**

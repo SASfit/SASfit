@@ -51,15 +51,23 @@
  *      <table border="0"><tr>
  *       <td>\b scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi_1</td>
  *       <td>volume fraction of solid phase</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>periodicicity</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -101,18 +109,28 @@ sasfit_stochastic_models_DLLEXP scalar sasfit_ff_clipped_random_waves_1_v(scalar
  *      <table border="0"><tr>
  *       <td>\b scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi_1</td>
  *       <td>volume fraction of solid phase</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>periodicity</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b rc</td>
  *       <td>cut-off length</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -153,18 +171,28 @@ sasfit_stochastic_models_DLLEXP scalar sasfit_ff_clipped_random_waves_2_v(scalar
  *      <table border="0"><tr>
  *       <td>\b scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi_1</td>
  *       <td>volume fraction of solid phase</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>periodicity</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b rc</td>
  *       <td>cut-off length</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -205,18 +233,28 @@ sasfit_stochastic_models_DLLEXP scalar sasfit_ff_clipped_random_waves_3_v(scalar
  *      <table border="0"><tr>
  *       <td>\b scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi_1</td>
  *       <td>volume fraction of solid phase</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>periodicity</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b rc</td>
  *       <td>cut-off length</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -257,18 +295,28 @@ sasfit_stochastic_models_DLLEXP scalar sasfit_ff_clipped_random_waves_4_v(scalar
  *      <table border="0"><tr>
  *       <td>\b scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi_1</td>
  *       <td>volume fraction of solid phase</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>periodicity</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b rc</td>
  *       <td>cut-off length</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -309,15 +357,23 @@ sasfit_stochastic_models_DLLEXP scalar sasfit_ff_clipped_random_waves_5_v(scalar
  *      <table border="0"><tr>
  *       <td>\b scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi_1</td>
  *       <td>volume fraction of solid phase</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>periodicicity</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -359,18 +415,28 @@ sasfit_stochastic_models_DLLEXP scalar sasfit_ff_clipped_random_waves_twocut_1_v
  *      <table border="0"><tr>
  *       <td>\b scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi_1</td>
  *       <td>volume fraction of solid phase</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>periodicity</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b rc</td>
  *       <td>cut-off length</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -411,18 +477,28 @@ sasfit_stochastic_models_DLLEXP scalar sasfit_ff_clipped_random_waves_twocut_2_v
  *      <table border="0"><tr>
  *       <td>\b scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi_1</td>
  *       <td>volume fraction of solid phase</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>periodicity</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b rc</td>
  *       <td>cut-off length</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -463,18 +539,28 @@ sasfit_stochastic_models_DLLEXP scalar sasfit_ff_clipped_random_waves_twocut_3_v
  *      <table border="0"><tr>
  *       <td>\b scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi_1</td>
  *       <td>volume fraction of solid phase</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>periodicity</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b rc</td>
  *       <td>cut-off length</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -515,18 +601,28 @@ sasfit_stochastic_models_DLLEXP scalar sasfit_ff_clipped_random_waves_twocut_4_v
  *      <table border="0"><tr>
  *       <td>\b scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi_1</td>
  *       <td>volume fraction of solid phase</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>periodicity</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b rc</td>
  *       <td>cut-off length</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -567,15 +663,23 @@ sasfit_stochastic_models_DLLEXP scalar sasfit_ff_clipped_random_waves_twocut_5_v
  *      <table border="0"><tr>
  *       <td>\b scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi_1</td>
  *       <td>volume fraction of solid phase</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>periodicicity</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -617,18 +721,28 @@ sasfit_stochastic_models_DLLEXP scalar sasfit_ff_clipped_random_waves_twocut_int
  *      <table border="0"><tr>
  *       <td>\b scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi_1</td>
  *       <td>volume fraction of solid phase</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>periodicity</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b rc</td>
  *       <td>cut-off length</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -669,18 +783,28 @@ sasfit_stochastic_models_DLLEXP scalar sasfit_ff_clipped_random_waves_twocut_int
  *      <table border="0"><tr>
  *       <td>\b scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi_1</td>
  *       <td>volume fraction of solid phase</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>periodicity</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b rc</td>
  *       <td>cut-off length</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -721,18 +845,28 @@ sasfit_stochastic_models_DLLEXP scalar sasfit_ff_clipped_random_waves_twocut_int
  *      <table border="0"><tr>
  *       <td>\b scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi_1</td>
  *       <td>volume fraction of solid phase</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>periodicity</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b rc</td>
  *       <td>cut-off length</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -773,18 +907,28 @@ sasfit_stochastic_models_DLLEXP scalar sasfit_ff_clipped_random_waves_twocut_int
  *      <table border="0"><tr>
  *       <td>\b scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi_1</td>
  *       <td>volume fraction of solid phase</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>periodicity</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b rc</td>
  *       <td>cut-off length</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -875,15 +1019,23 @@ sasfit_stochastic_models_DLLEXP scalar sasfit_ff_boolean_intersection_model_v(sc
  *      <table border="0"><tr>
  *       <td>\b Scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi_1</td>
  *       <td>volume fraction of pores</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b mu</td>
  *       <td>median of LogNorm distribution</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of LogNorm distribution</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -924,15 +1076,23 @@ sasfit_stochastic_models_DLLEXP scalar sasfit_ff_boolean_union_model_v(scalar q,
  *      <table border="0"><tr>
  *       <td>\b Scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu</td>
  *       <td>median of LogNorm distribution</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of LogNorm distribution</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 

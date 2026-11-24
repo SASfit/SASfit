@@ -58,6 +58,6 @@ scalar sasfit_ff_q_exponential__area__v(scalar p, sasfit_param * param, int dist
 
 	// insert your code here
 	qp=1./(2-Q);
-	return -lnq(Q,1-p)*qp/LAMBDA+SHIFT;
+	return -lnq(qp,1-p)*qp/LAMBDA+SHIFT; // ln_q' with q' = 1/(2-q) (was ln_q)
 }
 

@@ -51,25 +51,34 @@
  *      <table border="0"><tr>
  *       <td>\b Rg_ll</td>
  *       <td>radius of gyration parallel to deformation direction</td>
+ *       <td>(default=12)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg_perp</td>
  *       <td>radius of gyration perpendicular to deformation direction</td>
+ *       <td>(default=8)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>Flory exponent</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta_0</td>
  *       <td>stretching direction</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between q and horizontal direction</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg_ll = 12 [0, inf); Rg_perp = 8 [0, inf); nu = 0.5 (0, inf); I0 = 1 [0, inf); theta_0 = 0; psi = 0
  */
 
 /**
@@ -109,25 +118,34 @@ sasfit_deformed_polymers_DLLEXP scalar sasfit_ff_deformed_ring_polymer__bmb__v(s
  *      <table border="0"><tr>
  *       <td>\b Rg_ll</td>
  *       <td>radius of gyration parallel to deformation direction</td>
+ *       <td>(default=12)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg_perp</td>
  *       <td>radius of gyration perpendicular to deformation direction</td>
+ *       <td>(default=8)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>Flory exponent</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta_0</td>
  *       <td>stretching direction</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between q and horizontal direction</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg_ll = 12 [0, inf); Rg_perp = 8 [0, inf); nu = 0.5 (0, inf); I0 = 1 [0, inf); theta_0 = 0; psi = 0
  */
 
 /**
@@ -167,25 +185,34 @@ sasfit_deformed_polymers_DLLEXP scalar sasfit_ff_deformed_generalized_gaussian_c
  *      <table border="0"><tr>
  *       <td>\b Rg_ll</td>
  *       <td>radius of gyration parallel to deformation direction</td>
+ *       <td>(default=12)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg_perp</td>
  *       <td>radius of gyration perpendicular to deformation direction</td>
+ *       <td>(default=8)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>Flory exponent</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta_0</td>
  *       <td>stretching direction</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between q and horizontal direction</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg_ll = 12 [0, inf); Rg_perp = 8 [0, inf); nu = 0.5 (0, inf); I0 = 1 [0, inf); theta_0 = 0; psi = 0
  */
 
 /**

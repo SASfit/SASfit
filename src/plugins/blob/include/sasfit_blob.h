@@ -51,19 +51,24 @@
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>Flory-Huggins parameter (1/3<nu<=1)</td>
+ *       <td>(default=0.588)</td>
+ *       <td>(0.333333333333;1]</td>
  *      </tr><tr>
  *       <td>\b f</td>
  *       <td>number of arms</td>
+ *       <td>(default=6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b c_nu</td>
  *       <td>scaling parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); nu = 0.588 (0.333333, 1]; f = 6 (0, inf); c_nu = 1
  */
 
 /**
@@ -103,19 +108,24 @@ sasfit_blob_DLLEXP scalar sasfit_ff_blob__star__v(scalar q, sasfit_param * p, in
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>Flory-Huggins parameter (1/3<nu<=1)</td>
+ *       <td>(default=0.588)</td>
+ *       <td>(0.333333333333;1]</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>effective blob radius</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b c_nu</td>
  *       <td>scaling parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 (0, inf); nu = 0.588 (0.333333, 1]; xi = 2 (0, inf); c_nu = 1 [0, inf)
  */
 
 /**
@@ -155,19 +165,24 @@ sasfit_blob_DLLEXP scalar sasfit_ff_blob__dendrimer__v(scalar q, sasfit_param * 
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b P</td>
  *       <td>potential law</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c_P</td>
  *       <td>scaling parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 (0, inf); P = 2; dummy = 0; c_P = 1
  */
 
 /**

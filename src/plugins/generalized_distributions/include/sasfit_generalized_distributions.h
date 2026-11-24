@@ -50,7 +50,39 @@
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b A</td>
+ *       <td>height</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b lambda</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b alpha</td>
+ *       <td></td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b beta</td>
+ *       <td></td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b delta</td>
+ *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b mu</td>
+ *       <td></td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b y0</td>
+ *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -91,24 +123,38 @@ sasfit_generalized_distributions_DLLEXP scalar sasfit_ff_generalized_hyperbolic_
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td></td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td></td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu</td>
  *       <td></td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y0</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -148,7 +194,34 @@ sasfit_generalized_distributions_DLLEXP scalar sasfit_ff_generalized_hyperbolic_
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b A</td>
+ *       <td>height</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b sigma</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b xi</td>
+ *       <td></td>
+ *       <td>(default=0.1)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b mu</td>
+ *       <td></td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b dummy</td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b y0</td>
+ *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -189,21 +262,33 @@ sasfit_generalized_distributions_DLLEXP scalar sasfit_ff_generalized_extreme_val
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu</td>
  *       <td>location parameter</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -243,7 +328,34 @@ sasfit_generalized_distributions_DLLEXP scalar sasfit_ff_generalized_extreme_val
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b A</td>
+ *       <td>height</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b sigma</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b xi</td>
+ *       <td></td>
+ *       <td>(default=0.2)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b dummy</td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b dummy</td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b y0</td>
+ *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -284,21 +396,33 @@ sasfit_generalized_distributions_DLLEXP scalar sasfit_ff_exponentiated_generaliz
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>log(xi) is location parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -338,7 +462,34 @@ sasfit_generalized_distributions_DLLEXP scalar sasfit_ff_exponentiated_generaliz
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b A</td>
+ *       <td>height</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b alpha</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b kappa</td>
+ *       <td></td>
+ *       <td>(default=0.1)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b xi</td>
+ *       <td></td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b dummy</td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b y0</td>
+ *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -379,21 +530,33 @@ sasfit_generalized_distributions_DLLEXP scalar sasfit_ff_generalized_normal__amp
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>scale parameter (positive)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>location parameter</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -433,22 +596,34 @@ sasfit_generalized_distributions_DLLEXP scalar sasfit_ff_generalized_normal__are
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b A</td>
- *       <td>amplitude</td>
+ *       <td>height</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b alpha</td>
- *       <td>scale parameter (positive)</td>
+ *       <td>\b theta</td>
+ *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b kappa</td>
- *       <td>shape parameter</td>
+ *       <td>\b eta</td>
+ *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b p</td>
- *       <td>location parameter</td>
+ *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
- *       <td>dummy</td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -489,21 +664,33 @@ sasfit_generalized_distributions_DLLEXP scalar sasfit_ff_generalized_inverse_gau
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta</td>
  *       <td>concentration parameter (positive)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scaling parameter (positive)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b p</td>
  *       <td>shape parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y0</td>
  *       <td>background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

@@ -51,27 +51,43 @@
  *      <table border="0"><tr>
  *       <td>\b t</td>
  *       <td>most probable layer thickness</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_t</td>
  *       <td>width of thickness distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R0</td>
  *       <td>most probable  disc radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_R0</td>
- *       <td>width of radius distribution (LogNorm) </td>
+ *       <td>width of radius distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_l</td>
  *       <td>scattering length density of layer</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -112,27 +128,43 @@ sasfit_thin_objects_DLLEXP scalar sasfit_ff_disc_sd_homoxs_v(scalar q, sasfit_pa
  *      <table border="0"><tr>
  *       <td>\b t</td>
  *       <td>most probable layer thickness</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_t</td>
  *       <td>width of thickness distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R0</td>
  *       <td>most probable radius of unilamellar vesicle</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_R0</td>
  *       <td>width of radius distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>stretching factor</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_l</td>
  *       <td>scattering length density of layer</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -173,27 +205,43 @@ sasfit_thin_objects_DLLEXP scalar sasfit_ff_ellsh_sd_homoxs_v(scalar q, sasfit_p
  *      <table border="0"><tr>
  *       <td>\b t</td>
  *       <td>most probable layer thickness</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_t</td>
  *       <td>width of thickness distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R</td>
  *       <td>most probable cylinder radius of unilamellar vesicle</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_R</td>
  *       <td>width of cylinder radius distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b H</td>
  *       <td>most probable cylinder heightof unilamellar vesicle</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_H</td>
  *       <td>width of cylinder height distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_l</td>
  *       <td>scattering length density of layer</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -234,33 +282,53 @@ sasfit_thin_objects_DLLEXP scalar sasfit_ff_cylsh_sd_homoxs_v(scalar q, sasfit_p
  *      <table border="0"><tr>
  *       <td>\b t</td>
  *       <td>most probable distance between layer centers</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_t</td>
  *       <td>width of distance  distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R0</td>
  *       <td>most probable  disc radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_R0</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_out</td>
  *       <td>width of scattering density distribution in the head groups of the lipids forming the outer layers of the bilayer</td>
+ *       <td>(default=0.4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b_out</td>
  *       <td>excess scattering length of the head groups</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_core</td>
  *       <td>width of scattering density distribution in the tail groups of the lipids forming the core of the bilayer</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b_core</td>
  *       <td>excess scattering length of the tail groups</td>
+ *       <td>(default=-0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -301,33 +369,53 @@ sasfit_thin_objects_DLLEXP scalar sasfit_ff_disc_sd_bilayergauss_v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b t</td>
  *       <td>most probable layer thickness</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_t</td>
  *       <td>width of thickness distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R0</td>
  *       <td>most probable radius of unilamellar vesicle</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_R0</td>
  *       <td>width of radius distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>stretching factor</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_out</td>
  *       <td>width of scattering density distribution in the head groups of the lipids forming the outer layers of the bilayer</td>
+ *       <td>(default=0.4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b_out</td>
  *       <td>excess scattering length of the head groups</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_core</td>
  *       <td>width of scattering density distribution in the tail groups of the lipids forming the core of the bilayer</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b_core</td>
  *       <td>excess scattering length of the tail groups</td>
+ *       <td>(default=-0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -368,33 +456,53 @@ sasfit_thin_objects_DLLEXP scalar sasfit_ff_ellsh_sd_bilayergauss_v(scalar q, sa
  *      <table border="0"><tr>
  *       <td>\b t</td>
  *       <td>most probable distance between layer centers</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_t</td>
  *       <td>width of distance  distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R0</td>
  *       <td>most probable radius of unilamellar cylindrical vesicle</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_R0</td>
  *       <td>width of radius distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b H0</td>
  *       <td>most probable height of unilamellar cylindrical vesicle</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_H0</td>
  *       <td>width of hight distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_out</td>
  *       <td>width of scattering density distribution in the head groups of the lipids forming the outer layers of the bilayer</td>
+ *       <td>(default=0.4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b_out</td>
  *       <td>excess scattering length of the head groups</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_core</td>
  *       <td>width of scattering density distribution in the tail groups of the lipids forming the core of the bilayer</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b_core</td>
  *       <td>excess scattering length of the tail groups</td>
+ *       <td>(default=-0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -435,21 +543,33 @@ sasfit_thin_objects_DLLEXP scalar sasfit_ff_cylsh_sd_bilayergauss_v(scalar q, sa
  *      <table border="0"><tr>
  *       <td>\b t</td>
  *       <td>most probable thickness</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_t</td>
  *       <td>width of thickness distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_L</td>
- *       <td>scattering length density of layer/td>
+ *       <td>scattering length density of layer</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -491,30 +611,48 @@ sasfit_thin_objects_DLLEXP scalar sasfit_ff_pcs_homogeneousplate_v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b L_core</td>
  *       <td>"L_core: thickness of the core of the planar layer</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n_agg</td>
  *       <td>nagg: specific aggregation number\nnumber of chains per surface area</td>
+ *       <td>(default=0.05)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
  *       <td>V_brush: molecular volume of single chain in corona\n in \[nm^3\] for Q in nm^-1 or in \[A^3\] for Q in A^-1</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>eta_core: scattering length density of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>eta_brush: scattering length density of a Gaussian chain in corona</td>
+ *       <td>(default=0.4)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>"eta_sol: scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
  *       <td>xsolv_core: amount of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>Rg: gyration radius of polymer chains in the corona</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>d: value should be around 1\nnon-penetration of the chains into the core is mimicked by d~1 for L_core>>Rg</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -555,24 +693,38 @@ sasfit_thin_objects_DLLEXP scalar sasfit_ff_pcs_plate_chains_rw__v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b Lc</td>
  *       <td>most probable thickness of core</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_Lc</td>
  *       <td>width of core thickness distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Lsh</td>
  *       <td>most probable thickshell thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_Lsh</td>
  *       <td>width of shell thickness distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_Lc</td>
- *       <td>scattering length density of core layer/td>
+ *       <td>scattering length density of core layer</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_Lsh</td>
  *       <td>scattering length density of shell layer</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -613,21 +765,33 @@ sasfit_thin_objects_DLLEXP scalar sasfit_ff_pcs_layeredcentrosymmetricxs_v(scala
  *      <table border="0"><tr>
  *       <td>\b sigma_core</td>
  *       <td></td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
- *       <td>scattering length density contrast of the central Gaussian profile </td>
+ *       <td>scattering length density contrast of the central Gaussian profile</td>
+ *       <td>(default=-0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_out</td>
  *       <td></td>
+ *       <td>(default=0.4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_out</td>
  *       <td>scattering length density contrast of the two outer Gaussian profiles</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
  *       <td>distance between the centers of the outer Gaussian profiles</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_D</td>
  *       <td>LogNormal distribution of the distance distance between the centers of the outer Gaussian profiles</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -668,9 +832,13 @@ sasfit_thin_objects_DLLEXP scalar sasfit_ff_pcs_bilayergauss_v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b t</td>
  *       <td>layer distance</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_t</td>
  *       <td>width of distance distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1456,33 +1624,53 @@ sasfit_thin_objects_DLLEXP scalar sasfit_sq_gGC_v(scalar q, sasfit_param * p, in
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>most probable radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_R</td>
  *       <td>width of radius distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>scatterinmg length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1524,33 +1712,53 @@ sasfit_thin_objects_DLLEXP scalar sasfit_ff_pcs_homogeneouscyl_v(scalar q, sasfi
  *      <table border="0"><tr>
  *       <td>\b R0</td>
  *       <td>most probable core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_R0</td>
  *       <td>width of radius distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>stretching factor of elliptical cross-section</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t0</td>
  *       <td>most probable shell thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_t0</td>
  *       <td>width of thickness distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1591,36 +1799,58 @@ sasfit_thin_objects_DLLEXP scalar sasfit_ff_pcs_ellcylsh_v(scalar q, sasfit_para
  *      <table border="0"><tr>
  *       <td>\b R0</td>
  *       <td>most probable core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_R0</td>
  *       <td>width of core radius distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>stretching factor of elliptical cross-section</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t0</td>
  *       <td>most probable shell thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_t0</td>
  *       <td>width of thickness distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L0</td>
  *       <td>most probable rod length</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_L0</td>
  *       <td>width of lengths distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1662,33 +1892,53 @@ sasfit_thin_objects_DLLEXP scalar sasfit_ff_rod_sd_ellcylsh_v(scalar q, sasfit_p
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_R</td>
  *       <td>width of radius distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>stretching factor of elliptical cross-section</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length of worm</td>
+ *       <td>(default=500)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b exvol</td>
  *       <td>excluded volume parameter (0: without excluded volume, 1: with excluded volume)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1729,33 +1979,53 @@ sasfit_thin_objects_DLLEXP scalar sasfit_ff_worm_ps1_sd_ellcylsh_v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_R</td>
  *       <td>width of radius distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>stretching factor of elliptical cross-section</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length of worm</td>
+ *       <td>(default=500)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1797,33 +2067,53 @@ sasfit_thin_objects_DLLEXP scalar sasfit_ff_worm_ps2_sd_ellcylsh_v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_R</td>
  *       <td>width of radius distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>stretching factor of elliptical cross-section</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length of worm</td>
+ *       <td>(default=500)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1866,36 +2156,58 @@ sasfit_thin_objects_DLLEXP scalar sasfit_ff_worm_ps3_sd_ellcylsh_v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_R</td>
  *       <td>width of radius distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>stretching factor of elliptical cross-section</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t0</td>
  *       <td>shell thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_t0</td>
  *       <td>width of thickness distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length of worm</td>
+ *       <td>(default=500)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

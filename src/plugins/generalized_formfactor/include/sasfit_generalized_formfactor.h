@@ -51,28 +51,39 @@
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>size parameter</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>width of the size distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
- *       <td> dimensionality parameter alpha related to a</td>
+ *       <td>dimensionality parameter alpha related to a</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>decay at large scattering vectors, q^p, with p=gamma+beta+1</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>additional potential law q^gamma</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      a = 10 [0, inf); sigma_a = 0 [0, inf); alpha = 1 (0, inf); beta = 1 [0, inf); gamma = 0; nu = 0.5 [0, inf); eta = 1
  */
 
 /**
@@ -112,28 +123,39 @@ sasfit_generalized_formfactor_DLLEXP scalar sasfit_ff_generalized_form_factor_v(
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>size parameter</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>width of the size distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dim</td>
  *       <td>overall dimension of the particle (dim<=3)</td>
+ *       <td>(default=3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b s</td>
  *       <td>potential law at small q-values</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;3]</td>
  *      </tr><tr>
  *       <td>\b p</td>
  *       <td>potential law at large q-values</td>
+ *       <td>(default=4)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      a = 10 [0, inf); sigma_a = 0 [0, inf); dummy = 0; dim = 3; s = 0 [0, 3]; p = 4; eta = 1
  */
 
 /**
@@ -174,28 +196,39 @@ sasfit_generalized_formfactor_DLLEXP scalar sasfit_ff_lesser_generalized_form_fa
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>size parameter</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>width of the size distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
- *       <td> dimensionality parameter alpha related to a</td>
+ *       <td>dimensionality parameter alpha related to a</td>
+ *       <td>(default=3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b s</td>
  *       <td>potential law at small q-values</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;3]</td>
  *      </tr><tr>
  *       <td>\b p</td>
  *       <td>potential law at large q-values</td>
+ *       <td>(default=4)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      a = 10 [0, inf); sigma_a = 0 [0, inf); alpha = 3; dummy = 0; s = 0 [0, 3]; p = 4; eta = 1
  */
 
 /**

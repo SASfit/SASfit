@@ -65,12 +65,12 @@ scalar sasfit_sd_n_l_c__v(scalar u, sasfit_param * param, int dist)
                 tmp=(tan(M_PI*(Lindley_F_R(x,THETA)-0.5))-MU)/SIGMA;
                 return N*sqrt(M_PI_2)*THETA*THETA/(SIGMA*(1+THETA))*(1+x)
                         *exp(-THETA*x)/gsl_pow_2(sin(M_PI*(1-Lindley_F_R(x,THETA))))
-                        *exp(-gsl_pow_2(tmp/2));
+                        *exp(-gsl_pow_2(tmp)/2); // normal density (was exp(-(tmp/2)^2))
                 break;
         case DISTRIBUTION_CUMULATIVE:
                 x = u;
                 tmp=(tan(M_PI*(Lindley_F_R(x,THETA)-0.5))-MU)/SIGMA;
-                return 0.5*(1+gsl_sf_erf(tmp/sqrt(2)));
+                return N*0.5*(1+gsl_sf_erf(tmp/sqrt(2)));
                 break;
         case DISTRIBUTION_MEDIAN:
                 return sasfit_sd_n_l_c__v(0.5,param,DISTRIBUTION_QUANTILE);

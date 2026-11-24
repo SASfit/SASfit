@@ -51,16 +51,19 @@
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering I(Q=0)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); dummy = 0; I0 = 1
  */
 
 /**
@@ -100,25 +103,34 @@ sasfit_polymer_chains_DLLEXP scalar sasfit_ff_gauss_v(scalar q, sasfit_param * p
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b_p</td>
  *       <td>scattering length of polymer in \[cm\]</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b V</td>
  *       <td>volume of polymer Mw/(Na rho_p) in \[cm^3\]</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_s</td>
  *       <td>scattering length density of solvent in \[cm^-2\]</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10; dummy = 0; b_p = 1; V = 0 [0, inf); dummy = 0; eta_s = 0
  */
 
 /**
@@ -158,25 +170,34 @@ sasfit_polymer_chains_DLLEXP scalar sasfit_ff_gauss2_v(scalar q, sasfit_param * 
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b_p</td>
  *       <td>scattering length of polymer in \[cm\]</td>
+ *       <td>(default=1e-10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Mw</td>
  *       <td>weight averaged molecular weight of polymer in \[g/mol\]</td>
+ *       <td>(default=100000)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b rho_p</td>
  *       <td>mass density of polymer in \[g/cm^3\]</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_s</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); dummy = 0; b_p = 1e-10; Mw = 100000 [0, inf); rho_p = 1 (0, inf); eta_s = 0
  */
 
 /**
@@ -216,19 +237,24 @@ sasfit_polymer_chains_DLLEXP scalar sasfit_ff_gauss3_v(scalar q, sasfit_param * 
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Mw</td>
  *       <td>weight averaged molecular weight of polymer in \[g/mol\]</td>
+ *       <td>(default=20000)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Mn</td>
  *       <td>number generalized Gaussian Coilaveraged molecular weight of polymer in \[g/mol\]</td>
+ *       <td>(default=10000)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering I(Q=0)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); Mw = 20000 [0, inf); Mn = 10000 (0, inf); I0 = 1
  */
 
 /**
@@ -268,16 +294,19 @@ sasfit_polymer_chains_DLLEXP scalar sasfit_ff_gauspoly_v(scalar q, sasfit_param 
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>Flory exponent\ncollapsed coil nu=1/3, coil im theta-solvent nu=1/2, swollen coil nu=3/5</td>
+ *       <td>(default=0.588)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); nu = 0.588 (0, inf); I0 = 1
  */
 
 /**
@@ -317,25 +346,34 @@ sasfit_polymer_chains_DLLEXP scalar sasfit_ff_generalized_gaussian_coil_v(scalar
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>Flory exponent\ncollapsed coil nu=1/3, coil im theta-solvent nu=1/2, swollen coil nu=3/5</td>
+ *       <td>(default=0.588)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b_p</td>
  *       <td>scattering length of polymer in \[cm\]</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b V</td>
  *       <td>volume of polymer Mw/(Na rho_p) in \[cm^3\]</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_s</td>
  *       <td>scattering length density of solvent in \[cm^-2\]</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); nu = 0.588 (0, inf); b_p = 1; V = 0 [0, inf); dummy = 0; eta_s = 0
  */
 
 /**
@@ -375,25 +413,34 @@ sasfit_polymer_chains_DLLEXP scalar sasfit_ff_generalized_gaussian_coil_2_v(scal
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>Flory exponent\ncollapsed coil nu=1/3, coil im theta-solvent nu=1/2, swollen coil nu=3/5</td>
+ *       <td>(default=0.588)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b_p</td>
  *       <td>scattering length of polymer in \[cm\]</td>
+ *       <td>(default=1e-10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Mw</td>
  *       <td>weight averaged molecular weight of polymer in \[g/mol\]</td>
+ *       <td>(default=100000)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b rho_p</td>
  *       <td>mass density of polymer in \[g/cm^3\]</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_s</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); nu = 0.588 (0, inf); b_p = 1e-10; Mw = 100000 [0, inf); rho_p = 1 (0, inf); eta_s = 0
  */
 
 /**

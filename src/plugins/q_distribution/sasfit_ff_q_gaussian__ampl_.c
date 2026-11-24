@@ -29,8 +29,8 @@ scalar sasfit_ff_q_gaussian__ampl_(scalar x, sasfit_param * param)
 
 	// insert your code here
 	z=x-SHIFT;
-	if (z<0 || A==0) return Y0;
-	return A*(sasfit_ff_q_gaussian__area_(x,param)-Y0)/(sasfit_ff_q_gaussian__area_(z,param)-Y0)+Y0;
+	if (A==0) return Y0; // symmetric: no cut at z < 0 (before 2026-11-24 the left half was y0)
+	return A*(sasfit_ff_q_gaussian__area_(x,param)-Y0)/(sasfit_ff_q_gaussian__area_(SHIFT,param)-Y0)+Y0; // maximum at x = shift
 }
 
 scalar sasfit_ff_q_gaussian__ampl__f(scalar q, sasfit_param * param)

@@ -29,7 +29,8 @@ scalar sasfit_ff_q_exponential__ampl_(scalar x, sasfit_param * param)
 	// insert your code here
 	z=x-SHIFT;
 	if (z<0 || A==0) return Y0;
-	return A*(sasfit_ff_q_exponential__area_(x,param)-Y0)/(sasfit_ff_q_exponential__area_(z,param)-Y0)+Y0;
+	// normalised by the maximum at x = shift (before 2026-11-24: by area_(z) = area_(x - shift), division by 0)
+	return A*(sasfit_ff_q_exponential__area_(x,param)-Y0)/(sasfit_ff_q_exponential__area_(SHIFT,param)-Y0)+Y0;
 }
 
 scalar sasfit_ff_q_exponential__ampl__f(scalar x, sasfit_param * param)
@@ -57,6 +58,6 @@ scalar sasfit_ff_q_exponential__ampl__v(scalar p, sasfit_param * param, int dist
 
 	// insert your code here
 	qp=1./(2-Q);
-	return -lnq(Q,1-p)*qp/LAMBDA+SHIFT;
+	return -lnq(qp,1-p)*qp/LAMBDA+SHIFT; // ln_q' with q' = 1/(2-q) (was ln_q)
 }
 

@@ -51,22 +51,29 @@
  *      <table border="0"><tr>
  *       <td>\b p0</td>
  *       <td>p0  (offset)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b p1</td>
  *       <td>p1 * q (linear)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b p2</td>
  *       <td>p2 * q^2 (quadratic)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b p3</td>
  *       <td>p3 * q^3 (cubic)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b p4</td>
  *       <td>p4 * q^4 (4th order)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      p0 = 1; p1 = 0; p2 = 0; p3 = 0; p4 = 0
  */
 
 /**
@@ -106,16 +113,19 @@ sasfit_polynom_DLLEXP scalar sasfit_ff_polynom_v(scalar q, sasfit_param * p, int
  *      <table border="0"><tr>
  *       <td>\b I_bckgr</td>
  *       <td>offset</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_min</td>
  *       <td>match point</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b I_scaling</td>
  *       <td>intensity scaling</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      I_bckgr = 0; x_min = 0; I_scaling = 1
  */
 
 /**

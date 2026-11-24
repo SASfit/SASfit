@@ -51,34 +51,49 @@
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>radius of core</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_sh1</td>
  *       <td>thickness of shell 1</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_sh2</td>
  *       <td>thickness of shell 2</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_sh3</td>
  *       <td>thickness of shell 3</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh1</td>
  *       <td>cattering length density of shell 1</td>
+ *       <td>(default=0.8)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh2</td>
  *       <td>cattering length density of shell 2</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh3</td>
  *       <td>cattering length density of shell 3</td>
+ *       <td>(default=0.4)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R_core = 5 [0, inf); t_sh1 = 2 [0, inf); t_sh2 = 2 [0, inf); t_sh3 = 2 [0, inf); eta_core = 1; eta_sh1 = 0.8; eta_sh2 = 0.6; eta_sh3 = 0.4; eta_sol = 0
  */
 
 /**

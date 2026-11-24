@@ -51,12 +51,18 @@
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>shape parameter of radial profile</td>
+ *       <td>(default=0)</td>
+ *       <td>(-3;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -97,12 +103,18 @@ sasfit_gen_exp_sphere_DLLEXP scalar sasfit_ff_profile__gen__exp__sphere_v(scalar
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>shape parameter of radial profile</td>
+ *       <td>(default=0)</td>
+ *       <td>(-3;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -144,12 +156,18 @@ sasfit_gen_exp_sphere_DLLEXP scalar sasfit_ff_gen__exp__sphere_v(scalar q, sasfi
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-3;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -190,12 +208,18 @@ sasfit_gen_exp_sphere_DLLEXP scalar sasfit_ff_profile__gen__gauss__sphere_v(scal
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-3;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

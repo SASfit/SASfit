@@ -51,28 +51,39 @@
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>Radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Wi</td>
  *       <td>Weissenberg number</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>Flory exponent, theta-solvent nu=0.5</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta_0</td>
  *       <td>flow direction relative to horizontal (east) direction</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between q and horizontal (east) direction</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta_theta_0</td>
  *       <td>opening angle of aperture sector</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); Wi = 1 [0, inf); nu = 0.5; I0 = 1; theta_0 = 0; psi = 0; Delta_theta_0 = 0
  */
 
 /**
@@ -113,25 +124,34 @@ sasfit_shearflow_DLLEXP scalar sasfit_ff_polymer_under_shearflow_v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>Radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering intensity</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between q and shear direction</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>exponent (between 1-2)</td>
+ *       <td>(default=1.5)</td>
+ *       <td>[1;2]</td>
  *      </tr><tr>
  *       <td>\b Bx</td>
  *       <td>x-direction</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[-1;+inf)</td>
  *      </tr><tr>
  *       <td>\b Bz</td>
  *       <td>z-direction</td>
+ *       <td>(default=0)</td>
+ *       <td>[-1;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); I0 = 1; psi = 0; xi = 1.5 [1, 2]; Bx = 0.5 [-1, inf); Bz = 0 [-1, inf)
  */
 
 /**
@@ -171,37 +191,54 @@ sasfit_shearflow_DLLEXP scalar sasfit_ff_polymer_under_shearflow1_v(scalar q, sa
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>Radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b f</td>
  *       <td>position where the slope change happens (between 0-1)</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>1st slope of MSD in flow-direction</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>1st slope of MSD in vorticity-direction</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>2nd slope of MSD in flow-direction</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>2nd slope of MSD in vorticity-direction</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta_0</td>
  *       <td>flow direction relative to horizontal (east) direction</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between q and horizontal (east) direction</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta_theta_0</td>
  *       <td>opening angle of aperture sector</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); f = 0.5 [0, 1]; alpha = 1; beta = 0.5; gamma = 1; delta = 0.5; I0 = 1; theta_0 = 0; psi = 0; Delta_theta_0 = 0
  */
 
 /**
@@ -242,28 +279,39 @@ sasfit_shearflow_DLLEXP scalar sasfit_ff_polymer_under_shearflow2_v(scalar q, sa
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>Radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Wi</td>
  *       <td>Weissenberg number</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>Flory exponent, theta-solvent nu=0.5</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta_0</td>
  *       <td>flow direction</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between q and shear direction</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta theta_0</td>
  *       <td>opening angle of aperture sector</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); Wi = 1 [0, inf); nu = 0.5 (0, inf); I0 = 1; theta_0 = 0; psi = 0; Delta_theta_0 = 0
  */
 
 /**
@@ -304,25 +352,34 @@ sasfit_shearflow_DLLEXP scalar sasfit_ff_ring_under_shearflow_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>Radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering intensity</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between q and shear direction</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>exponent (between 1-2)</td>
+ *       <td>(default=1.5)</td>
+ *       <td>[1;2]</td>
  *      </tr><tr>
  *       <td>\b Bx</td>
  *       <td>x-direction</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Bz</td>
  *       <td>z-direction</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); I0 = 1; psi = 0; xi = 1.5 [1, 2]; Bx = 0.5; Bz = 0
  */
 
 /**
@@ -362,37 +419,54 @@ sasfit_shearflow_DLLEXP scalar sasfit_ff_ring_under_shearflow1_v(scalar q, sasfi
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>Radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b f</td>
  *       <td>position where the slope change happens (between 0-1)</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>1st slope of MSD in flow-direction</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>1st slope of MSD in vorticity-direction</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>2nd slope of MSD in flow-direction</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>2nd slope of MSD in vorticity-direction</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta_0</td>
  *       <td>flow direction relative to horizontal (east) direction</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between q and horizontal (east) direction</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta_theta_0</td>
  *       <td>opening angle of aperture sector</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); f = 0.5; alpha = 1; beta = 0.5; gamma = 1; delta = 0.5; I0 = 1; theta_0 = 0; psi = 0; Delta_theta_0 = 0
  */
 
 /**

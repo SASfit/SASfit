@@ -54,31 +54,44 @@
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius of pearl particle</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b l</td>
  *       <td>length of monomers (rods)</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta_r</td>
  *       <td>excess scattering length of monomers (rods)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta_s</td>
  *       <td>excess scattering length of spheres</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Np</td>
  *       <td>number of pearls</td>
+ *       <td>(default=5)</td>
+ *       <td>[1;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R = 5 [0, inf); dummy = 0; dummy = 0; l = 10 [0, inf); beta_r = 1 [0, inf); beta_s = 1 [0, inf); Np = 5 [1, inf); dummy = 0
  */
 
 /**
@@ -123,31 +136,44 @@ sasfit_pearl_necklace_DLLEXP scalar sasfit_ff_pearl_necklace_v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius of pearl particle</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b l</td>
  *       <td>length of monomers (rods)</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta_r</td>
  *       <td>excess scattering length of monomers (rods)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta_s</td>
  *       <td>excess scattering length of spheres</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Np</td>
  *       <td>number of pearls</td>
+ *       <td>(default=5)</td>
+ *       <td>[1;+inf)</td>
  *      </tr><tr>
  *       <td>\b g</td>
  *       <td>number of rods (monomers) between neighbouring pearls</td>
+ *       <td>(default=1)</td>
+ *       <td>[1;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R = 5 [0, inf); dummy = 0; dummy = 0; l = 10 [0, inf); beta_r = 1 [0, inf); beta_s = 1 [0, inf); Np = 5 [1, inf); g = 1 [1, inf)
  */
 
 /**
@@ -187,31 +213,44 @@ sasfit_pearl_necklace_DLLEXP scalar sasfit_ff_pearl_necklace_ext_v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius of pearl particle</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b l</td>
  *       <td>length of monomers (rods)</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta_r</td>
  *       <td>excess scattering length of monomers (rods)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta_s</td>
  *       <td>excess scattering length of spheres</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Np</td>
  *       <td>number of pearls</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b g</td>
- *       <td>number of monomers between pearls</td>
+ *       <td>\b dummy</td>
+ *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R = 5 [0, inf); dummy = 0; dummy = 0; l = 10 [0, inf); beta_r = 1 [0, inf); beta_s = 1 [0, inf); Np = 5 [0, inf); dummy = 0
  */
 
 /**

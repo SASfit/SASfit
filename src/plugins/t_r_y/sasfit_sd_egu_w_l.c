@@ -107,22 +107,22 @@ scalar sasfit_sd_egu_w_l_v(scalar u, sasfit_param * param, int dist)
                 }
                 break;
         case DISTRIBUTION_MEDIAN:
-                return sasfit_sd_fgld__v(0.5,param,DISTRIBUTION_QUANTILE);
+                return sasfit_sd_egu_w_l_v(0.5,param,DISTRIBUTION_QUANTILE);
                 break;
         case DISTRIBUTION_SKEWNESS:
-                LQ = sasfit_sd_fgld__v(0.25,param,DISTRIBUTION_QUANTILE);
-                UQ = sasfit_sd_fgld__v(0.75,param,DISTRIBUTION_QUANTILE);
-                M  = sasfit_sd_fgld__v(0.5,param,DISTRIBUTION_QUANTILE);
+                LQ = sasfit_sd_egu_w_l_v(0.25,param,DISTRIBUTION_QUANTILE);
+                UQ = sasfit_sd_egu_w_l_v(0.75,param,DISTRIBUTION_QUANTILE);
+                M  = sasfit_sd_egu_w_l_v(0.5,param,DISTRIBUTION_QUANTILE);
                 IQR = UQ - LQ;
                 return (LQ+UQ-2*M)/IQR;
                 break;
         case DISTRIBUTION_EXCESS_KURTOSIS:
-                LQ = sasfit_sd_fgld__v(0.25,param,DISTRIBUTION_QUANTILE);
-                UQ = sasfit_sd_fgld__v(0.75,param,DISTRIBUTION_QUANTILE);
-                K  = sasfit_sd_fgld__v(7./8.,param,DISTRIBUTION_QUANTILE);
-                K  = K+sasfit_sd_fgld__v(3./8.,param,DISTRIBUTION_QUANTILE);
-                K  = K-sasfit_sd_fgld__v(5./8.,param,DISTRIBUTION_QUANTILE);
-                K  = K-sasfit_sd_fgld__v(1./8.,param,DISTRIBUTION_QUANTILE);
+                LQ = sasfit_sd_egu_w_l_v(0.25,param,DISTRIBUTION_QUANTILE);
+                UQ = sasfit_sd_egu_w_l_v(0.75,param,DISTRIBUTION_QUANTILE);
+                K  = sasfit_sd_egu_w_l_v(7./8.,param,DISTRIBUTION_QUANTILE);
+                K  = K+sasfit_sd_egu_w_l_v(3./8.,param,DISTRIBUTION_QUANTILE);
+                K  = K-sasfit_sd_egu_w_l_v(5./8.,param,DISTRIBUTION_QUANTILE);
+                K  = K-sasfit_sd_egu_w_l_v(1./8.,param,DISTRIBUTION_QUANTILE);
                 IQR = UQ - LQ;
                 return K/IQR;
                 break;

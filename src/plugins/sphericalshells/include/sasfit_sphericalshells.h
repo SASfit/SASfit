@@ -61,19 +61,24 @@
  *      </tr><tr>
  *       <td>\b t_sol</td>
  *       <td>thickness of solvent layer</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td></td>
+ *       <td>(default=1.2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b n</td>
  *       <td>number of layers</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R_c = 20 [0, inf); t_sh = 4 [0, inf); t_sol = 6 [0, inf); eta_shell = 1 [0, inf); eta_sol = 0 [0, inf); n = 3 [1, inf)
  */
 
 /**
@@ -131,9 +136,6 @@ sasfit_sphericalshells_DLLEXP scalar sasfit_ff_multilamellar_vesicle_v(scalar q,
  *       <td>(default=-0.5e10)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R = 8 [0, inf); dR = 2 [0, inf); eta1 = 0; eta2 = 1
  */
 
 /**
@@ -178,8 +180,8 @@ sasfit_sphericalshells_DLLEXP scalar sasfit_ff_spherical_shell_iii_v(scalar q, s
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>nu*R: inner radius</td>
- *       <td>(default=3)</td>
- *       <td>[0;+inf)</td>
+ *       <td>(default=0.8)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b mu</td>
  *       <td>mu*eta: scattering contrast of inner core</td>
@@ -191,9 +193,6 @@ sasfit_sphericalshells_DLLEXP scalar sasfit_ff_spherical_shell_iii_v(scalar q, s
  *       <td>(default=1e10)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R = 10 [0, inf); nu = 0.8 [0, 1); mu = 0; eta = 1
  */
 
 /**
@@ -251,9 +250,6 @@ sasfit_sphericalshells_DLLEXP scalar sasfit_ff_spherical_shell_ii_v(scalar q, sa
  *       <td>(default=1e10)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R1 = 10 [0, inf); R2 = 8 [0, inf); mu = 0; eta = 1
  */
 
 /**
@@ -298,18 +294,19 @@ sasfit_sphericalshells_DLLEXP scalar sasfit_ff_spherical_shell_i_v(scalar q, sas
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering_contrast</td>
  *       <td>(default=1e10)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R = 10 [0, inf); dummy = 0; dummy = 0; eta = 1
  */
 
 /**
@@ -546,15 +543,14 @@ sasfit_sphericalshells_DLLEXP scalar sasfit_ff_bilayered_vesicle_v(scalar q, sas
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
  *       <td>(default=1e10)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R = 8 [0, inf); dR = 2 [0, inf); dummy = 0; eta = 1
  */
 
 /**

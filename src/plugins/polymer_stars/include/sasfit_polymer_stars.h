@@ -51,22 +51,29 @@
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b f</td>
  *       <td>number of branches</td>
+ *       <td>(default=6)</td>
+ *       <td>[0.666666666667;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      I0 = 1; Rg = 10 [0, inf); dummy = 0; dummy = 0; f = 6 [0.666667, inf)
  */
 
 /**
@@ -106,22 +113,29 @@ sasfit_polymer_stars_DLLEXP scalar sasfit_ff_benoitstar_v(scalar q, sasfit_param
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td></td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b f</td>
  *       <td></td>
+ *       <td>(default=6)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      I0 = 1; Rg = 10 [0, inf); dummy = 0; dummy = 0; f = 6 [0, inf)
  */
 
 /**
@@ -161,22 +175,29 @@ sasfit_polymer_stars_DLLEXP scalar sasfit_ff_polydispersestar_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>Flory exponent</td>
+ *       <td>(default=0.588)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b f</td>
  *       <td>number of branches</td>
+ *       <td>(default=6)</td>
+ *       <td>[1;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      I0 = 1; Rg = 10 [0, inf); nu = 0.588 (0, inf); dummy = 0; f = 6 [1, inf)
  */
 
 /**
@@ -217,22 +238,29 @@ sasfit_polymer_stars_DLLEXP scalar sasfit_ff_gauss_exvol_star_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>scaling factor between overall and blob scattering</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>nu: Flory exponent g(r) = r^(1/nu-3), 0.6 in good solvent, .5 in theta solvent</td>
+ *       <td>(default=0.588)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b f</td>
  *       <td>f: number of arms, correlation length xi inside star or equivalently the radius of the outermost blobs can be calculated by xi=2Rg/sqrt(f)</td>
+ *       <td>(default=6)</td>
+ *       <td>[1;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      I0 = 1 [0, inf); Rg = 10 [0, inf); alpha = 0.1 [0, inf); nu = 0.588 (0, inf); f = 6 [1, inf)
  */
 
 /**
@@ -272,23 +300,30 @@ sasfit_polymer_stars_DLLEXP scalar sasfit_ff_dozierstar_v(scalar q, sasfit_param
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>nu: Flory exponent g(r) = r^(1/nu-3), 0.6 in good solvent, .5 in theta solvent</td>
+ *       <td>(default=0.588)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b f</td>
  *       <td>f: number of arms, correlation length xi inside star or equivalently the radius of the outermost blobs can be calculated by xi=2Rg/sqrt(f)</td>
+ *       <td>(default=6)</td>
+ *       <td>[1;+inf)</td>
  *      </tr><tr>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      I0 = 1 [0, inf); Rg = 10 [0, inf); dummy = 0; nu = 0.588 [0, inf); f = 6 [1, inf)
  */
 
 /**
@@ -328,22 +363,29 @@ sasfit_polymer_stars_DLLEXP scalar sasfit_ff_dozierstar2_v(scalar q, sasfit_para
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>length of a single stiff chain in the star</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b f</td>
  *       <td>f: number of arms</td>
+ *       <td>(default=6)</td>
+ *       <td>[1;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      I0 = 1; L = 10 [0, inf); dummy = 0; dummy = 0; f = 6 [1, inf)
  */
 
 /**

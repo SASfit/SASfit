@@ -51,13 +51,14 @@
  *      <table border="0"><tr>
  *       <td>\b m</td>
  *       <td>slope</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x0</td>
  *       <td>match point</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      m = 1; x0 = 0
  */
 
 /**

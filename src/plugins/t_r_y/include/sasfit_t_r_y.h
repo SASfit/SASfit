@@ -53,27 +53,48 @@
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b bl</td>
  *       <td>lower boundary</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b bu</td>
  *       <td>upper boundary</td>
+ *       <td>(default=100)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
- *      </tr><tr>
- *       <td>\b alpha</td>
- *       <td></td>
- *      </tr><tr>
- *       <td>\b beta</td>
- *       <td></td>
- *      </tr><tr>
- *       <td>\b delta</td>
- *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b alpha</td>
+ *       <td>location</td>
+ *       <td>(default=10)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b beta</td>
+ *       <td>scale</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b dummy</td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b delta</td>
+ *       <td>asymmetry (mapped to (atan(delta)+pi/2)/pi)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -428,30 +449,48 @@ sasfit_t_r_y_DLLEXP scalar sasfit_ff_fgld_profile_PcsPlanar_v(scalar q, sasfit_p
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b bl</td>
  *       <td>lower boundary</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b bu</td>
  *       <td>upper boundary</td>
+ *       <td>(default=100)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b k</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td></td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td></td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -975,21 +1014,38 @@ sasfit_t_r_y_DLLEXP scalar sasfit_sd_p_w_gl___v(scalar q, sasfit_param * p, int 
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
  *       <td>lower bound</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>upper bound</td>
+ *       <td>(default=25)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b dummy</td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda2</td>
- *       <td></td>
+ *       <td>< 0</td>
+ *       <td>(default=-1)</td>
+ *       <td>(-inf;0)</td>
  *      </tr><tr>
  *       <td>\b lambda3</td>
- *       <td></td>
+ *       <td>< 0</td>
+ *       <td>(default=-1)</td>
+ *       <td>(-inf;0)</td>
  *      </tr><tr>
  *       <td>\b lambda4</td>
- *       <td></td>
+ *       <td>< 0</td>
+ *       <td>(default=-1)</td>
+ *       <td>(-inf;0)</td>
  *      </tr></table>
  */
 
@@ -1029,15 +1085,38 @@ sasfit_t_r_y_DLLEXP scalar sasfit_sd_n_u_gl___v(scalar q, sasfit_param * p, int 
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b dummy</td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b dummy</td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b dummy</td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta</td>
  *       <td></td>
+ *       <td>(default=0.2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda3</td>
- *       <td></td>
+ *       <td>> 0</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda4</td>
- *       <td></td>
+ *       <td>> 0</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1077,24 +1156,38 @@ sasfit_t_r_y_DLLEXP scalar sasfit_sd_u_e_gl___v(scalar q, sasfit_param * p, int 
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b bl</td>
  *       <td>lower boundary</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b bu</td>
  *       <td>upper boundary</td>
+ *       <td>(default=100)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1419,30 +1512,48 @@ sasfit_t_r_y_DLLEXP scalar sasfit_ff_w_l_e_profile_PcsPlanar_v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b bl</td>
  *       <td>lower bound</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b bu</td>
  *       <td>upper bound</td>
+ *       <td>(default=100)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 

@@ -50,29 +50,46 @@
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R0</td>
- *       <td> most probable radius</td>
- *      </tr></tr>
+ *       <td>most probable radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
+ *      </tr><tr>
  *       <td>\b sigma_R0</td>
  *       <td>width sigma_R0 of radius distribution (LogNorm)</td>
- *      </tr></tr>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
+ *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
- *       <td> shape parameter alpha</td>
- *      </tr></tr>
+ *       <td>shape parameter alpha</td>
+ *       <td>(default=4)</td>
+ *       <td>(2;+inf)</td>
+ *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
- *      </tr></tr>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
- *      </tr></tr>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta eta</td>
- *       <td> scattering length density contrast Delta eta</td>
+ *       <td>scattering length density contrast Delta eta</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
+ */
 
 /**
  * \ingroup ff_pcs_fuzzy_cyl
@@ -111,27 +128,43 @@ sasfit_pcs_fuzzy_cyl_DLLEXP scalar sasfit_ff_boucher_cyl_v(scalar q, sasfit_para
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
- *       <td> shape parameter alpha</td>
+ *       <td>shape parameter alpha</td>
+ *       <td>(default=4)</td>
+ *       <td>(2;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta eta</td>
- *       <td> scattering length density contrast Delta eta</td>
+ *       <td>scattering length density contrast Delta eta</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -171,28 +204,44 @@ sasfit_pcs_fuzzy_cyl_DLLEXP scalar sasfit_ff_profile_boucher_cyl_v(scalar q, sas
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R0</td>
- *       <td> most probable radius</td>
+ *       <td>most probable radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></tr>
  *       <td>\b sigma_R0</td>
  *       <td>width sigma_R0 of radius distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
- *       <td> shape parameter alpha</td>
+ *       <td>shape parameter alpha</td>
+ *       <td>(default=4)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta eta</td>
- *       <td> scattering length density contrast Delta eta</td>
+ *       <td>scattering length density contrast Delta eta</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -232,28 +281,44 @@ sasfit_pcs_fuzzy_cyl_DLLEXP scalar sasfit_ff_boucher2_cyl_v(scalar q, sasfit_par
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R0</td>
- *       <td> most probable radius</td>
+ *       <td>most probable radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
- *       <td> shape parameter alpha</td>
+ *       <td>shape parameter alpha</td>
+ *       <td>(default=4)</td>
+ *       <td>(2;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta eta</td>
- *       <td> scattering length density contrast Delta eta</td>
+ *       <td>scattering length density contrast Delta eta</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -294,31 +359,49 @@ sasfit_pcs_fuzzy_cyl_DLLEXP scalar sasfit_ff_profile_boucher2_cyl_v(scalar q, sa
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R0</td>
- *       <td> most probable radius</td>
+ *       <td>most probable radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></tr>
  *       <td>\b sigma_R0</td>
  *       <td>width sigma_R0 of radius distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
- *       <td> width of fuzzy interface</td>
+ *       <td>width of fuzzy interface</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_cyl</td>
- *       <td> scattering length density of cylindrical core</td>
+ *       <td>scattering length density of cylindrical core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
- *       <td> scattering length density of solvent</td>
+ *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -358,31 +441,49 @@ sasfit_pcs_fuzzy_cyl_DLLEXP scalar sasfit_ff_fuzzy_cyl_v(scalar q, sasfit_param 
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R</td>
- *       <td> radius</td>
+ *       <td>radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
- *       <td> width of fuzzy interface</td>
+ *       <td>width of fuzzy interface</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_cyl</td>
- *       <td> scattering length density of cylindrical core</td>
+ *       <td>scattering length density of cylindrical core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
- *       <td> scattering length density of solvent</td>
+ *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -422,31 +523,49 @@ sasfit_pcs_fuzzy_cyl_DLLEXP scalar sasfit_ff_profile_fuzzy_cyl_v(scalar q, sasfi
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R0</td>
- *       <td> most probable radius</td>
+ *       <td>most probable radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></tr>
  *       <td>\b sigma_R0</td>
  *       <td>width sigma_R0 of radius distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></tr>
  *       <td>\b t</td>
  *       <td>thickness of shell with linear scattering length density profile</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
- *       <td> dummy</td>
+ *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></tr>
  *       <td>\b eta_c</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh_i</td>
  *       <td>scattering length density at r=R</td>
+ *       <td>(default=0.7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh_o</td>
  *       <td>scattering length density at r=R+t</td>
+ *       <td>(default=0.2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -486,31 +605,49 @@ sasfit_pcs_fuzzy_cyl_DLLEXP scalar sasfit_ff_linsh_cyl_v(scalar q, sasfit_param 
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R0</td>
- *       <td> most probable radius</td>
+ *       <td>most probable radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></tr>
  *       <td>\b t</td>
  *       <td>thickness of shell with linear scattering length density profile</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
- *       <td> dummy</td>
+ *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></tr>
  *       <td>\b eta_c</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh_i</td>
  *       <td>scattering length density at r=R</td>
+ *       <td>(default=0.7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh_o</td>
  *       <td>scattering length density at r=R+t</td>
+ *       <td>(default=0.2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -552,27 +689,43 @@ sasfit_pcs_fuzzy_cyl_DLLEXP scalar sasfit_ff_profile_linsh_cyl_v(scalar q, sasfi
  *      <table border="0"><tr>
  *       <td>\b Rc</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>shape parameter for Exp-profile</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_s</td>
  *       <td>smoothing parameter for shell/solvent transition</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_c</td>
  *       <td>SLD of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh_in</td>
  *       <td>SLD of shell at core/shell boundary</td>
+ *       <td>(default=0.8)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh_out</td>
  *       <td>SLD of shell at shell/solvent boundary</td>
+ *       <td>(default=0.2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>SLD of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -613,27 +766,43 @@ sasfit_pcs_fuzzy_cyl_DLLEXP scalar sasfit_ff_rc_exp_sh_cyl_v(scalar q, sasfit_pa
  *      <table border="0"><tr>
  *       <td>\b Rc</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>shape parameter for Exp-profile</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_s</td>
  *       <td>smoothing parameter for shell/solvent transition</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_c</td>
  *       <td>SLD of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh_in</td>
  *       <td>SLD of shell at core/shell boundary</td>
+ *       <td>(default=0.8)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh_out</td>
  *       <td>SLD of shell at shell/solvent boundary</td>
+ *       <td>(default=0.2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>SLD of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

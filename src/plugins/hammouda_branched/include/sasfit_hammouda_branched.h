@@ -51,19 +51,24 @@
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b vm</td>
  *       <td>excluded volume</td>
+ *       <td>(default=0.588)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>scaling</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering I(q=0)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      Rg = 10 [0, inf); vm = 0.588 (0, inf); c = 1.5 (0, inf); I0 = 1
  */
 
 /**

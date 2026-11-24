@@ -114,34 +114,49 @@ sasfit_guwelop_DLLEXP scalar sasfit_sd_p_guwelop_v(scalar q, sasfit_param * p, i
  *      <table border="0"><tr>
  *       <td>\b eta</td>
  *       <td>scaling factor</td>
- *      </tr><tr>
- *       <td>\b dummy </td>
- *       <td></td>
- *      </tr><tr>
- *       <td>\b bu</td>
- *       <td>upper bound</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b bu</td>
+ *       <td>upper bound</td>
+ *       <td>(default=50)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b dummy</td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td></td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td></td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      eta = 1; dummy = 0; bu = 50; dummy = 0; theta = 1; alpha = 2 (0, inf); beta = 1 (0, inf); gamma = 1 (0, inf); lambda = 5 (0, inf)
  */
 
 /**
@@ -181,34 +196,49 @@ sasfit_guwelop_DLLEXP scalar sasfit_ff_guwelop_sphere_v(scalar q, sasfit_param *
  *      <table border="0"><tr>
  *       <td>\b eta</td>
  *       <td>scaling factor</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b bu</td>
  *       <td>upper bound</td>
+ *       <td>(default=50)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td></td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td></td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      eta = 1; dummy = 0; bu = 50; dummy = 0; theta = 1; alpha = 2 (0, inf); beta = 1 (0, inf); gamma = 1 (0, inf); lambda = 5 (0, inf)
  */
 
 /**
@@ -248,34 +278,49 @@ sasfit_guwelop_DLLEXP scalar sasfit_ff_guwelop_cyl_Pcs_v(scalar q, sasfit_param 
  *      <table border="0"><tr>
  *       <td>\b eta</td>
  *       <td>scaling factor</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b bu</td>
  *       <td>upper bound</td>
+ *       <td>(default=50)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td></td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td></td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      eta = 1; dummy = 0; bu = 50; dummy = 0; theta = 1; alpha = 2 (0, inf); beta = 1 (0, inf); gamma = 1 (0, inf); lambda = 5 (0, inf)
  */
 
 /**
@@ -315,34 +360,49 @@ sasfit_guwelop_DLLEXP scalar sasfit_ff_guwelop_planar_Pcs_v(scalar q, sasfit_par
  *      <table border="0"><tr>
  *       <td>\b eta</td>
  *       <td>scaling factor</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b bu</td>
  *       <td>upper bound</td>
+ *       <td>(default=50)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td></td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td></td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      eta = 1; dummy = 0; bu = 50; dummy = 0; theta = 1; alpha = 2 (0, inf); beta = 1 (0, inf); gamma = 1 (0, inf); lambda = 5 (0, inf)
  */
 
 /**

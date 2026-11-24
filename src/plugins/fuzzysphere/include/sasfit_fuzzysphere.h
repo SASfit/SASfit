@@ -51,15 +51,23 @@
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius of the fuzzy sphere</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>thickness of the fuzzy shell</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sph</td>
  *       <td>scattering length density of sphere</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>scattering length density of the solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -100,15 +108,23 @@ sasfit_fuzzysphere_DLLEXP scalar sasfit_ff_fuzzysphere_v(scalar q, sasfit_param 
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius of the fuzzy sphere</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>thickness of the fuzzy shell</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sph</td>
  *       <td>scattering length density of sphere</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -149,30 +165,48 @@ sasfit_fuzzysphere_DLLEXP scalar sasfit_ff_radial_profile_of_fuzzysphere_v(scala
  *      <table border="0"><tr>
  *       <td>\b W_core</td>
  *       <td>radius of center parts of core  with homogeneous scattering length density</td>
+ *       <td>(default=15)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_core</td>
  *       <td>interface half width of the core</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b W_sh</td>
  *       <td>width of center parts of shell  with homogeneous scattering length density</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_sh,in</td>
  *       <td>half width of the inner interface of shell</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
  *       <td>distance between interface of core and in interface of shell</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_out</td>
  *       <td>half width of the outer surface profile</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of homogeneous core part</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of homogeneous shell part</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -213,30 +247,48 @@ sasfit_fuzzysphere_DLLEXP scalar sasfit_ff_coreshellmicrogel_v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b W_core</td>
  *       <td>radius of center parts of core  with homogeneous scattering length density</td>
+ *       <td>(default=15)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_core</td>
  *       <td>interface half width of the core</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b W_shell</td>
  *       <td>width of center parts of shell  with homogeneous scattering length density</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_sh,in</td>
  *       <td>half width of the inner interface of shell</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
  *       <td>distance between interface of core and in interface of shell</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_out</td>
  *       <td>half width of the outer surface profile</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of homogeneous core part</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of homogeneous shell part</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -278,27 +330,43 @@ sasfit_fuzzysphere_DLLEXP scalar sasfit_ff_radial_profile_of_coreshellmicrogel_v
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dR</td>
  *       <td>shell thickness</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>scattering length density of non-swollen shell</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_in_solv</td>
  *       <td>amount of solvent at a distance r=R_core from the center</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b x_out_solv</td>
  *       <td>amount of solvent at a distance r=R_core+dR from the center</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>factor for exponentail decay of scattering length density in shell</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -340,27 +408,43 @@ sasfit_fuzzysphere_DLLEXP scalar sasfit_ff_expshell_v(scalar q, sasfit_param * p
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dR</td>
  *       <td>shell thickness</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>scattering length density of non-swollen shell</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_in_solv</td>
  *       <td>amount of solvent at a distance r=R_core from the center</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b x_out_solv</td>
  *       <td>amount of solvent at a distance r=R_core+dR from the center</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>factor for exponentail decay of scattering length density in shell</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -402,24 +486,38 @@ sasfit_fuzzysphere_DLLEXP scalar sasfit_ff_radial_profile_of_expshell_v(scalar q
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dR</td>
  *       <td>shell thickness</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>scattering length density of non-swollen shell</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_in_solv</td>
  *       <td>amount of solvent at a distance r=R_core from the center</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b x_out_solv</td>
  *       <td>amount of solvent at a distance r=R_core+dR from the center</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -461,24 +559,38 @@ sasfit_fuzzysphere_DLLEXP scalar sasfit_ff_linshell_v(scalar q, sasfit_param * p
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dR</td>
  *       <td>shell thickness</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>scattering length density of non-swollen shell</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_in_solv</td>
  *       <td>amount of solvent at a distance r=R_core from the center</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b x_out_solv</td>
  *       <td>amount of solvent at a distance r=R_core+dR from the center</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -520,24 +632,38 @@ sasfit_fuzzysphere_DLLEXP scalar sasfit_ff_radial_profile_of_linshell_v(scalar q
  *      <table border="0"><tr>
  *       <td>\b R_tot</td>
  *       <td>overall radius</td>
+ *       <td>(default=30)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dR</td>
  *       <td>shell thickness</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>scattering length density of non-swollen shell</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_in_solv</td>
  *       <td>amount of solvent at a distance r=R_core from the center</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b x_out_solv</td>
  *       <td>amount of solvent at a distance r=R_core+dR from the center</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -578,24 +704,38 @@ sasfit_fuzzysphere_DLLEXP scalar sasfit_ff_linshell2_v(scalar q, sasfit_param * 
  *      <table border="0"><tr>
  *       <td>\b R_tot</td>
  *       <td>overall radius</td>
+ *       <td>(default=30)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dR</td>
  *       <td>shell thickness</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>scattering length density of non-swollen shell</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_in_solv</td>
  *       <td>amount of solvent at a distance r=R_core from the center</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b x_out_solv</td>
  *       <td>amount of solvent at a distance r=R_core+dR from the center</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

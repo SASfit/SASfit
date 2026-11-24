@@ -51,28 +51,39 @@
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b +-Delta_q_perp</td>
  *       <td>resolution parameter</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R0</td>
  *       <td>should be similar to R</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>cluster size</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
  *       <td>fractal dimension</td>
+ *       <td>(default=2)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b scale</td>
  *       <td>scale=0: no structure factor\n scale=1: with structure factor</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
- *
- * \par Default values and domains:
- *      R = 5 [0, inf); +-Delta_q_perp = 0.05 [0, inf); eta = 1 [0, inf); R0 = 1; xi = 0; D = 2 (1, inf); scale = 0
  */
 
 /**
