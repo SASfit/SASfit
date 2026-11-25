@@ -70,7 +70,8 @@ scalar sasfit_sd_exponentially_modified_gaussian_f(scalar x, sasfit_param * para
 	} else {
 	    u = (x-MU)/TAU;
 	    v = SIGMA/TAU;
-	    return CDFnormal(u,0,v)-exp(-(u+v*v)/(2+log(CDFnormal(u,v*v,v))));
+	    // F = Phi((x-mu)/sigma) - exp(-u+v^2/2) Phi((x-mu)/sigma - v); the exponent was garbled (2026-11-24)
+	    return CDFnormal(u,0,v)-exp(-u+0.5*v*v+log(CDFnormal(u,v*v,v)));
 	}
 }
 

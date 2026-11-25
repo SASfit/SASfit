@@ -106,15 +106,23 @@ sasfit_fractal_series_DLLEXP scalar sasfit_ff_fractal_series1_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>number density</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmin</td>
  *       <td>minimum size</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b fd1</td>
  *       <td>fractal dimension</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmax</td>
  *       <td>maximum size</td>
+ *       <td>(default=100)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -220,21 +228,33 @@ sasfit_fractal_series_DLLEXP scalar sasfit_ff_fractal_series2_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>number density</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmin</td>
  *       <td>minimum size</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b fd1</td>
  *       <td>first fractal dimension</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b x12</td>
  *       <td></td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b fd2</td>
  *       <td>second fractal dimension</td>
+ *       <td>(default=2.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmax</td>
  *       <td>maximum size</td>
+ *       <td>(default=100)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -350,27 +370,43 @@ sasfit_fractal_series_DLLEXP scalar sasfit_ff_fractal_series3_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>number density</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmin</td>
  *       <td>minimum size</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b fd1</td>
  *       <td>first fractal dimension</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b x12</td>
  *       <td>first intermediate size where fractal dimension changes</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b fd2</td>
  *       <td>second fractal dimension</td>
+ *       <td>(default=2.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b x23</td>
  *       <td>second intermediat size  where fractal dimension changes</td>
+ *       <td>(default=30)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b fd3</td>
  *       <td>third fractal dimension</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmax</td>
  *       <td>maximum size</td>
+ *       <td>(default=100)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 

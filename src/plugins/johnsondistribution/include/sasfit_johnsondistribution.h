@@ -50,24 +50,38 @@
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b l</td>
  *       <td>lower bound</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b u</td>
  *       <td>upper bound</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td></td>
+ *       <td>(default=20)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td></td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -107,24 +121,38 @@ sasfit_johnsondistribution_DLLEXP scalar sasfit_sd_johnson_sn_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>lower bound: xi</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>upper bound: xi+lambda</td>
+ *       <td>(default=30)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td></td>
+ *       <td>(default=1.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td></td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -164,24 +192,38 @@ sasfit_johnsondistribution_DLLEXP scalar sasfit_sd_johnson_sb_v(scalar y, sasfit
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b l</td>
  *       <td>lower bound</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b u</td>
  *       <td>upper bound</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td></td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td></td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td></td>
+ *       <td>(default=1.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td></td>
+ *       <td>(default=-0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -221,24 +263,38 @@ sasfit_johnsondistribution_DLLEXP scalar sasfit_sd_johnson_su_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b l</td>
  *       <td>lower bound</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b u</td>
  *       <td>upper bound</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td></td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td></td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td></td>
+ *       <td>(default=0.4)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

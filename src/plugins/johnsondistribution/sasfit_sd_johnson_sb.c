@@ -42,12 +42,13 @@ scalar sasfit_sd_johnson_sb_f(scalar x, sasfit_param * param)
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	// insert your code here
-	if (x>=LAMBDA+XI) return 0.0;
+	// N F(x) like the other Johnson CDFs, and F = 1 above xi+lambda (was 0) (2026-11-24)
+	if (x>=LAMBDA+XI) return N;
 	if (XI<x && x< LAMBDA/2+XI) {
-            return gsl_sf_erfc((-GAMMA + DELTA*log(-1 + LAMBDA/(x - XI)))/sqrt(2))/2.;
+            return N*gsl_sf_erfc((-GAMMA + DELTA*log(-1 + LAMBDA/(x - XI)))/sqrt(2))/2.;
 	}
 	if (LAMBDA/2+XI<=x && x< LAMBDA+XI) {
-            return (1 + gsl_sf_erf((GAMMA + DELTA*log(-1 + LAMBDA/(LAMBDA - x + XI)))/sqrt(2)))/2.;
+            return N*(1 + gsl_sf_erf((GAMMA + DELTA*log(-1 + LAMBDA/(LAMBDA - x + XI)))/sqrt(2)))/2.;
 	}
     return 0.0;
 }

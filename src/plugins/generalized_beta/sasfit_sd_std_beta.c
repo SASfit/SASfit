@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_sd.h>
+#include <gsl/gsl_cdf.h>
 
 // define shortcuts for local parameters/variables
 #define N	param->p[0]
@@ -20,7 +21,7 @@ scalar sasfit_sd_std_beta(scalar x, sasfit_param * param)
     /*
      *   THIS IS THE PROBABILITY DISTRIBUTION FUNCTION
      */
-    int ierr,powx;
+    scalar powx; // was int: pow(x,alpha) was truncated to an integer (2026-11-24)
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	SASFIT_CHECK_COND1((x < 0.0), param, "x(%lg) < 0",x);
@@ -68,6 +69,7 @@ scalar sasfit_sd_std_beta_v(scalar u, sasfit_param * param, int dist)
             return za*zb/(BU-BL)/gsl_sf_beta(P,Q);
             break;
         case DISTRIBUTION_CUMULATIVE:
+            x=u; // x was not set (2026-11-24)
             if (x<=BL) return 0;
             if (x>=BU) return 1;
             z = (x-BL)/(BU-BL);
@@ -76,11 +78,19 @@ scalar sasfit_sd_std_beta_v(scalar u, sasfit_param * param, int dist)
         case DISTRIBUTION_VARIANCE:
             return P*Q/(gsl_pow_2(P+Q)*(P+Q+1))*gsl_pow_2(BU-BL);
         case DISTRIBUTION_MODE:
-            SASFIT_CHECK_COND2(P<1 || Q<1,param,"p(%lg) || q(%lg) < 1",P,Q);
+            // end point where the density diverges or is maximal there; undefined (nan) for p,q <= 1 (2026-11-24)
+            if (P<=1 && Q>1) return BL;
+            if (P>1 && Q<=1) return BU;
+            if (P<=1 && Q<=1) return GSL_NAN;
             return BL+(BU-BL)*(P-1)/(P+Q-2);
             break;
         case DISTRIBUTION_QUANTILE:
             y=u;
+            // was a fall-through into MEDIAN, which called QUANTILE again: endless recursion (2026-11-24)
+            if (y<=0) return BL;
+            if (y>=1) return BU;
+            return BL+(BU-BL)*gsl_cdf_beta_Pinv(y,P,Q);
+            break;
          case DISTRIBUTION_MEDIAN:
             return sasfit_sd_std_beta_v(0.5,param,DISTRIBUTION_QUANTILE);
             break;
@@ -103,7 +113,12 @@ scalar sasfit_sd_std_beta_v(scalar u, sasfit_param * param, int dist)
             break;
         case DISTRIBUTION_QUANTILE_DENS:
             y=u;
+            // quantile density 1/p(Q(y)) and mean were missing (2026-11-24)
+            return 1.0/sasfit_sd_std_beta_v(sasfit_sd_std_beta_v(y,param,DISTRIBUTION_QUANTILE),param,DISTRIBUTION_PROBABILITY);
+            break;
         case DISTRIBUTION_MEAN:
+            return BL+(BU-BL)*P/(P+Q);
+            break;
         default: sasfit_err("parameter distr=%d not defined",dist);
     }
     return 0.0;

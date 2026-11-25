@@ -74,7 +74,9 @@ scalar sasfit_sd_wgb2_f(scalar x, sasfit_param * param)
 	// insert your code here
 	gsl_set_error_handler_off();
 	if (x<0) return 0;
-	return 1.0-gsl_sf_beta_inc(P+K/A,Q-K/A,1./(1+pow(x/B,A)));
+	// (x/b)^a ~ BetaPrime(p+k/a, q-k/a): F = I_{t/(1+t)}(p+k/a, q-k/a); the beta parameters were swapped in
+	// 1 - I_{1/(1+t)}(...), and N F like the other size distributions (2026-11-24)
+	return N*gsl_sf_beta_inc(P+K/A,Q-K/A,pow(x/B,A)/(1+pow(x/B,A)));
 }
 
 scalar sasfit_sd_wgb2_v(scalar u, sasfit_param * param, int dist)

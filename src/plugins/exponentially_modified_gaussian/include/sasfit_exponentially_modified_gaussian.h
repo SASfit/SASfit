@@ -50,15 +50,23 @@
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>number density of particles</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>sigma^2: variance of Gaussian component</td>
+ *       <td>(default=3)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu</td>
  *       <td>mean of Gaussian component</td>
+ *       <td>(default=20)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b tau</td>
  *       <td>exponent relaxation time</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 

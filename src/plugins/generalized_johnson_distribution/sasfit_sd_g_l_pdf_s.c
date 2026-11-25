@@ -29,9 +29,10 @@ scalar sasfit_sd_g_l_pdf_s(scalar x, sasfit_param * param)
 	// insert your code here
 
 	if (x<=L || x>=U) return 0;
-	return -N*((DELTA*cosh(asinh(DELTA*GAMMA) - asinh(log((-L + x)/XI)/LAMBDA)))/
-     (LAMBDA*M_PI*(L - x)*sqrt(1 + gsl_pow_2(log((-L + x)/XI))/gsl_pow_2(LAMBDA))*
-       (gsl_pow_2(DELTA) + gsl_pow_2(sinh(asinh(DELTA*GAMMA) - asinh(log((-L + x)/XI)/LAMBDA))))));
+	// density of the logistic base (was the Cauchy one, swapped with sd_g_c_pdf_s; the CDF was right) (2026-11-24)
+	return -N*(cosh(asinh(DELTA*GAMMA) - asinh(log((-L + x)/XI)/LAMBDA))*
+      gsl_pow_2(1.0/cosh(sinh(asinh(DELTA*GAMMA) - asinh(log((-L + x)/XI)/LAMBDA))/(2.*DELTA))))
+    /(4.*DELTA*LAMBDA*(L - x)*sqrt(1 + gsl_pow_2(log((-L + x)/XI))/gsl_pow_2(LAMBDA)));
 }
 
 scalar sasfit_sd_g_l_pdf_s_f(scalar x, sasfit_param * param)

@@ -51,24 +51,38 @@
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>number density</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b l</td>
  *       <td>lower bound</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b u</td>
  *       <td>upper bound</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>location parameter</td>
+ *       <td>(default=20)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>location parameter</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -108,24 +122,38 @@ sasfit_generalized_johnson_distribution_DLLEXP scalar sasfit_sd_g_n_pdf_v(scalar
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>number density</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b l</td>
  *       <td>lower bound</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b u</td>
  *       <td>upper bound</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>location parameter</td>
+ *       <td>(default=20)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>location parameter</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -165,24 +193,38 @@ sasfit_generalized_johnson_distribution_DLLEXP scalar sasfit_sd_g_l_pdf_v(scalar
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>number densitynumber density</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b l</td>
  *       <td>lower bound</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b u</td>
  *       <td>upper bound</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>location parameter</td>
+ *       <td>(default=20)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>location parameter</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -222,24 +264,38 @@ sasfit_generalized_johnson_distribution_DLLEXP scalar sasfit_sd_g_c_pdf_v(scalar
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>number density</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b l</td>
  *       <td>lower bound</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b u</td>
  *       <td>upper bound</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>location parameter</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>location parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -279,24 +335,38 @@ sasfit_generalized_johnson_distribution_DLLEXP scalar sasfit_sd_g_n_pdf_s_v(scal
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>number density</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b l</td>
  *       <td>lower bound</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b u</td>
  *       <td>upper bound</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>location parameter</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>location parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -336,24 +406,38 @@ sasfit_generalized_johnson_distribution_DLLEXP scalar sasfit_sd_g_l_pdf_s_v(scal
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>number density</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b l</td>
  *       <td>lower bound</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b u</td>
  *       <td>upper bound</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>location parameter</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>location parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -393,24 +477,38 @@ sasfit_generalized_johnson_distribution_DLLEXP scalar sasfit_sd_g_c_pdf_s_v(scal
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>number density</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b l</td>
  *       <td>lower boound</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b u</td>
  *       <td>upper bound</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>location parameter</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -450,24 +548,38 @@ sasfit_generalized_johnson_distribution_DLLEXP scalar sasfit_sd_g_n_pdf_b_v(scal
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>number density</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b l</td>
  *       <td>lower bound</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b u</td>
  *       <td>upper bound</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>location parameter</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -507,24 +619,38 @@ sasfit_generalized_johnson_distribution_DLLEXP scalar sasfit_sd_g_l_pdf_b_v(scal
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>number density</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b l</td>
  *       <td>lower bound</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b u</td>
  *       <td>upper bound</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>location parameter</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

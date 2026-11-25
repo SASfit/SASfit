@@ -23,6 +23,8 @@ scalar sasfit_sd_fractal_series1(scalar x, sasfit_param * param)
 	SASFIT_CHECK_COND1((XMAX < 0.0), param, "xmax(%lg) < 0",XMAX); // modify condition to your needs
 
 	// insert your code here
+	// the distribution is normalised on [xmin, xmax] (like series2/3): 0 outside (2026-11-24)
+	if (x < GSL_MIN(XMIN,XMAX) || x > GSL_MAX(XMIN,XMAX)) return 0.0;
 	return fractalSD_single(x,N,FD1,XMIN,XMAX,param);
 }
 

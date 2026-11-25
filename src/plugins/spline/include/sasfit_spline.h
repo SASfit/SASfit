@@ -51,33 +51,53 @@
  *      <table border="0"><tr>
  *       <td>\b xmin</td>
  *       <td>y(xmin)=0</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmax</td>
  *       <td>y(xmax)=0</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b y1</td>
  *       <td>y1=y(1*(xmax-xmin)/9)</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y2</td>
  *       <td>y2=y(2*(xmax-xmin)/9)</td>
+ *       <td>(default=0.8)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y3</td>
  *       <td>y3=y(3*(xmax-xmin)/9)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y4</td>
  *       <td>y4=y(4*(xmax-xmin)/9)</td>
+ *       <td>(default=0.8)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y5</td>
  *       <td>y5=y(5*(xmax-xmin)/9)</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y6</td>
  *       <td>y6=y(6*(xmax-xmin)/9)</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y7</td>
  *       <td>y7=y(7*(xmax-xmin)/9)</td>
+ *       <td>(default=0.15)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y8</td>
  *       <td>y8=y(8*(xmax-xmin)/9)</td>
+ *       <td>(default=0.05)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -118,33 +138,53 @@ sasfit_spline_DLLEXP scalar sasfit_ff_akima8_v(scalar q, sasfit_param * p, int d
  *      <table border="0"><tr>
  *       <td>\b xmin</td>
  *       <td>y(xmin)=0</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmax</td>
  *       <td>y(xmax)=0</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b y1</td>
  *       <td>y1=y(1*(xmax-xmin)/9)</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y2</td>
  *       <td>y2=y(2*(xmax-xmin)/9)</td>
+ *       <td>(default=0.8)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y3</td>
  *       <td>y3=y(3*(xmax-xmin)/9)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y4</td>
  *       <td>y4=y(4*(xmax-xmin)/9)</td>
+ *       <td>(default=0.8)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y5</td>
  *       <td>y5=y(5*(xmax-xmin)/9)</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y6</td>
  *       <td>y6=y(6*(xmax-xmin)/9)</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y7</td>
  *       <td>y7=y(7*(xmax-xmin)/9)</td>
+ *       <td>(default=0.15)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y8</td>
  *       <td>y8=y(8*(xmax-xmin)/9)</td>
+ *       <td>(default=0.05)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -185,33 +225,53 @@ sasfit_spline_DLLEXP scalar sasfit_ff_cspline8_v(scalar q, sasfit_param * p, int
  *      <table border="0"><tr>
  *       <td>\b xmin</td>
  *       <td>y(xmin)=0</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmax</td>
  *       <td>y(xmax)=0</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b y1</td>
  *       <td>y1=y(1*(xmax-xmin)/9)</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y2</td>
  *       <td>y2=y(2*(xmax-xmin)/9)</td>
+ *       <td>(default=0.8)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y3</td>
  *       <td>y3=y(3*(xmax-xmin)/9)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y4</td>
  *       <td>y4=y(4*(xmax-xmin)/9)</td>
+ *       <td>(default=0.8)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y5</td>
  *       <td>y5=y(5*(xmax-xmin)/9)</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y6</td>
  *       <td>y6=y(6*(xmax-xmin)/9)</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y7</td>
  *       <td>y7=y(7*(xmax-xmin)/9)</td>
+ *       <td>(default=0.15)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y8</td>
  *       <td>y8=y(8*(xmax-xmin)/9)</td>
+ *       <td>(default=0.05)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -251,33 +311,53 @@ sasfit_spline_DLLEXP scalar sasfit_ff_steffen8_v(scalar q, sasfit_param * p, int
  *      <table border="0"><tr>
  *       <td>\b xmin</td>
  *       <td>y(xmin)=0</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmax</td>
  *       <td>y(xmax)=0</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b y1</td>
  *       <td>y1=y(1*(xmax-xmin)/9)</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y2</td>
  *       <td>y2=y(2*(xmax-xmin)/9)</td>
+ *       <td>(default=0.8)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y3</td>
  *       <td>y3=y(3*(xmax-xmin)/9)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y4</td>
  *       <td>y4=y(4*(xmax-xmin)/9)</td>
+ *       <td>(default=0.8)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y5</td>
  *       <td>y5=y(5*(xmax-xmin)/9)</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y6</td>
  *       <td>y6=y(6*(xmax-xmin)/9)</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y7</td>
  *       <td>y7=y(7*(xmax-xmin)/9)</td>
+ *       <td>(default=0.15)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y8</td>
  *       <td>y8=y(8*(xmax-xmin)/9)</td>
+ *       <td>(default=0.05)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -317,33 +397,53 @@ sasfit_spline_DLLEXP scalar sasfit_sd_akima8_v(scalar x, sasfit_param * p, int d
  *      <table border="0"><tr>
  *       <td>\b xmin</td>
  *       <td>y(xmin)=0</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmax</td>
  *       <td>y(xmax)=0</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b y1</td>
  *       <td>y1=y(1*(xmax-xmin)/9)</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y2</td>
  *       <td>y2=y(2*(xmax-xmin)/9)</td>
+ *       <td>(default=0.8)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y3</td>
  *       <td>y3=y(3*(xmax-xmin)/9)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y4</td>
  *       <td>y4=y(4*(xmax-xmin)/9)</td>
+ *       <td>(default=0.8)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y5</td>
  *       <td>y5=y(5*(xmax-xmin)/9)</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y6</td>
  *       <td>y6=y(6*(xmax-xmin)/9)</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y7</td>
  *       <td>y7=y(7*(xmax-xmin)/9)</td>
+ *       <td>(default=0.15)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y8</td>
  *       <td>y8=y(8*(xmax-xmin)/9)</td>
+ *       <td>(default=0.05)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -383,33 +483,53 @@ sasfit_spline_DLLEXP scalar sasfit_sd_cspline8_v(scalar x, sasfit_param * p, int
  *      <table border="0"><tr>
  *       <td>\b xmin</td>
  *       <td>y(xmin)=0</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmax</td>
  *       <td>y(xmax)=0</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b y1</td>
  *       <td>y1=y(1*(xmax-xmin)/9)</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y2</td>
  *       <td>y2=y(2*(xmax-xmin)/9)</td>
+ *       <td>(default=0.8)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y3</td>
  *       <td>y3=y(3*(xmax-xmin)/9)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y4</td>
  *       <td>y4=y(4*(xmax-xmin)/9)</td>
+ *       <td>(default=0.8)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y5</td>
  *       <td>y5=y(5*(xmax-xmin)/9)</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y6</td>
  *       <td>y6=y(6*(xmax-xmin)/9)</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y7</td>
  *       <td>y7=y(7*(xmax-xmin)/9)</td>
+ *       <td>(default=0.15)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b y8</td>
  *       <td>y8=y(8*(xmax-xmin)/9)</td>
+ *       <td>(default=0.05)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

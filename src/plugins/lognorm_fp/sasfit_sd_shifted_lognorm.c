@@ -20,7 +20,7 @@ scalar sasfit_sd_shifted_lognorm(scalar x, sasfit_param * param)
 	SASFIT_CHECK_COND2((MU < 0.0), param, "mu(%lg) < x0",MU,X0); // modify condition to your needs
 
 	// insert your code here
-	if (x <= 0.0) return 0.0;
+	if (x <= X0) return 0.0; // was x <= 0: log of a negative number for 0 < x < x0 (2026-11-24)
 
 	c = 1.0/sqrt(M_PI*2.0)/S;
 	LNf = N*c/(x-X0) * exp(-0.5*pow(log((x-X0)/MU)/S,2.0));

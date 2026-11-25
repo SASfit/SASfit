@@ -50,15 +50,23 @@
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>number density</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b s</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b p</td>
  *       <td>shape parameter  (p=1, standard value)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu</td>
  *       <td>location parameter</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -98,15 +106,23 @@ sasfit_lognorm_fp_DLLEXP scalar sasfit_sd_std_lognorm_v(scalar q, sasfit_param *
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>number density</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b s</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b x0</td>
  *       <td>shift of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu</td>
  *       <td>location parameter</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -146,24 +162,38 @@ sasfit_lognorm_fp_DLLEXP scalar sasfit_sd_shifted_lognorm_v(scalar q, sasfit_par
  *      <table border="0"><tr>
  *       <td>\b fp</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.01)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b p</td>
  *       <td>shape parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu</td>
  *       <td>location parameter</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b length2</td>
  *       <td>second length parameter</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b length3</td>
  *       <td>third length parameter</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter(1:sphere (dR), 2: cylinder (dR), 3: cylinder (dL), 4: sph. shell (dR), 5: sph. shell (dDR))</td>
+ *       <td>(default=1)</td>
+ *       <td>[0.5;18.5)</td>
  *      </tr></table>
  */
 
@@ -203,30 +233,48 @@ sasfit_lognorm_fp_DLLEXP scalar sasfit_sd_lognorm_fp_v(scalar q, sasfit_param * 
  *      <table border="0"><tr>
  *       <td>\b N_1</td>
  *       <td>number density of first population</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b s_1</td>
  *       <td>first width parameter</td>
+ *       <td>(default=0.2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b p_1</td>
  *       <td>first shape parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu_1</td>
  *       <td>first locatiopn parameter</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b N_2</td>
  *       <td>number density of second population</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b s_2</td>
  *       <td>second width parameter</td>
+ *       <td>(default=0.2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b p_2</td>
  *       <td>second shape parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu_2</td>
  *       <td>second location parameter</td>
+ *       <td>(default=40)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shift</td>
  *       <td>shift of bilognorm</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 

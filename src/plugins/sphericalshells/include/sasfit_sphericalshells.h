@@ -233,12 +233,12 @@ sasfit_sphericalshells_DLLEXP scalar sasfit_ff_spherical_shell_ii_v(scalar q, sa
  *       <td>\b R1</td>
  *       <td>outer radius</td>
  *       <td>(default=10)</td>
- *       <td>[0;+inf)</td>
+ *       <td>[R2;+inf)</td>
  *      </tr><tr>
  *       <td>\b R2</td>
  *       <td>inner radius</td>
- *       <td>(default=10)</td>
- *       <td>[R1;+inf)</td>
+ *       <td>(default=8)</td>
+ *       <td>[0;R1]</td>
  *      </tr><tr>
  *       <td>\b mu</td>
  *       <td>mu*eta: scattering contrast of inner core</td>

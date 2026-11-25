@@ -666,7 +666,7 @@ scalar sasfit_sd_skew_normal_f(scalar x, sasfit_param * param)
 	// insert your code here
 	z=(x-XI)/OMEGA;
 	if (ALPHA==0) return PHI(z);
-	return PHI(z)-2*tfn(z,fabs(ALPHA));
+	return PHI(z)-2*GSL_SIGN(ALPHA)*tfn(z,fabs(ALPHA)); // T(z,-a) = -T(z,a): the sign was lost for alpha < 0 (2026-11-24)
 }
 
 scalar sasfit_sd_skew_normal_v(scalar q, sasfit_param * param, int dist)

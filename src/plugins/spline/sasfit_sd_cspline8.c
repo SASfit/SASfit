@@ -21,6 +21,7 @@
 scalar sasfit_sd_cspline8(scalar x, sasfit_param * param)
 {
 	scalar tmp, xcs[10], ycs[10];
+	gsl_spline *spl;
 	int i;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
@@ -40,9 +41,13 @@ scalar sasfit_sd_cspline8(scalar x, sasfit_param * param)
 		xcs[i] = XMIN+i*(XMAX-XMIN)/(8.0+1.0);
 		ycs[i] = param->p[1+i];
 	}
-	gsl_spline_init(sdcspline8_T, xcs, ycs, 10);
-
-	return gsl_spline_eval (sdcspline8_T, x, acc_cspline);
+	// local spline object (2026-11-24): the static spline pointers of private.h were only allocated in the
+	// translation unit of interface.c (NULL here); steffen8 evaluated the cspline object
+	spl = gsl_spline_alloc(gsl_interp_cspline, 10);
+	gsl_spline_init(spl, xcs, ycs, 10);
+	tmp = gsl_spline_eval(spl, x, NULL);
+	gsl_spline_free(spl);
+	return tmp;
 }
 
 scalar sasfit_sd_cspline8_f(scalar q, sasfit_param * param)

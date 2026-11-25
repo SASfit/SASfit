@@ -88,16 +88,19 @@ scalar sasfit_sd_p_guwelop_v(scalar u, sasfit_param * param, int dist)
                         pow(x/LAMBDA,ALPHA))*THETA*pow(x/LAMBDA,ALPHA))/
                         ((expm1(THETA))*pow(expm1(pow(x/LAMBDA,ALPHA)),
                         (1 + GAMMA)/GAMMA)*GAMMA*x);
+                // inf/inf in the far tail (expm1 overflows), where p ~ exp(-(x/lambda)^alpha/gamma) -> 0 (2026-11-24)
+                if (gsl_isnan(pGUWELOP)) return 0;
                 return N*pGUWELOP;
                 break;
         case DISTRIBUTION_CUMULATIVE:
                 x=u;
                 if (x<=0) return 0;
                 FGUWELOP = 1 - (expm1((-expm1(-(BETA/pow(expm1(pow(x/LAMBDA,ALPHA)),1/GAMMA))))*THETA))/(expm1(THETA));
+                // N F(x) like the density N p(x) (size distributions, 2026-11-24)
                 if (gsl_isnan(FGUWELOP)) {
-                    return 1;
+                    return N;
                 } else {
-                    return FGUWELOP;
+                    return N*FGUWELOP;
                 }
                 break;
         case DISTRIBUTION_MEDIAN:

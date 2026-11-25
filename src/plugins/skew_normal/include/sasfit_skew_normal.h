@@ -50,15 +50,23 @@
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>number density of particles</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b omega</td>
  *       <td>scale parameter</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>location parameter</td>
+ *       <td>(default=20)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>shape parameter</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

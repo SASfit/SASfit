@@ -50,21 +50,33 @@
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b bl</td>
  *       <td>lower boundary</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b bu</td>
  *       <td>uper boundary</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>number/volume/intensity distribution: 0/3/6</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b p</td>
  *       <td></td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b q</td>
  *       <td></td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -105,21 +117,33 @@ sasfit_generalized_beta_DLLEXP scalar sasfit_sd_std_beta_v(scalar q, sasfit_para
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
  *       <td></td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td></td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b k</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b p</td>
  *       <td></td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b q</td>
  *       <td></td>
+ *       <td>(default=3)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -158,31 +182,34 @@ sasfit_generalized_beta_DLLEXP scalar sasfit_sd_wgb1_v(scalar q, sasfit_param * 
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b N</td>
- *       <td><tr>
- *       <td>\b bl</td>
- *       <td>lower boundary</td>
- *      </tr><tr>
- *       <td>\b bu</td>
- *       <td>uper boundary</td>
- *      </tr><tr>
- *       <td>\b alpha</td>
- *       <td>number/volume/intensity distribution: 0/3/6</td>
- *      </tr></td>
+ *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
  *       <td></td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td></td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b k</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b p</td>
  *       <td></td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b q</td>
  *       <td></td>
+ *       <td>(default=3)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -222,30 +249,48 @@ sasfit_generalized_beta_DLLEXP scalar sasfit_sd_wgb2_v(scalar q, sasfit_param * 
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td></td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b bl</td>
  *       <td>lower boundary</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b bu</td>
  *       <td>uper boundary</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>number/volume/intensity distribution: 0/3/6</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
  *       <td>a>0</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>b>0</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>c in [-inf,+inf], so that 0<=1/(1+exp(c))<=1</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b p</td>
  *       <td>p>0</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b q</td>
  *       <td>q>0</td>
+ *       <td>(default=3)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
