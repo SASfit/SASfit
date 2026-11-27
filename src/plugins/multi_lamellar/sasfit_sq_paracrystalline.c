@@ -29,17 +29,15 @@ scalar sasfit_sq_paracrystalline(scalar q, sasfit_param * param)
     qd=q*D;
     qD2 = gsl_pow_2(q*DELTA);
     NN = lround(floor(abs(N)));
-	w = N-floor(N);
-if  (N>0) {
+	w = fabs(N)-floor(fabs(N)); // 2026-11-27: fractional part of |N| (N < 0 selects the algorithm only)
+{ // 2026-11-27: direct sum for both signs of N (closed form of _f: cancellation / overflow, series O(q^4) off)
     SQ1=NN;SQ2=NN+1;
     for (k=1;k<NN;k++) {
         SQ1 = SQ1+2*(NN  -k)*cos(k*qd)*exp(-k*qD2/2.);
         SQ2 = SQ2+2*(NN+1-k)*cos(k*qd)*exp(-k*qD2/2.);
     }
-    SQ2 = SQ2+2*cos(NN*qd)*exp(-NN*qD2/2.);
+    if (NN>0) SQ2 = SQ2+2*cos(NN*qd)*exp(-NN*qD2/2.); // 2026-11-27: k = N term only for N >= 1
     return NU+(1-w)*SQ1+w*SQ2;
-} else {
-    return sasfit_sq_paracrystalline_f(q,param);
 }
 }
 
@@ -53,7 +51,7 @@ scalar sasfit_sq_paracrystalline_f(scalar q, sasfit_param * param)
     qd=q*D;
     qD2 = gsl_pow_2(q*DELTA);
     NN = lround(floor(abs(N)));
-	w = N-floor(N);
+	w = fabs(N)-floor(fabs(N)); // 2026-11-27: fractional part of |N| (N < 0 selects the algorithm only)
 
     q2 = q*q;
     s2 = gsl_pow_2(DELTA);

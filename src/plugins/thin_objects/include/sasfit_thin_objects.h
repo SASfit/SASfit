@@ -878,12 +878,18 @@ sasfit_thin_objects_DLLEXP scalar sasfit_ff_pcs_twoinfinitelythinlayers_v(scalar
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>most probable radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of radius distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -923,12 +929,18 @@ sasfit_thin_objects_DLLEXP scalar sasfit_sq_p__q___thin_disc_v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>most probable radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of radius distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -968,12 +980,18 @@ sasfit_thin_objects_DLLEXP scalar sasfit_sq_p__q___thin_spherical_shell_v(scalar
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>most probable radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>stretching factor</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_R</td>
  *       <td>width of radius distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1013,15 +1031,23 @@ sasfit_thin_objects_DLLEXP scalar sasfit_sq_p__q___thin_ellipsoidal_shell_v(scal
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>most probable cylinder radius</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b H</td>
  *       <td>most probable cylinder height</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_R</td>
  *       <td>width of radius distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_H</td>
  *       <td>width of cylinder height distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1061,12 +1087,18 @@ sasfit_thin_objects_DLLEXP scalar sasfit_sq_p__q___thin_hollow_cylinder_v(scalar
  *      <table border="0"><tr>
  *       <td>\b L</td>
  *       <td>most probable length of rod</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of length distribution (LogNorm)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1106,12 +1138,18 @@ sasfit_thin_objects_DLLEXP scalar sasfit_sq_p__q___rod_v(scalar q, sasfit_param 
  *      <table border="0"><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length</td>
+ *       <td>(default=1000)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b exvol</td>
  *       <td>excluded volume parameter \n exvol < 1 without excluded volume, exvol >= 1 with excluded volume</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 
@@ -1151,9 +1189,13 @@ sasfit_thin_objects_DLLEXP scalar sasfit_sq_p__q___worm_ps1__v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour lengrth</td>
+ *       <td>(default=1000)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1193,12 +1235,18 @@ sasfit_thin_objects_DLLEXP scalar sasfit_sq_p__q___worm_ps2__v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length</td>
+ *       <td>(default=1000)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b exvol</td>
  *       <td>excluded volume parameter \n exvol < 1 without excluded volume, exvol >= 1 with excluded volume</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 
@@ -1238,21 +1286,33 @@ sasfit_thin_objects_DLLEXP scalar sasfit_sq_p__q___worm_ps3__v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length</td>
+ *       <td>(default=1000)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b exvol</td>
  *       <td>excluded volume parameter \n exvol < 1 without excluded volume, exvol >= 1 with excluded volume</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>interaction parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b CLD</td>
  *       <td>a value larger than 0 applies an exponential contour length distribution otherwise it uses a monodisperse contour length</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1292,21 +1352,33 @@ sasfit_thin_objects_DLLEXP scalar sasfit_sq_p__q___worm_ps3_RPA_v(scalar q, sasf
  *      <table border="0"><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length</td>
+ *       <td>(default=1000)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b exvol</td>
  *       <td>excluded volume parameter \n exvol < 1 without excluded volume, exvol >= 1 with excluded volume</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>interaction parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rc</td>
  *       <td>correlation hole</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b CLD</td>
  *       <td>a value larger than 0 applies an exponential contour length distribution otherwise it uses a monodisperse contour length</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1346,21 +1418,33 @@ sasfit_thin_objects_DLLEXP scalar sasfit_sq_p__q___worm_ps3_PRISM1_v(scalar q, s
  *      <table border="0"><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length</td>
+ *       <td>(default=1000)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b exvol</td>
  *       <td>excluded volume parameter \n exvol < 1 without excluded volume, exvol >= 1 with excluded volume</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>interaction parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Lc</td>
  *       <td>rod length correlation hole</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b CLD</td>
  *       <td>a value larger than 0 applies an exponential contour length distribution otherwise it uses a monodisperse contour length</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1400,21 +1484,33 @@ sasfit_thin_objects_DLLEXP scalar sasfit_sq_p__q___worm_ps3_PRISM2_v(scalar q, s
  *      <table border="0"><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length</td>
+ *       <td>(default=1000)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b exvol</td>
  *       <td>excluded volume parameter \n exvol < 1 without excluded volume, exvol >= 1 with excluded volume</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>interaction parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rc</td>
  *       <td>correlation hole Rc=2Log(sigma)+2</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b CLD</td>
  *       <td>a value larger than 0 applies an exponential contour length distribution otherwise it uses a monodisperse contour length</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1454,9 +1550,13 @@ sasfit_thin_objects_DLLEXP scalar sasfit_sq_p__q___worm_ps3_PRISM3_v(scalar q, s
  *      <table border="0"><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length</td>
+ *       <td>(default=1000)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1496,9 +1596,13 @@ sasfit_thin_objects_DLLEXP scalar sasfit_sq_p__q___kholodenko_worm_v(scalar q, s
  *      <table border="0"><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length</td>
+ *       <td>(default=1000)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1538,9 +1642,13 @@ sasfit_thin_objects_DLLEXP scalar sasfit_sq_freely_joined_chain_of_rods_v(scalar
  *      <table border="0"><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length</td>
+ *       <td>(default=1000)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1580,9 +1688,13 @@ sasfit_thin_objects_DLLEXP scalar sasfit_sq_koyama_worms_v(scalar q, sasfit_para
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>flory exponent</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 

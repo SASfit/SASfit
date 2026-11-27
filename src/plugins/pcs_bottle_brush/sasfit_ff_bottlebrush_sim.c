@@ -44,6 +44,7 @@ scalar sasfit_ff_bottlebrush_sim_f(scalar q, sasfit_param * param)
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	// insert your code here
+	Q = q; // 2026-11-27: Q was only set by sasfit_ff_bottlebrush_sim (amplitude evaluated at a stale q)
 	return sasfit_integrate(0,1-10*DBL_EPSILON,&bbs_profile_PcsCyl,param);
 }
 

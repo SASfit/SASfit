@@ -34,7 +34,7 @@ scalar sasfit_sq_p__q___worm_ps3_PRISM3(scalar q, sasfit_param * param)
         Swc=sasfit_sq_p__q___worm_ps3_(q,param);
 	}
 	u=q*2*RP;
-	if (abs(u)<1e-6) {
+	if (fabs(u)<1e-6) { // 2026-11-27: fabs (abs() of int used the series for |u| < 1)
         cq = 1-gsl_pow_2(u)/10. + gsl_pow_4(u)/280.;
 	} else {
 	    cq = 3*gsl_sf_bessel_j1(u)/u;

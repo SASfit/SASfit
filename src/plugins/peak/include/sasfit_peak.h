@@ -53,21 +53,33 @@
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_min</td>
  *       <td>lower bound</td>
+ *       <td>(default=-0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_max</td>
  *       <td>upper bound</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first shape parameter</td>
+ *       <td>(default=2.6)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second shape parameter</td>
+ *       <td>(default=2.6)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -108,21 +120,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_beta_amplitude_v(scalar q, sasfit_param * 
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_min</td>
- *       <td>lower bound/td>
+ *       <td></td>
+ *       <td>(default=-0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_max</td>
  *       <td>upper bound</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first shape parameter</td>
+ *       <td>(default=2.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second shape parameter</td>
+ *       <td>(default=2.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -163,21 +187,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_beta_area_v(scalar q, sasfit_param * p, in
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mode</td>
  *       <td>mode of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b X0</td>
  *       <td>shift parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter</td>
+ *       <td>(default=5.1)</td>
+ *       <td>[2;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -218,21 +254,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_chi_squared_amplitude_v(scalar q, sasfit_p
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mode</td>
  *       <td>mode of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b X0</td>
  *       <td>shift parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter</td>
+ *       <td>(default=5.1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -273,21 +321,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_chi_squared_area_v(scalar q, sasfit_param 
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter/td>
- *      </tr><tr>
- *       <td>\b dummy </td>
- *       <td>dummy</td>
- *      </tr><tr>
- *       <td>\b width</td>
- *       <td>width parameter</td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b width</td>
+ *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b dummy</td>
+ *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -328,21 +388,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_erfc_amplitude_v(scalar q, sasfit_param * 
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter/td>
- *      </tr><tr>
- *       <td>\b dummy </td>
- *       <td>dummy</td>
- *      </tr><tr>
- *       <td>\b width</td>
- *       <td>width parameter</td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b width</td>
+ *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b dummy</td>
+ *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -383,21 +455,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_erfc_area_v(scalar q, sasfit_param * p, in
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter/td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter k>0</td>
+ *       <td>(default=0.949)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -438,21 +522,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_error_amplitude_v(scalar q, sasfit_param *
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter/td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter k>0</td>
+ *       <td>(default=0.949)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -494,21 +590,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_error_area_v(scalar q, sasfit_param * p, i
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter/td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b distortion</td>
- *       <td>distortion parameter </td>
+ *       <td>distortion parameter</td>
+ *       <td>(default=1.1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -549,21 +657,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_exponentially_modified_gaussian_amplitude_
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter/td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b distortion</td>
  *       <td>distortion parameter</td>
+ *       <td>(default=1.1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -604,21 +724,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_exponentially_modified_gaussian_area_v(sca
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter/td>
- *      </tr><tr>
- *       <td>\b dummy </td>
- *       <td>dummy</td>
- *      </tr><tr>
- *       <td>\b width</td>
- *       <td>width parameter</td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b width</td>
+ *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b dummy</td>
+ *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -659,21 +791,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_extreme_value_amplitude_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter/td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -714,21 +858,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_extreme_value_area_v(scalar q, sasfit_para
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b X0</td>
  *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>scale parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.632)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -769,21 +925,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_fatique_life_amplitude_v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b X0</td>
  *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>scale parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.632)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -824,21 +992,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_fatique_life_area_v(scalar q, sasfit_param
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b wifth</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape1</td>
  *       <td>1st shape parameter</td>
+ *       <td>(default=6.25)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape2</td>
  *       <td>2nd shape parameter</td>
+ *       <td>(default=6.25)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -879,21 +1059,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_f_variance_amplitude_v(scalar q, sasfit_pa
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b wifth</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape1</td>
  *       <td>1st shape parameter</td>
+ *       <td>(default=6.25)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape2</td>
  *       <td>2nd shape parameter</td>
+ *       <td>(default=6.25)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -934,21 +1126,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_f_variance_area_v(scalar q, sasfit_param *
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>center of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter</td>
+ *       <td>(default=3.6)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -989,21 +1193,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_gamma_amplitude_v(scalar q, sasfit_param *
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>center of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter</td>
+ *       <td>(default=3.6)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1044,21 +1260,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_gamma_area_v(scalar q, sasfit_param * p, i
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>center of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1099,21 +1327,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_gaussian_amplitude_v(scalar q, sasfit_para
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>center of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1154,21 +1394,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_gaussian_area_v(scalar q, sasfit_param * p
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>center of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.45)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1209,21 +1461,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_gaussian_lorentzian_cross_product_amplitud
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>center of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.45)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1264,21 +1528,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_gaussian_lorentzian_cross_product_area_v(s
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>center of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1319,21 +1595,34 @@ sasfit_peak_DLLEXP scalar sasfit_peak_gaussian_lorentzian_sum_amplitude_v(scalar
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>center of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr></table>
  */
 
 /**
@@ -1373,21 +1662,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_gaussian_lorentzian_sum_area_v(scalar q, s
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b location</td>
  *       <td>location parameter of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter</td>
+ *       <td>(default=1.41)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1428,21 +1729,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_generalized_gaussian1_amplitude_v(scalar q
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b location</td>
  *       <td>location parameter of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter</td>
+ *       <td>(default=1.41)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1483,21 +1796,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_generalized_gaussian1_area_v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b location</td>
  *       <td>location parameter of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1538,21 +1863,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_generalized_gaussian2_area_v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b location</td>
  *       <td>location parameter of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b scale</td>
  *       <td>scale parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1593,21 +1930,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_generalized_gaussian2_amplitude_v(scalar q
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b offset</td>
  *       <td>offset parameter of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n</td>
  *       <td>first shape parameter</td>
+ *       <td>(default=2.15)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b m</td>
  *       <td>second shape parameter</td>
+ *       <td>(default=2.25)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1648,21 +1997,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_generalized_maxwell_area_v(scalar q, sasfi
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b offset</td>
  *       <td>offset parameter of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n</td>
  *       <td>first shape parameter</td>
+ *       <td>(default=2.15)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b m</td>
  *       <td>second shape parameter</td>
+ *       <td>(default=2.25)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1703,21 +2064,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_generalized_maxwell_amplitude_v(scalar q, 
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mode</td>
  *       <td>mode of distribution</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b X0</td>
  *       <td>shift parameter</td>
+ *       <td>(default=-0.1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>first shape parameter</td>
+ *       <td>(default=1.8)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>second shape parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1758,21 +2131,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_gex_amplitude_v(scalar q, sasfit_param * p
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mode</td>
  *       <td>mode of distribution</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b X0</td>
  *       <td>shift parameter</td>
+ *       <td>(default=-0.1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>first shape parameter</td>
+ *       <td>(default=1.8)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>second shape parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1813,21 +2198,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_gex_area_v(scalar q, sasfit_param * p, int
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mode</td>
  *       <td>mode of distribution</td>
+ *       <td>(default=1.75)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b X0</td>
  *       <td>shift parameter</td>
+ *       <td>(default=0.548)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>first shape parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>second shape parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1868,21 +2265,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_giddings_area_v(scalar q, sasfit_param * p
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mode</td>
  *       <td>mode of distribution</td>
+ *       <td>(default=1.75)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b X0</td>
  *       <td>shift parameter</td>
+ *       <td>(default=0.548)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>first shape parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>second shape parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1923,21 +2332,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_giddings_amplitude_v(scalar q, sasfit_para
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>center parameter of distribution</td>
+ *       <td>(default=1.75)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b distortion</td>
  *       <td>distortion parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1978,21 +2399,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_haarhoff_vander_linde_area_v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>center parameter of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b distortion</td>
  *       <td>distortion parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2033,21 +2466,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_half_gaussian_modified_gaussian_area_v(sca
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>center parameter of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter</td>
+ *       <td>(default=2.75)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2088,21 +2533,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_inverted_gamma_area_v(scalar q, sasfit_par
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>center parameter of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter</td>
+ *       <td>(default=2.75)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2143,21 +2600,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_inverted_gamma_amplitude_v(scalar q, sasfi
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmin</td>
  *       <td>lower bound</td>
+ *       <td>(default=-0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmax</td>
  *       <td>upper bound</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first shape parameter</td>
+ *       <td>(default=2.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second shape parameter</td>
+ *       <td>(default=2.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2198,21 +2667,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_kumaraswamy_area_v(scalar q, sasfit_param 
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmin</td>
  *       <td>lower bound</td>
+ *       <td>(default=-0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b xmax</td>
  *       <td>upper bound</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first shape parameter</td>
+ *       <td>(default=2.6)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second shape parameter</td>
+ *       <td>(default=2.6)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2253,21 +2734,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_kumaraswamy_amplitude_v(scalar q, sasfit_p
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2308,21 +2801,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_laplace_area_v(scalar q, sasfit_param * p,
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2363,21 +2868,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_laplace_amplitude_v(scalar q, sasfit_param
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2418,21 +2935,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_logistic_area_v(scalar q, sasfit_param * p
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2473,21 +3002,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_logistic_amplitude_v(scalar q, sasfit_para
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_min</td>
  *       <td>lower bound</td>
+ *       <td>(default=-0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_max</td>
  *       <td>upper bound</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu</td>
  *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.85)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2528,21 +3069,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_logit_amplitude_v(scalar q, sasfit_param *
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_min</td>
- *       <td>lower bound/td>
+ *       <td></td>
+ *       <td>(default=-0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x_max</td>
  *       <td>upper bound</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu</td>
  *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.85)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2584,21 +3137,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_logit_area_v(scalar q, sasfit_param * p, i
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x0</td>
  *       <td>location parameter</td>
+ *       <td>(default=-0.25)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1.75)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.45)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2639,21 +3204,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_loglogistic_area_v(scalar q, sasfit_param 
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x0</td>
  *       <td>location parameter</td>
+ *       <td>(default=-0.25)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu</td>
  *       <td>scale parameter</td>
+ *       <td>(default=1.75)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.45)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2694,21 +3271,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_loglogistic_amplitude_v(scalar q, sasfit_p
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu</td>
  *       <td>location parameter</td>
+ *       <td>(default=1.75)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.55)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b x0</td>
  *       <td>shift parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2749,21 +3338,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_lognormal_area_v(scalar q, sasfit_param * 
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu</td>
  *       <td>location parameter</td>
+ *       <td>(default=1.75)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.55)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b x0</td>
  *       <td>shift parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2804,21 +3405,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_lognormal_amplitude_v(scalar q, sasfit_par
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.949)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2859,21 +3472,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_lognormal4parameter_area_v(scalar q, sasfi
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter</td>
+ *       <td>(default=0.949)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2914,21 +3539,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_lognormal4parameter_amplitude_v(scalar q, 
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2969,21 +3606,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_lorentzian_area_v(scalar q, sasfit_param *
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -3024,21 +3673,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_lorentzian_amplitude_v(scalar q, sasfit_pa
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x0</td>
  *       <td>offset parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -3079,21 +3740,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_maxwell_area_v(scalar q, sasfit_param * p,
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b x0</td>
  *       <td>offset parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -3134,21 +3807,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_maxwell_amplitude_v(scalar q, sasfit_param
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter </td>
+ *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape1</td>
- *       <td>first shape parameter </td>
+ *       <td>first shape parameter</td>
+ *       <td>(default=2.4)</td>
+ *       <td>(0.5;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape2</td>
  *       <td>second shape parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -3189,21 +3874,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_pearsonIV_area_v(scalar q, sasfit_param * 
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter </td>
+ *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape1</td>
- *       <td>first shape parameter </td>
+ *       <td>first shape parameter</td>
+ *       <td>(default=2.4)</td>
+ *       <td>(0.5;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape2</td>
  *       <td>second shape parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -3244,21 +3941,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_pearsonIV_amplitude_v(scalar q, sasfit_par
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter </td>
+ *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
- *       <td>shape parameter </td>
+ *       <td>shape parameter</td>
+ *       <td>(default=3.35)</td>
+ *       <td>(0.5;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -3299,21 +4008,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_pearsonVII_area_v(scalar q, sasfit_param *
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter </td>
+ *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
- *       <td>shape parameter </td>
+ *       <td>shape parameter</td>
+ *       <td>(default=3.35)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -3354,21 +4075,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_pearsonVII_amplitude_v(scalar q, sasfit_pa
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b location</td>
- *       <td>location parameter </td>
+ *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
- *       <td>first shape parameter </td>
+ *       <td>first shape parameter</td>
+ *       <td>(default=0.9)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b p</td>
  *       <td>second shape parameter</td>
+ *       <td>(default=1.1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -3409,21 +4142,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_powerlognormal_area_v(scalar q, sasfit_par
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b location</td>
- *       <td>location parameter </td>
+ *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
  *       <td>shape parameter</td>
+ *       <td>(default=1.1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -3464,21 +4209,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_powernormal_area_v(scalar q, sasfit_param 
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter </td>
+ *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
- *      </tr><tr>
- *       <td>\b dummy</td>
- *       <td>dummy parameter </td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b dummy</td>
+ *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -3519,21 +4276,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_pulse_area_v(scalar q, sasfit_param * p, i
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter </td>
+ *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
- *      </tr><tr>
- *       <td>\b dummy</td>
- *       <td>dummy parameter </td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b dummy</td>
+ *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -3574,21 +4343,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_pulse_amplitude_v(scalar q, sasfit_param *
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter </td>
+ *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width1</td>
  *       <td>first width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b width2</td>
- *       <td>second width parameter </td>
+ *       <td>second width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -3629,21 +4410,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_pulse_with_2nd_width_area_v(scalar q, sasf
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter </td>
+ *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width1</td>
  *       <td>first width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b width2</td>
- *       <td>second width parameter </td>
+ *       <td>second width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -3684,21 +4477,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_pulse_with_2nd_width_amplitude_v(scalar q,
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter </td>
+ *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
- *       <td>shape parameter </td>
+ *       <td>shape parameter</td>
+ *       <td>(default=1.22)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -3739,21 +4544,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_pulse_with_power_term_area_v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter </td>
+ *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shaper</td>
- *       <td>shape parameter </td>
+ *       <td>shape parameter</td>
+ *       <td>(default=1.22)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -3794,21 +4611,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_pulse_with_power_term_amplitude_v(scalar q
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter </td>
+ *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
- *       <td>shape parameter </td>
+ *       <td>shape parameter</td>
+ *       <td>(default=2.24)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -3849,21 +4678,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_student_t_area_v(scalar q, sasfit_param * 
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter </td>
+ *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
- *       <td>shape parameter </td>
+ *       <td>shape parameter</td>
+ *       <td>(default=2.24)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -3904,21 +4745,34 @@ sasfit_peak_DLLEXP scalar sasfit_peak_student_t_amplitude_v(scalar q, sasfit_par
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter </td>
+ *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>Gaussian width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
- *       <td>Lorentzian width parameter </td>
+ *       <td>Lorentzian width parameter</td>
+ *       <td>(default=0.75)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr></table>
  */
 
 /**
@@ -3958,21 +4812,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_voigt_area_v(scalar q, sasfit_param * p, i
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter </td>
+ *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>Gaussian width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
- *       <td>Lorentzian width parameter </td>
+ *       <td>Lorentzian width parameter</td>
+ *       <td>(default=0.75)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -4013,21 +4879,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_voigt_amplitude_v(scalar q, sasfit_param *
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>area</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
- *       <td>location parameter </td>
+ *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
- *      </tr><tr>
- *       <td>\b dummy</td>
- *       <td>dummy parameter </td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=3.1)</td>
+ *       <td>(1;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b dummy</td>
+ *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -4068,21 +4946,33 @@ sasfit_peak_DLLEXP scalar sasfit_peak_weibull_area_v(scalar q, sasfit_param * p,
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b center</td>
  *       <td>location parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b width</td>
  *       <td>width parameter</td>
+ *       <td>(default=0.775)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b shape</td>
- *       <td>shape parameter </td>
+ *       <td>shape parameter</td>
+ *       <td>(default=3.1)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b backgr</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

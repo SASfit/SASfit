@@ -50,15 +50,23 @@
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering I(Q=0)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -211,15 +219,23 @@ sasfit_polymer_rings_DLLEXP scalar sasfit_ff_ringpolymerBMB_v(scalar q, sasfit_p
  *      <table border="0"><tr>
  *       <td>\b Rg,1r</td>
  *       <td>radius of gyration of one loop</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b m</td>
  *       <td>number of twists</td>
+ *       <td>(default=3)</td>
+ *       <td>[1;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering I(Q=0)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -260,15 +276,23 @@ sasfit_polymer_rings_DLLEXP scalar sasfit_ff_mmemberedtwistedring_v(scalar q, sa
  *      <table border="0"><tr>
  *       <td>\b Rg,1r</td>
  *       <td>radius of gyration of one ring</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b m</td>
  *       <td>number of rings</td>
+ *       <td>(default=3)</td>
+ *       <td>[1;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering I(Q=0)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 

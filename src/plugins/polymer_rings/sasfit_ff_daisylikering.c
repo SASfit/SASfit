@@ -20,7 +20,7 @@ scalar sasfit_ff_daisylikering(scalar q, sasfit_param * param)
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
 	SASFIT_CHECK_COND1((RG < 0.0), param, "Rg,1r(%lg) < 0",RG); // modify condition to your needs
-	SASFIT_CHECK_COND1((M < 0.0), param, "m(%lg) < 0",M); // modify condition to your needs
+	SASFIT_CHECK_COND1((M < 1.0), param, "m(%lg) < 1",M); // 2026-11-27: m >= 1 (k = floor(m) divides)
 	SASFIT_CHECK_COND1((DUMMY < 0.0), param, "dummy(%lg) < 0",DUMMY); // modify condition to your needs
 	SASFIT_CHECK_COND1((I0 < 0.0), param, "I0(%lg) < 0",I0); // modify condition to your needs
 
@@ -31,9 +31,9 @@ scalar sasfit_ff_daisylikering(scalar q, sasfit_param * param)
 	u = q*RG;
 	if (u  == 0.0)
 	{
-		P1r = I0;
+		P1r = 1.0; // 2026-11-27: normalised (I0 was applied twice: I0^3 scaling)
 	} else {
-		P1r = I0*sqrt(2./(u*u))*gsl_sf_dawson(sqrt(u*u/2.));
+		P1r = sqrt(2./(u*u))*gsl_sf_dawson(sqrt(u*u/2.));
 	}
 	Pmr    = 1./k * (P1r+(k-1.)*P1r*P1r);
 	k=k+1;

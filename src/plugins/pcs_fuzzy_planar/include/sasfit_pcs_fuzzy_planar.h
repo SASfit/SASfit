@@ -51,27 +51,43 @@
  *      <table border="0"><tr>
  *       <td>\b t</td>
  *       <td>thickness</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_t</td>
  *       <td>lognorm width of t</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>Boucher exponent</td>
+ *       <td>(default=2.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Deta</td>
  *       <td>scattering contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -112,27 +128,43 @@ sasfit_pcs_fuzzy_planar_DLLEXP scalar sasfit_ff_boucher_planar_v(scalar q, sasfi
  *      <table border="0"><tr>
  *       <td>\b T</td>
  *       <td>thickness</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>Boucher exponent</td>
+ *       <td>(default=2.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Deta</td>
  *       <td>scattering contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

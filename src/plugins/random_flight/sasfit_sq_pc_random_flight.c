@@ -21,13 +21,18 @@ scalar SQ_N_pc_random_flight(long NN, sasfit_param * param)
 	if (fabs(QD) < 1e-3) {
 		DD2 = D*D;
 		DELTA2 = DELTA*DELTA;
-		NN2 = N*N;
+		NN2 = NN*NN; // 2026-11-27: NN (was the parameter N)
 		return NN - ((DD2 + 3*DELTA2)*(-1 + NN2)*Q*Q)/18. +
 		  ((-1 + NN)*(1 + NN)*(-4*DD2*DD2 + 5*gsl_pow_2(DD2 + 3*DELTA2)*NN)*gsl_pow_4(Q))/2160.;
 	}
 
 	sincQD=gsl_sf_sinc(QD/M_PI);
-
+	if (1.-sincQD*exp(-gsl_pow_2(QDelta)/2.) < 0.1) { // 2026-11-27: direct sum, a = sinc(qD) exp(-(q Delta)^2/2): the closed form cancels
+		scalar s = 1.0, ak = 1.0, a = sincQD*exp(-gsl_pow_2(QDelta)/2.);
+		long k;
+		for (k=1; k<NN; k++) { ak *= a; s += 2.0*(NN-k)*ak/NN; }
+		return s;
+	}
 	return (exp(gsl_pow_2(QDelta))*NN*gsl_pow_2(QD) +
      sin(QD)*(-(NN*sin(QD)) + 2*QD*
          (-exp(gsl_pow_2(QDelta)/2.) +

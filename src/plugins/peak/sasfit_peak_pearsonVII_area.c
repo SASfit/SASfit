@@ -44,7 +44,7 @@ scalar sasfit_peak_pearsonVII_area(scalar x, sasfit_param * param)
 	SASFIT_CHECK_COND1((SHAPE <= .5), param, "shape(%lg) <= 1/2",SHAPE);
 
 	z = (x-CENTER)/WIDTH;
-	a0 = AREA*SHAPE*gsl_sf_gamma(SHAPE)*sqrt((pow(2.,1./SHAPE)-1.)/SHAPE) /
+	a0 = 2.0*AREA*SHAPE* /* 2026-11-24: factor 2, the area was A/2 */ gsl_sf_gamma(SHAPE)*sqrt((pow(2.,1./SHAPE)-1.)/SHAPE) /
 			(WIDTH*sqrt(M_PI*SHAPE)*gsl_sf_gamma(SHAPE-0.5));
 	return BACKGR+a0/pow(1.+4.*z*z*(pow(2,1./SHAPE)-1),SHAPE);
 }

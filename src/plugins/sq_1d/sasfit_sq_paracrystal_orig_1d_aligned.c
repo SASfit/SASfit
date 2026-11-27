@@ -53,8 +53,9 @@ scalar sasfit_sq_paracrystal_orig_1d_aligned_f(scalar q, sasfit_param * param)
 	}
     tn=lround(floor(NN))+1;
 	SQN1 = (SQN-1)*(tn-1)/tn+1;
-    k=tn-1;
-    SQN1 = SQN1+2.0/tn * (tn-k)*cos(k*D*tmp) * exp(-0.5*k*gsl_pow_2(tmp*SIGMA));
+    for (k=1; k < tn ;k++) { // 2026-11-27: S_(N+1) - 1 = (N (S_N - 1) + 2 sum_(k=1)^N c_k)/(N+1): all k (was k = N only)
+        SQN1 = SQN1+2.0/tn * cos(k*D*tmp) * exp(-0.5*k*gsl_pow_2(tmp*SIGMA));
+    }
 	return (1-w)*SQN+w*SQN1;
 }
 

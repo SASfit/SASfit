@@ -22,7 +22,7 @@
 #define ALPHA		param->p[MAXPAR-2]
 #define THETA		param->p[MAXPAR-1]
 
-scalar beta_cq(scalar q, sasfit_param *param)
+static scalar beta_cq(scalar q, sasfit_param *param)
 {
 	scalar cq,beta,u,S0, B,C,D,n,r;
 	scalar B2, B3,  Vp, Ap, Rp;
@@ -67,6 +67,7 @@ scalar beta_cq(scalar q, sasfit_param *param)
 		} else if (EPSILON > 1) {
 			Ap = 4.0*R*EPSILON*gsl_sf_ellint_Ecomp(1./EPSILON,0);
 		}
+		B2 = (Vp+Ap*Rp)/Vp; // 2026-11-27: B2 was used uninitialised
 		B3 = (gsl_pow_2(Vp)+2.0*Rp*Ap*Vp+1.0/(12.0*M_PI)*gsl_pow_3(Ap))/gsl_pow_2(Vp);
 		S0 = gsl_pow_4(1.0-PHI)/(1.0+2.0*(B2-2.0)*PHI+(3.0*B3-8.0*B2+6.0)*gsl_pow_2(PHI));
 	}
@@ -81,7 +82,7 @@ scalar beta_cq(scalar q, sasfit_param *param)
 	return beta*cq;
 }
 
-scalar P_Rod(scalar q, scalar length)
+static scalar P_Rod(scalar q, scalar length)
 {
 	scalar u,u2;
 	u = fabs(q*length);
@@ -90,17 +91,17 @@ scalar P_Rod(scalar q, scalar length)
 	return 2.0*gsl_sf_Si(u)/u-gsl_pow_2(sin(u2)/u2);
 }
 
-scalar P_L(scalar q, sasfit_param *param)
+static scalar P_L(scalar q, sasfit_param *param)
 {
 	return L*L*P_Rod(q,L);
 }
 
-scalar r(scalar radius, scalar epsilo, scalar theta)
+static scalar r(scalar radius, scalar epsilo, scalar theta)
 {
 	return radius*sqrt(sin(theta)*sin(theta)+epsilo*epsilo*cos(theta)*cos(theta));
 }
 
-scalar AcylSHell(scalar x, sasfit_param *param)
+static scalar AcylSHell(scalar x, sasfit_param *param)
 {
 	scalar Ain, Aout,A,u1,u2,v1,v2,b1,b2;
 	u1 = Q*r(R,EPSILON,THETA)*sin(ALPHA);
@@ -132,7 +133,7 @@ scalar AcylSHell(scalar x, sasfit_param *param)
 	return A;
 }
 
-scalar PcylSHell(sasfit_param *param)
+static scalar PcylSHell(sasfit_param *param)
 {
 	scalar Ain, Aout,A,u1,u2,v1,v2,b1,b2, J1;
 
@@ -150,7 +151,7 @@ scalar PcylSHell(sasfit_param *param)
 	return A*A;
 }
 
-scalar PcylSHellCS(scalar x,sasfit_param *param)
+static scalar PcylSHellCS(scalar x,sasfit_param *param)
 {
 	scalar Ain, Aout,A,u1,u2,b1,b2, J1;
 
@@ -166,7 +167,7 @@ scalar PcylSHellCS(scalar x,sasfit_param *param)
 	A = b1*Ain+b2*Aout;
 	return A*A;
 }
-scalar P_cs(scalar q, sasfit_param *param)
+static scalar P_cs(scalar q, sasfit_param *param)
 {
 	Q = q;
 	if (EPSILON == 1.0) {
@@ -175,13 +176,13 @@ scalar P_cs(scalar q, sasfit_param *param)
 		return 2.0/M_PI*sasfit_integrate(0.0,M_PI/2.0,&PcylSHellCS,param);
 	}
 }
-scalar RM_PRISM_theta(scalar x,sasfit_param * param)
+static scalar RM_PRISM_theta(scalar x,sasfit_param * param)
 {
 	THETA = x;
 	return PcylSHell(param);
 }
 
-scalar RM_PRISM_alpha(scalar x,sasfit_param * param)
+static scalar RM_PRISM_alpha(scalar x,sasfit_param * param)
 {
 	ALPHA = x;
 
@@ -201,9 +202,9 @@ scalar sasfit_ff_rodlike_micelle_plusprism(scalar q, sasfit_param * param)
 	SASFIT_CHECK_COND1((R < 0.0), param, "R(%lg) < 0",R); // modify condition to your needs
 	SASFIT_CHECK_COND1((EPSILON < 0.0), param, "epsilon(%lg) < 0",EPSILON); // modify condition to your needs
 	SASFIT_CHECK_COND1((L < 0.0), param, "L(%lg) < 0",L); // modify condition to your needs
-	SASFIT_CHECK_COND1((ETA_CORE < 0.0), param, "eta_core(%lg) < 0",ETA_CORE); // modify condition to your needs
-	SASFIT_CHECK_COND1((ETA_SH < 0.0), param, "eta_shell(%lg) < 0",ETA_SH); // modify condition to your needs
-	SASFIT_CHECK_COND1((ETA_SOL < 0.0), param, "eta_sol(%lg) < 0",ETA_SOL); // modify condition to your needs
+	// 2026-11-27: scattering length densities may be negative (ETA_CORE < 0 check removed)
+	// 2026-11-27: scattering length densities may be negative (ETA_SH < 0 check removed)
+	// 2026-11-27: scattering length densities may be negative (ETA_SOL < 0 check removed)
 	SASFIT_CHECK_COND1((PHI < 0.0), param, "phi(%lg) < 0",PHI); // modify condition to your needs
 
 	Q = q;

@@ -76,7 +76,7 @@ scalar sasfit_ff_boucher_planar_f(scalar q, sasfit_param * param)
 	Q=q;
 	P=1;
     if (SIGMA_T == 0.0) {
-		Pcs=boucher_planar(T,param);
+		Pcs=boucher_planar(T12,param); // 2026-11-27: half thickness T/2 as in the intensity (was T)
 	} else {
 		find_LogNorm_int_range(2,T12,SIGMA_T,&Tstart,&Tend,param);
 		Pcs 	= sasfit_integrate(Tstart, Tend, &boucher_planar_core, param);

@@ -34,7 +34,7 @@
 #define DUMMY4	param->p[4]
 #define BCKGR	param->p[5]
 
-scalar int_GLxprod_Area(sasfit_param *param) 
+static scalar int_GLxprod_Area(sasfit_param *param) 
 {	
 	scalar u;
 
@@ -59,7 +59,7 @@ scalar sasfit_peak_gaussian_lorentzian_cross_product_area(scalar x, sasfit_param
 	
 	z = (x-CENTER)/WIDTH;
 
-	return AREA/int_GLxprod_Area(param)/
+	return BCKGR+AREA/int_GLxprod_Area(param)/
 		((1.0+SHAPE*pow(z,2.0))*exp((1.0-SHAPE)*0.5*z*z));
 }
 

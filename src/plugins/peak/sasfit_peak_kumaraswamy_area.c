@@ -57,7 +57,7 @@ scalar sasfit_peak_kumaraswamy_area(scalar x, sasfit_param * param)
 
 	z = (x-xmin)/(xmax-xmin);
 
-	return BCKGR+AREA/(xmax-xmin)*ALPHA*BETA*pow(z,ALPHA-1.0)*pow(1.0-pow(z,ALPHA),BETA-1.0)/(xmax-xmin);
+	return BCKGR+AREA/(xmax-xmin)*ALPHA*BETA*pow(z,ALPHA-1.0)*pow(1.0-pow(z,ALPHA),BETA-1.0); // 2026-11-24: was divided twice by (xmax-xmin)
 }
 
 scalar sasfit_peak_kumaraswamy_area_f(scalar q, sasfit_param * param)

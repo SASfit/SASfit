@@ -28,10 +28,11 @@ scalar sasfit_sq_thermaldisorder(scalar q, sasfit_param * param)
     qd=q*D;
     qD2 = gsl_pow_2(q*DELTA);
     NN = lround(floor(abs(N)));
-	w = N-floor(N);
+	w = fabs(N)-floor(fabs(N)); // 2026-11-27: fractional part of |N| (N < 0 selects the algorithm only)
 
 	DWf = exp(-gsl_pow_2(q*DELTA)/2.);
-	return N*(1-DWf)+DWf*(sasfit_sq_perfect_ordered(q,param)-NU)+NU;
+	return fabs(N)*(1-DWf)+ // 2026-11-27: |N|
+		DWf*(sasfit_sq_perfect_ordered(q,param)-NU)+NU;
 }
 
 scalar sasfit_sq_thermaldisorder_f(scalar q, sasfit_param * param)

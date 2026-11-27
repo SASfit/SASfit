@@ -17,6 +17,26 @@
 #define GAMMA param->p[MAXPAR-2]
 #define Q param->p[MAXPAR-1]
 
+
+#include <gsl/gsl_integration.h>
+/* 2026-11-27: int_0^1 cos(a c) exp(-b c^2) dc, 16-point Gauss-Legendre on panels of at most pi/2 rad of a c */
+static scalar pc1d_avg_cos_gauss(scalar a, scalar b)
+{
+	static gsl_integration_glfixed_table *tab = NULL;
+	int i, j, np;
+	scalar s = 0.0, lo, hi, xi, wi;
+	if (tab == NULL) tab = gsl_integration_glfixed_table_alloc(16);
+	np = (int)ceil(fabs(a)/M_PI_2) + 1;
+	for (j = 0; j < np; j++) {
+		lo = (scalar)j/np; hi = (scalar)(j+1)/np;
+		for (i = 0; i < 16; i++) {
+			gsl_integration_glfixed_point(lo, hi, i, &xi, &wi, tab);
+			s += wi*cos(a*xi)*exp(-b*xi*xi);
+		}
+	}
+	return s;
+}
+
 scalar sasfit_sq_paracrystal_1d_random_tinySigma(scalar theta, void *pam) {
     scalar A, AA, BB;
     sasfit_param * param;
@@ -61,55 +81,15 @@ scalar sasfit_sq_paracrystal_1d_random(scalar q, sasfit_param * param)
         return SQ*(1-w)+w*sasfit_integrate(0,M_PI_2,&sasfit_sq_paracrystal_1d_random_tinySigma_sasfit,param);
     }
     for (i=0;i<=imax;i++) {
-        TN=TN+i;
+        tn = lround(floor(NN))+i; // 2026-11-27: floor(N) and floor(N)+1 (was lround(N) for both)
+        TN = tn;
         SQ = 1.0;
         tmp = gsl_pow_2(q*SIGMA)/2.;
 
         for (k=1; k < tn ;k++) {
-            b = k*tmp;
-            a = k*D*q;
-            ferf=-(tn-k)*exp(-a*a/(4*b))*sqrt(M_PI)*
-		          (im_cerfi_z(a/(2*sqrt(b)),-sqrt(b))
-				  -im_cerfi_z(a/(2*sqrt(b)), sqrt(b))
-				  )/(4*sqrt(b));
-            if (!gsl_finite(ferf)) {
-                a2b = a/(2*sqrt(b));
-                w_of_z_e(-a2b,-sqrt(b), &rw1, &iw1);
-                w_of_z_e(-a2b, sqrt(b), &rw2, &iw2);
-                ferf = (tn-k)*exp(-b)*sqrt(M_PI)/(4*sqrt(b))*(-(cos(a)*rw1+sin(a)*iw1)+(cos(a)*rw2-sin(a)*iw2));
-            }
-//        sasfit_out("a:%lg, b:%lg, a/2sqrt(b),:%lf Q:%lg\n",a,b,a2b, q);
-            if (!gsl_finite(ferf)) {
-//            sasfit_out("errrrrrr: a:%lg, b:%lg, a/2sqrt(b):%lf Q:%lg, k:%ld\n",a,b,a2b, q,k);
-/********** Below is an approximation for SIGMA << 1 ******************************************************/
-                if (fabs(SIGMA) < 1e-2) {
-                    ferf = ((tn - k)*(2*k*D*q*gsl_pow_2(SIGMA)*cos(k*D*q) +
-                            (-2*gsl_pow_2(SIGMA) +
-                            k*gsl_pow_2(D)*(-2 + k*gsl_pow_2(q*SIGMA)))
-                            *sin(k*D*q)))/(2.*k*k*gsl_pow_3(D)*q) ;
-/********** Above is an approximation for SIGMA << 1 ******************************************************/
-/********** Below is an approximation for a/(2*sqrt(b)) -> Infinity ***************************************/
-                } else if (a2b > 1e8) {
-                    ferf = (tn - k)* (2*exp(-a2b*a2b)*sqrt(M_PI)+2*exp(-b)*(a2b*sin(a)-sqrt(b)*cos(a))/gsl_pow_2(a2b))/(4*sqrt(b));
-/********** Above is an approximation for a/(2*sqrt(b)) -> Infinity ***************************************/
-/********** Below is an approximation for a/(2*sqrt(b)) -> 0 **********************************************/
-                } else if (a2b<1e-2) {
-                    ferf = (tn - k)*((2-2*a2b*a2b+gsl_pow_4(a2b))*sqrt(M_PI)*gsl_sf_erf(sqrt(b))/(4*sqrt(b))
-                            -(a2b*a2b/6.*(a2b*a2b*(3+2*b)*a2b*a2b-6)*exp(-b)));
-/********** Above is an approximation for a/(2*sqrt(b)) -> 0 **********************************************/
-/********** Below is an approximation for a -> Infinity ***************************************************/
-                } else  if (a>1e8) {
-                    ferf = (tn - k)*(-exp(-a2b*a2b)*sqrt(M_PI)/(2*sqrt(b)+exp(-b)/(gsl_pow_4(a))*(a*(a*a+2*(1-2*b)*b)*sin(a)-2*b*(a*a+2*(3-2*b)*b)*cos(a))));
-/********** Above is an approximation for a -> Infinity ***************************************************/
-                } else {
-/********** Below is an approximation for b -> Infinity ********************************************/
-                    ferf = (tn - k)/(768*gsl_pow_4(b))*(sqrt(b*M_PI)*(12*gsl_pow_4(a)*b-gsl_pow_6(a)-96*gsl_pow_2(a*b)+384*gsl_pow_3(b))
-                                                +exp(-b)*48*( cos(a)*(15+2*a*a*(b-3)-6*b+4*b*b-8*gsl_pow_3(b))
-                                                             -sin(a)*a*(a*a-15+6*b-4*b*b)));
-/********** Above is an approximation for b -> Infinity ********************************************/
-                }
-
-            }
+            // 2026-11-27: int_0^1 cos(a c) exp(-b c^2) dc by Gauss-Legendre panels; the erfi expression overflowed
+            // (exp(-a^2/4b) erfi(a/2 sqrt(b)) with a/2sqrt(b) >> 1, results up to 1e28 for sigma << D)
+            ferf = (tn-k)*pc1d_avg_cos_gauss(k*D*q, k*gsl_pow_2(q*SIGMA)/2.);
             SQ = SQ+2.0/tn * ferf;
 //		SQ = SQ+2.0/tn * (tn-k)*cos(k*D*tmp) * exp(-a*gsl_pow_2(tmp*SIGMA)/2.0);
         }

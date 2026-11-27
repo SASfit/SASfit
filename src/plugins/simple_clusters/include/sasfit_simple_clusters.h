@@ -50,9 +50,13 @@
  *      <table border="0"><tr>
  *       <td>\b L_2</td>
  *       <td>half distance between nearest neigboured particles</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n</td>
  *       <td>number of particles in cluster  (5>=n>=1, n:integer)</td>
+ *       <td>(default=4)</td>
+ *       <td>[1;5]</td>
  *      </tr></table>
  */
 
@@ -92,9 +96,13 @@ sasfit_simple_clusters_DLLEXP scalar sasfit_sq_cluster__tetrahedron__v(scalar q,
  *      <table border="0"><tr>
  *       <td>\b L_2</td>
  *       <td>half distance between nearest neigboured particles</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n</td>
  *       <td>number of particles in cluster (n>=1, n:integer)</td>
+ *       <td>(default=5)</td>
+ *       <td>[1;+inf)</td>
  *      </tr></table>
  */
 

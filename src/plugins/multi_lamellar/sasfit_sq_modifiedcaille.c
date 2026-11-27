@@ -28,7 +28,7 @@ scalar sasfit_sq_modifiedcaille(scalar q, sasfit_param * param)
 	// insert your code here
     qd=q*D;
     NN = lround(floor(abs(N)));
-	w = N-floor(N);
+	w = fabs(N)-floor(fabs(N)); // 2026-11-27: fractional part of |N| (N < 0 selects the algorithm only)
 
     SQ1=NN;SQ2=NN+1;
     for (k=1;k<NN;k++) {
@@ -36,7 +36,7 @@ scalar sasfit_sq_modifiedcaille(scalar q, sasfit_param * param)
         SQ1 = SQ1+2*(NN  -k)*tmp;
         SQ2 = SQ2+2*(NN+1-k)*tmp;
     }
-    SQ2 = SQ2+2*cos(NN*qd)*exp(-pow(qd*0.5/M_PI,2.0)*ETA*(M_EULER+log(M_PI*NN)));
+    if (NN>0) SQ2 = SQ2+2*cos(NN*qd)*exp(-pow(qd*0.5/M_PI,2.0)*ETA*(M_EULER+log(M_PI*NN))); // 2026-11-27: k = N term only for N >= 1
     return NU+(1-w)*SQ1+w*SQ2;
 }
 

@@ -426,18 +426,28 @@ sasfit_polymer_stars_DLLEXP scalar sasfit_ff_broken_rods_star_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>contour length of a single arm</td>
+ *       <td>(default=100)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lb</td>
  *       <td>Kuhn length</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b f</td>
  *       <td>f: number of arms</td>
+ *       <td>(default=6)</td>
+ *       <td>[1;+inf)</td>
  *      </tr></table>
  */
 

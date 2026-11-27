@@ -31,7 +31,7 @@ scalar crJ0random(scalar rp,sasfit_param * param) {
 scalar sasfit_sq__d_hard_disks__guo_random_x(scalar x, sasfit_param * param)
 {
     scalar Cq;
-	QX=Q*x;
+	QX=Q*sqrt(1-x*x); // 2026-11-27: in-plane component q sin(gamma), cos(gamma) = x uniform (was q x)
     Cq=sasfit_integrate(0,1,&crJ0random,param);
     return 1/(1-ETA/(M_PI*R*R)*Cq);
 }

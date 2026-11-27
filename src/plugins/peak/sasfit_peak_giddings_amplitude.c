@@ -35,7 +35,7 @@
 #define BACKGR	param->p[5]
 
 
-scalar df_giddings(scalar x, sasfit_param *param)
+static scalar df_giddings(scalar x, sasfit_param *param)
 {
 	gsl_sf_result besselI1, besselI0;
 	int status;
@@ -118,7 +118,7 @@ scalar sasfit_peak_giddings_amplitude(scalar x, sasfit_param * param)
 	x0=x;
 	x = sasfit_peak_GiddingsMode(param);
 	param->p[0]=a_tmp;
-	if (x0==0.0) {
+	if (x==0.0) { // 2026-11-24: height at the mode x (was tested on the argument x0)
 		y0 = exp(-CENTER/WIDTH)*CENTER/gsl_pow_2(WIDTH);
 	} else {
 		status = gsl_sf_bessel_I1_e(2*sqrt(CENTER*x)/WIDTH,&besselI1);
@@ -135,7 +135,7 @@ scalar sasfit_peak_giddings_amplitude(scalar x, sasfit_param * param)
 	x = x0;
 	if (x==0.0) {
 		y = BACKGR +
-			AMPL/y0;
+			AMPL/y0*exp(-CENTER/WIDTH)*CENTER/gsl_pow_2(WIDTH); // 2026-11-24: value at x = 0 (was AMPL/y0)
 	} else {
 		status = gsl_sf_bessel_I1_e(2*sqrt(CENTER*x)/WIDTH,&besselI1);
 		if (status) {

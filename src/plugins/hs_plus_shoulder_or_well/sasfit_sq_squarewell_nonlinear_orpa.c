@@ -147,7 +147,7 @@ scalar sasfit_sq_square_well_nonlin_orpa(scalar q, sasfit_param * param)
 	static scalar LAMBDA_old=-1.0;
 	static scalar EPSI_KT_old=-1.0;
 	static sw_nonlinear_orpa_t *orpa = NULL;
-	int solve_opra;
+	static int solve_opra = 0; // 2026-11-27: static (was uninitialised when the cached solution is reused)
 
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 

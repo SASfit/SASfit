@@ -50,12 +50,18 @@
  *      <table border="0"><tr>
  *       <td>\b D</td>
  *       <td>next neighbour center-to-center distance</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>Gaussian standard deviation of stacking parameter D</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b N</td>
  *       <td>number of stacked particles</td>
+ *       <td>(default=10)</td>
+ *       <td>[1;+inf)</td>
  *      </tr></table>
  */
 
@@ -96,21 +102,33 @@ sasfit_sq_1d_DLLEXP scalar sasfit_sq_paracrystal_1d_random_v(scalar q, sasfit_pa
  *      <table border="0"><tr>
  *       <td>\b D</td>
  *       <td>next neighbour center-to-center distance</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>Gaussian standard deviation of stacking parameter D</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b N</td>
  *       <td>number of stacked particles</td>
+ *       <td>(default=10)</td>
+ *       <td>[1;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta</td>
  *       <td>azimuthal angle in deg between stacking direction and reference direction (for psi=0 reference dir.=x-dir.)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>polar angle in deg between stacking direction and reference direction x (psi=0)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction in deg of Q in the detector plane</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -150,12 +168,18 @@ sasfit_sq_1d_DLLEXP scalar sasfit_sq_paracrystal_1d_aligned_v(scalar q, sasfit_p
  *      <table border="0"><tr>
  *       <td>\b D</td>
  *       <td>next neighbour center-to-center distance</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>Gaussian standard deviation of stacking parameter D</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b N</td>
  *       <td>number of stacked particles</td>
+ *       <td>(default=10)</td>
+ *       <td>[1;+inf)</td>
  *      </tr></table>
  */
 
@@ -196,21 +220,33 @@ sasfit_sq_1d_DLLEXP scalar sasfit_sq_paracrystal_orig_1d_random_v(scalar q, sasf
  *      <table border="0"><tr>
  *       <td>\b D</td>
  *       <td>next neighbour center-to-center distance</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>Gaussian standard deviation of stacking parameter D</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b N</td>
  *       <td>number of stacked particles</td>
+ *       <td>(default=10)</td>
+ *       <td>[1;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta</td>
  *       <td>azimuthal angle in deg between stacking direction and reference direction (for psi=0 reference dir.=x-dir.)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>polar angle in deg between stacking direction and reference direction x (psi=0)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction in deg of Q in the detector plane</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

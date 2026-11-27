@@ -34,7 +34,7 @@
 #define DUMMY2  paran->p[4]
 #define BACKGR param->p[5]
 
-scalar int_erfc_x2_kern(scalar x, sasfit_param *param) 
+static scalar int_erfc_x2_kern(scalar x, sasfit_param *param) 
 {	
 	scalar z;
 

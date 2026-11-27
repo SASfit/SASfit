@@ -30,7 +30,7 @@ scalar sasfit_ff_mmemberedtwistedring(scalar q, sasfit_param * param)
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
 	SASFIT_CHECK_COND1((RG < 0.0), param, "Rg,1r(%lg) < 0",RG); // modify condition to your needs
-	SASFIT_CHECK_COND1((M < 0.0), param, "m(%lg) < 0",M); // modify condition to your needs
+	SASFIT_CHECK_COND1((M < 1.0), param, "m(%lg) < 1",M); // 2026-11-27: m >= 1 (k = floor(m) divides)
 
 	// insert your code here
 

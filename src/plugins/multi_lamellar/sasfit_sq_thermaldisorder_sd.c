@@ -25,6 +25,30 @@ scalar thermaldisorder_core(scalar x, void * pam)
     return 1./(SIGMA_SD*sqrt(2*M_PI))*exp(-gsl_pow_2((x-NMEAN)/SIGMA_SD)/2.)*(sasfit_sq_thermaldisorder(Q,param)-NU);
 }
 
+
+/* 2026-11-27: exact integral of G(x; |N|, sigma) S(x) over [|N|-2 sigma, |N|+12 sigma], S linear between the integers
+   (sasfit_intdeo is a rule for Fourier integrals int f(x) sin(w x) dx: errors 1e-6 at small q, up to 70% at large q
+   for this piecewise linear integrand) */
+static scalar ml_sd_exact(scalar q, sasfit_param *param, scalar (*S)(scalar, sasfit_param *))
+{
+    scalar mu = NMEAN, s = SIGMA_SD, a = mu-2*s, b = mu+12*s, res = 0, lo, hi, P, X, T, Sm, Sm1, Nsave = N;
+    long m, m0 = (long)floor(a), m1 = (long)ceil(b);
+    for (m = m0; m < m1; m++) {
+        lo = GSL_MAX(m, a);
+        hi = GSL_MIN(m+1, b);
+        P = 0.5*(gsl_sf_erf((hi-mu)/(s*M_SQRT2)) - gsl_sf_erf((lo-mu)/(s*M_SQRT2)));
+        X = mu*P - s*s*(exp(-gsl_pow_2((hi-mu)/s)/2.) - exp(-gsl_pow_2((lo-mu)/s)/2.))/(s*sqrt(2*M_PI));
+        T = X - m*P;
+        N = m;
+        Sm = S(q, param) - NU;
+        N = m+1;
+        Sm1 = S(q, param) - NU;
+        res += (P-T)*Sm + T*Sm1;
+    }
+    N = Nsave;
+    return res + NU;
+}
+
 scalar sasfit_sq_thermaldisorder_sd(scalar q, sasfit_param * param)
 {
     scalar *aw, res,err,eps_nriq;
@@ -37,6 +61,7 @@ scalar sasfit_sq_thermaldisorder_sd(scalar q, sasfit_param * param)
 	SASFIT_CHECK_COND1((D < 0.0), param, "d(%lg) < 0",D); // modify condition to your needs
 	SASFIT_CHECK_COND1((DELTA < 0.0), param, "Delta(%lg) < 0",DELTA); // modify condition to your needs
 	SASFIT_CHECK_COND1((NU < 0.0), param, "Nu(%lg) < 0",NU); // modify condition to your needs
+	SASFIT_CHECK_COND1((fabs(N) <= 1.0), param, "|N|(%lg) <= 1",N); // 2026-11-27: sigma = 0.5 (|N|-1) must be > 0
 
 	// insert your code here
     if (fabs(N)>=5) {
@@ -47,12 +72,7 @@ scalar sasfit_sq_thermaldisorder_sd(scalar q, sasfit_param * param)
     NMEAN = fabs(N);
     Q = q;
     NSIGN = GSL_SIGN(N);
-	aw = (scalar *)malloc((lenaw)*sizeof(scalar));
-	eps_nriq=sasfit_eps_get_nriq();
-    sasfit_intdeoini(lenaw, GSL_DBL_MIN, eps_nriq, aw);
-    sasfit_intdeo(&thermaldisorder_core,NMEAN-2*SIGMA_SD,Q*D, aw, &res, &err, param);
-    free(aw);
-    return res+NU;
+	return ml_sd_exact(q, param, &sasfit_sq_thermaldisorder);
 //    return sasfit_integrate(NMEAN-2*SIGMA_SD,NMEAN+2*SIGMA_SD,&thermaldisorder_core,param)+NU;
 }
 

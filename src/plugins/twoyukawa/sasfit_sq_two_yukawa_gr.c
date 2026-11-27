@@ -73,15 +73,19 @@ scalar sasfit_sq_two_yukawa_gr(scalar r, sasfit_param * param)
         Z1_old = Z1;
         Z2_old = Z2;
         phi_old = PHI;
+        R_old = R; // 2026-11-27: R_old was never updated (g(r) recomputed at every call)
         grok =0;
         ok = TY_SolveEquations( Z1, Z2, K1, K2, PHI, &a, &b, &c1, &c2, &d1, &d2, debug );
         if( ok ) {
             check = TY_CheckSolution( Z1, Z2, K1, K2, PHI, a, b, c1, c2, d1, d2 );
             dq=2e-3/R;
-            for (i=0;i<NR;i++) SqV[i]=SqTwoYukawa((i+1)*dq*R*2.0, Z1, Z2, K1, K2, PHI, a, b, c1, c2, d1, d2);
-            grok=PairCorrelation( PHI, dq, SqV, &dr, grV, NR );
+            // 2026-11-27: S(q) on q_i = i dq and the transform in reduced units (sigma = 2R = 1, as PairCorrelation
+            // assumes rho = 6 phi/pi); was (i+1) dq and the dimensional dq, which gave g(r) ~ 1 inside the core
+            for (i=0;i<NR;i++) SqV[i]=SqTwoYukawa(i*dq*R*2.0, Z1, Z2, K1, K2, PHI, a, b, c1, c2, d1, d2);
+            grok=PairCorrelation( PHI, dq*R*2.0, SqV, &dr, grV, NR );
+            dr = dr*R*2.0; // back to the length unit of R
             for (i=0;i<NR;i++) {
-                    rV[i]=(i+1)*dr;
+                    rV[i]=i*dr; // 2026-11-27: g[k] belongs to r = k dr (was (k+1) dr)
  //                   sasfit_out("%d %lf\t%lf\n",i, rV[i], SqV[i]);
             }
 

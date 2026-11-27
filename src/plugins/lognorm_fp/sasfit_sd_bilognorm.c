@@ -17,6 +17,16 @@
 #define MU_2	param->p[7]
 #define X0	param->p[8]
 
+/* port_reference only: the shim's sasfit_sd_LogNorm ignores the exponent p; this is the SASfit one
+   (src/sasfit_sd/sasfit_sd_LogNorm.c) */
+static scalar bilognorm_LogNorm(scalar x, sasfit_param * param)
+{
+	scalar c;
+	if (x <= 0.0) return 0.0;
+	c = 1.0/sqrt(M_PI*2.0)/fabs(param->p[1])/pow(param->p[3],1.0-param->p[2]) / exp(0.5*pow(param->p[1]*(1.0-param->p[2]),2.0));
+	return param->p[0]*c* pow(x,-param->p[2]) * exp(-0.5*pow(log(x/param->p[3])/param->p[1],2.0));
+}
+#define sasfit_sd_LogNorm bilognorm_LogNorm
 scalar sasfit_sd_bilognorm(scalar x, sasfit_param * param)
 {
 	scalar LNf;

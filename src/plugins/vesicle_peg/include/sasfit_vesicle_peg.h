@@ -51,51 +51,83 @@
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>average vesicle radius</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_R</td>
  *       <td>width of LogNorm size distribution of radii</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b T</td>
  *       <td>thickness of central tail layer</td>
+ *       <td>(default=40)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_T</td>
  *       <td>width of LogNorm thickness distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of attached PEG molecules</td>
+ *       <td>(default=15)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b f_PEG_i</td>
  *       <td>fraction of PEG decorated lipids, where PEG is pointing inside the vesicle<</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b f_PEG_o</td>
  *       <td>fraction of PEG decorated lipids, where PEG is pointing outside the vesicle</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b V_PEG</td>
  *       <td>molecular PEG volume</td>
+ *       <td>(default=3000)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_PEG</td>
  *       <td>scattering length density of PEG</td>
+ *       <td>(default=6e10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_head</td>
  *       <td>molecular volume of lipid head group</td>
+ *       <td>(default=320)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_head</td>
  *       <td>scattering length density of lipid head group</td>
+ *       <td>(default=1.5e11)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_tail</td>
  *       <td>molecular volume of hydrocarbon tail group of the lipids</td>
+ *       <td>(default=900)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_tail</td>
  *       <td>scattering length of hydrocarbon tail group of lipids</td>
+ *       <td>(default=-3e9)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3e10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -137,51 +169,83 @@ sasfit_vesicle_peg_DLLEXP scalar sasfit_ff_vesicle_peg_piecew_const_v(scalar q, 
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>average vesicle radius</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_R</td>
  *       <td>width of LogNorm size distribution of radii</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b T</td>
  *       <td>thickness of central tail layer</td>
+ *       <td>(default=40)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_T</td>
  *       <td>width of LogNorm thickness distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of attached PEG molecules</td>
+ *       <td>(default=15)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b f_PEG_i</td>
  *       <td>fraction of PEG decorated lipids, where PEG is pointing inside the vesicle<</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b f_PEG_o</td>
  *       <td>fraction of PEG decorated lipids, where PEG is pointing outside the vesicle</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b V_PEG</td>
  *       <td>molecular PEG volume</td>
+ *       <td>(default=3000)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_PEG</td>
  *       <td>scattering length density of PEG</td>
+ *       <td>(default=6e10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_head</td>
  *       <td>molecular volume of lipid head group</td>
+ *       <td>(default=320)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_head</td>
  *       <td>scattering length density of lipid head group</td>
+ *       <td>(default=1.5e11)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_tail</td>
  *       <td>molecular volume of hydrocarbon tail group of the lipids</td>
+ *       <td>(default=900)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_tail</td>
  *       <td>scattering length of hydrocarbon tail group of lipids</td>
+ *       <td>(default=-3e9)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3e10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -309,51 +373,83 @@ sasfit_vesicle_peg_DLLEXP scalar sasfit_ff_vesicle_peg_laplace_v(scalar q, sasfi
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>average vesicle radius</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_R</td>
  *       <td>width of LogNorm size distribution of radii</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b T</td>
  *       <td>thickness of central tail layer</td>
+ *       <td>(default=40)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_T</td>
  *       <td>width of LogNorm thickness distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of attached PEG molecules</td>
+ *       <td>(default=15)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b f_PEG_i</td>
  *       <td>fraction of PEG decorated lipids, where PEG is pointing inside the vesicle<</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b f_PEG_o</td>
  *       <td>fraction of PEG decorated lipids, where PEG is pointing outside the vesicle</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b V_PEG</td>
  *       <td>molecular PEG volume</td>
+ *       <td>(default=3000)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_PEG</td>
  *       <td>scattering length density of PEG</td>
+ *       <td>(default=6e10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_head</td>
  *       <td>molecular volume of lipid head group</td>
+ *       <td>(default=320)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_head</td>
  *       <td>scattering length density of lipid head group</td>
+ *       <td>(default=1.5e11)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_tail</td>
  *       <td>molecular volume of hydrocarbon tail group of the lipids</td>
+ *       <td>(default=900)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_tail</td>
  *       <td>scattering length of hydrocarbon tail group of lipids</td>
+ *       <td>(default=-3e9)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3e10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

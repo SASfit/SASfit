@@ -31,7 +31,7 @@ scalar sasfit_ff_maiersaupe__rad_(scalar psi, sasfit_param * param)
 		norm = 2.0*exp(KAPPA)*gsl_sf_dawson(u)/u; // maple: `assuming`([convert(int(exp(ksppa*cos(psi)^2)*sin(psi), psi = 0 .. Pi), dawson)], [kappa > 0])
 	}
 	norm = exp(KAPPA/2.)*gsl_sf_bessel_I0(KAPPA/2.)/norm;
-	return A+B*MaierSaupeODF(psi-DELTA,KAPPA);
+	return A+B*MaierSaupeODF(psi-DELTA,KAPPA)/norm; // 2026-11-25: normalised as the deg version
 }
 
 scalar sasfit_ff_maiersaupe__rad__f(scalar psi, sasfit_param * param)

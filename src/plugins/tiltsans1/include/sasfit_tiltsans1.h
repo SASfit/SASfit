@@ -51,15 +51,23 @@
  *      <table border="0"><tr>
  *       <td>\b tilt0</td>
  *       <td>selector tilting angle offset</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta_tilt</td>
  *       <td>tilt angle difference</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b d001</td>
  *       <td>lattice constant for 1st peak, d_Agbeh=5.8378 nm</td>
+ *       <td>(default=58.38)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b TOForAgBeh</td>
  *       <td><1: AgBeh, >=1 TOF</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

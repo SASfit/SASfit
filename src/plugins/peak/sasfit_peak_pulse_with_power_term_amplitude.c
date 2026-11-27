@@ -35,7 +35,8 @@ scalar sasfit_peak_pulse_with_power_term_amplitude(scalar x, sasfit_param * para
 
 	SASFIT_ASSERT_PTR( param );
 
-	sasfit_get_param(param, 5, &ampl, &center, &width, &shape, &bckgr);
+	sasfit_get_param(param, 4, &ampl, &center, &width, &shape);
+	bckgr = param->p[5]; // 2026-11-24: background is p[5] (was p[4] = dummy)
 
 	SASFIT_CHECK_COND1((width <= 0), param, "width(%lg) <= 0",width);
 	SASFIT_CHECK_COND1((shape <= 0), param, "shape(%lg) <= 0",shape);

@@ -50,18 +50,28 @@
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius of the discs</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>surface coverage</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b theta</td>
  *       <td>azimuthal angle in deg between stacking direction and reference direction z (beam direction)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>polar angle in deg between stacking direction and reference direction z (beam direction)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction in deg of Q in the detector plane</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -101,18 +111,28 @@ sasfit_two_dim_fluid_DLLEXP scalar sasfit_sq__d_hard_disks__rosenfeld_aligned_v(
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius of hard disks</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>surface coverage</td>
+ *       <td>(default=0.3)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b theta</td>
  *       <td>azimuthal angle in deg between stacking direction and reference direction z (beam direction)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>polar angle in deg between stacking direction and reference direction z (beam direction)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction in deg of Q in the detector plane</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -152,9 +172,13 @@ sasfit_two_dim_fluid_DLLEXP scalar sasfit_sq__d_hard_disks__guo_aligned_v(scalar
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius of the discs</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>surface coverage</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(0;1)</td>
  *      </tr></table>
  */
 
@@ -194,9 +218,13 @@ sasfit_two_dim_fluid_DLLEXP scalar sasfit_sq__d_hard_disks__rosenfeld_random_v(s
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius of hard disks</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>surface coverage</td>
+ *       <td>(default=0.3)</td>
+ *       <td>[0;1)</td>
  *      </tr></table>
  */
 

@@ -31,7 +31,7 @@ scalar sasfit_peak_fatique_life_area(scalar x, sasfit_param * param) {
 
 	return AREA/BETA
 			* (sqrt(z)+sqrt(1/z))/(2*GAMMA*z)
-			* gsl_ran_gaussian_pdf((sqrt(z)+sqrt(1/z))/GAMMA,1)+BACKGR;
+			* gsl_ran_gaussian_pdf((sqrt(z)-sqrt(1/z))/GAMMA,1) /* 2026-11-24: minus (Birnbaum-Saunders), the plus sign scaled the area by exp(-2/gamma^2) */+BACKGR;
 }
 
 

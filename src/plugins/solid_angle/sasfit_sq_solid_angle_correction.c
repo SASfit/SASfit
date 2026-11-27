@@ -21,7 +21,11 @@ scalar sasfit_sq_solid_angle_correction(scalar q, sasfit_param * param)
 
 	// insert your code here
 	TwoTheta = 2*asin(q*LAMBDA/(4*M_PI));
-	return gsl_pow_3(cos(TwoTheta))* ((T0*log(T0)*(-1 + 1./cos(TwoTheta)))/(-T0 + pow(T0,1./cos(TwoTheta))));
+	{ // 2026-11-27: u ln T0/expm1(u ln T0), u = 1/cos(2 theta) - 1: limit 1 at q = 0 or T0 = 1 (was 0/0)
+		scalar x = (1./cos(TwoTheta)-1.)*log(T0);
+		if (x == 0.0) return gsl_pow_3(cos(TwoTheta));
+		return gsl_pow_3(cos(TwoTheta))*x/expm1(x);
+	}
 }
 
 scalar sasfit_sq_solid_angle_correction_f(scalar q, sasfit_param * param)

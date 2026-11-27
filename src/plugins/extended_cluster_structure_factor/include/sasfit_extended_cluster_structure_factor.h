@@ -50,15 +50,23 @@
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius of particles in cluster</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>local volume fraction inside cluster</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>size (correlation length) of cluster</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>shape parameter of cluster (<1:disc; >1:rod)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 

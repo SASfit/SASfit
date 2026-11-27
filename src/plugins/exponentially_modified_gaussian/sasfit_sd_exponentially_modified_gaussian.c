@@ -12,21 +12,21 @@
 #define MU	param->p[2]
 #define TAU	fabs(param->p[3])
 
-scalar CDFnormal(scalar x, scalar mu, scalar sigma) {
+static scalar CDFnormal(scalar x, scalar mu, scalar sigma) {
     scalar z;
     z = (x-mu)/sigma;
 	return 0.5*(1+gsl_sf_erf(z/sqrt(2.)));
 }
 
-scalar fpdf1(scalar x, sasfit_param *param) {
+static scalar fpdf1(scalar x, sasfit_param *param) {
     return SIGMA/TAU*sqrt(M_PI/2.0)*exp(0.5*gsl_pow_2(SIGMA/TAU)-(x-MU)/TAU)*gsl_sf_erfc(1./sqrt(2)*(SIGMA/TAU-(x-MU)/SIGMA));
 }
-scalar fpdf2(scalar x, sasfit_param *param) {
+static scalar fpdf2(scalar x, sasfit_param *param) {
     scalar z;
     z=(x-MU)/SIGMA;
     return exp(-0.5*z*z)*SIGMA/TAU*sqrt(M_PI/2.0)*erfcx(1./sqrt(2.)*(SIGMA/TAU-z));
 }
-scalar fpdf3(scalar x, sasfit_param *param) {
+static scalar fpdf3(scalar x, sasfit_param *param) {
     scalar z;
     z=(x-MU)/SIGMA;
     return exp(-0.5*z*z)/(1+z*TAU/SIGMA);

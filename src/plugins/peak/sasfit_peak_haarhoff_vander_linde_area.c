@@ -39,7 +39,7 @@
 #define DUMMY2	param->p[4]
 #define BACKGR	param->p[5]
 
-scalar derf(scalar x)
+static scalar derf(scalar x)
 {
     int k;
     scalar w, t, y;
@@ -148,7 +148,7 @@ scalar derf(scalar x)
     return x < 0 ? -y : y;
 }
 
-scalar derfc(scalar x)
+static scalar derfc(scalar x)
 {
     double t, u, y;
 

@@ -18,13 +18,13 @@
 #define GAMMA	param->p[4]
 #define BACKGR	param->p[5]
 
-scalar peak_fatique_life_area(scalar x, void *pam) {
+static scalar peak_fatique_life_area(scalar x, void *pam) {
     sasfit_param *param;
     param = (sasfit_param *) pam;
     return sasfit_peak_fatique_life_area(x,param);
 }
 
-scalar fatique_mode(sasfit_param * param) {
+static scalar fatique_mode(sasfit_param * param) {
     scalar alpha,a1,a2,a3,a4,a5,a6, mode;
     scalar t1,t2,t6,t12,t16,t19,t25;
 

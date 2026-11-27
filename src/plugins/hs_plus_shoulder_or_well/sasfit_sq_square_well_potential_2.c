@@ -14,7 +14,7 @@
 
 scalar sph_jinc(scalar x) {
     if (fabs(x)<1e-4) {
-        return 1/3-gsl_pow_2(x)/30.+gsl_pow_4(x)/840.-gsl_pow_6(x)/45360.;
+        return 1./3.-gsl_pow_2(x)/30.+gsl_pow_4(x)/840.-gsl_pow_6(x)/45360.; // 2026-11-27: 1./3. (1/3 was an integer division = 0)
     } else {
         return gsl_sf_bessel_j1(x)/x;
     }

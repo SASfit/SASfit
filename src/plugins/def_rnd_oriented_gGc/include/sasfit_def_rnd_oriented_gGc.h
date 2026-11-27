@@ -51,15 +51,23 @@
  *      <table border="0"><tr>
  *       <td>\b Rg_p</td>
  *       <td>Rg in stretching direction</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg_e</td>
  *       <td>Rg perpendicular to stretching direction</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>Flory exponent</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
  *       <td>forward scattering</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 

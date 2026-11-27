@@ -35,7 +35,7 @@ scalar sasfit_sq_perfect_ordered(scalar q, sasfit_param * param)
         SQ1 = SQ1+2*(NN-k)*cos(k*qd);
         SQ2 = SQ2+2*(NN+1-k)*cos(k*qd);
     }
-    SQ2 = SQ2+2*cos(NN*qd);
+    if (NN>0) SQ2 = SQ2+2*cos(NN*qd); // 2026-11-27: k = N term only for N >= 1
 
     return NU+(1-w)*SQ1+w*SQ2;
 }
@@ -55,17 +55,13 @@ scalar sasfit_sq_perfect_ordered_f(scalar q, sasfit_param * param)
 	w = fabs(N)-floor(fabs(N));
 
 	SQ1 = gsl_pow_2(sin(NN*qd/2.)/sin(qd/2.));
-	if (!gsl_finite(SQ1)) {
-        N2=NN*NN;
-        N4=N2*N2;
-        SQ1 = N2+(N2-N4)/12.*qd2+(3*N2-5*N4+2*N6)/720.*qd4;
+	if (!gsl_finite(SQ1)) { // 2026-11-27: limit at sin(qd/2) = 0 (the series used N6 uninitialised)
+        SQ1 = (scalar)NN*NN;
     }
 
 	SQ2 = gsl_pow_2(sin((NN+1)*qd/2.)/sin(qd/2.));
 	if (!gsl_finite(SQ2)) {
-        N2=(NN+1)*(NN+1);
-        N4=N2*N2;
-        SQ2 = N2+(N2-N4)/12.*qd2+(3*N2-5*N4+2*N6)/720.*qd4;
+        SQ2 = (scalar)(NN+1)*(NN+1);
     }
     return NU+(1-w)*SQ1+w*SQ2;
 }

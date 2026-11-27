@@ -50,12 +50,18 @@
  *      <table border="0"><tr>
  *       <td>\b RHS</td>
  *       <td>hard sphere repulsion radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b fp</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b tau</td>
  *       <td>stickiness (tau >~ 0.09)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -95,15 +101,23 @@ sasfit_hs_plus_shoulder_or_well_DLLEXP scalar sasfit_sq_sticky_hard_sphere_v(sca
  *      <table border="0"><tr>
  *       <td>\b RHS</td>
  *       <td>hard sphere repulsive radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b fp</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b tau</td>
  *       <td>stickiness  (tau >~ 0.09)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>width of stickiness potential</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -143,15 +157,23 @@ sasfit_hs_plus_shoulder_or_well_DLLEXP scalar sasfit_sq_sticky_hard_sphere_2_v(s
  *      <table border="0"><tr>
  *       <td>\b RHS</td>
  *       <td>hard sphere repulsive radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b fp</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b epsi/kT</td>
  *       <td>square well depth in units of kT</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>relative square well width, lambda >1\ntotal width Delta=2 RHS (lambda-1)</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(1;+inf)</td>
  *      </tr></table>
  */
 
@@ -191,15 +213,23 @@ sasfit_hs_plus_shoulder_or_well_DLLEXP scalar sasfit_sq_square_well_potential_v(
  *      <table border="0"><tr>
  *       <td>\b RHS</td>
  *       <td>hard sphere repulsive radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b fp</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b epsi/kT</td>
  *       <td>square well depth in units of kT</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>square well width</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -239,15 +269,23 @@ sasfit_hs_plus_shoulder_or_well_DLLEXP scalar sasfit_sq_square_well_potential_2_
  *      <table border="0"><tr>
  *       <td>\b RHS</td>
  *       <td>hard sphere repulsive radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b U/kT</td>
  *       <td>square well depth in terms of kT</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b fp</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>relative square well depth, value between 0 and 0.05\nepsilon=DeltaR/(2RHS+DeltaR)</td>
+ *       <td>(default=0.05)</td>
+ *       <td>(0;1)</td>
  *      </tr></table>
  */
 
@@ -345,15 +383,23 @@ sasfit_hs_plus_shoulder_or_well_DLLEXP scalar sasfit_sq_two_piecewise_constant_v
  *      <table border="0"><tr>
  *       <td>\b RHS</td>
  *       <td>hard sphere repulsive radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b fp</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b epsi/kT</td>
  *       <td>square well depth in units of kT</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>relative square well width, lambda >1\ntotal width Delta=2 RHS (lambda-1)</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(1;+inf)</td>
  *      </tr></table>
  */
 
@@ -393,15 +439,23 @@ sasfit_hs_plus_shoulder_or_well_DLLEXP scalar sasfit_sq_square_well_zepeda_lopez
  *      <table border="0"><tr>
  *       <td>\b RHS</td>
  *       <td>hard sphere repulsive radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b fp</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b epsi/kT</td>
  *       <td>square well depth in units of kT</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>relative square well width, lambda >1\ntotal width Delta=2 RHS (lambda-1)</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(1;+inf)</td>
  *      </tr></table>
  */
 

@@ -37,20 +37,20 @@
 #define BACKGR	param->p[5]
 //#define MU      param->p[MAXPAR-1]
 #define ZMODE   param->p[MAXPAR-2]
-scalar Logit(scalar x) {
+static scalar Logit(scalar x) {
     if (x <= 0) return GSL_NEGINF;
     if (x>=1) return GSL_POSINF;
     return log(x/(1-x));
 }
 
-scalar D1LogitNormal(scalar x, scalar sigma, scalar mu) {
+static scalar D1LogitNormal(scalar x, scalar sigma, scalar mu) {
     return (mu + gsl_pow_2(sigma)*(-1 + 2*x) - Logit(x))/
    (exp(gsl_pow_2(mu - Logit(x))/
        (2.*gsl_pow_2(sigma)))*sqrt(2*M_PI)*gsl_pow_3(sigma)*
      gsl_pow_2(-1 + x)*gsl_pow_2(x));
 }
 
-scalar D2LogitNormal(scalar x, scalar sigma, scalar mu) {
+static scalar D2LogitNormal(scalar x, scalar sigma, scalar mu) {
     return (-gsl_pow_2(mu) + gsl_pow_2(sigma) +
      3*mu*gsl_pow_2(sigma)*(1 - 2*x) +
      gsl_pow_4(sigma)*(-2 - 6*(-1 + x)*x) +
@@ -61,7 +61,7 @@ scalar D2LogitNormal(scalar x, scalar sigma, scalar mu) {
      gsl_pow_3(-1 + x)*gsl_pow_3(x));
 }
 
-scalar LogitMode(scalar x, void * pam) {
+static scalar LogitMode(scalar x, void * pam) {
     sasfit_param * param;
     param = (sasfit_param *) pam;
     if (x<=0) return 0;
@@ -69,7 +69,7 @@ scalar LogitMode(scalar x, void * pam) {
     return -exp(-gsl_pow_2((Logit(x)-MU)/SIGMA)/2.) /(x*(1-x));
 }
 
-scalar LogitMu(scalar x, void * pam) {
+static scalar LogitMu(scalar x, void * pam) {
     sasfit_param * param;
     param = (sasfit_param *) pam;
     return -exp(-gsl_pow_2((Logit(ZMODE)-x)/SIGMA)/2.) /(ZMODE*(1-ZMODE));
@@ -142,6 +142,21 @@ scalar sasfit_peak_logit_amplitude(scalar x, sasfit_param * param)
         scale = exp(-gsl_pow_2((Logit(ZMODE)-MU)/SIGMA)/2.) /(ZMODE*(1-ZMODE));
     }
 */
+    if (SIGMA*SIGMA <= 2) {
+        // 2026-11-24: unimodal (sigma^2 <= 2): the mode is the only root of logit(z) - mu - sigma^2 (2z - 1),
+        // found by bisection. The minimiser below was started at z = 0.25 / 0.75 and failed (returned 0) when the
+        // mode was closer to 1/2 than the start value (e.g. mu = 0).
+        a = 0.0;
+        b = 1.0;
+        for (iter = 0; iter < 200 && b - a > 4*DBL_EPSILON; iter++) {
+            m = 0.5*(a+b);
+            if (Logit(m) - MU - SIGMA*SIGMA*(2*m-1) > 0) b = m; else a = m;
+        }
+        ZMODE = 0.5*(a+b);
+        scale = exp(-gsl_pow_2((Logit(ZMODE)-MU)/SIGMA)/2.) /(ZMODE*(1-ZMODE));
+        return BACKGR
+               + AMPLITUDE * exp(-gsl_pow_2((Logit(z)-MU)/SIGMA)/2.) / (scale*z*(1-z));
+    }
     F.function = &LogitMode;
     F.params = param;
     Tmin = gsl_min_fminimizer_brent;

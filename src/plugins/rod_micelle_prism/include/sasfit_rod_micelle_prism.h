@@ -51,32 +51,53 @@
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>stretching factor</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>length of cylinder</td>
+ *       <td>(default=200)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>solvent scattering length density</td>
+ *       <td>(default=6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.01)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b d_eff/B3</td>
+ *       <td></td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b how</td>
  *       <td>how 1: Cotton, 2: JS Pedersen, 3: B3SPT 4: B3FMT 5: B3eff</td>
+ *       <td>(default=13)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

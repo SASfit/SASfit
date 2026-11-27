@@ -47,7 +47,8 @@ scalar sasfit_peak_gaussian_lorentzian_cross_product_amplitude(scalar x, sasfit_
 
 	
 	z = (x-CENTER)/WIDTH;
-	return AMPL/
+	return BCKGR+AMPL/ // 2026-11-24: background was missing
+		
 		((1.0+SHAPE*pow(z,2.0))*exp((1.0-SHAPE)*0.5*z*z));
 }
 

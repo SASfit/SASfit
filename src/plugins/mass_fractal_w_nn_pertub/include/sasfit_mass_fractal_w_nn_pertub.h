@@ -50,18 +50,28 @@
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>particle radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b z1</td>
  *       <td>number of particles in first shell</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>fractal correlation length</td>
+ *       <td>(default=100)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
  *       <td>fractal dimension</td>
+ *       <td>(default=2)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b N</td>
  *       <td>number of particles in the fractal aggregate</td>
+ *       <td>(default=100)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -101,9 +111,13 @@ sasfit_mass_fractal_w_nn_pertub_DLLEXP scalar sasfit_sq_mass_fractal_incl__nn_pe
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>particle radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b N</td>
  *       <td>number of particles in the fractal aggregate</td>
+ *       <td>(default=100)</td>
+ *       <td>[1;+inf)</td>
  *      </tr></table>
  */
 
@@ -143,9 +157,13 @@ sasfit_mass_fractal_w_nn_pertub_DLLEXP scalar sasfit_sq_rlca_incl_nn_pertubation
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>particle radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b N</td>
  *       <td>number of particles in the fractal aggregate</td>
+ *       <td>(default=100)</td>
+ *       <td>[1;+inf)</td>
  *      </tr></table>
  */
 

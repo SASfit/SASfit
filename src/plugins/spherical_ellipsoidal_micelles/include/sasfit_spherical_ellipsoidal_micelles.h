@@ -917,40 +917,64 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_smooth_inte
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_tot</td>
  *       <td>total molecular volume of the copolymer in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=800)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
  *       <td>molecular volume of the copolymer block unit in corona in [nm^3] for Q in nm^-1 and in [A^3] for Q in A^-1</td>
+ *       <td>(default=400)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of spherical core</td>
+ *       <td>(default=6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of a Gaussian chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>exponent of radial profile (r^-alpha), alpha=2: polyelectrolyte, alpha=4/3: star-like polymer, alpha=0: compact shell</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b L/Rg </td>
+ *       <td>\b L/Rg</td>
  *       <td>contour length of polymer in shell or gyration radius</td>
+ *       <td>(default=40)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b b/nu </td>
+ *       <td>\b b/nu</td>
  *       <td>Kuhn length of polymer in shell or Flory exponent</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
  *       <td>amount of solvent in core</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b exvol</td>
  *       <td>excluded volume parameter \n exvol = 0 without excluded volume, exvol = 1 with excluded volume, otherwise use of generalized Gaussian coil</td>
- *      </tr>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
+ *      </tr></table>
  */
 
 /**

@@ -92,7 +92,7 @@ e30:          if (L == 0)  BIV0=BIV;
 scalar OnsagerODF(scalar x, scalar kappa) {
 // Onsager orientation distribution
     scalar c,p,Lv1,theta,intfrac;
-    theta=abs(modf(x/M_PI,&intfrac)*M_PI);
+    theta=fabs(modf(x/M_PI,&intfrac)*M_PI);
     if (kappa == 0) return 0.25/M_PI;
     if (kappa > 10 ) {
         p = 0.5*kappa*exp(gsl_sf_lncosh(kappa*cos(x))-gsl_sf_lnsinh(kappa));

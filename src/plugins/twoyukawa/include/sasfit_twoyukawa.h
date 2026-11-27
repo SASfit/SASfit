@@ -50,24 +50,38 @@
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b K1</td>
  *       <td>Potential strength in units kT, K>0 attraction, K<0 repulsion</td>
+ *       <td>(default=6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda1</td>
  *       <td>Screening length in nm. The inverse screening length is Z1=1/lambda1</td>
+ *       <td>(default=0.1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b K2</td>
  *       <td>Potential strength in units kT, K>0 attraction, K<0 repulsion</td>
+ *       <td>(default=-1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda2</td>
  *       <td>Screening length in nm. The inverse screening length is Z2=1/lambda2</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>volum fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b molarity</td>
  *       <td>concentration in units mol/l. Overrides phi if it larger than 0</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -108,24 +122,38 @@ sasfit_twoyukawa_DLLEXP scalar sasfit_sq_two_yukawa_v(scalar q, sasfit_param * p
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b K1</td>
  *       <td>Potential strength in units kT, K>0 attraction, K<0 repulsion</td>
+ *       <td>(default=6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda1</td>
  *       <td>Screening length in nm. The inverse screening length is Z1=1/lambda1</td>
+ *       <td>(default=0.1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b K2</td>
  *       <td>Potential strength in units kT, K>0 attraction, K<0 repulsion</td>
+ *       <td>(default=-1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda2</td>
  *       <td>Screening length in nm. The inverse screening length is Z2=1/lambda2</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>volum fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b molarity</td>
  *       <td>concentration in units mol/l. Overrides phi if it larger than 0</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -165,24 +193,38 @@ sasfit_twoyukawa_DLLEXP scalar sasfit_sq_two_yukawa_potential_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b K1</td>
  *       <td>Potential strength in units kT, K>0 attraction, K<0 repulsion</td>
+ *       <td>(default=6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda1</td>
  *       <td>Screening length in nm. The inverse screening length is Z1=1/lambda1</td>
+ *       <td>(default=0.1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b K2</td>
  *       <td>Potential strength in units kT, K>0 attraction, K<0 repulsion</td>
+ *       <td>(default=-1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda2</td>
  *       <td>Screening length in nm. The inverse screening length is Z2=1/lambda2</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>volum fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b molarity</td>
  *       <td>concentration in units mol/l. Overrides phi if it larger than 0</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -222,24 +264,38 @@ sasfit_twoyukawa_DLLEXP scalar sasfit_sq_two_yukawa_gr_v(scalar q, sasfit_param 
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b K</td>
  *       <td>Potential strength in units kT, K>0 attraction, K<0 repulsion</td>
+ *       <td>(default=-1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>Screening length in nm. The inverse screening length is Z=1/lambda</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
- *       <td>dummy/td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>volum fraction</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b molarity</td>
  *       <td>concentration in units mol/l. Overrides phi if it larger than 0</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 

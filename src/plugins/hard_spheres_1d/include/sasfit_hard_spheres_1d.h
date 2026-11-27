@@ -51,18 +51,28 @@
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius of object</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>packing fraction as eta=2*R*n with number density n</td>
+ *       <td>(default=0.3)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b theta</td>
  *       <td>azimuthal angle in deg between stacking direction and reference direction (for psi=0 reference dir.=x-dir.)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>polar angle in deg between stacking direction and reference direction x (psi=0)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction in deg of Q in the detector plane</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -102,9 +112,13 @@ sasfit_hard_spheres_1d_DLLEXP scalar sasfit_sq_one_d_hard_spheres_aligned_v(scal
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius if object</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
- *       <td> packing fraction as eta=2*R*n  with number density n</td>
+ *       <td>packing fraction as eta=2*R*n  with number density n</td>
+ *       <td>(default=0.3)</td>
+ *       <td>[0;1)</td>
  *      </tr></table>
  */
 

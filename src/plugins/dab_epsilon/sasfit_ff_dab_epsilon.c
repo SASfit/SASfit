@@ -21,7 +21,7 @@ scalar sasfit_ff_dab_epsilon(scalar q, sasfit_param * param)
 	SASFIT_CHECK_COND1((XI < 0.0), param, "xi(%lg) < 0",XI); // modify condition to your needs
 	SASFIT_CHECK_COND1((EPSILON <= 0.0), param, "epsilon(%lg) <= 0",EPSILON); // modify condition to your needs
 	SASFIT_CHECK_COND1((DUMMY < 0.0), param, "dummy(%lg) < 0",DUMMY); // modify condition to your needs
-	SASFIT_CHECK_COND1((ETA < 0.0), param, "eta(%lg) < 0",ETA); // modify condition to your needs
+	// 2026-11-25: eta may be negative (scattering length density contrast, enters squared)
 
 	// insert your code here
 	P=1-2./3.*gsl_pow_2(XI*q)*(2+EPSILON*EPSILON);

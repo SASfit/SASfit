@@ -36,7 +36,7 @@ scalar sasfit_peak_giddings_area(scalar x, sasfit_param * param)
 	gsl_set_error_handler_off();
 	SASFIT_ASSERT_PTR( param );
 
-	sasfit_get_param(param, 4, &area, &center, &width, &bckgr);
+	area = param->p[0]; center = param->p[1]; width = param->p[2]; bckgr = param->p[5]; // 2026-11-24: background is p[5] (was p[3])
 
 	SASFIT_CHECK_COND1((width <= 0), param, "width(%lg) <= 0 ",width);
 	SASFIT_CHECK_COND1((center <= 0), param, "center(%lg) <= 0 ",center);

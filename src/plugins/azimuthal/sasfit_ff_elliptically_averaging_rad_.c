@@ -22,7 +22,7 @@ scalar sasfit_ff_elliptically_averaged_rad_(scalar psi, sasfit_param * param)
 	SASFIT_CHECK_COND1((B == 0.0), param, "B(%lg) == 0",B);
 	SASFIT_CHECK_COND1((N == 0.0), param, "N(%lg) == 0",N);
 	// insert your code here
-	return pow(gsl_hypot(cos(psi-DELTA)/A,sin(psi-DELTA)/B),-N/2.)+C;
+	return pow(gsl_hypot(cos(psi-DELTA)/A,sin(psi-DELTA)/B),-N)+C; // 2026-11-25: exponent -N as in the deg version (was -N/2)
 }
 
 scalar sasfit_ff_elliptically_averaged_rad__f(scalar psi, sasfit_param * param)

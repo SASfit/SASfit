@@ -50,12 +50,18 @@
  *      <table border="0"><tr>
  *       <td>\b b</td>
  *       <td>bond length of the polycondensates</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b f</td>
  *       <td>functionality</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nw</td>
  *       <td>weight-average number of the complex units per polyelectrolyte complex</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 

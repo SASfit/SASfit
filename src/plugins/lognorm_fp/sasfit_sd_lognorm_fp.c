@@ -16,7 +16,7 @@
 #define SHAPE	param->p[6]
 #define N param->p[MAXPAR-1]
 
-scalar Xn(int n, sasfit_param *param) {
+static scalar Xn(int n, sasfit_param *param) {
     return gsl_pow_int(MU,n)*exp(0.5*SIGMA*SIGMA*n*(2-2*P+n));
 }
 

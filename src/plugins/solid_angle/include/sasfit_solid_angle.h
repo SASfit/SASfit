@@ -50,9 +50,13 @@
  *      <table border="0"><tr>
  *       <td>\b lambda</td>
  *       <td>wave length</td>
+ *       <td>(default=0.6)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b T0</td>
  *       <td>transmission</td>
+ *       <td>(default=0.8)</td>
+ *       <td>(0;1]</td>
  *      </tr></table>
  */
 
@@ -92,18 +96,28 @@ sasfit_solid_angle_DLLEXP scalar sasfit_sq_solid_angle_correction_v(scalar q, sa
  *      <table border="0"><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength</td>
+ *       <td>(default=0.6)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b T0sample</td>
  *       <td>transmission of sample</td>
+ *       <td>(default=0.8)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b T0flat</td>
  *       <td>transmission of flat scatterer</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b D_sample</td>
  *       <td>sample thickness</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D_flat</td>
  *       <td>thickness of flat scatterer</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 

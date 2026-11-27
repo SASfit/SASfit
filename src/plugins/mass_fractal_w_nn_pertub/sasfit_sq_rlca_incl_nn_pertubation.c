@@ -62,6 +62,8 @@ scalar zRfunc(scalar r, void * pam)
 	return  gRLCA(r,pam)*4*M_PI*r*r*gsl_sf_bessel_j0(Q*r);
 }
 
+static scalar zRfunc_shell(scalar r, sasfit_param *param) { return zRfunc(r, param); }
+
 scalar sasfit_sq_rlca_incl_nn_pertubation(scalar q, sasfit_param * param)
 {
     scalar qR, Nnn;
@@ -82,7 +84,10 @@ scalar sasfit_sq_rlca_incl_nn_pertubation(scalar q, sasfit_param * param)
 	aw = (scalar *)malloc((lenaw)*sizeof(scalar));
 	eps_nriq=sasfit_eps_get_nriq();
     sasfit_intdeoini(lenaw, GSL_DBL_MIN, eps_nriq, aw);
-    sasfit_intdeo(&zRfunc,2*R,q, aw, &res, &err, param);
+    // 2026-11-27: g(r) jumps at r = 4R: the shell 2R..4R by sasfit_integrate, only the smooth tail by sasfit_intdeo
+    // (intdeo over the jump: errors ~1e-3)
+    sasfit_intdeo(&zRfunc,4*R,q, aw, &res, &err, param);
+    res += sasfit_integrate(2*R, 4*R, &zRfunc_shell, param);
     free(aw);
 
     Nnn = RLCA_F(N,2.0415, 1.1511, 1.0086,1);

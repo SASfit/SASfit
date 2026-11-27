@@ -50,15 +50,23 @@
  *      <table border="0"><tr>
  *       <td>\b r0</td>
  *       <td>r0: characteristic dimension of individual scatterers</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>xi: size of fractal aggregate</td>
+ *       <td>(default=100)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
  *       <td>D: fractal dimension</td>
+ *       <td>(default=2)</td>
+ *       <td>(1;3]</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>alpha: exponent in cut-off function exp(-x^alpha)</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -98,12 +106,18 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_sq_mass_fractal__exp__x_a__cut_off__v(sc
  *      <table border="0"><tr>
  *       <td>\b r0</td>
  *       <td>r0: characteristic dimension of individual scatterers</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>xi: size of fractal aggregate</td>
+ *       <td>(default=100)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
  *       <td>D: fractal dimension</td>
+ *       <td>(default=2)</td>
+ *       <td>(1;3]</td>
  *      </tr></table>
  */
 
@@ -143,12 +157,18 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_sq_mass_fractal__overapsph_cut_off__v(sc
  *      <table border="0"><tr>
  *       <td>\b r0</td>
  *       <td>r0: characteristic dimension of individual scatterers</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>xi: size of fractal aggregate</td>
+ *       <td>(default=100)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
  *       <td>D: fractal dimension</td>
+ *       <td>(default=2)</td>
+ *       <td>(1;+inf)</td>
  *      </tr></table>
  */
 
@@ -188,12 +208,18 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_sq_mass_fractal__gaussian_cut_off__v(sca
  *      <table border="0"><tr>
  *       <td>\b r0</td>
  *       <td>r0: characteristic dimension of individual scatterers</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
  *       <td>xi: size of fractal aggregate</td>
+ *       <td>(default=100)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
  *       <td>D: fractal dimension</td>
+ *       <td>(default=2)</td>
+ *       <td>(1;+inf)</td>
  *      </tr></table>
  */
 

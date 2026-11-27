@@ -25,6 +25,7 @@
  */
 
 #include "include/private.h"
+#include <gsl/gsl_sf_erf.h>
 #include <sasfit_error_ff.h>
 // #include <gsl/gsl_errno.h>
 // #include <gsl/gsl_min.h>
@@ -36,7 +37,18 @@
 #define DISTORTION  param->p[4]
 #define BACKGR param->p[5]
 
-scalar df_emg(scalar x, sasfit_param *param)
+
+/* 2026-11-27: exp(w^2/(2 tau^2) + (c-x)/tau) * (erf(z) + sign(tau)), z = (x-c)/(sqrt2 w) - w/(sqrt2 tau), evaluated as
+   +-exp(arg + log erfc(-+z)): the form exp(...)*(erf(z)+-1) cancels on the flank away from the tail (errors up to 0.4%) */
+static scalar emg_core(scalar x, scalar c, scalar w, scalar tau)
+{
+	scalar arg = gsl_pow_2(w/tau)/2. + (c-x)/tau;
+	scalar z = (x-c)/(M_SQRT2*w) - w/(M_SQRT2*tau);
+	if (tau > 0) return exp(arg + gsl_sf_log_erfc(-z));
+	return -exp(arg + gsl_sf_log_erfc(z));
+}
+
+static scalar df_emg(scalar x, sasfit_param *param)
 {
 
 	return -pow(DISTORTION, -0.2e1) * exp(WIDTH * WIDTH * pow(DISTORTION, -0.2e1) / 0.2e1 + (CENTER - x) / DISTORTION) * 
@@ -95,14 +107,10 @@ scalar sasfit_peak_exponentially_modified_gaussian_amplitude(scalar x, sasfit_pa
 //	a0 = 1./(.753*2*width*sqrt(-2.*log(1./4.)));
 
 	xa = sasfit_peak_ExponentiallyModifiedGaussianMode(param);
-	a0 = 1./(2*DISTORTION) *
-		exp(pow(WIDTH/DISTORTION,2)/2.+(CENTER-xa)/DISTORTION) *
-		(gsl_sf_erf((xa-CENTER)/(sqrt(2)*WIDTH)-WIDTH/(sqrt(2)*DISTORTION))+DISTORTION/fabs(DISTORTION));
+	a0 = 1./(2*DISTORTION) * emg_core(xa, CENTER, WIDTH, DISTORTION);
 
 	xa = x;
-	return BACKGR+AMPLITUDE/a0/(2*DISTORTION) *
-		exp(pow(WIDTH/DISTORTION,2)/2.+(CENTER-xa)/DISTORTION) *
-		(gsl_sf_erf((xa-CENTER)/(sqrt(2)*WIDTH)-WIDTH/(sqrt(2)*DISTORTION))+DISTORTION/fabs(DISTORTION));
+	return BACKGR+AMPLITUDE/a0/(2*DISTORTION) * emg_core(xa, CENTER, WIDTH, DISTORTION);
 }
 
 scalar sasfit_peak_exponentially_modified_gaussian_amplitude_f(scalar q, sasfit_param * param)

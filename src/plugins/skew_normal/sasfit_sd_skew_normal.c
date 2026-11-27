@@ -16,7 +16,7 @@
 
 /******************************************************************************/
 
-double alnorm ( double x, int upper )
+static double alnorm ( double x, int upper )
 
 /******************************************************************************/
 /*
@@ -137,7 +137,7 @@ double alnorm ( double x, int upper )
 }
 /******************************************************************************/
 
-void owen_values ( int *n_data, double *h, double *a, double *t )
+static void owen_values ( int *n_data, double *h, double *a, double *t )
 
 /******************************************************************************/
 /*
@@ -313,7 +313,7 @@ void owen_values ( int *n_data, double *h, double *a, double *t )
 }
 /******************************************************************************/
 
-double tfn ( double x, double fx )
+static double tfn ( double x, double fx )
 
 /******************************************************************************/
 /*
@@ -459,7 +459,7 @@ double tfn ( double x, double fx )
 }
 /******************************************************************************/
 
-double tha ( double h1, double h2, double a1, double a2 )
+static double tha ( double h1, double h2, double a1, double a2 )
 
 /******************************************************************************/
 /*
@@ -614,19 +614,19 @@ double tha ( double h1, double h2, double a1, double a2 )
 /******************************************************************************/
 
 
-scalar phi(scalar x) {
+static scalar phi(scalar x) {
 	return 1/(sqrt(2*M_PI))*exp(-x*x/2);
 }
 
-scalar PHI(scalar x) {
+static scalar PHI(scalar x) {
 	return 0.5*(1+gsl_sf_erf(x/sqrt(2.)));
 }
 
-scalar skewness(sasfit_param *param) {
+static scalar skewness(sasfit_param *param) {
     return (4-M_PI)/2.0*gsl_pow_2(DELTA*sqrt(2./M_PI))/pow(1-2*DELTA*DELTA/M_PI,1.5);
 }
 
-scalar m0(sasfit_param *param) {
+static scalar m0(sasfit_param *param) {
     scalar gamma1, gammaz, sigmaz;
     gamma1 = skewness(param);
     gammaz = sqrt(2/M_PI)*DELTA;

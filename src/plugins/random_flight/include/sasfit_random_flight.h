@@ -50,9 +50,13 @@
  *      <table border="0"><tr>
  *       <td>\b D</td>
  *       <td>step width</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n</td>
  *       <td>number of random flight steps</td>
+ *       <td>(default=10)</td>
+ *       <td>[1;+inf)</td>
  *      </tr></table>
  */
 
@@ -93,12 +97,18 @@ sasfit_random_flight_DLLEXP scalar sasfit_sq_random_flight_v(scalar q, sasfit_pa
  *      <table border="0"><tr>
  *       <td>\b D</td>
  *       <td>step width</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n</td>
  *       <td>number of random flight steps</td>
+ *       <td>(default=10)</td>
+ *       <td>[1;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>Gaussian uncertainty in flight steps width</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 

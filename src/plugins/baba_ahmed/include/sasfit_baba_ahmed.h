@@ -51,21 +51,33 @@
  *      <table border="0"><tr>
  *       <td>\b D_eff</td>
  *       <td>effective diameter in [nm]</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi0_eff</td>
  *       <td>effective surface potential in [Nm/C]</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
  *       <td>dielectric constant of solvent in [C^2 / (Nm)^2]</td>
+ *       <td>(default=6.95e-10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b kD</td>
  *       <td>inverse Debye screening length in [nm^1]</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b T</td>
  *       <td>temperature in [K]</td>
+ *       <td>(default=298.15)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -105,24 +117,38 @@ sasfit_baba_ahmed_DLLEXP scalar sasfit_sq_baba_ahmed_1_v(scalar q, sasfit_param 
  *      <table border="0"><tr>
  *       <td>\b r_eff</td>
  *       <td>effective radius in [nm]</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b z_p</td>
  *       <td>charge per colloid particle in units of e0</td>
+ *       <td>(default=10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon_r</td>
  *       <td>relative permittivity</td>
+ *       <td>(default=78.4)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b mB</td>
  *       <td>molarity of ion in [mol/l]</td>
+ *       <td>(default=0.01)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b zB</td>
  *       <td>charge number of ion in units of e0</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b T</td>
  *       <td>temperature in [K]</td>
+ *       <td>(default=298.15)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -162,27 +188,43 @@ sasfit_baba_ahmed_DLLEXP scalar sasfit_sq_baba_ahmed_2_v(scalar q, sasfit_param 
  *      <table border="0"><tr>
  *       <td>\b r_ref</td>
  *       <td>reference radius in [nm]: r_eff = alpha * r_ref</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>adjustment parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b z_p</td>
  *       <td>charge per colloid particle in units of e0</td>
+ *       <td>(default=10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon_r</td>
  *       <td>relative permittivity</td>
+ *       <td>(default=78.4)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b mB</td>
  *       <td>molarity of ion in [mol/l]</td>
+ *       <td>(default=0.01)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b zB</td>
  *       <td>charge number of ion in units of e0</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_ref</td>
  *       <td>reference volume fraction: eta = alpha * eta_ref</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b T</td>
  *       <td>temperature in [K]</td>
+ *       <td>(default=298.15)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 

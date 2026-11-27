@@ -51,15 +51,23 @@
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>isotropic</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
  *       <td>anisotropic sin^2-term</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b C</td>
  *       <td>anisotropic sin^4-term</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>offset for direction of psi=0 direction</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -100,15 +108,23 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_a_bsin2_csin4__deg__v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>isotropic</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
  *       <td>anisotropic sin^2-term</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b C</td>
  *       <td>anisotropic sin^4-term</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>offset for direction of psi=0 direction</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -149,15 +165,23 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_a_bsin2_csin4__rad__v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>flat background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
  *       <td>anisotropic amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>width</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>reference direction  relative to horizontal direction in degree</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -198,15 +222,23 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_maiersaupe__deg__v(scalar q, sasfit_par
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>flat background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
  *       <td>anisotropic amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>width</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>reference direction relative to horizontal direction in radian</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -247,15 +279,23 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_maiersaupe__rad__v(scalar q, sasfit_par
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>flat background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
  *       <td>anisotropic amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
- *       <td>shrinkage factor 0<lambda<infinity </td>
+ *       <td>shrinkage factor 0<lambda<infinity</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>direction of shrinkage relative to horizontal direction in degree</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -296,15 +336,23 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_affine_shrinkage_deg_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>flat background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
  *       <td>anisotropic amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
- *       <td>shrinkage factor 0<lambda<infinity </td>
+ *       <td>shrinkage factor 0<lambda<infinity</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>direction of shrinkage relative to horizontal direction in radian</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -345,18 +393,28 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_affine_shrinkage_rad_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>first half axes</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
  *       <td>second half axes</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b C</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b N</td>
  *       <td>power law</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>offset</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -397,18 +455,28 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_elliptically_averaged_deg__v(scalar q, 
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>first half axes</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
  *       <td>second half axes</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b C</td>
  *       <td>constant background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b N</td>
  *       <td>power law</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>offset</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -449,15 +517,23 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_elliptically_averaged_rad__v(scalar q, 
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>flat background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
  *       <td>anisotropic amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>width of orientation distribution</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>offset in deg</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -498,15 +574,23 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_longstructures__kratky_ms_deg__v(scalar
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>flat background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
  *       <td>anisotropic amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>width of orientation distribution</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>offset in rad</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -547,15 +631,23 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_longstructures__kratky_ms_rad__v(scalar
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>flat background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
  *       <td>anisotropic amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>width of orientation distribution</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>offset in deg</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -596,15 +688,23 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_longstructures__kratky_onsager_deg__v(s
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>flat background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
  *       <td>anisotropic amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>width of orientation distribution</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>offset in rad</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -646,15 +746,23 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_longstructures__kratky_onsager_rad__v(s
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>flat background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
  *       <td>anisotropic amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>width of orientation distribution</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>offset in deg</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -695,15 +803,23 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_longstructures__ln_ms_deg__v(scalar q, 
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>flat background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
  *       <td>anisotropic amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>width of orientation distribution</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>offset in rad</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -744,15 +860,23 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_longstructures__ln_ms_rad__v(scalar q, 
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>flat background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
  *       <td>anisotropic amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>width of orientation distribution</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>offset in deg</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -793,15 +917,23 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_longstructures__ln_onsager_deg__v(scala
  *      <table border="0"><tr>
  *       <td>\b I0</td>
  *       <td>flat background</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
  *       <td>anisotropic amplitude</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>width of orientation distribution</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>offset in rad</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -842,36 +974,58 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_longstructures__ln_onsager_rad__v(scala
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>core radius</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>cylinder length</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Q</td>
  *       <td>scattering vector</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter of lognormal size distribution of radii</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>orientation distribution parameter</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -912,36 +1066,58 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_azimuthal_sheared_cylinders_maier_saupe
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>core radius</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>cylinder length</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Q</td>
  *       <td>scattering vector</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter of lognormal size distribution of radii</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>orientation distribution parameter</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -982,36 +1158,58 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_azimuthal_sheared_cylinders_heavyside_v
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>core radius</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>cylinder length</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Q</td>
  *       <td>scattering vector</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter of lognormal size distribution of radii</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>orientation distribution parameter</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1052,36 +1250,58 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_azimuthal_sheared_cylinders_boltzmann_v
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>core radius</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>cylinder length</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Q</td>
  *       <td>scattering vector</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter of lognormal size distribution of radii</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>orientation distribution parameter</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1122,36 +1342,58 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_azimuthal_sheared_cylinders_gauss_v(sca
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>core radius</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>cylinder length</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Q</td>
  *       <td>scattering vector</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter of lognormal size distribution of radii</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>orientation distribution parameter</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1192,36 +1434,58 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_azimuthal_sheared_cylinders_hayterpenfo
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>core radius</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>cylinder length</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Q</td>
  *       <td>scattering vector</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter of lognormal size distribution of radii</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>orientation distribution parameter</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1263,36 +1527,58 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_azimuthal_sheared_cylinders_onsager_v(s
  *      <table border="0"><tr>
  *       <td>\b R_equatorial</td>
  *       <td>equatorial semi-axes</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_polar</td>
  *       <td>polar semin-axis</td>
+ *       <td>(default=30)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Q</td>
  *       <td>scattering vector</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter of lognormal size distribution of radii</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>orientation distribution parameter</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1333,36 +1619,58 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_azimuthal_sheared_spheroid_maier_saupe_
  *      <table border="0"><tr>
  *       <td>\b R_equatorial</td>
  *       <td>equatorial semi-axes</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_polar</td>
  *       <td>polar semin-axis</td>
+ *       <td>(default=30)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Q</td>
  *       <td>scattering vector</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter of lognormal size distribution of radii</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>orientation distribution parameter</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1403,36 +1711,58 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_azimuthal_sheared_spheroid_heavyside_v(
  *      <table border="0"><tr>
  *       <td>\b R_equatorial</td>
  *       <td>equatorial semi-axes</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_polar</td>
  *       <td>polar semin-axis</td>
+ *       <td>(default=30)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Q</td>
  *       <td>scattering vector</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter of lognormal size distribution of radii</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>orientation distribution parameter</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1473,36 +1803,58 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_azimuthal_sheared_spheroid_boltzmann_v(
  *      <table border="0"><tr>
  *       <td>\b R_equatorial</td>
  *       <td>equatorial semi-axes</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_polar</td>
  *       <td>polar semin-axis</td>
+ *       <td>(default=30)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Q</td>
  *       <td>scattering vector</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter of lognormal size distribution of radii</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>orientation distribution parameter</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1543,36 +1895,58 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_azimuthal_sheared_spheroid_gauss_v(scal
  *      <table border="0"><tr>
  *       <td>\b R_equatorial</td>
  *       <td>equatorial semi-axes</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_polar</td>
  *       <td>polar semin-axis</td>
+ *       <td>(default=30)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Q</td>
  *       <td>scattering vector</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter of lognormal size distribution of radii</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>orientation distribution parameter</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1613,36 +1987,58 @@ sasfit_azimuthal_DLLEXP scalar sasfit_ff_azimuthal_sheared_spheroid_hayterpenfol
  *      <table border="0"><tr>
  *       <td>\b R_equatorial</td>
  *       <td>equatorial semi-axes</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_polar</td>
  *       <td>polar semin-axis</td>
+ *       <td>(default=30)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Q</td>
  *       <td>scattering vector</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width parameter of lognormal size distribution of radii</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b kappa</td>
  *       <td>orientation distribution parameter</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

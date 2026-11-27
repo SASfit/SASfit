@@ -50,9 +50,13 @@
  *      <table border="0"><tr>
  *       <td>\b l</td>
  *       <td>length</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
- *       <td>dimension, combined with monodisp. app, distribution can be number/vol./int. distr, </td>
+ *       <td>dimension, combined with monodisp. app, distribution can be number/vol./int. distr,</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 

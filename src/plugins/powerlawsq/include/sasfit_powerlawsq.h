@@ -50,9 +50,13 @@
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>scaling factor</td>
+ *       <td>(default=0.001)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>power law q^-alpha</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 

@@ -39,11 +39,10 @@ scalar sasfit_sq_mass_fractal__gaussian_cut_off_(scalar q, sasfit_param * param)
 	status = gsl_sf_hyperg_1F1_e(D/2.,1.5,-0.25*pow(q*XI,2.),&pFq_1F1);
 
 	if (status && (q*XI >= 10))
-	{
-		pFq_1F1.val = (sqrt(M_PI)*(pow(2.,D)/(pow(q,D)*pow(pow(XI,2),D/2.)*gsl_sf_gamma(1.5 - D/2.)) +
-						(pow(4,1.5 - D/2.)*pow(q,-3 + D)*pow(-pow(XI,2),-1.5 + D/2.))/
-						(exp((pow(q,2)*pow(XI,2))/4.)*gsl_sf_gamma(D/2.))))/2. ;
-// gsl_sf_gamma(1.5)/gsl_sf_gamma(1.5-D/2.0)*pow(0.25*pow(q*xi,2.),D/2.);
+	{ // 2026-11-27: leading asymptotic term Gamma(3/2)/Gamma(3/2-D/2) (q xi/2)^-D (the second term was NaN, pow of a
+	  // negative base) and the result 1 + P16*1F1 (P16 alone was returned)
+		pFq_1F1.val = sqrt(M_PI)/2.*pow(2./(q*XI),D)/gsl_sf_gamma(1.5 - D/2.);
+		return 1.0+P16*pFq_1F1.val;
 	}
 	else if (status && (q*XI < 10))
 	{

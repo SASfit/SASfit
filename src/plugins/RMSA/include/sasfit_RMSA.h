@@ -70,21 +70,33 @@
  *      <table border="0"><tr>
  *       <td>\b RADIUS</td>
  *       <td>effective hard-sphere radius, in Angstrom</td>
+ *       <td>(default=30)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b CHARGE</td>
  *       <td>effective macroion charge Z*, in elementary-charge units</td>
+ *       <td>(default=20)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b VOLFRACTION</td>
  *       <td>macroion volume fraction, 0 &lt; eta &lt; 1</td>
+ *       <td>(default=0.05)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b TEMPERATURE</td>
  *       <td>solution temperature, in kelvin (not Celsius)</td>
+ *       <td>(default=298.15)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b SALT_MOLARITY</td>
  *       <td>added monovalent (1:1) salt concentration, in mol/L</td>
+ *       <td>(default=0.01)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b DIELECTRIC_CONST</td>
  *       <td>solvent relative permittivity (~78.5 for water at 25 C)</td>
+ *       <td>(default=78.4)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 

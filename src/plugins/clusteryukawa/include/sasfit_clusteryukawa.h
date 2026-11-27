@@ -50,27 +50,43 @@
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td></td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b K</td>
  *       <td></td>
+ *       <td>(default=-1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td></td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td></td>
+ *       <td>(default=0.1)</td>
+ *       <td>(0;1]</td>
  *      </tr><tr>
  *       <td>\b molarity</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
  *       <td></td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n</td>
  *       <td></td>
+ *       <td>(default=3)</td>
+ *       <td>[1;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td></td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 

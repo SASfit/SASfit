@@ -97,6 +97,33 @@ scalar vesicle_pegulated_pcs_kernel(const double* x, size_t n, void* p)
 }
 
 
+// 2026-11-27: 1D log-normal averages for a single non-zero width (the function returned the monodisperse value)
+static scalar vesicle_pegulated_pcs_kernel_dQR(scalar x, sasfit_param * param)
+{
+    scalar v[2];
+	sasfit_param subParam;
+	subParam.p[0] = 1.0;
+	subParam.p[1] = SIGMA_R;
+	subParam.p[2] = 1.0;
+	subParam.p[3] = R;
+    v[0]=x;
+    v[1]=T;
+    return vesicle_pegulated_pcs(v,2,param)*sasfit_sd_LogNorm(x, &subParam);
+}
+
+static scalar vesicle_pegulated_pcs_kernel_dQT(scalar x, sasfit_param * param)
+{
+    scalar v[2];
+	sasfit_param subParam;
+	subParam.p[0] = 1.0;
+	subParam.p[1] = SIGMA_T;
+	subParam.p[2] = 1.0;
+	subParam.p[3] = T;
+    v[0]=R;
+    v[1]=x;
+    return vesicle_pegulated_pcs(v,2,param)*sasfit_sd_LogNorm(x, &subParam);
+}
+
 scalar sasfit_ff_vesicle_peg_piecew_const_thin_approx(scalar q, sasfit_param * param)
 {
     int lenaw = 4000;
@@ -136,8 +163,8 @@ scalar sasfit_ff_vesicle_peg_piecew_const_thin_approx(scalar q, sasfit_param * p
         find_LogNorm_int_range(2, T, SIGMA_T, &TStart, &TEnd, param);
 	}
 	if (RStart==REnd && TStart==TEnd) return vesicle_pegulated_pcs(v,2,param);
-    if (RStart==REnd ) return vesicle_pegulated_pcs(v,2,param);;
-    if (TStart==TEnd) return vesicle_pegulated_pcs(v,2,param);;
+    if (RStart==REnd ) return sasfit_integrate(TStart,TEnd,vesicle_pegulated_pcs_kernel_dQT,param);
+    if (TStart==TEnd) return sasfit_integrate(RStart,REnd,vesicle_pegulated_pcs_kernel_dQR,param);
 
 
     intstart[0]=RStart;

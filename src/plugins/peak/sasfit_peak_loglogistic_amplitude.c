@@ -47,7 +47,7 @@ scalar sasfit_peak_loglogistic_amplitude(scalar x, sasfit_param * param)
 	if ((x<=LOCATION) || fabs(gsl_sf_log((x-LOCATION)/(MU)))/SIGMA > 100) return BCKGR;
 
 	
-	MODE = (MU+LOCATION)*pow((1.0-SIGMA)/(1.0+SIGMA),SIGMA);
+	MODE = LOCATION+MU*pow((1.0-SIGMA)/(1.0+SIGMA),SIGMA); // 2026-11-24: was (MU+LOCATION)*...
 	SASFIT_CHECK_COND2((MODE <= LOCATION), param,  "mode(%lg) <= location(%lg) ",MODE,LOCATION);
 
 	z = gsl_sf_log((MODE-LOCATION)/(MU))/SIGMA;

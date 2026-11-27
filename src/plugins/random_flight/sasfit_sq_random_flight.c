@@ -22,6 +22,12 @@ scalar SQ_N_random_flight(long NN, sasfit_param * param)
 	}
 
 	sincQD=gsl_sf_sinc(QD/M_PI);
+	if (1.-sincQD < 0.1) { // 2026-11-27: direct sum 1 + 2/N sum_(k<N) (N-k) a^k: the closed form cancels for small q D
+		scalar s = 1.0, ak = 1.0;
+		long k;
+		for (k=1; k<NN; k++) { ak *= sincQD; s += 2.0*(NN-k)*ak/NN; }
+		return s;
+	}
 	return 2./(1.-sincQD) -1 -(2*(1-gsl_pow_int(sincQD,NN)))/(NN*gsl_pow_2(1-sincQD))*sincQD;
 }
 

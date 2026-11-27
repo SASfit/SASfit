@@ -271,48 +271,78 @@ sasfit_triax_ellip_shell_DLLEXP scalar sasfit_ff_triax_ellip_shell_syl_v(scalar 
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>semi-axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_b</td>
  *       <td>b = a + delta_b</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_c</td>
  *       <td>c = b + delta_c</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_c</td>
  *       <td>core scattering length density</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh_dry</td>
  *       <td>scattering length density of the polar part and solvation of the shell</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>solvent scattering length density</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b v_pol_ap</td>
  *       <td>v_pol/v_ap</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>adjustment parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b z_p</td>
  *       <td>charge per colloid particle in units of e0</td>
+ *       <td>(default=10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon_r</td>
  *       <td>relative permittivity</td>
+ *       <td>(default=78.4)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b mB</td>
  *       <td>molarity of ion in [mol/l]</td>
+ *       <td>(default=0.01)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b zB</td>
  *       <td>charge number of ion in units of e0</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b T</td>
  *       <td>temperature in [K]</td>
+ *       <td>(default=298.15)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -357,48 +387,78 @@ sasfit_ff_triax_ellip_shell_sq_baba_ahmed_1_v(scalar q, sasfit_param * p, int di
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>semi-axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_b</td>
  *       <td>b = a + delta_b</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_c</td>
  *       <td>c = b + delta_c</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_c</td>
  *       <td>core scattering length density</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh_dry</td>
  *       <td>scattering length density of the polar part and solvation of the shell</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sol</td>
  *       <td>solvent scattering length density</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b v_pol_ap</td>
  *       <td>v_pol/v_ap</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>adjustment parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b z_p</td>
  *       <td>charge per colloid particle in units of e0</td>
+ *       <td>(default=10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon_r</td>
  *       <td>relative permittivity</td>
+ *       <td>(default=78.4)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b mB</td>
  *       <td>molarity of ion in [mol/l]</td>
+ *       <td>(default=0.01)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b zB</td>
  *       <td>charge number of ion in units of e0</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b T</td>
  *       <td>temperature in [K]</td>
+ *       <td>(default=298.15)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 

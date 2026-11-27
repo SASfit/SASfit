@@ -27,12 +27,13 @@ scalar sasfit_sq_perfect_ordered_sum(scalar q, sasfit_param * param)
 	SASFIT_CHECK_COND1((D < 0.0), param, "d(%lg) < 0",D); // modify condition to your needs
 	SASFIT_CHECK_COND1((DUMMY < 0.0), param, "dummy(%lg) < 0",DUMMY); // modify condition to your needs
 	SASFIT_CHECK_COND1((NU < 0.0), param, "Nu(%lg) < 0",NU); // modify condition to your needs
+	SASFIT_CHECK_COND1((fabs(N) <= 1.0), param, "|N|(%lg) <= 1",N); // 2026-11-27: sigma = 0.5 (|N|-1) must be > 0
 
 	// insert your code here
 
     qd=q*D;
     NN = lround(floor(abs(N)));
-	w = abs(N)-floor(abs(N));
+	w = fabs(N)-floor(fabs(N)); // 2026-11-27: fabs (abs() of int gave w = 0)
 
     if (fabs(N)>=5) {
         SIGMA_SD = sqrt(fabs(N));
@@ -46,7 +47,7 @@ scalar sasfit_sq_perfect_ordered_sum(scalar q, sasfit_param * param)
             SQ1 = SQ1+2*(n  -k)*cos(k*qd);
             SQ2 = SQ2+2*(n+1-k)*cos(k*qd);
         }
-        SQ2 = SQ2+2*cos(n*qd);
+        if (n>0) SQ2 = SQ2+2*cos(n*qd); // 2026-11-27: k = n term exists for n >= 1 only (S_1 = 1)
         SQ1sum=SQ1sum + 1./(SIGMA_SD*sqrt(2*M_PI))*exp(-gsl_pow_2((n-NN)/SIGMA_SD)/2.)*SQ1;
         SQ2sum=SQ2sum + 1./(SIGMA_SD*sqrt(2*M_PI))*exp(-gsl_pow_2((n-NN)/SIGMA_SD)/2.)*SQ2;
     }

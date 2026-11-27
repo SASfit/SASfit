@@ -45,7 +45,7 @@ scalar sasfit_peak_loglogistic_area(scalar x, sasfit_param * param)
 	SASFIT_CHECK_COND1((SIGMA <= 0), param,  "sigma(%lg) <= 0 ",SIGMA);
 	SASFIT_CHECK_COND1((SIGMA >= 1), param,  "sigma(%lg) >= 1 ",SIGMA);
 
-	MODE = (MU+LOCATION)*pow((1.0-SIGMA)/(1.0+SIGMA),SIGMA);
+	MODE = LOCATION+MU*pow((1.0-SIGMA)/(1.0+SIGMA),SIGMA); // 2026-11-24: was (MU+LOCATION)*...
 	SASFIT_CHECK_COND2((MODE <= LOCATION), param,  "mode(%lg) <= location(%lg), you should increase the value for mu.",MODE,LOCATION);
 
 	if (x<=LOCATION) return BCKGR;

@@ -51,12 +51,18 @@
  *      <table border="0"><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b H</td>
  *       <td>Hurst exponent</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[-1;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -97,12 +103,18 @@ sasfit_dab_1d_2d_DLLEXP scalar sasfit_ff_dab_2d_v(scalar q, sasfit_param * p, in
  *      <table border="0"><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b H</td>
  *       <td>Hurst exponent</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[-0.5;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

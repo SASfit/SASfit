@@ -59,7 +59,7 @@ scalar sasfit_peak_voigt_area(scalar x, sasfit_param * param)
 		return 0.0;
 	}
 	vp = // A*u/(SIGMA*sqrt(2.0*M_PI))
-		 A*(2.*sqrt(log(2)*M_PI)*u/SIGMA)
+		 A*(2.*sqrt(log(2)/M_PI)*u/SIGMA) /* 2026-11-24: sqrt(ln2/pi), was sqrt(ln2*pi): area was pi*A */
 		+BACKGR;
 //	sasfit_out("x:%lg vp:%lg \n",xactual,vp);
 	return vp;

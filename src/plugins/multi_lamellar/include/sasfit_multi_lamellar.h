@@ -50,15 +50,23 @@
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>total number of layers in stack</td>
+ *       <td>(default=10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>stacking separation</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
  *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -98,15 +106,23 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_perfect_ordered_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>total number of layers in stack</td>
+ *       <td>(default=10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>stacking separation</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
  *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -146,15 +162,23 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_perfect_ordered_sum_v(scalar q, sa
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>total number of layers in stack</td>
+ *       <td>(default=10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>stacking separation</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
  *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -195,15 +219,23 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_perfect_ordered_sd_v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>total number of layers in stack</td>
+ *       <td>(default=10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>stacking distance</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>Debye-Waller temperature factor</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
  *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -243,15 +275,23 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_thermaldisorder_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>total number of layers in stack</td>
+ *       <td>(default=10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>stacking distance</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>Debye-Waller temperature factor</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
  *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -291,15 +331,23 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_thermaldisorder_sum_v(scalar q, sa
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>total number of layers in stack</td>
+ *       <td>(default=10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>stacking distance</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>Debye-Waller temperature factor</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
  *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -339,15 +387,23 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_thermaldisorder_sd_v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>total number of layers in stack</td>
+ *       <td>(default=10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>stacking separation</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>stacking disorder parameter</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
  *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -387,15 +443,23 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_paracrystalline_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>total number of layers in stack</td>
+ *       <td>(default=10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>stacking separation</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>stacking disorder parameter</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
  *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -435,15 +499,23 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_paracrystalline_sum_v(scalar q, sa
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>total number of layers in stack</td>
+ *       <td>(default=10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>stacking separation</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
  *       <td>stacking disorder parameter</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
  *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -483,15 +555,23 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_paracrystalline_sd_v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>total number of layers in stack</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>stacking separation</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_1</td>
  *       <td>Caille parameter as a measure for bilayer bending fluctuation</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
  *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -531,15 +611,23 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_modifiedcaille_v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>total number of layers in stack</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>stacking separation</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>Caille parameter as a measure for bilayer bending fluctuation</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
  *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -579,15 +667,23 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_modifiedcaille_sum_v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b N</td>
  *       <td>total number of layers in stack</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
  *       <td>stacking separation</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>Caille parameter as a measure for bilayer bending fluctuation</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
  *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 

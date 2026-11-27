@@ -50,9 +50,13 @@
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;1)</td>
  *      </tr></table>
  */
 
@@ -92,9 +96,13 @@ sasfit_hard_spheres_DLLEXP scalar sasfit_sq_hard_sphere__lhr__v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;1)</td>
  *      </tr></table>
  */
 
@@ -134,9 +142,13 @@ sasfit_hard_spheres_DLLEXP scalar sasfit_sq_hard_sphere__mv__v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;1)</td>
  *      </tr></table>
  */
 
@@ -176,9 +188,13 @@ sasfit_hard_spheres_DLLEXP scalar sasfit_sq_hard_sphere__4_3__v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;1)</td>
  *      </tr></table>
  */
 
@@ -218,9 +234,13 @@ sasfit_hard_spheres_DLLEXP scalar sasfit_sq_hard_sphere__cs__v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;1)</td>
  *      </tr></table>
  */
 
@@ -260,9 +280,13 @@ sasfit_hard_spheres_DLLEXP scalar sasfit_sq_hard_sphere__gh__v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;1)</td>
  *      </tr></table>
  */
 
@@ -302,12 +326,18 @@ sasfit_hard_spheres_DLLEXP scalar sasfit_sq_hard_sphere__py__v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b Delta R</td>
  *       <td>hard shell thickness</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 

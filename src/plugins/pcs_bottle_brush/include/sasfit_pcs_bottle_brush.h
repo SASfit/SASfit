@@ -51,18 +51,28 @@
  *      <table border="0"><tr>
  *       <td>\b eta</td>
  *       <td>contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rc</td>
  *       <td>core radius</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b k</td>
  *       <td>power law decay (k>0)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rs</td>
  *       <td>outer radius (Rs > Rc)</td>
+ *       <td>(default=40)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_s</td>
  *       <td>transistion width</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -103,18 +113,28 @@ sasfit_pcs_bottle_brush_DLLEXP scalar sasfit_ff_bottlebrush_emp_v(scalar q, sasf
  *      <table border="0"><tr>
  *       <td>\b eta</td>
  *       <td>contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rc</td>
  *       <td>core radius</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b k</td>
  *       <td>power law decay (k>0)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rs</td>
  *       <td>outer radius (Rs > Rc)</td>
+ *       <td>(default=40)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_s</td>
  *       <td>transistion width</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -155,18 +175,28 @@ sasfit_pcs_bottle_brush_DLLEXP scalar sasfit_ff_bottlebrush_profile_emp_v(scalar
  *      <table border="0"><tr>
  *       <td>\b sigma_eta</td>
  *       <td>grafdting density x contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b r1</td>
  *       <td>(r1 << r2)</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b x1</td>
  *       <td>(3 nu - 1) / (2 nu) = 0.5 for nu=0.5</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b r2</td>
  *       <td>(r1 << r2)</td>
+ *       <td>(default=40)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b x2</td>
  *       <td>try 2 first</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -208,18 +238,28 @@ sasfit_pcs_bottle_brush_DLLEXP scalar sasfit_ff_bottlebrush_sim_v(scalar q, sasf
  *      <table border="0"><tr>
  *       <td>\b sigma_eta</td>
  *       <td>grafdting density x contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b r1</td>
  *       <td>(r1 << r2)</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b x1</td>
  *       <td>(3 nu - 1) / (2 nu) = 0.5 for nu=0.5</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b r2</td>
  *       <td>(r1 << r2)</td>
+ *       <td>(default=40)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b x2</td>
  *       <td>try 2 first</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 

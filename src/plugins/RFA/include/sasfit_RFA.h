@@ -68,15 +68,23 @@
  *      <table border="0"><tr>
  *       <td>\b RADIUS</td>
  *       <td>hard-sphere radius, in Angstrom</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAMBDA</td>
  *       <td>reduced range parameter of the step, dimensionless, LAMBDA > 1</td>
+ *       <td>(default=1.2)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b EPSILON_OVER_KT</td>
  *       <td>signed reduced step height beta*epsilon; negative = attractive well, positive = repulsive shoulder</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b VOLFRACTION</td>
  *       <td>packing fraction eta, 0 < eta < 1</td>
+ *       <td>(default=0.2)</td>
+ *       <td>(0;1)</td>
  *      </tr></table>
  */
 
@@ -129,15 +137,23 @@ sasfit_RFA_DLLEXP scalar sasfit_sq_RFA1_v(scalar q, sasfit_param * p, int dist);
  *      <table border="0"><tr>
  *       <td>\b RADIUS</td>
  *       <td>hard-sphere radius, in Angstrom</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAMBDA</td>
  *       <td>reduced range parameter of the step, dimensionless, LAMBDA > 1</td>
+ *       <td>(default=1.2)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b EPSILON_OVER_KT</td>
  *       <td>signed reduced step height beta*epsilon; negative = attractive well, positive = repulsive shoulder</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b VOLFRACTION</td>
  *       <td>packing fraction eta, 0 < eta < 1</td>
+ *       <td>(default=0.2)</td>
+ *       <td>(0;1)</td>
  *      </tr></table>
  */
 
@@ -188,27 +204,43 @@ sasfit_RFA_DLLEXP scalar sasfit_sq_RFA2_v(scalar q, sasfit_param * p, int dist);
  *      <table border="0"><tr>
  *       <td>\b RADIUS</td>
  *       <td>hard-sphere radius, in Angstrom</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAMBDA1</td>
  *       <td>reduced outer edge of step 1, dimensionless, LAMBDA1 > 1</td>
+ *       <td>(default=1.1)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAMBDA2</td>
  *       <td>reduced outer edge of step 2, LAMBDA2 > LAMBDA1</td>
+ *       <td>(default=1.25)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAMBDA3</td>
  *       <td>reduced outer edge of step 3, LAMBDA3 > LAMBDA2</td>
+ *       <td>(default=1.4)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b EPS1_OVER_KT</td>
  *       <td>signed reduced height of step 1</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b EPS2_OVER_KT</td>
  *       <td>signed reduced height of step 2</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b EPS3_OVER_KT</td>
  *       <td>signed reduced height of step 3</td>
+ *       <td>(default=0.1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b VOLFRACTION</td>
  *       <td>packing fraction eta, 0 < eta < 1</td>
+ *       <td>(default=0.2)</td>
+ *       <td>(0;1)</td>
  *      </tr></table>
  */
 
@@ -255,27 +287,43 @@ sasfit_RFA_DLLEXP scalar sasfit_sq_RFA1_3step_v(scalar q, sasfit_param * p, int 
  *      <table border="0"><tr>
  *       <td>\b RADIUS</td>
  *       <td>hard-sphere radius, in Angstrom</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAMBDA1</td>
  *       <td>reduced outer edge of step 1, dimensionless, LAMBDA1 > 1</td>
+ *       <td>(default=1.1)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAMBDA2</td>
  *       <td>reduced outer edge of step 2, LAMBDA2 > LAMBDA1</td>
+ *       <td>(default=1.25)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAMBDA3</td>
  *       <td>reduced outer edge of step 3, LAMBDA3 > LAMBDA2</td>
+ *       <td>(default=1.4)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b EPS1_OVER_KT</td>
  *       <td>signed reduced height of step 1</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b EPS2_OVER_KT</td>
  *       <td>signed reduced height of step 2</td>
+ *       <td>(default=0.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b EPS3_OVER_KT</td>
  *       <td>signed reduced height of step 3</td>
+ *       <td>(default=0.1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b VOLFRACTION</td>
  *       <td>packing fraction eta, 0 < eta < 1</td>
+ *       <td>(default=0.2)</td>
+ *       <td>(0;1)</td>
  *      </tr></table>
  */
 

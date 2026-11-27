@@ -31,7 +31,7 @@ scalar sasfit_ff_affine_shrinkage_rad(scalar psi, sasfit_param * param)
 
 	// insert your code here
 
-    DPSI=psi_quarter_deg(psi-DELTA)*M_PI/180.;
+    DPSI=psi_quarter_rad(psi-DELTA); // 2026-11-25: was psi_quarter_deg(psi-DELTA)*M_PI/180 (degrees)
 	res = as_kernel_rad(DPSI,param)/sasfit_integrate(0,M_PI_2,&as_kernel_rad,param) * M_PI_2;
 	return B+A*res;
 }
