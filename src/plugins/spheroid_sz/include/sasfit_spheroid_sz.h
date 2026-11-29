@@ -51,27 +51,43 @@
  *      <table border="0"><tr>
  *       <td>\b nu</td>
  *       <td>stretching factor, R_polar=nu*R_equatorial</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_equatorial</td>
  *       <td>most probable equatorial semi axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b k</td>
  *       <td>width parameter of gamma distribution (k>1)\nmode = (k-1) theta, variance = k theta^2</td>
+ *       <td>(default=10)</td>
+ *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>scattering length density of spheroid</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

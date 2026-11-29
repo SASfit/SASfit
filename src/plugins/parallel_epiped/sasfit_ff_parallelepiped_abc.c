@@ -20,7 +20,7 @@ scalar sasfit_ff_parallelepiped_abc(scalar q, sasfit_param * param)
 	SASFIT_CHECK_COND1((A < 0.0), param, "a(%lg) < 0",A); // modify condition to your needs
 	SASFIT_CHECK_COND1((B < 0.0), param, "b(%lg) < 0",B); // modify condition to your needs
 	SASFIT_CHECK_COND1((C < 0.0), param, "c(%lg) < 0",C); // modify condition to your needs
-	SASFIT_CHECK_COND1((ETA < 0.0), param, "eta(%lg) < 0",ETA); // modify condition to your needs
+	// 2026-11-28: eta (contrast) may be negative
 
 	Q=q;
 	NUA = A;

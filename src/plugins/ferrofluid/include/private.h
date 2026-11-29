@@ -104,6 +104,7 @@ scalar FFAcor(scalar q, scalar s, scalar Rco, scalar Rch,sasfit_param *param);
 
 #define Q						param->p[MAXPAR-13]
 #define DTHETA                  param->p[MAXPAR-14]
+#define PEP_FLAG                param->p[MAXPAR-15] /* 2026-11-28: internal sphere (0) / cube (1) flag; p[15] is t_brush_const / p of saw / parabolic */
 
 #endif // end of file
 

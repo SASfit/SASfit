@@ -18,6 +18,7 @@ scalar sasfit_ff_langevin_down(scalar t, sasfit_param * param)
 	R_AV=R;
 	TEMPERATURE = 273.0;
 	DAMP_ALPHA = 1.0;
+	ALPHA_PHASE = PHASE_PAR; // 2026-11-28: was not set (phase of the previous call)
 	STATIC = 0.0;
 	
 	P_POL = -fabs(P_POL);

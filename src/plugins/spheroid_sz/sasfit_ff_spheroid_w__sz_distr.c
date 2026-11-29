@@ -31,9 +31,9 @@ scalar sasfit_ff_spheroid_w_sz_distr_f_core(scalar y, void * pam) {
     T = sqrt(fabs(1.0 + (NU*NU-1.0)*y*y));
     QT=Q*T;
     qttheta = QT*THETA;
-    A = 1 + gsl_pow_2(2*qttheta);
+    A = 1 + gsl_pow_2(qttheta); // 2026-11-28: (1 - i q theta)^(-n): A = 1 + (q theta)^2 (was 1 + (2 q theta)^2)
     B = atan(qttheta);
-    V0=gsl_pow_2(4./3.*M_PI*NU);
+    V0=4./3.*M_PI*NU; // 2026-11-28: amplitude, volume not squared
     if (fabs(qttheta*K)<=5e-2) {
         return V0*(K*(1 + K)*(2 + K)*gsl_pow_int(THETA,3)*(15120 + (3 + K)*(4 + K)*gsl_pow_int(qttheta,2)*
         (-1512 - (5 + K)*(6 + K)*gsl_pow_int(qttheta,2)*(-54 + (7 + K)*(8 + K)*gsl_pow_int(qttheta,2)))))/15120.;

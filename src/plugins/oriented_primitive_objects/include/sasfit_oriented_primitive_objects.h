@@ -52,57 +52,93 @@
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>third Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction of Q on detector (psi=0: direction to the right)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -143,57 +179,93 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_cylinder_opo_v(scalar 
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>third Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -234,45 +306,73 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_cylinder_opo_azimuthal
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -313,57 +413,93 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_cylinder_opo_random_v(
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu=b/a</td>
  *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu=c/a</td>
  *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>third Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction of Q on detector (psi=0: direction to the right)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -404,45 +540,73 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_parallelepiped_opo_v(s
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu=b/a</td>
  *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu=c/a</td>
  *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -483,57 +647,93 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_parallelepiped_opo_ran
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>third Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction of Q on detector (psi=0: direction to the right)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -574,45 +774,73 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_ellipsoid_opo_v(scalar
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -653,60 +881,98 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_ellipsoid_opo_random_v
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu=b/a</td>
  *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu=c/a=</td>
  *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>third Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction of Q on detector (psi=0: direction to the right)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eps1</td>
  *       <td>shape parameter (eps1>0, eps1=1:circular, eps1<1:rectangular)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -747,60 +1013,98 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_superegg_opo_v(scalar 
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu=b/a=</td>
  *       <td>b=nu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu=c/a=</td>
  *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eps1</td>
  *       <td>shape parameter (eps1>0, eps1=1:circular, eps1<1:rectangular)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -841,63 +1145,103 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_superegg_opo_random_v(
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu=b/a</td>
  *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>third Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction of Q on detector (psi=0: direction to the right)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eps_2</td>
  *       <td>shape parameter, ex-ey (eps_2>0)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eps_1</td>
  *       <td>shape parameter, ez (eps_1>0)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -938,63 +1282,103 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_superellipsoid_opo_v(s
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu=b/a</td>
  *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eps_2</td>
  *       <td>shape parameter, ex-ey (eps_2>0)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eps_1</td>
  *       <td>shape parameter, ez (eps_1>0)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1035,63 +1419,103 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_superellipsoid_opo_ran
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>third Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction of Q on detector (psi=0: direction to the right)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b p</td>
  *       <td>shape parameter, ex-ey (p>0)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b q</td>
  *       <td>shape parameter, ez (q>0)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1132,63 +1556,103 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_superquadrics_opo_v(sc
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b p</td>
  *       <td>shape parameter, ex-ey (p>0)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b q</td>
  *       <td>shape parameter, ez (q>0)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1229,99 +1693,163 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_superquadrics_opo_rand
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>third Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction of Q on detector (psi=0: direction to the right)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b m</td>
- *       <td> symmetry (x-y)</td>
+ *       <td>symmetry (x-y)</td>
+ *       <td>(default=4)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta0</td>
- *       <td> zero theta in (xy) plane</td>
+ *       <td>zero theta in (xy) plane</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b n1</td>
- *       <td> shape exponent 1</td>
+ *       <td>shape exponent 1</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n2</td>
- *       <td> shape exponent 2</td>
+ *       <td>shape exponent 2</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n3</td>
- *       <td> shape exponent 3</td>
+ *       <td>shape exponent 3</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
- *       <td> length 1 parameter</td>
+ *       <td>length 1 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
- *       <td> length 2 parameter</td>
+ *       <td>length 2 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sm</td>
- *       <td> 2nd symmetry (x-y)</td>
+ *       <td>2nd symmetry (x-y)</td>
+ *       <td>(default=4)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi0</td>
- *       <td> zero phi in (xy-z) plane</td>
+ *       <td>zero phi in (xy-z) plane</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b N1</td>
- *       <td> 2nd shape exponent 1</td>
+ *       <td>2nd shape exponent 1</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b N2</td>
- *       <td> 2nd shape exponent 2</td>
+ *       <td>2nd shape exponent 2</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b N3</td>
- *       <td> 2nd shape exponent 3</td>
+ *       <td>2nd shape exponent 3</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
- *       <td> 2nd length 1 parameter</td>
+ *       <td>2nd length 1 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
- *       <td> 2nd length 2 parameter</td>
+ *       <td>2nd length 2 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1362,99 +1890,163 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_supershape_opo_v(scala
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
- *       <td>dummy/td>
+ *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b m</td>
- *       <td> symmetry (x-y)</td>
+ *       <td>symmetry (x-y)</td>
+ *       <td>(default=4)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta0</td>
- *       <td> zero theta in (xy) plane</td>
+ *       <td>zero theta in (xy) plane</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b n1</td>
- *       <td> shape exponent 1</td>
+ *       <td>shape exponent 1</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n2</td>
- *       <td> shape exponent 2</td>
+ *       <td>shape exponent 2</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n3</td>
- *       <td> shape exponent 3</td>
+ *       <td>shape exponent 3</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
- *       <td> length 1 parameter</td>
+ *       <td>length 1 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
- *       <td> length 2 parameter</td>
+ *       <td>length 2 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sm</td>
- *       <td> 2nd symmetry (x-y)</td>
+ *       <td>2nd symmetry (x-y)</td>
+ *       <td>(default=4)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi0</td>
- *       <td> zero phi in (xy-z) plane</td>
+ *       <td>zero phi in (xy-z) plane</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b N1</td>
- *       <td> 2nd shape exponent 1</td>
+ *       <td>2nd shape exponent 1</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b N2</td>
- *       <td> 2nd shape exponent 2</td>
+ *       <td>2nd shape exponent 2</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b N3</td>
- *       <td> 2nd shape exponent 3</td>
+ *       <td>2nd shape exponent 3</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
- *       <td> 2nd length 1 parameter</td>
+ *       <td>2nd length 1 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
- *       <td> 2nd length 2 parameter</td>
+ *       <td>2nd length 2 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1495,111 +2087,183 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_supershape_opo_random_
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>third Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction of Q on detector (psi=0: direction to the right)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b m</td>
- *       <td> symmetry (x-y)</td>
+ *       <td>symmetry (x-y)</td>
+ *       <td>(default=4)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta0</td>
- *       <td> zero theta in (xy) plane</td>
+ *       <td>zero theta in (xy) plane</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b n1</td>
- *       <td> shape exponent 1</td>
+ *       <td>shape exponent 1</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n2</td>
- *       <td> shape exponent 2</td>
+ *       <td>shape exponent 2</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n3</td>
- *       <td> shape exponent 3</td>
+ *       <td>shape exponent 3</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
- *       <td> length 1 parameter</td>
+ *       <td>length 1 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
- *       <td> length 2 parameter</td>
+ *       <td>length 2 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sm</td>
- *       <td> 2nd symmetry (x-y)</td>
+ *       <td>2nd symmetry (x-y)</td>
+ *       <td>(default=4)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi0</td>
- *       <td> zero phi in (xy-z) plane</td>
+ *       <td>zero phi in (xy-z) plane</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b N1</td>
- *       <td> 2nd shape exponent 1</td>
+ *       <td>2nd shape exponent 1</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b N2</td>
- *       <td> 2nd shape exponent 2</td>
+ *       <td>2nd shape exponent 2</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b N3</td>
- *       <td> 2nd shape exponent 3</td>
+ *       <td>2nd shape exponent 3</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
- *       <td> 2nd length 1 parameter</td>
+ *       <td>2nd length 1 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
- *       <td> 2nd length 2 parameter</td>
+ *       <td>2nd length 2 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b R </td>
- *       <td> torus/helix radius</td>
+ *       <td>\b R</td>
+ *       <td>torus/helix radius</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b P</td>
- *       <td> pitch of helix (P=0:torus)</td>
+ *       <td>pitch of helix (P=0:torus)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
- *       <td> twist angle of strand</td>
+ *       <td>twist angle of strand</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b T</td>
- *       <td> number of turns</td>
+ *       <td>number of turns</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1640,111 +2304,183 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_supertoroid_helix_opo_
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b m</td>
- *       <td> symmetry (x-y)</td>
+ *       <td>symmetry (x-y)</td>
+ *       <td>(default=4)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta0</td>
- *       <td> zero theta in (xy) plane</td>
+ *       <td>zero theta in (xy) plane</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b n1</td>
- *       <td> shape exponent 1</td>
+ *       <td>shape exponent 1</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n2</td>
- *       <td> shape exponent 2</td>
+ *       <td>shape exponent 2</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n3</td>
- *       <td> shape exponent 3</td>
+ *       <td>shape exponent 3</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
- *       <td> length 1 parameter</td>
+ *       <td>length 1 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
- *       <td> length 2 parameter</td>
+ *       <td>length 2 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sm</td>
- *       <td> 2nd symmetry (x-y)</td>
+ *       <td>2nd symmetry (x-y)</td>
+ *       <td>(default=4)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi0</td>
- *       <td> zero phi in (xy-z) plane</td>
+ *       <td>zero phi in (xy-z) plane</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b N1</td>
- *       <td> 2nd shape exponent 1</td>
+ *       <td>2nd shape exponent 1</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b N2</td>
- *       <td> 2nd shape exponent 2</td>
+ *       <td>2nd shape exponent 2</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b N3</td>
- *       <td> 2nd shape exponent 3</td>
+ *       <td>2nd shape exponent 3</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
- *       <td> 2nd length 1 parameter</td>
+ *       <td>2nd length 1 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
- *       <td> 2nd length 2 parameter</td>
+ *       <td>2nd length 2 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b R </td>
- *       <td> torus/helix radius</td>
+ *       <td>\b R</td>
+ *       <td>torus/helix radius</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b P</td>
- *       <td> pitch of helix (P=0:torus)</td>
+ *       <td>pitch of helix (P=0:torus)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
- *       <td> twist angle of strand</td>
+ *       <td>twist angle of strand</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b T</td>
- *       <td> number of turns</td>
+ *       <td>number of turns</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1785,99 +2521,163 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_supertoroid_helix_opo_
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>third Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction of Q on detector (psi=0: direction to the right)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b m</td>
- *       <td> symmetry (x-y)</td>
+ *       <td>symmetry (x-y)</td>
+ *       <td>(default=4)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta0</td>
- *       <td> zero theta in (xy) plane</td>
+ *       <td>zero theta in (xy) plane</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b n1</td>
- *       <td> shape exponent 1</td>
+ *       <td>shape exponent 1</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n2</td>
- *       <td> shape exponent 2</td>
+ *       <td>shape exponent 2</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1]</td>
  *      </tr><tr>
  *       <td>\b n3</td>
- *       <td> shape exponent 3</td>
+ *       <td>shape exponent 3</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1]</td>
  *      </tr><tr>
  *       <td>\b a</td>
- *       <td> length 1 parameter</td>
+ *       <td>length 1 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
- *       <td> length 2 parameter</td>
+ *       <td>length 2 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sm</td>
- *       <td> 2nd symmetry (x-y)</td>
+ *       <td>2nd symmetry (x-y)</td>
+ *       <td>(default=4)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi0</td>
- *       <td> zero phi in (xy-z) plane</td>
+ *       <td>zero phi in (xy-z) plane</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b N1</td>
- *       <td> 2nd shape exponent 1</td>
+ *       <td>2nd shape exponent 1</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b N2</td>
- *       <td> 2nd shape exponent 2</td>
+ *       <td>2nd shape exponent 2</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1]</td>
  *      </tr><tr>
  *       <td>\b N3</td>
- *       <td> 2nd shape exponent 3</td>
+ *       <td>2nd shape exponent 3</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1]</td>
  *      </tr><tr>
  *       <td>\b A</td>
- *       <td> 2nd length 1 parameter</td>
+ *       <td>2nd length 1 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
- *       <td> 2nd length 2 parameter</td>
+ *       <td>2nd length 2 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1918,99 +2718,163 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_rationalsupershape_opo
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b m</td>
- *       <td> symmetry (x-y)</td>
+ *       <td>symmetry (x-y)</td>
+ *       <td>(default=4)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta0</td>
- *       <td> zero theta in (xy) plane</td>
+ *       <td>zero theta in (xy) plane</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b n1</td>
- *       <td> shape exponent 1</td>
+ *       <td>shape exponent 1</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n2</td>
- *       <td> shape exponent 2</td>
+ *       <td>shape exponent 2</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1]</td>
  *      </tr><tr>
  *       <td>\b n3</td>
- *       <td> shape exponent 3</td>
+ *       <td>shape exponent 3</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1]</td>
  *      </tr><tr>
  *       <td>\b a</td>
- *       <td> length 1 parameter</td>
+ *       <td>length 1 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
- *       <td> length 2 parameter</td>
+ *       <td>length 2 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sm</td>
- *       <td> 2nd symmetry (x-y)</td>
+ *       <td>2nd symmetry (x-y)</td>
+ *       <td>(default=4)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi0</td>
- *       <td> zero phi in (xy-z) plane</td>
+ *       <td>zero phi in (xy-z) plane</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b N1</td>
- *       <td> 2nd shape exponent 1</td>
+ *       <td>2nd shape exponent 1</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b N2</td>
- *       <td> 2nd shape exponent 2</td>
+ *       <td>2nd shape exponent 2</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1]</td>
  *      </tr><tr>
  *       <td>\b N3</td>
- *       <td> 2nd shape exponent 3</td>
+ *       <td>2nd shape exponent 3</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;1]</td>
  *      </tr><tr>
  *       <td>\b A</td>
- *       <td> 2nd length 1 parameter</td>
+ *       <td>2nd length 1 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
- *       <td> 2nd length 2 parameter</td>
+ *       <td>2nd length 2 parameter</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -2051,63 +2915,103 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_rationalsupershape_opo
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>third Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction of Q on detector (psi=0: direction to the right)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b tilt</td>
  *       <td>tilt angle of conical side wall of unit cone</td>
+ *       <td>(default=60)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b H_R</td>
  *       <td>height of unit 6-fold symmetric cone</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -2148,63 +3052,103 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_tetrahedra__opo__v(sca
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b tilt</td>
  *       <td>tilt angle of conical side wall of unit cone</td>
+ *       <td>(default=60)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b H_R</td>
  *       <td>height of unit 6-fold symmetric cone</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -2245,57 +3189,93 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_tetrahedra__opo_random
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu=b/a</td>
  *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu=c/a</td>
  *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>third Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction of Q on detector (psi=0: direction to the right)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2336,45 +3316,73 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_octahedra__opo__v(scal
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b mu=b/a</td>
  *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu=c/a</td>
  *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2415,57 +3423,93 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_octahedra__opo_random_
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>third Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction of Q on detector (psi=0: direction to the right)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2506,45 +3550,73 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_rhombic_dodecahedra__o
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2745,63 +3817,103 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_hexahedra__opo_random_
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>third Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction of Q on detector (psi=0: direction to the right)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b tilt</td>
  *       <td>tilt angle of conical side wall of unit cone</td>
+ *       <td>(default=60)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b H_R</td>
  *       <td>hight of unit cone</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -2842,63 +3954,103 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_cone_opo_v(scalar q, s
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b tilt</td>
  *       <td>tilt angle of conical side wall of unit cone</td>
+ *       <td>(default=60)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b H_R</td>
  *       <td>hight of unit cone</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -2939,63 +4091,103 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_cone_opo_random_v(scal
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>third Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction of Q on detector (psi=0: direction to the right)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b tilt</td>
  *       <td>tilt angle of conical side wall of unit pyramid4</td>
+ *       <td>(default=60)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b H_R</td>
  *       <td>hight of unit pyramid4</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -3036,63 +4228,103 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_pyramid4_opo_v(scalar 
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third axis</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b tilt</td>
  *       <td>tilt angle of conical side wall of unit pyramid4</td>
+ *       <td>(default=60)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b H_R</td>
  *       <td>hight of unit pyramid4</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -3133,63 +4365,103 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_pyramid4_opo_random_v(
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>first Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>second Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
  *       <td>third Euler angle</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>direction of Q on detector (psi=0: direction to the right)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b tilt</td>
  *       <td>tilt angle of conical side wall of unit cone</td>
+ *       <td>(default=60)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b H_R</td>
  *       <td>height of unit 6-fold symmetric cone</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -3230,63 +4502,103 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_cone6_opo_v(scalar q, 
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>length of first half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_x</td>
  *       <td>x component of first axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_y</td>
  *       <td>y component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ea_z</td>
  *       <td>z component of first axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>length of second half axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
  *       <td>x component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_y</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_z</td>
  *       <td>z component of second axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>length of third axis</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
  *       <td>x component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_y</td>
  *       <td>y component of third axis (will be normalized to 1)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_z</td>
  *       <td>z component of third axis (will be normalized to 1)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_p</td>
  *       <td>scattering length density of particle</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_m</td>
  *       <td>scattering length density of matrix</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b tilt</td>
  *       <td>tilt angle of conical side wall of unit cone</td>
+ *       <td>(default=60)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b H_R</td>
  *       <td>height of unit 6-fold symmetric cone</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 

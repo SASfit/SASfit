@@ -110,6 +110,11 @@ scalar find_LAMBDA(sasfit_param * param)
 
 	gsl_set_error_handler_off();
 	gsl_set_error_handler (&myhandler);
+	if (IntPhi(x_lo,param)*IntPhi(x_hi,param) > 0) { // 2026-11-28: no sign change: error instead of LAMBDA = 0
+		gsl_root_fsolver_free (s);
+		sasfit_param_set_err(param, "no Lagrange parameter of the parabolic profile in [%lg,%lg]", x_lo, x_hi);
+		return 0.0;
+	}
 	status = gsl_root_fsolver_set (s, &F, x_lo, x_hi);
 	if (status != GSL_SUCCESS) {
 		sasfit_err("could not initialize root finding algorithm gsl_root_fsolver_set");
@@ -231,7 +236,7 @@ scalar FFRPA(scalar q, scalar Rg, scalar Rc, scalar n, scalar Nagg)
 
 scalar V(scalar R, sasfit_param *param)
 {
-    if (lround(PEP) == 0) {
+    if (lround(PEP_FLAG) == 0) { // 2026-11-28: internal flag (p[15] is a model parameter of saw / parabolic)
         return 4./3.*M_PI*gsl_pow_3(R);
     } else {
         return gsl_pow_3(2*R);
@@ -257,18 +262,18 @@ scalar FFphi(scalar x, sasfit_param *param)
     int parallelepiped,i;
     scalar da,gam,dpsi,sum,siga;
 
-    parallelepiped = lround(PEP);
+    parallelepiped = lround(PEP_FLAG); // 2026-11-28: internal flag (was PEP = p[15])
     switch (parallelepiped) {
-	case 0: if (x == 0.0) {
-                return 1.0;
+	case 0: if (fabs(x) < 0.01) { // 2026-11-28: series (sin x - x cos x cancels for small x)
+                return 1.0-x*x/10.+gsl_pow_4(x)/280.-gsl_pow_6(x)/15120.+gsl_pow_8(x)/1330560.;
             } else {
                 return 3.0*(sin(x)-x*cos(x))/gsl_pow_3(x);
             }
             break;
     case 1: sum=0;
             da = YAWPEP-PSI;
-            return   sinc(Q*R_CORE*sin(da))
-                    *sinc(Q*R_CORE*cos(da));
+            return   sinc(x*sin(da)) // 2026-11-28: x = q R of the actual radius (was Q R_core for every radius, Q of the previous point)
+                    *sinc(x*cos(da));
             break;
     case 2: sum=0;
             da = YAWPEP-PSI;

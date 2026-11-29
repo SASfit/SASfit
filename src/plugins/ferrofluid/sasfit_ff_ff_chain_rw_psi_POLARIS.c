@@ -26,6 +26,9 @@ scalar sasfit_ff_ff_chain_rw_psi_POLARIS(scalar x, sasfit_param * param)
 
 	RW_SAW = 1.0;
 	RADAVG = 0.0;
+	PEP_FLAG = lround(PEP); // 2026-11-28: sphere (0) or cube (1); pep = 2 used uninitialised variables
+	SASFIT_CHECK_COND1((lround(PEP) < 0 || lround(PEP) > 1), param, "pep(%lg) must be 0 or 1",PEP);
+	SASFIT_CHECK_COND1((lround(PEP) == 1 && SIGYAW <= 0.0), param, "sigma(%lg) <= 0",SIGYAW);
 	R_CORE = 0.0;
 
 	if ((R_TOT-T_SHELL) > 0) {
@@ -77,6 +80,9 @@ scalar sasfit_ff_ff_chain_rw_psi_POLARIS_f(scalar x, sasfit_param * param)
 	// insert your code here
     RW_SAW = 1.0;
 	RADAVG = 0.0;
+	PEP_FLAG = lround(PEP); // 2026-11-28: sphere (0) or cube (1); pep = 2 used uninitialised variables
+	SASFIT_CHECK_COND1((lround(PEP) < 0 || lround(PEP) > 1), param, "pep(%lg) must be 0 or 1",PEP);
+	SASFIT_CHECK_COND1((lround(PEP) == 1 && SIGYAW <= 0.0), param, "sigma(%lg) <= 0",SIGYAW);
 
 	R_CORE = 0.0;
 	if ((R_TOT-T_SHELL) > 0) {
@@ -126,6 +132,6 @@ scalar sasfit_ff_ff_chain_rw_psi_POLARIS_v(scalar q, sasfit_param * param, int d
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	// insert your code here
-	return V(R_CORE+T_SH+2.*sqrt(5./3.)*RG,param);
+	return V(R_TOT+2.*sqrt(5./3.)*RG,param); // 2026-11-28: R_core + t_sh of the last call -> R_tot
 }
 

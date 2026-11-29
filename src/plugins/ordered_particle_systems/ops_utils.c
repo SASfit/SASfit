@@ -1193,7 +1193,7 @@ scalar Lpsi_hkl(int h, int k, int l, ordered_particles_param *ospparam, sasfit_p
                             return cL / (1.0+gsl_pow_2(2.0*x/deltapsi));
                             break;
     case PEARSON:
-                            chkl = gsl_pow_2(gsl_sf_beta(nu-0.5,0.5)/deltapsi)*gsl_pow_2(ospparam->ghklmod/deltapsi);
+                            chkl = gsl_pow_2(gsl_sf_beta(nu-0.5,0.5)*ospparam->ghklmod/deltapsi); // 2026-11-28: (B g/delta_psi)^2 as in the peak shape (was (B/delta_psi)^2 (g/delta_psi)^2)
                             cP = 1.0/(2.0*M_PI*gsl_pow_2(ospparam->ghklmod)*K(chkl,ospparam,param));
                             return cP*pow(1+gsl_pow_2(gsl_sf_beta(nu-0.5,0.5)*x/deltapsi),-nu);
                             break;

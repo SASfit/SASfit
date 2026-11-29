@@ -38,9 +38,10 @@ scalar sasfit_ff_superegg_opo_kernel(scalar theta, scalar phi, sasfit_param * pa
 }
 
 scalar sasfit_ff_superegg_circ_opo_kernel_f(scalar x, sasfit_param * param) {
-    s_egg_opod.Q[0] = s_egg_opod.Qmod*sqrt(fabs(1-x*x));
-    s_egg_opod.Q[1] = 0;
-    s_egg_opod.Q[2] = s_egg_opod.Qmod*x;
+    // 2026-11-28: x = cos of the angle between Q and the symmetry axis e_c (was the angle to z, wrong for e_c != z)
+    s_egg_opod.Q[0] = s_egg_opod.Qmod*(sqrt(fabs(1-x*x))*s_egg_opod.ea[0]+x*s_egg_opod.ec[0]);
+    s_egg_opod.Q[1] = s_egg_opod.Qmod*(sqrt(fabs(1-x*x))*s_egg_opod.ea[1]+x*s_egg_opod.ec[1]);
+    s_egg_opod.Q[2] = s_egg_opod.Qmod*(sqrt(fabs(1-x*x))*s_egg_opod.ea[2]+x*s_egg_opod.ec[2]);
     opo_setQhat(&s_egg_opod);
     QQX = s_egg_opod.Qhat[0];
     QQY = s_egg_opod.Qhat[1];
@@ -48,9 +49,10 @@ scalar sasfit_ff_superegg_circ_opo_kernel_f(scalar x, sasfit_param * param) {
     return (ETA_P-ETA_M)*s_egg_opod.detDinv*sasfit_integrate(0,1,&sasfit_ff_superegg_opo_random_dr,param);
 }
 scalar sasfit_ff_superegg_circ_opo_kernel(scalar x, sasfit_param * param) {
-    s_egg_opod.Q[0] = s_egg_opod.Qmod*sqrt(fabs(1-x*x));
-    s_egg_opod.Q[1] = 0;
-    s_egg_opod.Q[2] = s_egg_opod.Qmod*x;
+    // 2026-11-28: x = cos of the angle between Q and the symmetry axis e_c (was the angle to z, wrong for e_c != z)
+    s_egg_opod.Q[0] = s_egg_opod.Qmod*(sqrt(fabs(1-x*x))*s_egg_opod.ea[0]+x*s_egg_opod.ec[0]);
+    s_egg_opod.Q[1] = s_egg_opod.Qmod*(sqrt(fabs(1-x*x))*s_egg_opod.ea[1]+x*s_egg_opod.ec[1]);
+    s_egg_opod.Q[2] = s_egg_opod.Qmod*(sqrt(fabs(1-x*x))*s_egg_opod.ea[2]+x*s_egg_opod.ec[2]);
     opo_setQhat(&s_egg_opod);
     QQX = s_egg_opod.Qhat[0];
     QQY = s_egg_opod.Qhat[1];

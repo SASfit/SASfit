@@ -45,6 +45,7 @@ scalar sasfit_ff_paracryst_hex_cyl_rnd(scalar q, sasfit_param * param)
 
 	Q = q;
 
+	sasfit_init_param(&subParam); // 2026-11-28: dummy p[1] and the error status were undefined
 	subParam.p[0] = LL;
 	subParam.p[2] = SIGMA_L;
 	Pprime = sasfit_sq_p__q___rod(q,&subParam);

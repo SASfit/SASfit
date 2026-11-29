@@ -85,7 +85,10 @@ scalar sasfit_ff_superellipsoid_opo_random_f(scalar q, sasfit_param * param)
     SASFIT_CHECK_COND(SASFIT_EQUAL(s_ell_opod.detDinv,0.0),param,"vectors ea, eb, ec seem to be not linear independent");
 
     s_ell_opod.Qmod = q;
-	return (ETA_P-ETA_M)*s_ell_opod.detDinv*opo_Fsuperellipsoid(param);
+    // 2026-11-28: orientation average of the amplitude (was F at the Q left over from the last call)
+    sasfit_param_set_polar_theta(M_PI_2);
+    sasfit_param_set_polar_phi(M_PI_2);
+	return sasfit_orient_avg(&sasfit_ff_superellipsoid_opo_kernel_f,param);
 }
 
 scalar sasfit_ff_superellipsoid_opo_random_v(scalar q, sasfit_param * param, int dist)

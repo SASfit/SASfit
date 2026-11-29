@@ -805,33 +805,53 @@ sasfit_cylinders_DLLEXP scalar sasfit_ff_cylshell2_v(scalar q, sasfit_param * p,
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>cylinder radius</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>shell thickness</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>cylinder length</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>ing length density of core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_shell</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta</td>
  *       <td></td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

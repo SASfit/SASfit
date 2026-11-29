@@ -353,6 +353,9 @@ scalar opo_J1x_x(scalar x)
 scalar opo_Fe(opo_data *opod) {
     scalar Qh;
     Qh = opo_Modulus(opod->Qhat);
+    if (Qh < 1e-3) { // 2026-11-28: series (the closed form is 0/0 at Q = 0)
+        return 4*M_PI*opod->detDinv*(1./3.-Qh*Qh/30.+gsl_pow_4(Qh)/840.);
+    }
     return 4*M_PI*opod->detDinv*(sin(Qh)-Qh*cos(Qh))/gsl_pow_3(Qh);
 }
 
@@ -1226,7 +1229,7 @@ void opo_Fcubooctahedron(opo_data *opod) {
     Qz = opod->Qhat[2];
 }
 scalar ri(scalar theta, scalar alpha, scalar m, scalar n1, scalar n2, scalar n3, scalar a, scalar b) {
-    return pow(pow(fabs(cos((m*(theta-alpha)/4.)/a)),n2) + pow(fabs(sin((m*(theta-alpha)/4.)/b)),n3),-1.0/n1);
+    return pow(pow(fabs(cos(m*(theta-alpha)/4.)/a),n2) + pow(fabs(sin(m*(theta-alpha)/4.)/b),n3),-1.0/n1); // 2026-11-28: |cos(m(theta-alpha)/4)/a|^n2 (Gielis); a, b divided the argument of cos and sin
 }
 
 scalar ratri(scalar theta, scalar alpha, scalar m, scalar n1, scalar n2, scalar n3, scalar a, scalar b) {
@@ -1470,11 +1473,11 @@ int opo_Fss_cub_dtp(unsigned ndim, const double *x, void *pam,
 	YY = r1*sin(theta)*r2*cos(phi);
 	ZZ = r2*sin(phi);
     QR = QQX*XX + QQY*YY + QQZ*ZZ;
-    if (fabs(QR)>1e-6) {
+    if (fabs(QR)>5e-2) { // 2026-11-28: series below 0.05 (the closed form cancels: rel. errors ~1e-7 at QR = 1e-2)
         Ir2CosQR = (2*QR*cos(QR) + (-2 + gsl_pow_2(QR))*sin(QR))/gsl_pow_3(QR);
         Ir2SinQR = (-2 + (2 - gsl_pow_2(QR))*cos(QR) + 2*QR*sin(QR))/gsl_pow_3(QR);
     } else {
-        Ir2CosQR = 1/3-gsl_pow_2(QR)/10.+gsl_pow_4(QR)/168.-gsl_pow_6(QR)/6480;
+        Ir2CosQR = 1./3.-gsl_pow_2(QR)/10.+gsl_pow_4(QR)/168.-gsl_pow_6(QR)/6480;
         Ir2SinQR = QR/4.-gsl_pow_3(QR)/36.+gsl_pow_5(QR)/960.-gsl_pow_7(QR)/50400.;
     }
 	DJSS3D = cos(phi)*gsl_pow_2(r1)*gsl_pow_3(r2);
@@ -1499,10 +1502,10 @@ scalar opo_ReFss_cub_dtp(const double *x, size_t ndim, void * pam)
 	YY = r1*sin(theta)*r2*cos(phi);
 	ZZ = r2*sin(phi);
     QR = QQX*XX + QQY*YY + QQZ*ZZ;
-    if (fabs(QR)>1e-6) {
+    if (fabs(QR)>5e-2) { // 2026-11-28: series below 0.05 (the closed form cancels: rel. errors ~1e-7 at QR = 1e-2)
         Ir2CosQR = (2*QR*cos(QR) + (-2 + gsl_pow_2(QR))*sin(QR))/gsl_pow_3(QR);
     } else {
-        Ir2CosQR = 1/3-gsl_pow_2(QR)/10.+gsl_pow_4(QR)/168.-gsl_pow_6(QR)/6480;
+        Ir2CosQR = 1./3.-gsl_pow_2(QR)/10.+gsl_pow_4(QR)/168.-gsl_pow_6(QR)/6480;
     }
 	DJSS3D = cos(phi)*gsl_pow_2(r1)*gsl_pow_3(r2);
     Ir2CosQR = DJSS3D*Ir2CosQR;
@@ -1525,7 +1528,7 @@ scalar opo_ImFss_cub_dtp(const double *x, size_t ndim, void * pam)
 	YY = r1*sin(theta)*r2*cos(phi);
 	ZZ = r2*sin(phi);
     QR = QQX*XX + QQY*YY + QQZ*ZZ;
-    if (fabs(QR)>1e-6) {
+    if (fabs(QR)>5e-2) { // 2026-11-28: series below 0.05 (the closed form cancels: rel. errors ~1e-7 at QR = 1e-2)
         Ir2SinQR = (-2 + (2 - gsl_pow_2(QR))*cos(QR) + 2*QR*sin(QR))/gsl_pow_3(QR);
     } else {
         Ir2SinQR = QR/4.-gsl_pow_3(QR)/36.+gsl_pow_5(QR)/960.-gsl_pow_7(QR)/50400.;
@@ -1552,11 +1555,11 @@ int opo_Fratss_cub_dtp(unsigned ndim, const double *x, void *pam,
 	YY = r1*sin(theta)*r2*cos(phi);
 	ZZ = r2*sin(phi);
     QR = QQX*XX + QQY*YY + QQZ*ZZ;
-    if (fabs(QR)>1e-6) {
+    if (fabs(QR)>5e-2) { // 2026-11-28: series below 0.05 (the closed form cancels: rel. errors ~1e-7 at QR = 1e-2)
         Ir2CosQR = (2*QR*cos(QR) + (-2 + gsl_pow_2(QR))*sin(QR))/gsl_pow_3(QR);
         Ir2SinQR = (-2 + (2 - gsl_pow_2(QR))*cos(QR) + 2*QR*sin(QR))/gsl_pow_3(QR);
     } else {
-        Ir2CosQR = 1/3-gsl_pow_2(QR)/10.+gsl_pow_4(QR)/168.-gsl_pow_6(QR)/6480.;
+        Ir2CosQR = 1./3.-gsl_pow_2(QR)/10.+gsl_pow_4(QR)/168.-gsl_pow_6(QR)/6480.;
         Ir2SinQR = QR/4.-gsl_pow_3(QR)/36.+gsl_pow_5(QR)/960.-gsl_pow_7(QR)/50400.;
     }
 	DJSS3D = cos(phi)*gsl_pow_2(r1)*gsl_pow_3(r2);
@@ -1581,10 +1584,10 @@ scalar opo_ReFratss_cub_dtp(const double *x, size_t ndim, void * pam)
 	YY = r1*sin(theta)*r2*cos(phi);
 	ZZ = r2*sin(phi);
     QR = QQX*XX + QQY*YY + QQZ*ZZ;
-    if (fabs(QR)>1e-6) {
+    if (fabs(QR)>5e-2) { // 2026-11-28: series below 0.05 (the closed form cancels: rel. errors ~1e-7 at QR = 1e-2)
         Ir2CosQR = (2*QR*cos(QR) + (-2 + gsl_pow_2(QR))*sin(QR))/gsl_pow_3(QR);
     } else {
-        Ir2CosQR = 1/3-gsl_pow_2(QR)/10.+gsl_pow_4(QR)/168.-gsl_pow_6(QR)/6480.;
+        Ir2CosQR = 1./3.-gsl_pow_2(QR)/10.+gsl_pow_4(QR)/168.-gsl_pow_6(QR)/6480.;
     }
 	DJSS3D = cos(phi)*gsl_pow_2(r1)*gsl_pow_3(r2);
     Ir2CosQR = DJSS3D*Ir2CosQR;
@@ -1607,7 +1610,7 @@ scalar opo_ImFratss_cub_dtp(const double *x, size_t ndim, void * pam)
 	YY = r1*sin(theta)*r2*cos(phi);
 	ZZ = r2*sin(phi);
     QR = QQX*XX + QQY*YY + QQZ*ZZ;
-    if (fabs(QR)>1e-6) {
+    if (fabs(QR)>5e-2) { // 2026-11-28: series below 0.05 (the closed form cancels: rel. errors ~1e-7 at QR = 1e-2)
         Ir2SinQR = (-2 + (2 - gsl_pow_2(QR))*cos(QR) + 2*QR*sin(QR))/gsl_pow_3(QR);
     } else {
         Ir2SinQR = QR/4.-gsl_pow_3(QR)/36.+gsl_pow_5(QR)/960.-gsl_pow_7(QR)/50400.;
@@ -2652,10 +2655,7 @@ scalar opo_Fsupershape(void * pam) {
                 cubxmin[2] = -M_PI_2;
                 pcubature(2, &opo_Fss_cub_drtp,param,3, cubxmin, cubxmax,
                         100000, 0.0, sasfit_eps_get_aniso(), ERROR_PAIRED, fval, ferr);
- //               sasfit_cubature(2,cubxmin,cubxmax,&opo_ReFss_cub_drtp,pam,sasfit_eps_get_aniso(),&res,&err);
-                fval[0]=res;
-//                sasfit_cubature(2,cubxmin,cubxmax,&opo_ImFss_cub_drtp,pam,sasfit_eps_get_aniso(),&res,&err);
-                fval[1]=res;
+                // 2026-11-28: fval comes from pcubature (was overwritten with the uninitialised res)
                 sum	= gsl_hypot(fval[0],fval[1]);
             }
             }

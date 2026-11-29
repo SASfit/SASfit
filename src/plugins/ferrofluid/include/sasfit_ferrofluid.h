@@ -51,48 +51,78 @@
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>incident neutron polarisation</td>
+ *       <td>(default=1)</td>
+ *       <td>[-1;1]</td>
  *      </tr></table>
  */
 
@@ -133,63 +163,103 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_radial_v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>incident neutron polarisation</td>
+ *       <td>(default=1)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
  *       <td>\b pep</td>
  *       <td>pep=0: spherical, otherwise cubic particles</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b yaw (deg)</td>
  *       <td>orientation</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>orientation distribution</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b TPLUS</td>
  *       <td>analyser transmission for positive polarised neutrons</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b TMINUS</td>
  *       <td>analyser transmission for positive polarised neutrons</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 
@@ -230,48 +300,78 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_psi_POLARIS_v(scalar q, sa
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>incident neutron polarisation</td>
+ *       <td>(default=1)</td>
+ *       <td>[-1;1]</td>
  *      </tr></table>
  */
 
@@ -312,45 +412,73 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_psi_v(scalar q, sasfit_par
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -391,45 +519,73 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_psi_pp_v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -470,45 +626,73 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_psi_mm_v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -549,45 +733,73 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_psi_pm_v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -628,48 +840,78 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_psi_mp_v(scalar q, sasfit_
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>incident neutron polarisation</td>
+ *       <td>(default=1)</td>
+ *       <td>[-1;1]</td>
  *      </tr></table>
  */
 
@@ -710,48 +952,78 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_magnetic_v(scalar q, sasfi
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>incident neutron polarisation</td>
+ *       <td>(default=1)</td>
+ *       <td>[-1;1]</td>
  *      </tr></table>
  */
 
@@ -793,48 +1065,78 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_cross_term_radial_v(scalar
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>incident neutron polarisation</td>
+ *       <td>(default=1)</td>
+ *       <td>[-1;1]</td>
  *      </tr></table>
  */
 
@@ -875,63 +1177,103 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_cross_term_v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>incident neutron polarisation</td>
+ *       <td>(default=1)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
  *       <td>\b t_brush_const</td>
  *       <td>box width of box with Gaussian tail</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_brush_Gaussian</td>
- *       <td>Gaussian width of box with Gaussian tail </td>
+ *       <td>Gaussian width of box with Gaussian tail</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L_b</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b TPLUS</td>
  *       <td>analyser transmission for positive polarised neutrons</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b TMINUS</td>
  *       <td>analyser transmission for positive polarised neutrons</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 
@@ -973,57 +1315,93 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_psi_POLARIS_v(scalar q, s
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>incident neutron polarisation</td>
+ *       <td>(default=1)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
  *       <td>\b t_brush_const</td>
  *       <td>box width of box with Gaussian tail</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_brush_Gaussian</td>
- *       <td>Gaussian width of box with Gaussian tail </td>
+ *       <td>Gaussian width of box with Gaussian tail</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L_b</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1064,57 +1442,93 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_psi_v(scalar q, sasfit_pa
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_brush_const</td>
  *       <td>box width of box with Gaussian tail</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_brush_Gaussian</td>
- *       <td>Gaussian width of box with Gaussian tail </td>
+ *       <td>Gaussian width of box with Gaussian tail</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L_b</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1155,57 +1569,93 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_psi_pp_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_brush_const</td>
  *       <td>box width of box with Gaussian tail</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_brush_Gaussian</td>
- *       <td>Gaussian width of box with Gaussian tail </td>
+ *       <td>Gaussian width of box with Gaussian tail</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L_b</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1246,57 +1696,93 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_psi_mm_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_brush_const</td>
  *       <td>box width of box with Gaussian tail</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_brush_Gaussian</td>
- *       <td>Gaussian width of box with Gaussian tail </td>
+ *       <td>Gaussian width of box with Gaussian tail</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L_b</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1337,57 +1823,93 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_psi_pm_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_brush_const</td>
  *       <td>box width of box with Gaussian tail</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_brush_Gaussian</td>
- *       <td>Gaussian width of box with Gaussian tail </td>
+ *       <td>Gaussian width of box with Gaussian tail</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L_b</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1428,57 +1950,93 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_psi_mp_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>incident neutron polarisation</td>
+ *       <td>(default=1)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
  *       <td>\b t_brush_const</td>
  *       <td>box width of box with Gaussian tail</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_brush_Gaussian</td>
- *       <td>Gaussian width of box with Gaussian tail </td>
+ *       <td>Gaussian width of box with Gaussian tail</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L_b</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1520,57 +2078,93 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_radial_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>incident neutron polarisation</td>
+ *       <td>(default=1)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
  *       <td>\b t_brush_const</td>
  *       <td>box width of box with Gaussian tail</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_brush_Gaussian</td>
- *       <td>Gaussian width of box with Gaussian tail </td>
+ *       <td>Gaussian width of box with Gaussian tail</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L_b</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1611,57 +2205,93 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_magnetic_v(scalar q, sasf
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>incident neutron polarisation</td>
+ *       <td>(default=1)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
  *       <td>\b t_brush_const</td>
  *       <td>box width of box with Gaussian tail</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_brush_Gaussian</td>
- *       <td>Gaussian width of box with Gaussian tail </td>
+ *       <td>Gaussian width of box with Gaussian tail</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L_b</td>
  *       <td>ratio of contour and Kuhn length</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1702,57 +2332,93 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_cross_term_v(scalar q, sa
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>incident neutron polarisation</td>
+ *       <td>(default=1)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
  *       <td>\b t_brush_const</td>
  *       <td>box width of box with Gaussian tail</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_brush_Gaussian</td>
- *       <td>Gaussian width of box with Gaussian tail </td>
+ *       <td>Gaussian width of box with Gaussian tail</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b L_b</td>
  *       <td>ratio of contour and Kuhn length</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1793,63 +2459,103 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_cross_term_radial_v(scala
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>incident neutron polarisation</td>
+ *       <td>(default=1)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
  *       <td>\b p</td>
- *       <td>dimensionless persistence length </td>
+ *       <td>dimensionless persistence length</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
  *       <td>monomer size</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b tau</td>
  *       <td>solvent quality parameter tau=1-Theta/T</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b TPLUS</td>
  *       <td>analyser transmission for positive polarised neutrons</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b TMINUS</td>
  *       <td>analyser transmission for positive polarised neutrons</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 
@@ -1890,57 +2596,93 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_psi_POLARIS_v(scala
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>incident neutron polarisation</td>
+ *       <td>(default=1)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
  *       <td>\b p</td>
- *       <td>dimensionless persistence length </td>
+ *       <td>dimensionless persistence length</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
  *       <td>monomer size</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b tau</td>
  *       <td>solvent quality parameter tau=1-Theta/T</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -1981,57 +2723,93 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_psi_v(scalar q, sas
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b p</td>
- *       <td>dimensionless persistence length </td>
+ *       <td>dimensionless persistence length</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
  *       <td>monomer size</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b tau</td>
  *       <td>solvent quality parameter tau=1-Theta/T</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2072,57 +2850,93 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_psi_pp_v(scalar q, 
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b p</td>
- *       <td>dimensionless persistence length </td>
+ *       <td>dimensionless persistence length</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
  *       <td>monomer size</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b tau</td>
  *       <td>solvent quality parameter tau=1-Theta/T</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2163,57 +2977,93 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_psi_mm_v(scalar q, 
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b p</td>
- *       <td>dimensionless persistence length </td>
+ *       <td>dimensionless persistence length</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
  *       <td>monomer size</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b tau</td>
  *       <td>solvent quality parameter tau=1-Theta/T</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2254,57 +3104,93 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_psi_pm_v(scalar q, 
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b p</td>
- *       <td>dimensionless persistence length </td>
+ *       <td>dimensionless persistence length</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
  *       <td>monomer size</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b tau</td>
  *       <td>solvent quality parameter tau=1-Theta/T</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2345,57 +3231,93 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_psi_mp_v(scalar q, 
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>incident neutron polarisation</td>
+ *       <td>(default=1)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
  *       <td>\b p</td>
- *       <td>dimensionless persistence length </td>
+ *       <td>dimensionless persistence length</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
  *       <td>monomer size</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b tau</td>
  *       <td>solvent quality parameter tau=1-Theta/T</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2436,57 +3358,93 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_radial_v(scalar q, 
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>incident neutron polarisation</td>
+ *       <td>(default=1)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
  *       <td>\b p</td>
- *       <td>dimensionless persistence length </td>
+ *       <td>dimensionless persistence length</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
  *       <td>monomer size</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b tau</td>
  *       <td>solvent quality parameter tau=1-Theta/T</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2527,57 +3485,93 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_magnetic_v(scalar q
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
  *       <td>angle between scattering and magnetization vector</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>incident neutron polarisation</td>
+ *       <td>(default=1)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
  *       <td>\b p</td>
- *       <td>dimensionless persistence length </td>
+ *       <td>dimensionless persistence length</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
  *       <td>monomer size</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b tau</td>
  *       <td>solvent quality parameter tau=1-Theta/T</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2618,57 +3612,93 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_cross_term_v(scalar
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>incident neutron polarisation</td>
+ *       <td>(default=1)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
  *       <td>\b p</td>
- *       <td>dimensionless persistence length </td>
+ *       <td>dimensionless persistence length</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
  *       <td>monomer size</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b tau</td>
  *       <td>solvent quality parameter tau=1-Theta/T</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -2709,57 +3739,93 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_cross_term_radial_v
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
  *       <td>core radius</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>thickness of the solid shell of the core</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
  *       <td>specific aggegation number \n number of chains per surface area</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Vbrush</td>
  *       <td>molecular volume of a single polymer chain</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
  *       <td>nuclear scattering lenth density of core</td>
+ *       <td>(default=7)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_sh</td>
  *       <td>nuclear scattering lenth density of solid shell of the core</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>scattering length density of polymer in corona</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
  *       <td>scattering length density of solvent</td>
+ *       <td>(default=6.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_core</td>
  *       <td>magnetic scattering length density of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_mag_shell</td>
  *       <td>magnetic scattering length density of solid shell of the core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_av</td>
  *       <td>average particle radius, for which alpha is given below</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>potential energy of magnetic moment in applied magnetic field divided by thermal energy</td>
+ *       <td>(default=5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration of unpertubated polymer chain in corona</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>incident neutron polarisation</td>
+ *       <td>(default=1)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
  *       <td>\b p</td>
- *       <td>dimensionless persistence length </td>
+ *       <td>dimensionless persistence length</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
  *       <td>monomer size</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b tau</td>
  *       <td>solvent quality parameter tau=1-Theta/T</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

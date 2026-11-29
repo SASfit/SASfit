@@ -51,24 +51,38 @@
  *      <table border="0"><tr>
  *       <td>\b r</td>
  *       <td>cylinder radius</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_r</td>
  *       <td>LN width of radii</td>
+ *       <td>(default=0.1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b h</td>
  *       <td>center offset of end cap from surface, (h<0 flat end cap, h>0 barbell end cap)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>width parameter (Gaussian) for h-offset (h<0 flat end cap, h>0 barbell end cap)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>length of cylinder</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_L</td>
  *       <td>LN width of cylinder lengths</td>
+ *       <td>(default=0.1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

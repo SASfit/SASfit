@@ -31,12 +31,19 @@ scalar sasfit_ff_tisane_static(scalar t, sasfit_param * param)
 		DELTA_T_BOTTOM = D_LAM_LAM;
 	}
 	
-	LAM_CENTER = 0;
+	{   // 2026-11-28: LAM_CENTER, D_LAM_LAM, SD of the caller are restored (they were overwritten)
+	scalar lc_ = LAM_CENTER, dll_ = D_LAM_LAM, sd_ = SD, res_;
+	LAM_CENTER = 0.0;
 	D_LAM_LAM = 0;
 	SD = t;
 	
 	
-	return i_measured_tisane(t,param);
+	res_ = i_measured_tisane(t,param);
+	LAM_CENTER = lc_;
+	D_LAM_LAM = dll_;
+	SD = sd_;
+	return res_;
+	}
 }
 
 scalar sasfit_ff_tisane_static_f(scalar t, sasfit_param * param)

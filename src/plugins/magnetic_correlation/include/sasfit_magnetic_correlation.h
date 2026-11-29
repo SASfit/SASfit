@@ -51,15 +51,23 @@
  *      <table border="0"><tr>
  *       <td>\b K</td>
  *       <td>K=8Hp^2V^(-1)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Hi</td>
  *       <td>internal magnetic field Hi=H0-N*Ms</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b l_H</td>
  *       <td>l_H = sqrt[2A/(mu_0*Ms*Hi)] exchange length of magnetic field</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b R </td>
+ *       <td>\b R</td>
  *       <td>anisotropy-field radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -100,15 +108,23 @@ sasfit_magnetic_correlation_DLLEXP scalar sasfit_ff_c_r__for_spin_misalignment_v
  *      <table border="0"><tr>
  *       <td>\b K</td>
  *       <td>K=8Hp^2V^(-1)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Hi</td>
  *       <td>internal magnetic field Hi=H0-N*Ms</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b l_H</td>
  *       <td>l_H = sqrt[2A/(mu_0*Ms*Hi)] exchange length of magnetic field</td>
+ *       <td>(default=5)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b R </td>
+ *       <td>\b R</td>
  *       <td>anisotropy-field radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 

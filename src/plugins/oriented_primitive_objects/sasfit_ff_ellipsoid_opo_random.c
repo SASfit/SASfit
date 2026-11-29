@@ -75,7 +75,7 @@ scalar sasfit_ff_ellipsoid_opo_random_f(scalar q, sasfit_param * param)
     ell_opod.Qmod = q;
     sasfit_param_set_polar_theta(M_PI);
     sasfit_param_set_polar_phi(2*M_PI);
-    return sasfit_orient_avg(&sasfit_ff_ellipsoid_opo_kernel,param);
+    return sasfit_orient_avg(&sasfit_ff_ellipsoid_opo_kernel_f,param); // 2026-11-28: amplitude kernel (was the intensity kernel)
 }
 
 scalar sasfit_ff_ellipsoid_opo_random_v(scalar q, sasfit_param * param, int dist)

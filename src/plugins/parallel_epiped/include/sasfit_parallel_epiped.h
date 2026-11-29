@@ -51,18 +51,28 @@
  *      <table border="0"><tr>
  *       <td>\b A</td>
  *       <td>first side length</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
  *       <td>second side length</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b C</td>
  *       <td>third side length</td>
+ *       <td>(default=30)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -103,18 +113,28 @@ sasfit_parallel_epiped_DLLEXP scalar sasfit_ff_parallelepiped_abc_v(scalar q, sa
  *      <table border="0"><tr>
  *       <td>\b nu*a</td>
  *       <td>first side length with size distribution</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
  *       <td>second side length</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b C</td>
  *       <td>third side length</td>
+ *       <td>(default=30)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>lognormal width</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -155,18 +175,28 @@ sasfit_parallel_epiped_DLLEXP scalar sasfit_ff_parallelepiped_abc1_v(scalar q, s
  *      <table border="0"><tr>
  *       <td>\b nu*a</td>
  *       <td>first side length with size distribution</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu*b</td>
  *       <td>second side length with size distribution</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b C</td>
  *       <td>third side length</td>
+ *       <td>(default=30)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>lognormal width</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -207,18 +237,28 @@ sasfit_parallel_epiped_DLLEXP scalar sasfit_ff_parallelepiped_abc2_v(scalar q, s
  *      <table border="0"><tr>
  *       <td>\b nu*a</td>
  *       <td>first side length with size distribution</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu*b</td>
  *       <td>second side length with size distribution</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu*c</td>
  *       <td>third side length with size distribution</td>
+ *       <td>(default=30)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>lognormal width</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

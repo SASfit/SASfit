@@ -81,15 +81,20 @@ scalar find_Gauss_int_range(scalar dim, scalar x0, scalar sigma, scalar *Xstart,
 }
 
 scalar calc_Zq(scalar q, scalar psi, sasfit_param * param){
-    scalar qa1, qa2, F_abs, Z1, Z2;
+    scalar qa1, qa2, F_abs, Z1, Z2, e, omF, omF2;
     // Eqs. 11, 12 in Penttila et al. (2019):
     qa1 = -A*q*cos(psi-M_PI/6.);
     qa2 =  A*q*sin( psi );
     // Eq. 10 in Penttila et al. (2019):
-    F_abs = exp( -0.5 * gsl_pow_2(DA_RATIO) * ( gsl_pow_2( qa1 ) + gsl_pow_2( qa2 ) ));
+    e = -0.5 * gsl_pow_2(DA_RATIO) * ( gsl_pow_2( qa1 ) + gsl_pow_2( qa2 ));
+    F_abs = exp( e );
+    // 2026-11-28: 1-F, 1-F^2 by expm1 and 1-2F cos(x)+F^2 = (1-F)^2 + 4F sin^2(x/2): the direct form cancels at the
+    // sharp peaks (relative errors ~1e-6 in S(q) for small da_ratio)
     // Eq. 9 in Penttila et al. (2019):
-    Z1 = ( 1 - gsl_pow_2(F_abs) )/( 1 - 2*F_abs*cos(qa1) + gsl_pow_2(F_abs) );
-    Z2 = ( 1 - gsl_pow_2(F_abs) )/( 1 - 2*F_abs*cos(qa2) + gsl_pow_2(F_abs) );
+    omF  = -expm1(e);
+    omF2 = -expm1(2*e);
+    Z1 = omF2/( gsl_pow_2(omF) + 4*F_abs*gsl_pow_2(sin(0.5*qa1)) );
+    Z2 = omF2/( gsl_pow_2(omF) + 4*F_abs*gsl_pow_2(sin(0.5*qa2)) );
     return (Z1*Z2);
 }
 scalar ZZ(scalar psi, sasfit_param * param){

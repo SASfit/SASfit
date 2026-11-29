@@ -26,7 +26,7 @@ scalar sasfit_ff_ff_chain_saw_psi_pp(scalar q, sasfit_param * param)
 
 	RW_SAW = 0.0;
 	RADAVG = 0.0;
-	PEP    = 0.0;
+	PEP_FLAG = 0.0; // 2026-11-28: was PEP = 0 (overwrote p[15] = t_brush_const / p)
 
 	R_CORE = 0.0;
 	if ((R_TOT-T_SHELL) > 0) {

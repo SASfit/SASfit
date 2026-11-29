@@ -51,21 +51,33 @@
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius of spheres</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Sigma_t</td>
  *       <td>total scattering per volume</td>
+ *       <td>(default=0.01)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>sample thickness in reciprocal units of the intensity, e.g. [cm]</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wave length in reciprocal units of the scattering vector</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -106,21 +118,33 @@ sasfit_msans_DLLEXP scalar sasfit_ff_msas_spheres_v(scalar q, sasfit_param * p, 
  *      <table border="0"><tr>
  *       <td>\b mu</td>
  *       <td>mean radius of spheres</td>
+ *       <td>(default=500)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of the LogNorm size distribution</td>
+ *       <td>(default=0.1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Sigma_t</td>
  *       <td>total scattering per volume</td>
+ *       <td>(default=0.01)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>sample thickness in reciprocal units of the intensity, e.g. [cm]</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wave length in reciprocal units of the scattering vector</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -161,21 +185,33 @@ sasfit_msans_DLLEXP scalar sasfit_ff_msas_polydisp_spheres_v(scalar q, sasfit_pa
  *      <table border="0"><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=300)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b H</td>
  *       <td>Hurst_exponent</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-0.5;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Sigma_t</td>
  *       <td>total scattering per volume</td>
+ *       <td>(default=0.01)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>sample thickness in reciprocal units of the intensity, e.g. [cm]</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wave length in reciprocal units of the scattering vector</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 
@@ -216,21 +252,33 @@ sasfit_msans_DLLEXP scalar sasfit_ff_msas_gdab_v(scalar q, sasfit_param * p, int
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=300)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>Flory exponent</td>
+ *       <td>(default=0.4)</td>
+ *       <td>(0;0.5)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Sigma_t</td>
  *       <td>total scattering per volume</td>
+ *       <td>(default=0.01)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b t</td>
  *       <td>sample thickness in reciprocal units of the intensity, e.g. [cm]</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wave length in reciprocal units of the scattering vector</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr></table>
  */
 

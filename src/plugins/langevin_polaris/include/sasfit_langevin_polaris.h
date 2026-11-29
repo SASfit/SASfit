@@ -49,59 +49,95 @@
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b B0 </td>
- *       <td>amplitude of oscillating magnetic field </td>
+ *       <td>\b B0</td>
+ *       <td>amplitude of oscillating magnetic field</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b B1 </td>
+ *       <td>\b B1</td>
  *       <td>amplitude of static magnetic field</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b NU </td>
+ *       <td>\b NU</td>
  *       <td>frequency of magnetic field</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b RHO_0 </td>
+ *       <td>\b RHO_0</td>
  *       <td>instrumental phase shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PHI_ALPHA </td>
+ *       <td>\b PHI_ALPHA</td>
  *       <td>phase shift of Langevin parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PSI_DEG </td>
+ *       <td>\b PSI_DEG</td>
  *       <td>angle between scattering vector q and magnetic field B in degree</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_AMPL </td>
+ *       <td>\b SQ_AMPL</td>
  *       <td>structure factor amplitude (1 for no structure factor)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_PHASE </td>
+ *       <td>\b SQ_PHASE</td>
  *       <td>phase shift of structure factor</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_STATIC </td>
+ *       <td>\b SQ_STATIC</td>
  *       <td>value between 0 and 1 to describe if the structure factor changes with the magnetic field (SQ_STATIC=0) or not (SQ_STATIC=1)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b FNUC_FMAG </td>
+ *       <td>\b FNUC_FMAG</td>
  *       <td>ratio between nuclear and magnetic scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b MU_KT </td>
+ *       <td>\b MU_KT</td>
  *       <td>ratio between magnetic moment of particle and kT</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAM_CENTER</td>
  *       <td>wavelength in Angstrom</td>
+ *       <td>(default=6)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b D_LAM_LAM </td>
+ *       <td>\b D_LAM_LAM</td>
  *       <td>wavelength spread</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
- *       <td>\b SD </td>
+ *       <td>\b SD</td>
  *       <td>sample to detector distance in meters</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b P_POL </td>
- *       <td> incident polarisation (-1,1)</td>
+ *       <td>\b P_POL</td>
+ *       <td>incident polarisation (-1,1)</td>
+ *       <td>(default=0.95)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
- *       <td>\b Epsilon </td>
- *       <td> spin flipper efficiency (0,1)</td>
+ *       <td>\b Epsilon</td>
+ *       <td>spin flipper efficiency (0,1)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b T_up </td>
- *       <td> transmission of up polarisation of analyser (0,1)</td>
+ *       <td>\b T_up</td>
+ *       <td>transmission of up polarisation of analyser (0,1)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b T_down </td>
- *       <td> transmission of down polarisation of analyser (0,1)</td>
+ *       <td>\b T_down</td>
+ *       <td>transmission of down polarisation of analyser (0,1)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 
@@ -141,62 +177,100 @@ sasfit_langevin_polaris_DLLEXP scalar sasfit_ff_langevin_v(scalar q, sasfit_para
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b B0 </td>
- *       <td>amplitude of oscillating magnetic field </td>
+ *       <td>\b B0</td>
+ *       <td>amplitude of oscillating magnetic field</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b B1 </td>
+ *       <td>\b B1</td>
  *       <td>amplitude of static magnetic field</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b NU </td>
+ *       <td>\b NU</td>
  *       <td>frequency of magnetic field</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b RHO_0 </td>
+ *       <td>\b RHO_0</td>
  *       <td>instrumental phase shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PSI_DEG </td>
+ *       <td>\b PSI_DEG</td>
  *       <td>angle between scattering vector q and magnetic field B in degree</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_AMPL </td>
+ *       <td>\b SQ_AMPL</td>
  *       <td>structure factor amplitude (1 for no structure factor)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b FNUC_FMAG </td>
+ *       <td>\b FNUC_FMAG</td>
  *       <td>ratio between nuclear and magnetic scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b MU_KT </td>
+ *       <td>\b MU_KT</td>
  *       <td>ratio between magnetic moment of particle and kT</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAM_CENTER</td>
  *       <td>wavelength in Angstrom</td>
+ *       <td>(default=6)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b D_LAM_LAM </td>
+ *       <td>\b D_LAM_LAM</td>
  *       <td>wavelength spread</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
- *       <td>\b SD </td>
+ *       <td>\b SD</td>
  *       <td>sample to detector distance in meters</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b P_POL </td>
- *       <td> incident polarisation (-1,1)</td>
+ *       <td>\b P_POL</td>
+ *       <td>incident polarisation (-1,1)</td>
+ *       <td>(default=0.95)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
- *       <td>\b Epsilon </td>
- *       <td> spin flipper efficiency (0,1)</td>
+ *       <td>\b Epsilon</td>
+ *       <td>spin flipper efficiency (0,1)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b T_up </td>
- *       <td> transmission of up polarisation of analyser (0,1)</td>
+ *       <td>\b T_up</td>
+ *       <td>transmission of up polarisation of analyser (0,1)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b T_down </td>
- *       <td> transmission of down polarisation of analyser (0,1)</td>
+ *       <td>\b T_down</td>
+ *       <td>transmission of down polarisation of analyser (0,1)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b B_static </td>
- *       <td> effective field describing the orientation distribution of the fozen moments</td>
+ *       <td>\b B_static</td>
+ *       <td>effective field describing the orientation distribution of the fozen moments</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -236,59 +310,95 @@ sasfit_langevin_polaris_DLLEXP scalar sasfit_ff_langevin_static_v(scalar q, sasf
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b B0 </td>
- *       <td>amplitude of oscillating magnetic field </td>
+ *       <td>\b B0</td>
+ *       <td>amplitude of oscillating magnetic field</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b B1 </td>
+ *       <td>\b B1</td>
  *       <td>amplitude of static magnetic field</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b NU </td>
+ *       <td>\b NU</td>
  *       <td>frequency of magnetic field</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b RHO_0 </td>
+ *       <td>\b RHO_0</td>
  *       <td>instrumental phase shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b TAU </td>
+ *       <td>\b TAU</td>
  *       <td>relaxation time of the system</td>
+ *       <td>(default=0.0001)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PSI_DEG </td>
+ *       <td>\b PSI_DEG</td>
  *       <td>angle between scattering vector q and magnetic field B in degree</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_AMPL </td>
+ *       <td>\b SQ_AMPL</td>
  *       <td>structure factor amplitude (1 for no structure factor)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_PHASE </td>
+ *       <td>\b SQ_PHASE</td>
  *       <td>phase shift of structure factor</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_STATIC </td>
+ *       <td>\b SQ_STATIC</td>
  *       <td>value between 0 and 1 to describe if the structure factor changes with the magnetic field (SQ_STATIC=0) or not (SQ_STATIC=1)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b FNUC_FMAG </td>
+ *       <td>\b FNUC_FMAG</td>
  *       <td>ratio between nuclear and magnetic scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b MU_KT </td>
+ *       <td>\b MU_KT</td>
  *       <td>ratio between magnetic moment of particle and kT</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAM_CENTER</td>
  *       <td>wavelength in Angstrom</td>
+ *       <td>(default=6)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b D_LAM_LAM </td>
+ *       <td>\b D_LAM_LAM</td>
  *       <td>wavelength spread</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
- *       <td>\b SD </td>
+ *       <td>\b SD</td>
  *       <td>sample to detector distance in meters</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b P_POL </td>
- *       <td> incident polarisation (-1,1)</td>
+ *       <td>\b P_POL</td>
+ *       <td>incident polarisation (-1,1)</td>
+ *       <td>(default=0.95)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
- *       <td>\b Epsilon </td>
- *       <td> spin flipper efficiency (0,1)</td>
+ *       <td>\b Epsilon</td>
+ *       <td>spin flipper efficiency (0,1)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b T_up </td>
- *       <td> transmission of up polarisation of analyser (0,1)</td>
+ *       <td>\b T_up</td>
+ *       <td>transmission of up polarisation of analyser (0,1)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b T_down </td>
- *       <td> transmission of down polarisation of analyser (0,1)</td>
+ *       <td>\b T_down</td>
+ *       <td>transmission of down polarisation of analyser (0,1)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 
@@ -333,59 +443,95 @@ sasfit_langevin_polaris_DLLEXP scalar sasfit_ff_langevin_tau_v(scalar q, sasfit_
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b B0 </td>
- *       <td>amplitude of oscillating magnetic field </td>
+ *       <td>\b B0</td>
+ *       <td>amplitude of oscillating magnetic field</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b B1 </td>
+ *       <td>\b B1</td>
  *       <td>amplitude of static magnetic field</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b NU </td>
+ *       <td>\b NU</td>
  *       <td>frequency of magnetic field</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b RHO_0 </td>
+ *       <td>\b RHO_0</td>
  *       <td>instrumental phase shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PHI_ALPHA </td>
+ *       <td>\b PHI_ALPHA</td>
  *       <td>phase shift of Langevin parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PSI_DEG </td>
+ *       <td>\b PSI_DEG</td>
  *       <td>angle between scattering vector q and magnetic field B in degree</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_AMPL </td>
+ *       <td>\b SQ_AMPL</td>
  *       <td>structure factor amplitude (1 for no structure factor)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_PHASE </td>
+ *       <td>\b SQ_PHASE</td>
  *       <td>phase shift of structure factor</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_STATIC </td>
+ *       <td>\b SQ_STATIC</td>
  *       <td>value between 0 and 1 to describe if the structure factor changes with the magnetic field (SQ_STATIC=0) or not (SQ_STATIC=1)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b FNUC_FMAG </td>
+ *       <td>\b FNUC_FMAG</td>
  *       <td>ratio between nuclear and magnetic scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b MU_KT </td>
+ *       <td>\b MU_KT</td>
  *       <td>ratio between magnetic moment of particle and kT</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b DELTA_T_(bottom)</td>
  *       <td>TISANE time resolution (bottom base of trapezoidal)</td>
+ *       <td>(default=0.0001)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b DELTA_T_(top) </td>
+ *       <td>\b DELTA_T_(top)</td>
  *       <td>TISANE time resolution (top base of trapezoidal)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b P_POL </td>
- *       <td> incident polarisation (-1,1)</td>
+ *       <td>\b P_POL</td>
+ *       <td>incident polarisation (-1,1)</td>
+ *       <td>(default=0.95)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
- *       <td>\b Epsilon </td>
- *       <td> spin flipper efficiency (0,1)</td>
+ *       <td>\b Epsilon</td>
+ *       <td>spin flipper efficiency (0,1)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b T_up </td>
- *       <td> transmission of up polarisation of analyser (0,1)</td>
+ *       <td>\b T_up</td>
+ *       <td>transmission of up polarisation of analyser (0,1)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b T_down </td>
- *       <td> transmission of down polarisation of analyser (0,1)</td>
+ *       <td>\b T_down</td>
+ *       <td>transmission of down polarisation of analyser (0,1)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 
@@ -425,62 +571,100 @@ sasfit_langevin_polaris_DLLEXP scalar sasfit_ff_tisane_v(scalar q, sasfit_param 
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b B0 </td>
- *       <td>amplitude of oscillating magnetic field </td>
+ *       <td>\b B0</td>
+ *       <td>amplitude of oscillating magnetic field</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b B1 </td>
+ *       <td>\b B1</td>
  *       <td>amplitude of static magnetic field</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b NU </td>
+ *       <td>\b NU</td>
  *       <td>frequency of magnetic field</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b RHO_0 </td>
+ *       <td>\b RHO_0</td>
  *       <td>instrumental phase shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PSI_DEG </td>
+ *       <td>\b PSI_DEG</td>
  *       <td>angle between scattering vector q and magnetic field B in degree</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_AMPL </td>
+ *       <td>\b SQ_AMPL</td>
  *       <td>structure factor amplitude (1 for no structure factor)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b FNUC_FMAG </td>
+ *       <td>\b FNUC_FMAG</td>
  *       <td>ratio between nuclear and magnetic scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b MU_KT </td>
+ *       <td>\b MU_KT</td>
  *       <td>ratio between magnetic moment of particle and kT</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b DELTA_T_(bottom)</td>
  *       <td>TISANE time resolution (bottom base of trapezoidal)</td>
+ *       <td>(default=0.0001)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b DELTA_T_(top) </td>
+ *       <td>\b DELTA_T_(top)</td>
  *       <td>TISANE time resolution (top base of trapezoidal)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b P_POL </td>
- *       <td> incident polarisation (-1,1)</td>
+ *       <td>\b P_POL</td>
+ *       <td>incident polarisation (-1,1)</td>
+ *       <td>(default=0.95)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
- *       <td>\b Epsilon </td>
- *       <td> spin flipper efficiency (0,1)</td>
+ *       <td>\b Epsilon</td>
+ *       <td>spin flipper efficiency (0,1)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b T_up </td>
- *       <td> transmission of up polarisation of analyser (0,1)</td>
+ *       <td>\b T_up</td>
+ *       <td>transmission of up polarisation of analyser (0,1)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b T_down </td>
- *       <td> transmission of down polarisation of analyser (0,1)</td>
+ *       <td>\b T_down</td>
+ *       <td>transmission of down polarisation of analyser (0,1)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b B_static </td>
- *       <td> effective field describing the orientation distribution of the fozen moments</td>
+ *       <td>\b B_static</td>
+ *       <td>effective field describing the orientation distribution of the fozen moments</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -520,59 +704,95 @@ sasfit_langevin_polaris_DLLEXP scalar sasfit_ff_tisane_static_v(scalar q, sasfit
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b B0 </td>
- *       <td>amplitude of oscillating magnetic field </td>
+ *       <td>\b B0</td>
+ *       <td>amplitude of oscillating magnetic field</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b B1 </td>
+ *       <td>\b B1</td>
  *       <td>amplitude of static magnetic field</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b NU </td>
+ *       <td>\b NU</td>
  *       <td>frequency of magnetic field</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b RHO_0 </td>
+ *       <td>\b RHO_0</td>
  *       <td>instrumental phase shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b TAU </td>
+ *       <td>\b TAU</td>
  *       <td>relaxation time of the system</td>
+ *       <td>(default=0.0001)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PSI_DEG </td>
+ *       <td>\b PSI_DEG</td>
  *       <td>angle between scattering vector q and magnetic field B in degree</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_AMPL </td>
+ *       <td>\b SQ_AMPL</td>
  *       <td>structure factor amplitude (1 for no structure factor)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_PHASE </td>
+ *       <td>\b SQ_PHASE</td>
  *       <td>phase shift of structure factor</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_STATIC </td>
+ *       <td>\b SQ_STATIC</td>
  *       <td>value between 0 and 1 to describe if the structure factor changes with the magnetic field (SQ_STATIC=0) or not (SQ_STATIC=1)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b FNUC_FMAG </td>
+ *       <td>\b FNUC_FMAG</td>
  *       <td>ratio between nuclear and magnetic scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b MU_KT </td>
+ *       <td>\b MU_KT</td>
  *       <td>ratio between magnetic moment of particle and kT</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b DELTA_T_(bottom) </td>
+ *       <td>\b DELTA_T_(bottom)</td>
  *       <td>TISANE time resolution (bottom base of trapezoidal)</td>
+ *       <td>(default=0.0001)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b DELTA_T_(top) </td>
+ *       <td>\b DELTA_T_(top)</td>
  *       <td>TISANE time resolution (top base of trapezoidal)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b P_POL </td>
- *       <td> incident polarisation (-1,1)</td>
+ *       <td>\b P_POL</td>
+ *       <td>incident polarisation (-1,1)</td>
+ *       <td>(default=0.95)</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
- *       <td>\b Epsilon </td>
- *       <td> spin flipper efficiency (0,1)</td>
+ *       <td>\b Epsilon</td>
+ *       <td>spin flipper efficiency (0,1)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b T_up </td>
- *       <td> transmission of up polarisation of analyser (0,1)</td>
+ *       <td>\b T_up</td>
+ *       <td>transmission of up polarisation of analyser (0,1)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b T_down </td>
- *       <td> transmission of down polarisation of analyser (0,1)</td>
+ *       <td>\b T_down</td>
+ *       <td>transmission of down polarisation of analyser (0,1)</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 
@@ -628,50 +848,80 @@ sasfit_langevin_polaris_DLLEXP scalar sasfit_ff_tisane_tau_v(scalar q, sasfit_pa
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b B0 </td>
- *       <td>amplitude of oscillating magnetic field </td>
+ *       <td>\b B0</td>
+ *       <td>amplitude of oscillating magnetic field</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b B1 </td>
+ *       <td>\b B1</td>
  *       <td>amplitude of static magnetic field</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b NU </td>
+ *       <td>\b NU</td>
  *       <td>frequency of magnetic field</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b RHO_0 </td>
+ *       <td>\b RHO_0</td>
  *       <td>instrumental phase shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PHI_ALPHA </td>
+ *       <td>\b PHI_ALPHA</td>
  *       <td>phase shift of Langevin parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PSI_DEG </td>
+ *       <td>\b PSI_DEG</td>
  *       <td>angle between scattering vector q and magnetic field B in degree</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_AMPL </td>
+ *       <td>\b SQ_AMPL</td>
  *       <td>structure factor amplitude (1 for no structure factor)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_PHASE </td>
+ *       <td>\b SQ_PHASE</td>
  *       <td>phase shift of structure factor</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_STATIC </td>
+ *       <td>\b SQ_STATIC</td>
  *       <td>value between 0 and 1 to describe if the structure factor changes with the magnetic field (SQ_STATIC=0) or not (SQ_STATIC=1)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b FNUC_FMAG </td>
+ *       <td>\b FNUC_FMAG</td>
  *       <td>ratio between nuclear and magnetic scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b MU_KT </td>
+ *       <td>\b MU_KT</td>
  *       <td>ratio between magnetic moment of particle and kT</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAM_CENTER</td>
  *       <td>wavelength in Angstrom</td>
+ *       <td>(default=6)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b D_LAM_LAM </td>
+ *       <td>\b D_LAM_LAM</td>
  *       <td>wavelength spread</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
- *       <td>\b SD </td>
+ *       <td>\b SD</td>
  *       <td>sample to detector distance in meters</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b P_POL </td>
- *       <td> incident polarisation</td>
+ *       <td>\b P_POL</td>
+ *       <td>incident polarisation</td>
+ *       <td>(default=0.95)</td>
+ *       <td>[-1;1]</td>
  *      </tr></table>
  */
 
@@ -710,50 +960,80 @@ sasfit_langevin_polaris_DLLEXP scalar sasfit_ff_langevin_up_up_v(scalar q, sasfi
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b B0 </td>
- *       <td>amplitude of oscillating magnetic field </td>
+ *       <td>\b B0</td>
+ *       <td>amplitude of oscillating magnetic field</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b B1 </td>
+ *       <td>\b B1</td>
  *       <td>amplitude of static magnetic field</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b NU </td>
+ *       <td>\b NU</td>
  *       <td>frequency of magnetic field</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b RHO_0 </td>
+ *       <td>\b RHO_0</td>
  *       <td>instrumental phase shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PHI_ALPHA </td>
+ *       <td>\b PHI_ALPHA</td>
  *       <td>phase shift of Langevin parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PSI_DEG </td>
+ *       <td>\b PSI_DEG</td>
  *       <td>angle between scattering vector q and magnetic field B in degree</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_AMPL </td>
+ *       <td>\b SQ_AMPL</td>
  *       <td>structure factor amplitude (1 for no structure factor)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_PHASE </td>
+ *       <td>\b SQ_PHASE</td>
  *       <td>phase shift of structure factor</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_STATIC </td>
+ *       <td>\b SQ_STATIC</td>
  *       <td>value between 0 and 1 to describe if the structure factor changes with the magnetic field (SQ_STATIC=0) or not (SQ_STATIC=1)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b FNUC_FMAG </td>
+ *       <td>\b FNUC_FMAG</td>
  *       <td>ratio between nuclear and magnetic scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b MU_KT </td>
+ *       <td>\b MU_KT</td>
  *       <td>ratio between magnetic moment of particle and kT</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAM_CENTER</td>
  *       <td>wavelength in Angstrom</td>
+ *       <td>(default=6)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b D_LAM_LAM </td>
+ *       <td>\b D_LAM_LAM</td>
  *       <td>wavelength spread</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
- *       <td>\b SD </td>
+ *       <td>\b SD</td>
  *       <td>sample to detector distance in meters</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b P_POL </td>
- *       <td> incident polarisation</td>
+ *       <td>\b P_POL</td>
+ *       <td>incident polarisation</td>
+ *       <td>(default=0.95)</td>
+ *       <td>[-1;1]</td>
  *      </tr></table>
  */
 
@@ -792,50 +1072,80 @@ sasfit_langevin_polaris_DLLEXP scalar sasfit_ff_langevin_down_down_v(scalar q, s
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b B0 </td>
- *       <td>amplitude of oscillating magnetic field </td>
+ *       <td>\b B0</td>
+ *       <td>amplitude of oscillating magnetic field</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b B1 </td>
+ *       <td>\b B1</td>
  *       <td>amplitude of static magnetic field</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b NU </td>
+ *       <td>\b NU</td>
  *       <td>frequency of magnetic field</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b RHO_0 </td>
+ *       <td>\b RHO_0</td>
  *       <td>instrumental phase shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PHI_ALPHA </td>
+ *       <td>\b PHI_ALPHA</td>
  *       <td>phase shift of Langevin parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PSI_DEG </td>
+ *       <td>\b PSI_DEG</td>
  *       <td>angle between scattering vector q and magnetic field B in degree</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_AMPL </td>
+ *       <td>\b SQ_AMPL</td>
  *       <td>structure factor amplitude (1 for no structure factor)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_PHASE </td>
+ *       <td>\b SQ_PHASE</td>
  *       <td>phase shift of structure factor</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_STATIC </td>
+ *       <td>\b SQ_STATIC</td>
  *       <td>value between 0 and 1 to describe if the structure factor changes with the magnetic field (SQ_STATIC=0) or not (SQ_STATIC=1)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b FNUC_FMAG </td>
+ *       <td>\b FNUC_FMAG</td>
  *       <td>ratio between nuclear and magnetic scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b MU_KT </td>
+ *       <td>\b MU_KT</td>
  *       <td>ratio between magnetic moment of particle and kT</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAM_CENTER</td>
  *       <td>wavelength in Angstrom</td>
+ *       <td>(default=6)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b D_LAM_LAM </td>
+ *       <td>\b D_LAM_LAM</td>
  *       <td>wavelength spread</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
- *       <td>\b SD </td>
+ *       <td>\b SD</td>
  *       <td>sample to detector distance in meters</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b P_POL </td>
- *       <td> incident polarisation</td>
+ *       <td>\b P_POL</td>
+ *       <td>incident polarisation</td>
+ *       <td>(default=0.95)</td>
+ *       <td>[-1;1]</td>
  *      </tr></table>
  */
 
@@ -874,50 +1184,80 @@ sasfit_langevin_polaris_DLLEXP scalar sasfit_ff_langevin_up_down_v(scalar q, sas
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b B0 </td>
- *       <td>amplitude of oscillating magnetic field </td>
+ *       <td>\b B0</td>
+ *       <td>amplitude of oscillating magnetic field</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b B1 </td>
+ *       <td>\b B1</td>
  *       <td>amplitude of static magnetic field</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b NU </td>
+ *       <td>\b NU</td>
  *       <td>frequency of magnetic field</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b RHO_0 </td>
+ *       <td>\b RHO_0</td>
  *       <td>instrumental phase shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PHI_ALPHA </td>
+ *       <td>\b PHI_ALPHA</td>
  *       <td>phase shift of Langevin parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PSI_DEG </td>
+ *       <td>\b PSI_DEG</td>
  *       <td>angle between scattering vector q and magnetic field B in degree</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_AMPL </td>
+ *       <td>\b SQ_AMPL</td>
  *       <td>structure factor amplitude (1 for no structure factor)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_PHASE </td>
+ *       <td>\b SQ_PHASE</td>
  *       <td>phase shift of structure factor</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_STATIC </td>
+ *       <td>\b SQ_STATIC</td>
  *       <td>value between 0 and 1 to describe if the structure factor changes with the magnetic field (SQ_STATIC=0) or not (SQ_STATIC=1)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b FNUC_FMAG </td>
+ *       <td>\b FNUC_FMAG</td>
  *       <td>ratio between nuclear and magnetic scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b MU_KT </td>
+ *       <td>\b MU_KT</td>
  *       <td>ratio between magnetic moment of particle and kT</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAM_CENTER</td>
  *       <td>wavelength in Angstrom</td>
+ *       <td>(default=6)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b D_LAM_LAM </td>
+ *       <td>\b D_LAM_LAM</td>
  *       <td>wavelength spread</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
- *       <td>\b SD </td>
+ *       <td>\b SD</td>
  *       <td>sample to detector distance in meters</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b P_POL </td>
- *       <td> incident polarisation</td>
+ *       <td>\b P_POL</td>
+ *       <td>incident polarisation</td>
+ *       <td>(default=0.95)</td>
+ *       <td>[-1;1]</td>
  *      </tr></table>
  */
 
@@ -956,50 +1296,80 @@ sasfit_langevin_polaris_DLLEXP scalar sasfit_ff_langevin_down_up_v(scalar t, sas
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b B0 </td>
- *       <td>amplitude of oscillating magnetic field </td>
+ *       <td>\b B0</td>
+ *       <td>amplitude of oscillating magnetic field</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b B1 </td>
+ *       <td>\b B1</td>
  *       <td>amplitude of static magnetic field</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b NU </td>
+ *       <td>\b NU</td>
  *       <td>frequency of magnetic field</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b RHO_0 </td>
+ *       <td>\b RHO_0</td>
  *       <td>instrumental phase shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PHI_ALPHA </td>
+ *       <td>\b PHI_ALPHA</td>
  *       <td>phase shift of Langevin parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PSI_DEG </td>
+ *       <td>\b PSI_DEG</td>
  *       <td>angle between scattering vector q and magnetic field B in degree</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_AMPL </td>
+ *       <td>\b SQ_AMPL</td>
  *       <td>structure factor amplitude (1 for no structure factor)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_PHASE </td>
+ *       <td>\b SQ_PHASE</td>
  *       <td>phase shift of structure factor</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_STATIC </td>
+ *       <td>\b SQ_STATIC</td>
  *       <td>value between 0 and 1 to describe if the structure factor changes with the magnetic field (SQ_STATIC=0) or not (SQ_STATIC=1)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b FNUC_FMAG </td>
+ *       <td>\b FNUC_FMAG</td>
  *       <td>ratio between nuclear and magnetic scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b MU_KT </td>
+ *       <td>\b MU_KT</td>
  *       <td>ratio between magnetic moment of particle and kT</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAM_CENTER</td>
  *       <td>wavelength in Angstrom</td>
+ *       <td>(default=6)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b D_LAM_LAM </td>
+ *       <td>\b D_LAM_LAM</td>
  *       <td>wavelength spread</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
- *       <td>\b SD </td>
+ *       <td>\b SD</td>
  *       <td>sample to detector distance in meters</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b P_POL </td>
- *       <td> incident polarisation</td>
+ *       <td>\b P_POL</td>
+ *       <td>incident polarisation</td>
+ *       <td>(default=0.95)</td>
+ *       <td>[-1;1]</td>
  *      </tr></table>
  */
 
@@ -1039,50 +1409,80 @@ sasfit_langevin_polaris_DLLEXP scalar sasfit_ff_langevin_up_v(scalar t, sasfit_p
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b B0 </td>
- *       <td>amplitude of oscillating magnetic field </td>
+ *       <td>\b B0</td>
+ *       <td>amplitude of oscillating magnetic field</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b B1 </td>
+ *       <td>\b B1</td>
  *       <td>amplitude of static magnetic field</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b NU </td>
+ *       <td>\b NU</td>
  *       <td>frequency of magnetic field</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b RHO_0 </td>
+ *       <td>\b RHO_0</td>
  *       <td>instrumental phase shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PHI_ALPHA </td>
+ *       <td>\b PHI_ALPHA</td>
  *       <td>phase shift of Langevin parameter</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PSI_DEG </td>
+ *       <td>\b PSI_DEG</td>
  *       <td>angle between scattering vector q and magnetic field B in degree</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_AMPL </td>
+ *       <td>\b SQ_AMPL</td>
  *       <td>structure factor amplitude (1 for no structure factor)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_PHASE </td>
+ *       <td>\b SQ_PHASE</td>
  *       <td>phase shift of structure factor</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_STATIC </td>
+ *       <td>\b SQ_STATIC</td>
  *       <td>value between 0 and 1 to describe if the structure factor changes with the magnetic field (SQ_STATIC=0) or not (SQ_STATIC=1)</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr><tr>
- *       <td>\b FNUC_FMAG </td>
+ *       <td>\b FNUC_FMAG</td>
  *       <td>ratio between nuclear and magnetic scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b MU_KT </td>
+ *       <td>\b MU_KT</td>
  *       <td>ratio between magnetic moment of particle and kT</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAM_CENTER</td>
  *       <td>wavelength in Angstrom</td>
+ *       <td>(default=6)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b D_LAM_LAM </td>
+ *       <td>\b D_LAM_LAM</td>
  *       <td>wavelength spread</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
- *       <td>\b SD </td>
+ *       <td>\b SD</td>
  *       <td>sample to detector distance in meters</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b P_POL </td>
- *       <td> incident polarisation</td>
+ *       <td>\b P_POL</td>
+ *       <td>incident polarisation</td>
+ *       <td>(default=0.95)</td>
+ *       <td>[-1;1]</td>
  *      </tr></table>
  */
 
@@ -1124,50 +1524,80 @@ sasfit_langevin_polaris_DLLEXP scalar sasfit_ff_langevin_down_v(scalar t, sasfit
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b B0 </td>
- *       <td>amplitude of oscillating magnetic field </td>
+ *       <td>\b B0</td>
+ *       <td>amplitude of oscillating magnetic field</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b B1 </td>
+ *       <td>\b B1</td>
  *       <td>amplitude of static magnetic field</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b NU </td>
+ *       <td>\b NU</td>
  *       <td>frequency of magnetic field</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b RHO_0 </td>
+ *       <td>\b RHO_0</td>
  *       <td>instrumental phase shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PSI_DEG </td>
+ *       <td>\b PSI_DEG</td>
  *       <td>angle between scattering vector q and magnetic field B in degree</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_AMPL </td>
+ *       <td>\b SQ_AMPL</td>
  *       <td>structure factor amplitude (1 for no structure factor)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b FNUC_FMAG </td>
+ *       <td>\b FNUC_FMAG</td>
  *       <td>ratio between nuclear and magnetic scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b MU_KT </td>
+ *       <td>\b MU_KT</td>
  *       <td>ratio between magnetic moment of particle and kT</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAM_CENTER</td>
  *       <td>wavelength in Angstrom</td>
+ *       <td>(default=6)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b D_LAM_LAM </td>
+ *       <td>\b D_LAM_LAM</td>
  *       <td>wavelength spread</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
- *       <td>\b SD </td>
+ *       <td>\b SD</td>
  *       <td>sample to detector distance in meters</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b P_POL </td>
- *       <td> incident polarisation</td>
+ *       <td>\b P_POL</td>
+ *       <td>incident polarisation</td>
+ *       <td>(default=0.95)</td>
+ *       <td>[-1;1]</td>
  *      </tr></table>
  */
 
@@ -1208,50 +1638,80 @@ sasfit_langevin_polaris_DLLEXP scalar sasfit_ff_langevin_static_up_up_v(scalar q
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b B0 </td>
- *       <td>amplitude of oscillating magnetic field </td>
+ *       <td>\b B0</td>
+ *       <td>amplitude of oscillating magnetic field</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b B1 </td>
+ *       <td>\b B1</td>
  *       <td>amplitude of static magnetic field</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b NU </td>
+ *       <td>\b NU</td>
  *       <td>frequency of magnetic field</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b RHO_0 </td>
+ *       <td>\b RHO_0</td>
  *       <td>instrumental phase shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PSI_DEG </td>
+ *       <td>\b PSI_DEG</td>
  *       <td>angle between scattering vector q and magnetic field B in degree</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_AMPL </td>
+ *       <td>\b SQ_AMPL</td>
  *       <td>structure factor amplitude (1 for no structure factor)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b FNUC_FMAG </td>
+ *       <td>\b FNUC_FMAG</td>
  *       <td>ratio between nuclear and magnetic scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b MU_KT </td>
+ *       <td>\b MU_KT</td>
  *       <td>ratio between magnetic moment of particle and kT</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAM_CENTER</td>
  *       <td>wavelength in Angstrom</td>
+ *       <td>(default=6)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b D_LAM_LAM </td>
+ *       <td>\b D_LAM_LAM</td>
  *       <td>wavelength spread</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
- *       <td>\b SD </td>
+ *       <td>\b SD</td>
  *       <td>sample to detector distance in meters</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b P_POL </td>
- *       <td> incident polarisation</td>
+ *       <td>\b P_POL</td>
+ *       <td>incident polarisation</td>
+ *       <td>(default=0.95)</td>
+ *       <td>[-1;1]</td>
  *      </tr></table>
  */
 
@@ -1290,50 +1750,80 @@ sasfit_langevin_polaris_DLLEXP scalar sasfit_ff_langevin_static_up_down_v(scalar
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b B0 </td>
- *       <td>amplitude of oscillating magnetic field </td>
+ *       <td>\b B0</td>
+ *       <td>amplitude of oscillating magnetic field</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b B1 </td>
+ *       <td>\b B1</td>
  *       <td>amplitude of static magnetic field</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b NU </td>
+ *       <td>\b NU</td>
  *       <td>frequency of magnetic field</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b RHO_0 </td>
+ *       <td>\b RHO_0</td>
  *       <td>instrumental phase shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PSI_DEG </td>
+ *       <td>\b PSI_DEG</td>
  *       <td>angle between scattering vector q and magnetic field B in degree</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_AMPL </td>
+ *       <td>\b SQ_AMPL</td>
  *       <td>structure factor amplitude (1 for no structure factor)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b FNUC_FMAG </td>
+ *       <td>\b FNUC_FMAG</td>
  *       <td>ratio between nuclear and magnetic scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b MU_KT </td>
+ *       <td>\b MU_KT</td>
  *       <td>ratio between magnetic moment of particle and kT</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAM_CENTER</td>
  *       <td>wavelength in Angstrom</td>
+ *       <td>(default=6)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b D_LAM_LAM </td>
+ *       <td>\b D_LAM_LAM</td>
  *       <td>wavelength spread</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
- *       <td>\b SD </td>
+ *       <td>\b SD</td>
  *       <td>sample to detector distance in meters</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b P_POL </td>
- *       <td> incident polarisation</td>
+ *       <td>\b P_POL</td>
+ *       <td>incident polarisation</td>
+ *       <td>(default=0.95)</td>
+ *       <td>[-1;1]</td>
  *      </tr></table>
  */
 
@@ -1373,50 +1863,80 @@ sasfit_langevin_polaris_DLLEXP scalar sasfit_ff_langevin_static_down_up_v(scalar
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b B0 </td>
- *       <td>amplitude of oscillating magnetic field </td>
+ *       <td>\b B0</td>
+ *       <td>amplitude of oscillating magnetic field</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b B1 </td>
+ *       <td>\b B1</td>
  *       <td>amplitude of static magnetic field</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b NU </td>
+ *       <td>\b NU</td>
  *       <td>frequency of magnetic field</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b RHO_0 </td>
+ *       <td>\b RHO_0</td>
  *       <td>instrumental phase shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PSI_DEG </td>
+ *       <td>\b PSI_DEG</td>
  *       <td>angle between scattering vector q and magnetic field B in degree</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_AMPL </td>
+ *       <td>\b SQ_AMPL</td>
  *       <td>structure factor amplitude (1 for no structure factor)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b FNUC_FMAG </td>
+ *       <td>\b FNUC_FMAG</td>
  *       <td>ratio between nuclear and magnetic scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b MU_KT </td>
+ *       <td>\b MU_KT</td>
  *       <td>ratio between magnetic moment of particle and kT</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAM_CENTER</td>
  *       <td>wavelength in Angstrom</td>
+ *       <td>(default=6)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b D_LAM_LAM </td>
+ *       <td>\b D_LAM_LAM</td>
  *       <td>wavelength spread</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
- *       <td>\b SD </td>
+ *       <td>\b SD</td>
  *       <td>sample to detector distance in meters</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b P_POL </td>
- *       <td> incident polarisation</td>
+ *       <td>\b P_POL</td>
+ *       <td>incident polarisation</td>
+ *       <td>(default=0.95)</td>
+ *       <td>[-1;1]</td>
  *      </tr></table>
  */
 
@@ -1456,50 +1976,80 @@ sasfit_langevin_polaris_DLLEXP scalar sasfit_ff_langevin_static_down_down_v(scal
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b B0 </td>
- *       <td>amplitude of oscillating magnetic field </td>
+ *       <td>\b B0</td>
+ *       <td>amplitude of oscillating magnetic field</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b B1 </td>
+ *       <td>\b B1</td>
  *       <td>amplitude of static magnetic field</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b NU </td>
+ *       <td>\b NU</td>
  *       <td>frequency of magnetic field</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b RHO_0 </td>
+ *       <td>\b RHO_0</td>
  *       <td>instrumental phase shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PSI_DEG </td>
+ *       <td>\b PSI_DEG</td>
  *       <td>angle between scattering vector q and magnetic field B in degree</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_AMPL </td>
+ *       <td>\b SQ_AMPL</td>
  *       <td>structure factor amplitude (1 for no structure factor)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b FNUC_FMAG </td>
+ *       <td>\b FNUC_FMAG</td>
  *       <td>ratio between nuclear and magnetic scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b MU_KT </td>
+ *       <td>\b MU_KT</td>
  *       <td>ratio between magnetic moment of particle and kT</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAM_CENTER</td>
  *       <td>wavelength in Angstrom</td>
+ *       <td>(default=6)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b D_LAM_LAM </td>
+ *       <td>\b D_LAM_LAM</td>
  *       <td>wavelength spread</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
- *       <td>\b SD </td>
+ *       <td>\b SD</td>
  *       <td>sample to detector distance in meters</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b P_POL </td>
- *       <td> incident polarisation</td>
+ *       <td>\b P_POL</td>
+ *       <td>incident polarisation</td>
+ *       <td>(default=0.95)</td>
+ *       <td>[-1;1]</td>
  *      </tr></table>
  */
 
@@ -1538,50 +2088,80 @@ sasfit_langevin_polaris_DLLEXP scalar sasfit_ff_langevin_static_up_v(scalar q, s
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b B0 </td>
- *       <td>amplitude of oscillating magnetic field </td>
+ *       <td>\b B0</td>
+ *       <td>amplitude of oscillating magnetic field</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b B1 </td>
+ *       <td>\b B1</td>
  *       <td>amplitude of static magnetic field</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b NU </td>
+ *       <td>\b NU</td>
  *       <td>frequency of magnetic field</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b RHO_0 </td>
+ *       <td>\b RHO_0</td>
  *       <td>instrumental phase shift</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b PSI_DEG </td>
+ *       <td>\b PSI_DEG</td>
  *       <td>angle between scattering vector q and magnetic field B in degree</td>
+ *       <td>(default=90)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b SQ_AMPL </td>
+ *       <td>\b SQ_AMPL</td>
  *       <td>structure factor amplitude (1 for no structure factor)</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b dummy </td>
+ *       <td>\b dummy</td>
  *       <td>not used</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b FNUC_FMAG </td>
+ *       <td>\b FNUC_FMAG</td>
  *       <td>ratio between nuclear and magnetic scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
- *       <td>\b MU_KT </td>
+ *       <td>\b MU_KT</td>
  *       <td>ratio between magnetic moment of particle and kT</td>
+ *       <td>(default=2)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b LAM_CENTER</td>
  *       <td>wavelength in Angstrom</td>
+ *       <td>(default=6)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b D_LAM_LAM </td>
+ *       <td>\b D_LAM_LAM</td>
  *       <td>wavelength spread</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
- *       <td>\b SD </td>
+ *       <td>\b SD</td>
  *       <td>sample to detector distance in meters</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b P_POL </td>
- *       <td> incident polarisation</td>
+ *       <td>\b P_POL</td>
+ *       <td>incident polarisation</td>
+ *       <td>(default=0.95)</td>
+ *       <td>[-1;1]</td>
  *      </tr></table>
  */
 

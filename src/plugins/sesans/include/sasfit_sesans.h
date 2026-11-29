@@ -51,15 +51,23 @@
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius</td>
+ *       <td>(default=50)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -100,15 +108,23 @@ sasfit_sesans_DLLEXP scalar sasfit_ff_gz_sphere_v(scalar q, sasfit_param * p, in
  *      <table border="0"><tr>
  *       <td>\b xi</td>
  *       <td>correlation length</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -147,17 +163,25 @@ sasfit_sesans_DLLEXP scalar sasfit_ff_gz_dab_v(scalar q, sasfit_param * p, int d
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b a </td>
+ *       <td>\b a</td>
  *       <td>correlation length</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b H</td>
  *       <td>Hurst exponent</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(-0.5;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>scattering length density contrast</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 
@@ -196,17 +220,25 @@ sasfit_sesans_DLLEXP scalar sasfit_ff_gz_generalized_dab_v(scalar q, sasfit_para
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b Rg </td>
+ *       <td>\b Rg</td>
  *       <td>radius of gyration</td>
+ *       <td>(default=50)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>Flory exponent (should be between 0 and 1/2)</td>
+ *       <td>(default=0.4)</td>
+ *       <td>(0;0.5)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta^2</td>
  *       <td>forward scattering or squared excess scattering length</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

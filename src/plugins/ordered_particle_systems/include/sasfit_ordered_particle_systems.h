@@ -52,42 +52,68 @@
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -128,42 +154,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_fcc_iso_lorentzian_v(sca
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -203,45 +255,73 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_fcc_iso_gaussian_v(scala
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>peak shape shape parameter (n=1: Lorentzian, n->infinity: Gaussian)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;100]</td>
  *      </tr></table>
  */
 
@@ -281,42 +361,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_fcc_iso_pearson_v(scalar
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -356,42 +462,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_hcp_iso_lorentzian_v(sca
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -431,45 +563,73 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_hcp_iso_gaussian_v(scala
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>peak shape shape parameter (n=1: Lorentzian, n->infinity: Gaussian)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;100]</td>
  *      </tr></table>
  */
 
@@ -510,42 +670,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_hcp_iso_pearson_v(scalar
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -585,42 +771,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_bcc_iso_lorentzian_v(sca
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -660,45 +872,73 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_bcc_iso_gaussian_v(scala
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>peak shape shape parameter (n=1: Lorentzian, n->infinity: Gaussian)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;100]</td>
  *      </tr></table>
  */
 
@@ -738,42 +978,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_bcc_iso_pearson_v(scalar
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -813,42 +1079,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_hex_iso_lorentzian_v(sca
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -888,45 +1180,73 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_hex_iso_gaussian_v(scala
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>peak shape shape parameter (n=1: Lorentzian, n->infinity: Gaussian)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;100]</td>
  *      </tr></table>
  */
 
@@ -966,42 +1286,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_hex_iso_pearson_v(scalar
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1041,42 +1387,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_sc_iso_lorentzian_v(scal
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1116,45 +1488,73 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_sc_iso_gaussian_v(scalar
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Pearson lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>peak shape shape parameter (n=1: Lorentzian, n->infinity: Gaussian)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;100]</td>
  *      </tr></table>
  */
 
@@ -1195,42 +1595,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_sc_iso_pearson_v(scalar 
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1270,42 +1696,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_lam_iso_lorentzian_v(sca
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1345,45 +1797,73 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_lam_iso_gaussian_v(scala
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>peak shape shape parameter (n=1: Lorentzian, n->infinity: Gaussian)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;100]</td>
  *      </tr></table>
  */
 
@@ -1424,42 +1904,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_lam_iso_pearson_v(scalar
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>lattice constant b</td>
+ *       <td>(default=30)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1499,42 +2005,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_crec_iso_lorentzian_v(sc
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant a</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>lattice constant b</td>
+ *       <td>(default=30)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1574,45 +2106,73 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_crec_iso_gaussian_v(scal
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant a</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>lattice constant b</td>
+ *       <td>(default=30)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>peak shape shape parameter (n=1: Lorentzian, n->infinity: Gaussian)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;100]</td>
  *      </tr></table>
  */
 
@@ -1652,42 +2212,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_crec_iso_pearson_v(scala
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1728,42 +2314,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_sq_iso_lorentzian_v(scal
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant a</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1803,45 +2415,73 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_sq_iso_gaussian_v(scalar
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant a</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>peak shape shape parameter (n=1: Lorentzian, n->infinity: Gaussian)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;100]</td>
  *      </tr></table>
  */
 
@@ -1886,42 +2526,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_sq_iso_pearson_v(scalar 
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -1961,42 +2627,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_sc_aniso_lorentzian_v(sc
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -2036,45 +2728,73 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_sc_aniso_gaussian_v(scal
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>peak shape shape parameter (n=1: Lorentzian, n->infinity: Gaussian)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;100]</td>
  *      </tr></table>
  */
 
@@ -2115,42 +2835,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_sc_aniso_pearson_v(scala
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -2190,42 +2936,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_sq_aniso_lorentzian_v(sc
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -2265,45 +3037,73 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_sq_aniso_gaussian_v(scal
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>peak shape shape parameter (n=1: Lorentzian, n->infinity: Gaussian)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;100]</td>
  *      </tr></table>
  */
 
@@ -2343,42 +3143,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_sq_aniso_pearson_v(scala
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>lattice constant b</td>
+ *       <td>(default=30)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -2418,42 +3244,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_crec_aniso_lorentzian_v(
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>lattice constant b</td>
+ *       <td>(default=30)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -2493,45 +3345,73 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_crec_aniso_gaussian_v(sc
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
  *       <td>lattice constant b</td>
+ *       <td>(default=30)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>peak shape shape parameter (n=1: Lorentzian, n->infinity: Gaussian)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;100]</td>
  *      </tr></table>
  */
 
@@ -2571,42 +3451,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_crec_aniso_pearson_v(sca
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -2646,42 +3552,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_lam_aniso_lorentzian_v(s
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -2721,45 +3653,73 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_lam_aniso_gaussian_v(sca
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>peak shape shape parameter (n=1: Lorentzian, n->infinity: Gaussian)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;100]</td>
  *      </tr></table>
  */
 
@@ -2799,42 +3759,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_lam_aniso_pearson_v(scal
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -2874,42 +3860,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_hex_aniso_lorentzian_v(s
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -2949,45 +3961,73 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_hex_aniso_gaussian_v(sca
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>peak shape shape parameter (n=1: Lorentzian, n->infinity: Gaussian)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;100]</td>
  *      </tr></table>
  */
 
@@ -3027,42 +4067,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_hex_aniso_pearson_v(scal
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -3102,42 +4168,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_hcp_aniso_lorentzian_v(s
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -3177,45 +4269,73 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_hcp_aniso_gaussian_v(sca
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>peak shape shape parameter (n=1: Lorentzian, n->infinity: Gaussian)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;100]</td>
  *      </tr></table>
  */
 
@@ -3255,42 +4375,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_hcp_aniso_pearson_v(scal
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -3330,42 +4476,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_fcc_aniso_lorentzian_v(s
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -3405,45 +4577,73 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_fcc_aniso_gaussian_v(sca
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>peak shape shape parameter (n=1: Lorentzian, n->infinity: Gaussian)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;100]</td>
  *      </tr></table>
  */
 
@@ -3484,42 +4684,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_fcc_aniso_pearson_v(scal
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -3559,42 +4785,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_bcc_aniso_lorentzian_v(s
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -3634,45 +4886,73 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_bcc_aniso_gaussian_v(sca
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>peak shape shape parameter (n=1: Lorentzian, n->infinity: Gaussian)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;100]</td>
  *      </tr></table>
  */
 
@@ -3713,42 +4993,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_bcc_aniso_pearson_v(scal
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>lattice constant</td>
+ *       <td>(default=25)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -3788,42 +5094,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_bct_iso_lorentzian_v(sca
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>lattice constant</td>
+ *       <td>(default=25)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -3863,45 +5195,73 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_bct_iso_gaussian_v(scala
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>lattice constant</td>
+ *       <td>(default=25)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b cL</td>
  *       <td>scaling constant for Z0</td>
+ *       <td>(default=1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>peak shape shape parameter (n=1: Lorentzian, n->infinity: Gaussian)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;100]</td>
  *      </tr></table>
  */
 
@@ -3941,42 +5301,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_bct_iso_pearson_v(scalar
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>lattice constant</td>
+ *       <td>(default=25)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -4016,42 +5402,68 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_bct_aniso_lorentzian_v(s
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>lattice constant</td>
+ *       <td>(default=25)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -4091,45 +5503,73 @@ sasfit_ordered_particle_systems_DLLEXP scalar sasfit_sq_bct_aniso_gaussian_v(sca
  *      <table border="0"><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=20)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>lattice constant</td>
+ *       <td>(default=25)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_a</td>
  *       <td>peak Gaussian lattice point distribution</td>
+ *       <td>(default=0.05)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_q</td>
  *       <td>radial peak width</td>
+ *       <td>(default=0.01)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta_psi</td>
  *       <td>azimuthal peak width</td>
+ *       <td>(default=0.02)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b yaw</td>
- *       <td>dummy</td>
+ *       <td>yaw angle (deg): rotation of the lattice about z</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b pitch</td>
- *       <td>dummy</td>
+ *       <td>pitch angle (deg): rotation about the new y axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b Gier</td>
- *       <td>dummy</td>
+ *       <td>\b roll</td>
+ *       <td>roll angle (deg): rotation about the new x axis</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Psi (deg)</td>
  *       <td>azimuthal angle in detector plane in degree (Psi = 0: horizontal)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
  *       <td>wavelength in reciprocal units of q</td>
+ *       <td>(default=0.6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b max(hkl)</td>
  *       <td>maximum considered values for hkl</td>
+ *       <td>(default=4)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
  *       <td>peak shape shape parameter (n=1: Lorentzian, n->infinity: Gaussian)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;100]</td>
  *      </tr></table>
  */
 

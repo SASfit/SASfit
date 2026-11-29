@@ -51,30 +51,48 @@
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>avg. cylinder radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dR_ratio</td>
- *       <td>Gaussian width parameter </td>
+ *       <td>Gaussian width parameter</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=15)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b da_ratio</td>
  *       <td>paracrystalline distortion parameter</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b version(SQ)</td>
  *       <td>parameter how to handle forward scattering of S(q)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b L</td>
  *       <td>Length of cylinder</td>
+ *       <td>(default=100)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_L</td>
  *       <td>LogNormal width parameter for cylinder length</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -115,24 +133,38 @@ sasfit_paracryst_hex_cyl_DLLEXP scalar sasfit_ff_paracryst_hex_cyl_rnd_v(scalar 
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>avg. cylinder radius</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dR_ratio</td>
- *       <td>Gaussian width parameter </td>
+ *       <td>Gaussian width parameter</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b a</td>
  *       <td>lattice constant</td>
+ *       <td>(default=15)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b da_ratio</td>
  *       <td>paracrystalline distortion parameter</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b version(SQ)</td>
  *       <td>parameter how to handle forward scattering of S(q)</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

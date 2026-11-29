@@ -25,7 +25,7 @@ scalar sasfit_ff_chain_parabolic_profile(scalar q, sasfit_param * param)
 	RW_SAW = 2.0;
 
 	RADAVG = 1.0;
-	PEP    = 0.0;
+	PEP_FLAG = 0.0; // 2026-11-28: was PEP = 0 (overwrote p[15] = t_brush_const / p)
 
 	R_CORE = 0.0;
 	if ((R_TOT-T_SHELL) > 0) {
@@ -66,6 +66,6 @@ scalar sasfit_ff_chain_parabolic_profile_v(scalar q, sasfit_param * param, int d
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	// insert your code here
-	return V(R_CORE+T_SH+2.*sqrt(5./3.)*RG,param);
+	return V(R_TOT+2.*sqrt(5./3.)*RG,param); // 2026-11-28: R_core + t_sh of the last call -> R_tot
 }
 

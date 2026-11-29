@@ -243,8 +243,11 @@ scalar i_meas_kern(scalar x, sasfit_param *param)
 	scalar r_ad[2];
 	scalar s_ad[2];
 
-	if 	(LAM_CENTER != 0.0  || D_LAM_LAM != 0.0) {	
+	// 2026-11-28: wavelength distribution only for D_LAM_LAM != 0 (D_LAM_LAM = 0: lambda = LAM_CENTER, was lambda = t)
+	if 	(D_LAM_LAM != 0.0) {
 		LAMBDA = x;
+	} else if (LAM_CENTER != 0.0) {
+		LAMBDA = LAM_CENTER;
 	} else {
 		LAMBDA = 0.0;
 		TIME = x;
@@ -298,8 +301,10 @@ scalar i_meas_kern(scalar x, sasfit_param *param)
 									+0*r_ad[1]*T_out(1,p_out,param));
 
 
-	if 	(LAM_CENTER != 0.0  || D_LAM_LAM != 0.0) {	
+	if 	(D_LAM_LAM != 0.0) {
 		return triangle(LAMBDA,LAM_CENTER,LAM_CENTER*D_LAM_LAM)*res;
+	} else if (LAM_CENTER != 0.0 || (DELTA_T_BOTTOM == 0.0 && DELTA_T_TOP == 0.0)) {
+		return res; // 2026-11-28: no distribution (was a triangle / trapezoid of zero width: 0 or inf)
 	} else {
 		return isosceles_trapezoid(TIME,DELTA_T_BOTTOM,DELTA_T_TOP,SD)*res;
 	}
@@ -313,6 +318,8 @@ scalar i_measured(scalar t, sasfit_param *param)
 	FNUC = 1.0 * gsl_pow_6(R/R_AV);
 	FMAG = FNUC/FNUC_FMAG;
 	TIME = t;
+	DELTA_T_BOTTOM = 0.0; // 2026-11-28: no time distribution outside TISANE (values left over from a TISANE call)
+	DELTA_T_TOP = 0.0;
 
 	if (D_LAM_LAM == 0) {
 		return i_meas_kern(t,param);

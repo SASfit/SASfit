@@ -51,18 +51,28 @@
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>radius of sphere in nm</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lam_sol</td>
  *       <td>wavelength of light in solvent in nm</td>
+ *       <td>(default=6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b m_re</td>
  *       <td>real part of relative refraction index</td>
+ *       <td>(default=1.2)</td>
+ *       <td>(0;10)</td>
  *      </tr><tr>
  *       <td>\b m_im</td>
  *       <td>imaginary part of relative refraction index</td>
+ *       <td>(default=0)</td>
+ *       <td>(-10;10)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>pol=0: unpolarized\np>0 (p<0) polarization parralel (perpendiculat) to scattering plane</td>
+ *       <td>(default=0)</td>
+ *       <td>[-1;1]</td>
  *      </tr></table>
  */
 
@@ -103,27 +113,43 @@ sasfit_mie_DLLEXP scalar sasfit_ff_miesphere_v(scalar q, sasfit_param * p, int d
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>core radius of sphere in nm</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dR</td>
  *       <td>shell thickness of sphere in nm</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lam_sol</td>
  *       <td>wavelength of light in solvent in nm</td>
+ *       <td>(default=6)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b mc_re</td>
  *       <td>real part of relative refraction index of core</td>
+ *       <td>(default=1.5)</td>
+ *       <td>(0;10)</td>
  *      </tr><tr>
  *       <td>\b mc_im</td>
  *       <td>maginary part of relative refraction index of core</td>
+ *       <td>(default=0)</td>
+ *       <td>(-10;10)</td>
  *      </tr><tr>
  *       <td>\b ms_re</td>
  *       <td>real part of relative refraction index of shell</td>
+ *       <td>(default=1.2)</td>
+ *       <td>(0;10)</td>
  *      </tr><tr>
  *       <td>\b ms_im</td>
  *       <td>maginary part of relative refraction index of shell</td>
+ *       <td>(default=0)</td>
+ *       <td>(-10;10)</td>
  *      </tr><tr>
  *       <td>\b pol</td>
  *       <td>pol=0: unpolarized\np>0 (p<0) polarization parralel (perpendiculat) to scattering plane</td>
+ *       <td>(default=0)</td>
+ *       <td>[-1;1]</td>
  *      </tr></table>
  */
 
