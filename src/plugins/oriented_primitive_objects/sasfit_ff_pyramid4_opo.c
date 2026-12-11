@@ -27,8 +27,8 @@ scalar sasfit_ff_pyramid4_opo(scalar q, sasfit_param * param)
     if (H_R==0) return 0;
 
 	opod.a = A;
-	opod.b = B;
-	opod.c = C;
+	opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	opod.c = A*C;
 	opod.param = param;
     opod.Rotation.convention = yaw_pitch_roll;
     opo_setEulerAngles(&opod,ALPHA,BETA,GAMMA);
@@ -57,8 +57,8 @@ scalar sasfit_ff_pyramid4_opo_f(scalar q, sasfit_param * param)
     SASFIT_CHECK_COND(SASFIT_EQUAL(opo_set_e(opod.ec,EC_X,EC_Y,EC_Z),0.0),param,"vector [EC_X,EC_Y,EC_Z] must have a norm != 0");
 
 	opod.a = A;
-	opod.b = B;
-	opod.c = C;
+	opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	opod.c = A*C;
 	opod.param = param;
     opo_setConvention(&opod,yaw_pitch_roll);
  //   opod.Rotation.convention =Z1_X2_Y3;

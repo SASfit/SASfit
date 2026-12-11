@@ -40,8 +40,8 @@ scalar sasfit_ff_ellipsoid_opo_random(scalar q, sasfit_param * param)
     SASFIT_CHECK_COND(SASFIT_EQUAL(opo_set_e(ell_opod.ec,EC_X,EC_Y,EC_Z),0.0),param,"vector [EC_X,EC_Y,EC_Z] must have a norm != 0");
 
 	ell_opod.a = A;
-	ell_opod.b = B;
-	ell_opod.c = C;
+	ell_opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	ell_opod.c = A*C;
     ell_opod.Rotation.convention = yaw_pitch_roll;
     opo_setEulerAngles(&ell_opod,0,0,0);
     opo_init(&ell_opod);
@@ -64,8 +64,8 @@ scalar sasfit_ff_ellipsoid_opo_random_f(scalar q, sasfit_param * param)
     SASFIT_CHECK_COND(SASFIT_EQUAL(opo_set_e(ell_opod.ec,EC_X,EC_Y,EC_Z),0.0),param,"vector [EC_X,EC_Y,EC_Z] must have a norm != 0");
 
 	ell_opod.a = A;
-	ell_opod.b = B;
-	ell_opod.c = C;
+	ell_opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	ell_opod.c = A*C;
     ell_opod.Rotation.convention = yaw_pitch_roll;
     opo_setEulerAngles(&ell_opod,ALPHA,BETA,GAMMA);
     opo_init(&ell_opod);
@@ -85,8 +85,8 @@ scalar sasfit_ff_ellipsoid_opo_random_v(scalar q, sasfit_param * param, int dist
 
 	// insert your code here
     ell_opod.a = A;
-	ell_opod.b = B;
-	ell_opod.c = C;
+	ell_opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	ell_opod.c = A*C;
     ell_opod.Rotation.convention = yaw_pitch_roll;
     opo_setEulerAngles(&ell_opod,ALPHA,BETA,GAMMA);
     opo_init(&ell_opod);

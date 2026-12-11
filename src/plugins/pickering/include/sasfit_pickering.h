@@ -49,19 +49,29 @@
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_o</td>
- *       <td>radius of core </td>
+ *       <td>radius of core</td>
+ *       <td>(default=500)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R_p</td>
- *       <td>radius of the particles on </td>
+ *       <td>radius of the particles on</td>
+ *       <td>(default=20)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b delta</td>
  *       <td>penetration depth of pickering particles (-1,1)</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n</td>
  *       <td>number of pickering particles</td>
+ *       <td>(default=50)</td>
+ *       <td>[1;1000]</td>
  *      </tr><tr>
  *       <td>\b exvol</td>
  *       <td>exvol==0 (random); exvol!=0 no overlapp allowed</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 

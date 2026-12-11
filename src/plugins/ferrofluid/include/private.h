@@ -55,7 +55,8 @@ scalar FFAcor(scalar q, scalar s, scalar Rco, scalar Rch,sasfit_param *param);
 // #define P0 param->p[0]
 //
 
-#define R_TOT					param->p[0]
+#define R_C0					param->p[0]		// core radius without the solid shell
+#define R_TOT					(R_CORE+T_SH)	// outer radius of the solid shell (grafting surface)
 #define T_SHELL					param->p[1]
 #define SNAGG					param->p[2]
 #define SIGMA					1.0/SNAGG

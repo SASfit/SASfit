@@ -62,6 +62,7 @@ static scalar demo_ff_sphere_amplitude(scalar q, sasfit_param *param)
 
 static rshs_system g_sys = {0};
 static double g_last_R=-1, g_last_srel=-1, g_last_phi=-1, g_last_tau=-1;
+static int g_last_nclass=-1; /* 2026-11-28: the cache test ignored nclass */
 
 scalar sasfit_ff_RobertusSHS_GenericDemo(scalar q, sasfit_param * param)
 {
@@ -81,7 +82,7 @@ scalar sasfit_ff_RobertusSHS_GenericDemo(scalar q, sasfit_param * param)
 	// Dmean here too, not from the raw R.
 	Dmean = 2.0 * R;
 
-	if (R != g_last_R || SIGMA_REL != g_last_srel || PHI != g_last_phi || TAU != g_last_tau) {
+	if (R != g_last_R || SIGMA_REL != g_last_srel || PHI != g_last_phi || TAU != g_last_tau || nclass != g_last_nclass) {
 		sasfit_param sd_param; sd_param.p[0] = Dmean; sd_param.p[1] = SIGMA_REL * Dmean;
 		sd_adapter_ctx sdctx = { demo_sd_lognormal, &sd_param };
 
@@ -94,7 +95,7 @@ scalar sasfit_ff_RobertusSHS_GenericDemo(scalar q, sasfit_param * param)
 			sasfit_param_set_err(param, DBGINFO(SASFIT_ERR_PREFIX "%s !\n"), rshs_last_error());
 			return SASFIT_RETURNVAL_ON_ERROR;
 		}
-		g_last_R=R; g_last_srel=SIGMA_REL; g_last_phi=PHI; g_last_tau=TAU;
+		g_last_R=R; g_last_srel=SIGMA_REL; g_last_phi=PHI; g_last_tau=TAU; g_last_nclass=nclass;
 	}
 
 	sasfit_param ff_param; ff_param.p[1] = DRHO;

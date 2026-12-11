@@ -55,8 +55,8 @@ scalar sasfit_ff_cone6_opo_random(scalar q, sasfit_param * param)
     if (A*B*C*H_R == 0.0) return 0;
 
 	cone6_opod.a = A;
-	cone6_opod.b = B;
-	cone6_opod.c = C;
+	cone6_opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	cone6_opod.c = A*C;
 	cone6_opod.param = param;
     cone6_opod.Rotation.convention = yaw_pitch_roll;
     opo_setEulerAngles(&cone6_opod,0,0,0);
@@ -82,8 +82,8 @@ scalar sasfit_ff_cone6_opo_random_f(scalar q, sasfit_param * param)
     if (A*B*C*H_R == 0.0) return 0;
 
 	cone6_opod.a = A;
-	cone6_opod.b = B;
-	cone6_opod.c = C;
+	cone6_opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	cone6_opod.c = A*C;
 	cone6_opod.param = param;
     opo_setConvention(&cone6_opod,yaw_pitch_roll);
     opo_setEulerAngles(&cone6_opod,0,0,0);

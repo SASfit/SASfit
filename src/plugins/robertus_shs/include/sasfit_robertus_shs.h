@@ -71,19 +71,29 @@
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>mean hard-sphere (interaction) radius in [nm]</td>
+ *       <td>(default=30)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_rel</td>
  *       <td>relative width sigma/R of the size distribution</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>hard-sphere volume fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b tau</td>
  *       <td>stickiness (Baxter convention; small = sticky, large = hard sphere)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dist</td>
  *       <td>size distribution: 1=Schulz-Zimm, 2=LogNormal, 3=Gaussian, 4=Weibull,
  *           5=BiLogNormal (sum of two lognormals, see \b Rmean2/\b sigma_rel2/\b w1 below)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;5]</td>
  *      </tr><tr>
  *       <td>\b nclass</td>
  *       <td>number of size classes used to discretise the distribution (3-300;
@@ -92,27 +102,43 @@
  *           willing to wait" limit (nclass=300 still solves in well
  *           under 1s), not a numerical one; see robertus_shs_core.h for
  *           details)</td>
- *      </tr><tr>
- *       <td>\b Rmean2</td>
- *       <td>(only used if \b dist=5) mean radius of the second lognormal mode in [nm]</td>
- *      </tr><tr>
- *       <td>\b sigma_rel2</td>
- *       <td>(only used if \b dist=5) relative width sigma/R of the second lognormal mode</td>
- *      </tr><tr>
- *       <td>\b w1</td>
- *       <td>(only used if \b dist=5) weight of mode 1 in [0,1]; mode 2's weight is 1-w1</td>
+ *       <td>(default=15)</td>
+ *       <td>[3;300]</td>
  *      </tr><tr>
  *       <td>\b t_shell</td>
  *       <td>shell thickness in [nm], same for every size class</td>
+ *       <td>(default=3)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b rho_core</td>
  *       <td>core scattering-length/electron density</td>
+ *       <td>(default=3e-6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b rho_shell</td>
  *       <td>shell scattering-length/electron density</td>
+ *       <td>(default=1e-6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b rho_solv</td>
  *       <td>solvent scattering-length/electron density</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b Rmean2</td>
+ *       <td>(only used if \b dist=5) mean radius of the second lognormal mode in [nm]</td>
+ *       <td>(default=60)</td>
+ *       <td>(0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b sigma_rel2</td>
+ *       <td>(only used if \b dist=5) relative width sigma/R of the second lognormal mode</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b w1</td>
+ *       <td>(only used if \b dist=5) weight of mode 1 in [0,1]; mode 2's weight is 1-w1</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 
@@ -158,19 +184,29 @@ sasfit_robertus_shs_DLLEXP scalar sasfit_ff_RobertusSHS_CoreShell_v(scalar q, sa
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>mean hard-sphere (interaction) radius in [nm]</td>
+ *       <td>(default=30)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_rel</td>
  *       <td>relative width sigma/R of the size distribution</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>hard-sphere volume fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b tau</td>
  *       <td>stickiness (Baxter convention)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dist</td>
  *       <td>size distribution: 1=Schulz-Zimm, 2=LogNormal, 3=Gaussian, 4=Weibull,
  *           5=BiLogNormal (sum of two lognormals, see \b Rmean2/\b sigma_rel2/\b w1 below)</td>
+ *       <td>(default=2)</td>
+ *       <td>[1;5]</td>
  *      </tr><tr>
  *       <td>\b nclass</td>
  *       <td>number of size classes (3-300; solved via SUNDIALS KINSOL/GMRES,
@@ -178,24 +214,38 @@ sasfit_robertus_shs_DLLEXP scalar sasfit_ff_RobertusSHS_CoreShell_v(scalar q, sa
  *           "how long are you willing to wait" limit (nclass=300 still solves
  *           in well under 1s), not a numerical one; see robertus_shs_core.h
  *           for details)</td>
- *      </tr><tr>
- *       <td>\b Rmean2</td>
- *       <td>(only used if \b dist=5) mean radius of the second lognormal mode in [nm]</td>
- *      </tr><tr>
- *       <td>\b sigma_rel2</td>
- *       <td>(only used if \b dist=5) relative width sigma/R of the second lognormal mode</td>
- *      </tr><tr>
- *       <td>\b w1</td>
- *       <td>(only used if \b dist=5) weight of mode 1 in [0,1]; mode 2's weight is 1-w1</td>
+ *       <td>(default=15)</td>
+ *       <td>[3;300]</td>
  *      </tr><tr>
  *       <td>\b sigma_fuzzy</td>
  *       <td>interface diffuseness (rms width) in [nm], same for every size class</td>
+ *       <td>(default=2)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b rho_particle</td>
  *       <td>particle scattering-length/electron density</td>
+ *       <td>(default=3e-6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b rho_solv</td>
  *       <td>solvent scattering-length/electron density</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b Rmean2</td>
+ *       <td>(only used if \b dist=5) mean radius of the second lognormal mode in [nm]</td>
+ *       <td>(default=60)</td>
+ *       <td>(0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b sigma_rel2</td>
+ *       <td>(only used if \b dist=5) relative width sigma/R of the second lognormal mode</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
+ *      </tr><tr>
+ *       <td>\b w1</td>
+ *       <td>(only used if \b dist=5) weight of mode 1 in [0,1]; mode 2's weight is 1-w1</td>
+ *       <td>(default=0.5)</td>
+ *       <td>[0;1]</td>
  *      </tr></table>
  */
 
@@ -245,15 +295,23 @@ sasfit_robertus_shs_DLLEXP scalar sasfit_ff_RobertusSHS_Fuzzy_v(scalar q, sasfit
  *      <table border="0"><tr>
  *       <td>\b R</td>
  *       <td>mean hard-sphere (interaction) radius in [nm]</td>
+ *       <td>(default=30)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sigma_rel</td>
  *       <td>relative width sigma/R of the size distribution</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>hard-sphere volume fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b tau</td>
  *       <td>stickiness (Baxter convention)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nclass</td>
  *       <td>number of size classes (3-300; solved via SUNDIALS KINSOL/GMRES,
@@ -261,9 +319,13 @@ sasfit_robertus_shs_DLLEXP scalar sasfit_ff_RobertusSHS_Fuzzy_v(scalar q, sasfit
  *           "how long are you willing to wait" limit (nclass=300 still solves
  *           in well under 1s), not a numerical one; see robertus_shs_core.h
  *           for details)</td>
+ *       <td>(default=15)</td>
+ *       <td>[3;300]</td>
  *      </tr><tr>
  *       <td>\b drho</td>
  *       <td>particle-minus-solvent scattering-length/electron density contrast</td>
+ *       <td>(default=1e-6)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

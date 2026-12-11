@@ -13,7 +13,7 @@ scalar egu_w_l_profile_PcsPlanar(scalar x, sasfit_param *param) {
 	qmod = Q;
 	y = sasfit_sd_egu_w_l_v(x,param,DISTRIBUTION_CUMULATIVE);
 	u=qmod*x;
-	fsp = N*(1-y)*2*cos(u);
+	fsp = (N-y)* /* 2026-11-28: y = CDF = N F (was N*(1-y)) */ 2*cos(u);
 	return fsp;
 }
 

@@ -554,7 +554,7 @@ scalar Fbilayer(scalar q, scalar Ri, scalar Ro, scalar sigmai, scalar sigmao, sa
     sigmaiPsigmao = sigmai+sigmao;
 
     if (q*(Ro+sigmao*5) < 1e-1) {
-        if (sigmai=sigmao) {
+        if (sigmai==sigmao) { // 2026-11-28: was the assignment sigmai=sigmao (always the equal-width series, with sigmai overwritten)
             return (M_PI*(-exp(-(Ri + Ro)/sigmao)*15*sigmao3*(-2 + q2*sigmao2)
 
 		+

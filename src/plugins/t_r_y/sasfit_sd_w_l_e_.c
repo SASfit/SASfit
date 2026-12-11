@@ -64,14 +64,14 @@ scalar sasfit_sd_w_l_e__v(scalar u, sasfit_param * param, int dist)
         case DISTRIBUTION_PROBABILITY:
                 x = u;
                 if (x<0) return 0.0;
-                tmp = -BETA*log(1-Lindley_F_R(x,THETA));
+                tmp = BETA*(THETA*x-log1p(THETA*x/(THETA+1))); // 2026-11-28: -log(1-F_Lindley) without cancellation (was -BETA*log(1-Lindley_F_R(x,THETA)))
                 return N*ALPHA*BETA*THETA*THETA*(1+x)/(1+THETA+THETA*x)
                         *pow(tmp,ALPHA-1)*exp(-pow(tmp,ALPHA));
                 break;
         case DISTRIBUTION_CUMULATIVE:
                 x = u;
                 if (x<0) return 0.0;
-                tmp = -BETA*log(1-Lindley_F_R(x,THETA));
+                tmp = BETA*(THETA*x-log1p(THETA*x/(THETA+1))); // 2026-11-28: -log(1-F_Lindley) without cancellation (was -BETA*log(1-Lindley_F_R(x,THETA)))
                 return N*(1-exp(-pow(tmp,ALPHA)));
                 break;
         case DISTRIBUTION_MEDIAN:

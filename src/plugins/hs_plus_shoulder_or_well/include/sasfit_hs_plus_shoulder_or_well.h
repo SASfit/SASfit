@@ -326,24 +326,38 @@ sasfit_hs_plus_shoulder_or_well_DLLEXP scalar sasfit_sq_thin_square_well_potenti
  *      <table border="0"><tr>
  *       <td>\b RHS</td>
  *       <td>hard sphere repulsion radius</td>
+ *       <td>(default=10)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy</td>
+ *       <td>(default=0)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.2)</td>
+ *       <td>(0;1]</td>
  *      </tr><tr>
  *       <td>\b delta1</td>
  *       <td>first piecewise constant segment</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b E1/kBT</td>
  *       <td>depth/hight of first piecewise segment in units of kBT</td>
+ *       <td>(default=0.5)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b delkta2</td>
- *       <td> second piecewise constant segment</td>
+ *       <td>\b delta2</td>
+ *       <td>second piecewise constant segment</td>
+ *       <td>(default=2)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b E2/kBT</td>
  *       <td>depth/hight of second piecewise segment in units of kBT</td>
+ *       <td>(default=-0.3)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  */
 

@@ -16,7 +16,9 @@ void calcPmr (long k, scalar u, scalar P1r, scalar *Pmr) {
     long i;
 	for (i=1; i < k ;i++)
 	{
-		(*Pmr) = (*Pmr) + (k-i)*exp(-0.5*u*(i-1.0));
+		// 2026-12-10: Gaussian junction-to-junction factor exp(-q^2 Rg^2 (i-1)/2) (was exp(-u (i-1)/2) with
+		// u = q Rg, odd in q, i.e. no Guinier behaviour); u = q Rg as in the Casassa term P1r
+		(*Pmr) = (*Pmr) + (k-i)*exp(-0.5*u*u*(i-1.0));
 	}
 
 	(*Pmr) = P1r/(1.0*k) + 2.0/(1.0*k*k)*P1r*P1r*(*Pmr);

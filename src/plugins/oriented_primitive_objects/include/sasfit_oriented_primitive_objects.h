@@ -70,9 +70,9 @@
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
@@ -90,9 +90,9 @@
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third half axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
@@ -197,9 +197,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_cylinder_opo_v(scalar 
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
@@ -217,9 +217,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_cylinder_opo_v(scalar 
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third half axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
@@ -324,9 +324,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_cylinder_opo_azimuthal
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
@@ -344,9 +344,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_cylinder_opo_azimuthal
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third half axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
@@ -665,9 +665,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_parallelepiped_opo_ran
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
@@ -685,9 +685,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_parallelepiped_opo_ran
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third half axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
@@ -792,9 +792,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_ellipsoid_opo_v(scalar
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
@@ -812,9 +812,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_ellipsoid_opo_v(scalar
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third half axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
@@ -1437,8 +1437,8 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_superellipsoid_opo_ran
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -1457,8 +1457,8 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_superellipsoid_opo_ran
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third half axis</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -1574,8 +1574,8 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_superquadrics_opo_v(sc
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -1594,8 +1594,8 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_superquadrics_opo_v(sc
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third half axis</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -1711,8 +1711,8 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_superquadrics_opo_rand
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -1731,8 +1731,8 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_superquadrics_opo_rand
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third half axis</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -1908,8 +1908,8 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_supershape_opo_v(scala
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -1928,8 +1928,8 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_supershape_opo_v(scala
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third half axis</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -2105,8 +2105,8 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_supershape_opo_random_
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -2125,8 +2125,8 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_supershape_opo_random_
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third half axis</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -2322,8 +2322,8 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_supertoroid_helix_opo_
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -2342,8 +2342,8 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_supertoroid_helix_opo_
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third half axis</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -2539,8 +2539,8 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_supertoroid_helix_opo_
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -2559,8 +2559,8 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_supertoroid_helix_opo_
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third half axis</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -2736,8 +2736,8 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_rationalsupershape_opo
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -2756,8 +2756,8 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_rationalsupershape_opo
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third half axis</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -2933,9 +2933,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_rationalsupershape_opo
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
@@ -2953,9 +2953,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_rationalsupershape_opo
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
@@ -3070,9 +3070,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_tetrahedra__opo__v(sca
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
@@ -3090,9 +3090,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_tetrahedra__opo__v(sca
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
@@ -3441,9 +3441,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_octahedra__opo_random_
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
@@ -3461,9 +3461,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_octahedra__opo_random_
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
@@ -3568,9 +3568,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_rhombic_dodecahedra__o
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
@@ -3588,9 +3588,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_rhombic_dodecahedra__o
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
@@ -3835,9 +3835,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_hexahedra__opo_random_
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
@@ -3855,9 +3855,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_hexahedra__opo_random_
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
@@ -3972,9 +3972,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_cone_opo_v(scalar q, s
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
@@ -3992,9 +3992,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_cone_opo_v(scalar q, s
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
@@ -4109,9 +4109,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_cone_opo_random_v(scal
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
@@ -4129,9 +4129,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_cone_opo_random_v(scal
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
@@ -4246,9 +4246,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_pyramid4_opo_v(scalar 
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
@@ -4266,9 +4266,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_pyramid4_opo_v(scalar 
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
@@ -4383,9 +4383,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_pyramid4_opo_random_v(
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
@@ -4403,9 +4403,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_pyramid4_opo_random_v(
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>
@@ -4520,9 +4520,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_cone6_opo_v(scalar q, 
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b b</td>
- *       <td>length of second half axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b mu=b/a</td>
+ *       <td>b=mu*a: length of second half axis</td>
+ *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eb_x</td>
@@ -4540,9 +4540,9 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_cone6_opo_v(scalar q, 
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
- *       <td>\b c</td>
- *       <td>length of third axis</td>
- *       <td>(default=10)</td>
+ *       <td>\b nu=c/a</td>
+ *       <td>c=nu*a: length of third half axis</td>
+ *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b ec_x</td>

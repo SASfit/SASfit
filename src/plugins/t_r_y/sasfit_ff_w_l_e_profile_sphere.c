@@ -13,7 +13,7 @@ scalar w_l_e_profile_sphere(scalar x, sasfit_param *param) {
 	qmod = Q;
 	y = sasfit_sd_w_l_e__v(x,param,DISTRIBUTION_CUMULATIVE);
 	u=qmod*x;
-	fsp = N*(1-y)*4*M_PI*x*x*gsl_sf_bessel_j0(u);
+	fsp = (N-y)* /* 2026-11-28: y = CDF = N F (was N*(1-y)) */ 4*M_PI*x*x*gsl_sf_bessel_j0(u);
 	return fsp;
 }
 

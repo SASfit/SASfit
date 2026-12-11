@@ -55,8 +55,8 @@ scalar sasfit_ff_cone_opo_random(scalar q, sasfit_param * param)
     if (A*B*C*H_R == 0.0) return 0;
 
 	cone_opod.a = A;
-	cone_opod.b = B;
-	cone_opod.c = C;
+	cone_opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	cone_opod.c = A*C;
 	cone_opod.param = param;
     cone_opod.Rotation.convention = yaw_pitch_roll;
     opo_setEulerAngles(&cone_opod,0,0,0);
@@ -80,8 +80,8 @@ scalar sasfit_ff_cone_opo_random_f(scalar q, sasfit_param * param)
     SASFIT_CHECK_COND(SASFIT_EQUAL(opo_set_e(cone_opod.ec,EC_X,EC_Y,EC_Z),0.0),param,"vector [EC_X,EC_Y,EC_Z] must have a norm != 0");
 
 	cone_opod.a = A;
-	cone_opod.b = B;
-	cone_opod.c = C;
+	cone_opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	cone_opod.c = A*C;
 	cone_opod.param = param;
     opo_setConvention(&cone_opod,yaw_pitch_roll);
  //   cone_opod.Rotation.convention =Z1_X2_Y3;

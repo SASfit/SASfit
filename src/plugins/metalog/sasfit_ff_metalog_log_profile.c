@@ -17,7 +17,8 @@ scalar sasfit_ff_metalog_log_profile(scalar x, sasfit_param * param)
 
 	param->p[1]=0;
 
-    return N*(1-sasfit_sd_metalog_log_clipped_v(x,param,DISTRIBUTION_CUMULATIVE));
+    return N-sasfit_sd_metalog_log_clipped_v(x,param,DISTRIBUTION_CUMULATIVE); // 2026-11-28: the CDF is N F (was N*(1-CDF))
+    //;
 }
 
 scalar sasfit_ff_metalog_log_profile_f(scalar q, sasfit_param * param)

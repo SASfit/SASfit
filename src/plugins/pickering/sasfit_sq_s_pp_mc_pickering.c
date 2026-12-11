@@ -30,7 +30,7 @@ scalar sasfit_sq_s_pp_mc_pickering(scalar q, sasfit_param * param)
 	static int idum=-1;
 	int i,j,m,k,overlap,try;
 	static scalar phi,theta,r_i[MAXN][3][10*MAXN],sum[10*MAXN];
-	static scalar oR_O=-1, oR_P=-1, oDELTA=-1,oEXVOL=-1;
+	static scalar oR_O=-1, oR_P=-1, oDELTA=-1,oEXVOL=-1, oN=-1; // 2026-12-10: oN
 	static int oNav=-1, Nav=NRND;
 
 	if (idum < 0) {
@@ -47,7 +47,7 @@ scalar sasfit_sq_s_pp_mc_pickering(scalar q, sasfit_param * param)
 		gsl_rng_set (r1, ctime);
 		T2 = gsl_rng_default;
 		r2 = gsl_rng_alloc(T1);
-		gsl_rng_set (r1, ctime+3);
+		gsl_rng_set (r2, ctime+3); // 2026-12-10: seed r2 (r1 was seeded twice, r2 kept the GSL default seed)
 	}
 
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
@@ -71,8 +71,10 @@ scalar sasfit_sq_s_pp_mc_pickering(scalar q, sasfit_param * param)
          (oR_P != R_P) ||
          (oDELTA != DELTA) ||
          (oNav != Nav) ||
-         (oEXVOL != EXVOL)) {
-        R_O = R_O;
+         (oEXVOL != EXVOL) ||
+         (oN != N)) { // 2026-12-10: a new n needs new configurations
+        oR_O = R_O; // 2026-12-10: was R_O = R_O, so the configurations were redrawn at every q
+        oN = N;
         oR_P = R_P;
         oDELTA = DELTA;
         oNav = Nav;

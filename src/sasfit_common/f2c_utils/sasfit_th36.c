@@ -52,6 +52,32 @@ struct {
 
 doublereal invesicle4a_(doublereal * r0);
 doublereal invesicle4_(doublereal * r0, doublereal * n);
+
+/* 2026-12-10: structure factor of the n shells, Frielinghaus, Phys. Rev. E 76, 051603 (2007), eq. (11):
+ *   sv = sum_{i,j=1..n} a_i a_j K^|i-j| / qa^2,  a_j = j sin(j qa),  qa = q r0 (r0 = shell spacing).
+ * Recursion G_1 = 0, G_j = K (G_{j-1} + a_{j-1}); sv = (sum a_j^2 + 2 sum a_j G_j) / qa^2.
+ * Replaces the 31-term closed form (A1)/(A2), which lost all digits for K close to 1 (small Rshift:
+ * negative intensities and spikes at q r0 = 2 pi k); the clamp Rshift >= Rmain/2 is no longer needed. */
+static doublereal th36_shell_sum(doublereal qa, doublereal k, doublereal n)
+{
+    integer j, nj;
+    doublereal a, a_prev = 0., g = 0., tot = 0.;
+    nj = (integer) (n + .5);
+    if (qa < 1e-8) {
+	for (j = 1; j <= nj; ++j) {
+	    if (j > 1) g = k * (g + (j - 1.) * (j - 1.));
+	    tot += (doublereal) j * j * ((doublereal) j * j + 2. * g);
+	}
+	return tot;
+    }
+    for (j = 1; j <= nj; ++j) {
+	if (j > 1) g = k * (g + a_prev);
+	a = j * sin(j * qa);
+	tot += a * (a + 2. * g);
+	a_prev = a;
+    }
+    return tot / (qa * qa);
+}
 doublereal oszi_(doublereal * a, doublereal * b);
 doublereal s14aaf_(doublereal * x, integer * ifail);
 doublereal s14abf_(doublereal * x, integer * ifail);
@@ -219,9 +245,7 @@ i8,\002 exceeds current max. = \002,i8)";
 	if (vespar4_1.zz <= -.99) {
 	    ret_val = (real) invesicle4a_(&vespar4_1.rmain);
 	} else {
-	    if (abs(vespar4_1.rshift) < abs(vespar4_1.rmain) * .5) {
-		vespar4_1.rshift = abs(vespar4_1.rmain) * .5;
-	    }
+	    /* 2026-12-10: no clamp rshift >= rmain/2 (only needed by the old closed form) */
 /*       delta = 1.177410023d0 * (sig1+sig2) */
 /*       qa    = abs(q*Rmain) */
 /*       guess  = phi *4d-24*Pi*Rmain**2d0/ 6d0*(((2d0*n+3d0)*n+1d
@@ -405,152 +429,13 @@ doublereal invesicle4_(doublereal * r0, doublereal * n)
 /* structure factor */
     qa2 = (d__1 = vespar4_2.q * vespar4_2.rshift * (*r0 / vespar4_2.rmain), 
 	    abs(d__1));
-    k = (sin(qa2) - qa2 * cos(qa2)) * 3. / (qa2 * qa2 * qa2);
-/* inner structu */
-    k2 = k * k;
-    k3 = k * k2;
-    k2m1 = k2 - 1.;
-    k2p1 = k2 + 1.;
-    d__1 = *n + 2.;
-    kn2 = pow_dd(&k, &d__1);
-    keps = .001;
-    ke1 = keps * 420. / 36. * (((((*n * 4. + 12.) * *n + 13.) * *n + 6.) * *n 
-	    + 1.) * *n * *n) / ((((((*n * 10. + 36.) * *n + 21.) * *n - 35.) *
-	     *n - 35.) * *n * *n + 4.) * *n);
-    ke2 = keps * .5 * ((((*n * 6. + 15.) * *n + 10.) * *n * *n - 1.) * *n) / (
-	    ((*n * 6. * *n - 10.) * *n * *n + 4.) * *n);
-    qhpt = (integer) (qa / 3.14159265358979323846264338328 + .5) * 
-	    3.14159265358979323846264338328;
-/* mod Pi */
-    qmod = qa - qhpt;
-    if (abs(qmod) < 1e-6) {
-	if (qmod < 0.) {
-	    qmod = -1e-6;
-	} else {
-	    qmod = 1e-6;
-	}
-    }
-    qa = qhpt + qmod;
-    nn = *n * *n;
-    nnn = nn * *n;
-    if (abs(k) <= ke2) {
-	d__1 = sin(qa);
-	d__2 = *n + 1.;
-	d__3 = *n + 1.;
-	d__4 = sin(qa);
-	sv = (*n * (*n + .5) * (*n + 1.) / 6. + (cos(qa * 2. * (*n + 1.)) * (
-		-(*n + 1.) / pow_dd(&d__1, &c_b22) + pow_dd(&d__2, &c_b22)) + 
-		sin(qa * 2. * (*n + 1.)) * (-pow_dd(&d__3, &c_b22) + .5 / 
-		pow_dd(&d__4, &c_b22)) / tan(qa)) * .25) / (qa * qa);
+    if (qa2 < .01) {	/* 2026-12-10: series (rshift = 0 gave 0/0) */
+	k = 1. - qa2 * qa2 / 10. + qa2 * qa2 * qa2 * qa2 / 280.;
     } else {
-	if (k < 1. - ke1) {
-/*2345678901234567890123456789012345678901234567890123456789012345
-678901234567xxxxxxxxx*/
-	    a[1] = k2m1 * -6. * k2p1 * ((k2 + 5.) * k2 + 1.) * nn + ((((k2 * 
-		    -6. - 12.) * k2 + 48.) * k2 + 48.) * k2 + 6.) * *n + ((((
-		    k2 * 3. + 36.) * k2 + 24.) * k2 - 18.) * k2 - 3.);
-	    b[1] = qa * (*n * 2. + 1.);
-	    a[2] = ((((k2 * 3. - 12.) * k2 - 45.) * k2 - 24.) * k2 - 3.) * nn 
-		    + ((((k2 * 6. - 12.) * k2 - 72.) * k2 - 48.) * k2 - 6.) * 
-		    *n + ((((k2 * 3. + 18.) * k2 - 24.) * k2 - 36.) * k2 - 3.)
-		    ;
-	    b[2] = qa * (*n * 2. - 1.);
-	    a[5] = ((((k2 * 3. + 24.) * k2 + 45.) * k2 + 12.) * k2 - 3.) * nn 
-		    + k2 * 6. * (k2 * 3. + 2.) * *n + k2 * 3. * ((k2 * 4. - 
-		    1.) * k2 - 6.);
-	    b[5] = qa * (*n * 2. + 3.);
-	    a[6] = k2 * 18. * k2 * k2p1 * nn + k2 * 6. * ((k2 * 6. + 3.) * k2 
-		    - 2.) * *n + k2 * 3. * ((k2 * 6. + 1.) * k2 - 4.);
-	    b[6] = qa * (*n * 2. - 3.);
-	    a[9] = k2 * -18. * k2p1 * nn - k2 * 6. * k2 * (k2 * 2. + 3.) * *n 
-		    - k2 * 3. * k2;
-	    b[9] = qa * (*n * 2. + 5.);
-	    a[10] = k2 * 3. * k2 * nn + k2 * 6. * k2 * *n + k2 * 3. * k2;
-	    b[10] = qa * (*n * 2. - 5.);
-	    a[12] = k2 * -3. * k2 * nn;
-	    b[12] = qa * (*n * 2. + 7.);
-	    a[25] = k2m1 * 6. * k2p1 * ((k2 + 4.) * k2 + 1.) * nnn + ((k2 - 
-		    4.) * k2 - 3.) * 3. * ((k2 * 3. + 8.) * k2 + 1.) * nn + ((
-		    ((k2 * 3. - 36.) * k2 - 120.) * k2 - 60.) * k2 - 3.) * *n 
-		    + k2 * 42. * ((k2 - 4.) * k2 + 1.);
-	    b[25] = qa;
-	    a[27] = k2m1 * -2. * k2p1 * (k2m1 * k2 + 1.) * nnn + (((k2 * -3. 
-		    + 9.) * k2 * k2 + 3.) * k2 + 3.) * nn + (((-k2 + 7.) * k2 
-		    * k2 + 5.) * k2 + 1.) * *n + k2 * 6. * ((k2 * -4. + 11.) *
-		     k2 - 4.);
-	    b[27] = qa * 3.;
-	    a[29] = k2 * -6. * k2m1 * k2p1 * nnn - k2 * 3. * ((k2 - 8.) * k2 
-		    - 5.) * nn + k2 * 3. * ((k2 + 8.) * k2 + 3.) * *n + k2 * 
-		    6. * (k2m1 * k2 + 1.);
-	    b[29] = qa * 5.;
-	    a[0] = k3 * 6. * ((k2 * 3. + 10.) * k2 + 5.) * nn + k3 * 6. * ((
-		    k2 * 3. + 8.) * k2 + 3.) * *n - k * 12. * k2m1 * ((k2 + 
-		    3.) * k2 + 1.);
-	    b[0] = qa * 2. * *n;
-	    a[4] = k * (((k2 * -12. - 12.) * k2 + 12.) * k2 + 6.) * nn - k * 
-		    6. * (k2 * 2. + 3) * (k2m1 * 2. * k2 - 1.) * *n + k * ((
-		    k2p1 * -12. * k2 + 36.) * k2 + 12.);
-	    b[4] = qa * 2. * (*n - 1.);
-	    a[3] = k * ((k2 * -30. - 60.) * k2 - 18.) * nn + k * ((k2 * -42. 
-		    - 72.) * k2 - 18.) * *n + k * (((k2 * -12. - 36.) * k2 + 
-		    12.) * k2 + 12.);
-	    b[3] = qa * 2. * (*n + 1.);
-	    a[8] = k3 * -6. * (k2 * 2 + 1) * nn - k3 * 6. * (k2 * 4 + 1) * *n 
-		    - k3 * 12. * k2;
-	    b[8] = qa * 2. * (*n - 2.);
-	    a[7] = k * -6. * (((k2 + 2.) * k2 - 2.) * k2 - 2.) * nn + k3 * 6. 
-		    * ((k2 + 4.) * k2 + 2.) * *n + k3 * 12.;
-	    b[7] = qa * 2. * (*n + 2.);
-	    a[11] = k3 * 6. * (k2 + 2.) * nn + k3 * 6. * k2 * *n;
-	    b[11] = qa * 2. * (*n + 3.);
-	    a[26] = k * -6. * k2m1 * (k2 * 2. + 1.) * (k2 + 2.) * nnn + k * ((
-		    (k2 * -12. + 48.) * k2 + 102.) * k2 + 24.) * nn + k * ((
-		    k2 * 66. + 84.) * k2 + 12.) * *n + k3 * 24. * k2p1;
-	    b[26] = qa * 2.;
-	    a[28] = k * 6. * k2m1 * k2p1 * k2p1 * nnn + k * 6. * k2p1 * ((k2 
-		    - 5.) * k2 - 2.) * nn - k * 6. * k2p1 * (k2 * 5. + 1.) * *
-		    n - k3 * 12. * k2p1;
-	    b[28] = qa * 4.;
-	    a[30] = k3 * 2. * k2m1 * nnn - k3 * 6. * nn - k3 * 2. * (k2 + 2.) 
-		    * *n;
-	    b[30] = qa * 6.;
-	    a[13] = kn2 * k2m1 * k * (-72. - *n * 12. * (k2 * 3. + 4.));
-	    b[13] = qa * *n;
-	    a[15] = kn2 * k2m1 * ((k2 * 3. - 2.) * 12. - *n * 12. * (k2 + 2.))
-		    ;
-	    b[15] = qa * (*n - 1.);
-	    a[14] = kn2 * k2m1 * ((k2 * 2. - 3.) * -12. + *n * 12. * (k2 * 4. 
-		    + 3.));
-	    b[14] = qa * (*n + 1.);
-	    a[17] = kn2 * k2m1 * k * (*n * 6. * (k2 * 4. + 7.) + 48.);
-	    b[17] = qa * (*n - 2.);
-	    a[16] = kn2 * k2m1 * k * (*n * 12. * (k2 * 2. + 1.) + 48.);
-	    b[16] = qa * (*n + 2.);
-	    a[19] = kn2 * k2m1 * ((k2 * 4. - 1.) * -6. - *n * 6. * (k2 * 2. - 
-		    1.));
-	    b[19] = qa * (*n - 3.);
-	    a[18] = kn2 * k2m1 * ((k2 - 4.) * 6. - *n * 6. * (k2 * 7. + 4.));
-	    b[18] = qa * (*n + 3.);
-	    a[21] = kn2 * k2m1 * k * (-12. - *n * 6. * (k2 + 2.));
-	    b[21] = qa * (*n - 4.);
-	    a[20] = kn2 * k2m1 * k * (-12. - *n * 6. * (k2 - 2.));
-	    b[20] = qa * (*n + 4.);
-	    a[23] = kn2 * k2m1 * k2 * 6. * (*n + 1.);
-	    b[23] = qa * (*n - 5.);
-	    a[22] = kn2 * k2m1 * (*n * 6. * (k2 * 2. + 1.) + 6.);
-	    b[22] = qa * (*n + 5.);
-	    a[24] = kn2 * k2m1 * k * (*n * -6.);
-	    b[24] = qa * (*n + 6.);
-	    d__1 = sin(qa);
-	    d__2 = k2p1 - k * 2. * cos(qa);
-	    sv = oszi_(a, b) / (pow_dd(&d__1, &c_b26) * -48. * pow_dd(&d__2, &
-		    c_b27) * qa * qa);
-	} else {
-	    sv = (cos(qa * (*n + .5)) * -.5 * (*n + .5) + sin(qa * (*n + .5)) 
-		    * .25 / tan(qa * .5)) / (qa * sin(qa * .5));
-	    sv *= sv;
-	}
+	k = (sin(qa2) - qa2 * cos(qa2)) * 3. / (qa2 * qa2 * qa2);
     }
+/* inner structu */
+    sv = th36_shell_sum(abs(vespar4_2.q * *r0), k, *n);
     if (vespar4_2.zz <= -.99) {
 	f_r__ = 1.;
     } else {

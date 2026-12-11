@@ -52,7 +52,7 @@ scalar sasfit_ff_fgld_profile_sphere_f(scalar q, sasfit_param * param)
 	YSTART = sasfit_invert_func_v(BL,&sasfit_sd_fgld__v,DISTRIBUTION_QUANTILE,0,1,param);
 	yend   = sasfit_invert_func_v(BU,&sasfit_sd_fgld__v,DISTRIBUTION_QUANTILE,0,1,param);
 	//return sasfit_clipped_sinc_quad(0,yend,&fgld_profile_void,Q,(void *) param);*gsl_pow_3(RSCALE);
-	Pcsshp0start= N*(1-YSTART)*sasfit_sphere_fc(q,BL*RSCALE)*4./3.*M_PI*gsl_pow_2(BL*RSCALE);
+	Pcsshp0start= N*(1-YSTART)*sasfit_sphere_fc(q,BL*RSCALE)*4./3.*M_PI*gsl_pow_3(BL*RSCALE); // 2026-11-28: volume (bl r)^3 (was squared)
 	return sasfit_integrate(YSTART,yend,&fgld_profile_sphere,param)*gsl_pow_3(RSCALE)+Pcsshp0start;
 }
 

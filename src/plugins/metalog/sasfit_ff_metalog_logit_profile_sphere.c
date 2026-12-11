@@ -14,7 +14,7 @@ scalar metalog_logit_profile_sphere(scalar y, sasfit_param *param) {
 	Qc = MLogit(10 , y ,&param->p[4] , 10, BL, BU, param);
 	qc = mLogit(10 , y ,&param->p[4] , 10, BL, BU, param);
 	u=qmod*Qc;
-	fsp = N*(1-y)*4*M_PI*Qc*Qc*qc*gsl_sf_bessel_j0(u);
+	fsp = N*(1-y)*4*M_PI*Qc*Qc/qc*gsl_sf_bessel_j0(u); // 2026-11-28: dx = dy/m(y), m = qc is the density (was *qc)
 	return fsp;
 }
 scalar sasfit_ff_metalog_logit_profile_sphere(scalar q, sasfit_param * param)

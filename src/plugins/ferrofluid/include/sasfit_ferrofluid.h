@@ -50,7 +50,7 @@
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -162,7 +162,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_radial_v(scalar q, sasfit_
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -299,7 +299,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_psi_POLARIS_v(scalar q, sa
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -411,7 +411,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_psi_v(scalar q, sasfit_par
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -518,7 +518,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_psi_pp_v(scalar q, sasfit_
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -625,7 +625,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_psi_mm_v(scalar q, sasfit_
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -732,7 +732,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_psi_pm_v(scalar q, sasfit_
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -839,7 +839,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_psi_mp_v(scalar q, sasfit_
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -951,7 +951,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_magnetic_v(scalar q, sasfi
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -1064,7 +1064,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_cross_term_radial_v(scalar
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -1176,7 +1176,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_rw_cross_term_v(scalar q, sas
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -1314,7 +1314,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_psi_POLARIS_v(scalar q, s
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -1441,7 +1441,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_psi_v(scalar q, sasfit_pa
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -1568,7 +1568,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_psi_pp_v(scalar q, sasfit
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -1695,7 +1695,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_psi_mm_v(scalar q, sasfit
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -1822,7 +1822,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_psi_pm_v(scalar q, sasfit
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -1949,7 +1949,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_psi_mp_v(scalar q, sasfit
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -2077,7 +2077,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_radial_v(scalar q, sasfit
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -2204,7 +2204,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_magnetic_v(scalar q, sasf
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -2331,7 +2331,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_cross_term_v(scalar q, sa
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
@@ -2458,7 +2458,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_saw_cross_term_radial_v(scala
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
@@ -2595,7 +2595,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_psi_POLARIS_v(scala
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
@@ -2722,7 +2722,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_psi_v(scalar q, sas
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
@@ -2849,7 +2849,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_psi_pp_v(scalar q, 
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
@@ -2976,7 +2976,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_psi_mm_v(scalar q, 
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
@@ -3103,7 +3103,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_psi_pm_v(scalar q, 
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
@@ -3230,7 +3230,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_psi_mp_v(scalar q, 
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
@@ -3357,7 +3357,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_radial_v(scalar q, 
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
@@ -3484,7 +3484,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_magnetic_v(scalar q
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
@@ -3611,7 +3611,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_cross_term_v(scalar
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
@@ -3738,7 +3738,7 @@ sasfit_ferrofluid_DLLEXP scalar sasfit_ff_ff_chain_parabolic_cross_term_radial_v
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>core radius without the solid shell (chains are grafted at R_core+t_shell)</td>
  *       <td>(default=5)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>

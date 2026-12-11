@@ -46,8 +46,8 @@ scalar sasfit_ff_tetrahedra__opo__f(scalar q, sasfit_param * param)
     if (A*B*C*H_R == 0.0) return 0;
 
 	opod.a = A;
-	opod.b = B;
-	opod.c = C;
+	opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	opod.c = A*C;
     opod.Rotation.convention = yaw_pitch_roll;
     opo_setEulerAngles(&opod,ALPHA,BETA,GAMMA);
     opo_init(&opod);
@@ -73,8 +73,8 @@ scalar sasfit_ff_tetrahedra__opo__v(scalar q, sasfit_param * param, int dist)
 
 	// insert your code here
     opod.a = A;
-	opod.b = B;
-	opod.c = C;
+	opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	opod.c = A*C;
     opod.Rotation.convention = yaw_pitch_roll;
     opo_setEulerAngles(&opod,ALPHA,BETA,GAMMA);
     opo_init(&opod);

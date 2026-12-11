@@ -29,6 +29,7 @@ scalar sasfit_ff_metaloglog_sphere(scalar q, sasfit_param * param)
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
 	SASFIT_CHECK_COND1((ALPHA > 6.0), param, "alpha(%lg) > 6",ALPHA); // modify condition to your needs
 
+	Q = q; // 2026-11-28: q was not stored
 	return sasfit_integrate(0,1,&metalogLog_sphere,param);
 }
 

@@ -37,8 +37,8 @@ scalar sasfit_ff_cylinder_opo_random(scalar q, sasfit_param * param)
     SASFIT_CHECK_COND(SASFIT_EQUAL(opo_set_e(cyl_opod.ec,EC_X,EC_Y,EC_Z),0.0),param,"vector [EC_X,EC_Y,EC_Z] must have a norm != 0");
 
 	cyl_opod.a = A;
-	cyl_opod.b = B;
-	cyl_opod.c = C;
+	cyl_opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	cyl_opod.c = A*C;
     cyl_opod.Rotation.convention = yaw_pitch_roll;
     opo_setEulerAngles(&cyl_opod,0,0,0);
     opo_init(&cyl_opod);
@@ -61,8 +61,8 @@ scalar sasfit_ff_cylinder_opo_random_f(scalar q, sasfit_param * param)
     SASFIT_CHECK_COND(SASFIT_EQUAL(opo_set_e(cyl_opod.ec,EC_X,EC_Y,EC_Z),0.0),param,"vector [EC_X,EC_Y,EC_Z] must have a norm != 0");
 
 	cyl_opod.a = A;
-	cyl_opod.b = B;
-	cyl_opod.c = C;
+	cyl_opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	cyl_opod.c = A*C;
     opo_setConvention(&cyl_opod,yaw_pitch_roll);
  //   cyl_opod.Rotation.convention =Z1_X2_Y3;
     opo_setEulerAngles(&cyl_opod,0,0,0);

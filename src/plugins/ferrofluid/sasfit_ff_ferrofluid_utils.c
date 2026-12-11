@@ -310,7 +310,7 @@ scalar FFAcor(scalar q, scalar s, scalar Rco, scalar Rch,sasfit_param *param)
 	case 1: {
 				w = sasfit_rwbrush_w(q, RG);
 				d=1;
-				return w*sinc(q * (R_CORE + d * RG)) ;
+				return w*sinc(q * (Rco + d * RG)) ;	// 2026-12-10: chains start at the grafting surface Rco = R_core + t_shell (was R_core)
 				break ;
 			}
 	case 2: {

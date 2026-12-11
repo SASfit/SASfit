@@ -426,33 +426,53 @@ sasfit_sphericalshells_DLLEXP scalar sasfit_ff_rnd_multilamellar_vesicle_2_v(sca
  *      <table border="0"><tr>
  *       <td>\b n</td>
  *       <td>number of layers</td>
+ *       <td>(default=5)</td>
+ *       <td>[1;+inf)</td>
  *      </tr><tr>
  *       <td>\b nw</td>
  *       <td>width of distribution</td>
+ *       <td>(default=0)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b rhoW</td>
  *       <td>scattering length density of waterf</td>
+ *       <td>(default=6.36e10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b rho1</td>
  *       <td>scattering length density of core</td>
+ *       <td>(default=-3e9)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b rho2</td>
  *       <td>scattering length density of shell</td>
+ *       <td>(default=1.5e10)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b sig1</td>
  *       <td>core thickness</td>
+ *       <td>(default=10)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b sig2</td>
  *       <td>shell thickness</td>
+ *       <td>(default=5)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rmain</td>
  *       <td>distances between layers</td>
+ *       <td>(default=300)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b zz</td>
  *       <td>Schultz Z</td>
+ *       <td>(default=20)</td>
+ *       <td>[-1;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rshift</td>
  *       <td>maximum possible shifts</td>
+ *       <td>(default=150)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 

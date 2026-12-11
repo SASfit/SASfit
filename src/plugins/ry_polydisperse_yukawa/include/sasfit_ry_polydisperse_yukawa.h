@@ -99,27 +99,43 @@
  *      <table border="0"><tr>
  *       <td>\b sigma</td>
  *       <td>mean hard-sphere diameter in [nm]</td>
+ *       <td>(default=100)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b s_rel</td>
  *       <td>relative width of the Schulz size distribution, sqrt(&lt;sigma^2&gt;-&lt;sigma&gt;^2)/&lt;sigma&gt;; 0 gives the monodisperse limit</td>
+ *       <td>(default=0.1)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
  *       <td>volume fraction</td>
+ *       <td>(default=0.05)</td>
+ *       <td>(0;1)</td>
  *      </tr><tr>
  *       <td>\b Z</td>
  *       <td>effective valence of the particle of diameter &lt;sigma&gt;</td>
+ *       <td>(default=30)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b L_B</td>
  *       <td>Bjerrum length in the same units as sigma</td>
+ *       <td>(default=0.71)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
  *       <td>Rogers-Young mixing parameter; alpha-&gt;0 recovers Percus-Yevick, alpha-&gt;infinity recovers HNC. Should be fixed by thermodynamic consistency (see the note below)</td>
+ *       <td>(default=1)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nclass</td>
  *       <td>number of discrete size classes (3 is usually enough, max 12)</td>
+ *       <td>(default=3)</td>
+ *       <td>[1;12]</td>
  *      </tr><tr>
  *       <td>\b chargeExp</td>
  *       <td>valence scaling Z_i = Z (sigma_i/&lt;sigma&gt;)^chargeExp: 2 = constant surface charge density, 1 = linear in size (charge-renormalisation saturated), 0 = size independent</td>
+ *       <td>(default=1)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr></table>
  *
  * \note \b alpha is NOT determined automatically here. Rogers-Young fixes it

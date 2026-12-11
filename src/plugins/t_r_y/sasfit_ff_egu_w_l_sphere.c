@@ -35,7 +35,7 @@ scalar sasfit_ff_egu_w_l_sphere(scalar q, sasfit_param * param)
 
 	Q = q;
 	ystart = 0;
-	yend   = sasfit_sd_egu_w_l_v(BU,param,DISTRIBUTION_CUMULATIVE);
+	yend   = (N==0) ? 0 : sasfit_sd_egu_w_l_v(BU,param,DISTRIBUTION_CUMULATIVE)/N; // 2026-11-28: F(bu), the CDF is N F
 	return sasfit_integrate(ystart,yend,&egu_w_l_sphere,param);
 }
 

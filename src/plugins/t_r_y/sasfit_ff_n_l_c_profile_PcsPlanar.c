@@ -13,7 +13,7 @@ scalar n_l_c_profile_PcsPlanar(scalar x, sasfit_param *param) {
 	qmod = Q;
 	y = sasfit_sd_n_l_c__v(x,param,DISTRIBUTION_CUMULATIVE);
 	u=qmod*x;
-	fsp = N*(1-y)*2*cos(u);
+	fsp = (N-y)* /* 2026-11-28: y = CDF = N F (was N*(1-y)) */ 2*cos(u);
 	return fsp;
 }
 
@@ -47,7 +47,7 @@ scalar sasfit_ff_n_l_c_profile_PcsPlanar_f(scalar q, sasfit_param * param)
 	if (RSCALE==0) return 0;
 	Q = q*RSCALE;
 
-	return sasfit_integrate(0,BU,&n_l_c_profile_PcsPlanar,param);
+	return sasfit_integrate(0,BU,&n_l_c_profile_PcsPlanar,param)*RSCALE; // 2026-11-28: factor r was missing
 }
 
 scalar sasfit_ff_n_l_c_profile_PcsPlanar_v(scalar u, sasfit_param * param, int dist)

@@ -14,7 +14,7 @@ scalar metalog_logit_profile_PcsPlanar(scalar y, sasfit_param *param) {
 	Qc = MLogit(10 , y ,&param->p[4] , 10, BL, BU, param);
 	qc = mLogit(10 , y ,&param->p[4] , 10, BL, BU, param);
 	u=qmod*Qc;
-	fsp = N*(1-y)*2*qc*cos(u);
+	fsp = N*(1-y)*2/qc*cos(u); // 2026-11-28: dx = dy/m(y), m = qc is the density (was *qc)
 	return fsp;
 }
 scalar sasfit_ff_metalog_logit_profile_PcsPlanar(scalar q, sasfit_param * param)

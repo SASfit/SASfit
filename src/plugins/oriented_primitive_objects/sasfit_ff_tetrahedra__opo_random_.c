@@ -57,8 +57,8 @@ scalar sasfit_ff_tetrahedra__opo_random_(scalar q, sasfit_param * param)
     if (A*B*C*H_R == 0.0) return 0;
 
 	tetrahedron_opod.a = A;
-	tetrahedron_opod.b = B;
-	tetrahedron_opod.c = C;
+	tetrahedron_opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	tetrahedron_opod.c = A*C;
 	tetrahedron_opod.param = param;
     tetrahedron_opod.Rotation.convention = yaw_pitch_roll;
     opo_setEulerAngles(&tetrahedron_opod,0,0,0);
@@ -84,8 +84,8 @@ scalar sasfit_ff_tetrahedra__opo_random__f(scalar q, sasfit_param * param)
     if (A*B*C*H_R == 0.0) return 0;
 
 	tetrahedron_opod.a = A;
-	tetrahedron_opod.b = B;
-	tetrahedron_opod.c = C;
+	tetrahedron_opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	tetrahedron_opod.c = A*C;
 	tetrahedron_opod.param = param;
     opo_setConvention(&tetrahedron_opod,yaw_pitch_roll);
     opo_setEulerAngles(&tetrahedron_opod,0,0,0);

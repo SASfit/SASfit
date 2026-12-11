@@ -13,7 +13,8 @@ scalar sasfit_ff_ff_chain_rw_cross_term(scalar q, sasfit_param * param)
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
-	SASFIT_CHECK_COND1((R_CORE < 0.0), param, "R_core(%lg) < 0",R_CORE); // modify condition to your needs
+	SASFIT_CHECK_COND1((R_C0 < 0.0), param, "R_core(%lg) < 0",R_C0);
+	SASFIT_CHECK_COND1((T_SHELL < 0.0), param, "t_shell(%lg) < 0",T_SHELL); // modify condition to your needs
 	SASFIT_CHECK_COND1((SNAGG < 0.0), param, "nagg(%lg) < 0",SNAGG); // modify condition to your needs
 	SASFIT_CHECK_COND1((VBRUSH < 0.0), param, "Vbrush(%lg) < 0",VBRUSH); // modify condition to your needs
 	SASFIT_CHECK_COND1((RG < 0.0), param, "Rg(%lg) < 0",RG); // modify condition to your needs
@@ -25,14 +26,8 @@ scalar sasfit_ff_ff_chain_rw_cross_term(scalar q, sasfit_param * param)
 	RADAVG = 0.0;
 	PEP_FLAG = 0.0; // 2026-11-28: was PEP = 0 (overwrote p[15] = t_brush_const / p)
 
-	R_CORE = 0.0;
-	if ((R_TOT-T_SHELL) > 0) {
-		R_CORE=R_TOT-T_SHELL;
-		T_SH = T_SHELL;
-	} else {
-		R_CORE = 0.0;
-		T_SH = R_TOT;
-	}
+	R_CORE = R_C0;	// 2026-12-10: p[0] is the core radius without the solid shell
+	T_SH = T_SHELL;
 
 	PSI = sasfit_param_override_get_psi(PSIDEG*M_PI/180.);
 	return POL*(FFmicelle_pp(q,param)-FFmicelle_mm(q,param));
@@ -51,6 +46,6 @@ scalar sasfit_ff_ff_chain_rw_cross_term_v(scalar q, sasfit_param * param, int di
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	// insert your code here
-	return V(R_TOT+2.*sqrt(5./3.)*RG,param); // 2026-11-28: R_core + t_sh of the last call -> R_tot
+	return V((R_C0+T_SHELL)+2.*sqrt(5./3.)*RG,param); // 2026-12-10: outer shell radius from the parameters (p[0] = core radius)
 }
 

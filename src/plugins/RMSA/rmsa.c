@@ -872,10 +872,11 @@ static int sqfun(SqfunMode mode, double trialVolumeFraction,
         double bigScreeningL6 = twelveEta * contactGFaCoeff * contactGFaCoeff;
         double bigScreeningL5 = twentyFourEta * contactGBase * contactGFaCoeff - 2.0 * closureLinearFaCoeff - screeningSq;
         double bigScreeningL4 = twelveEta * contactGBase * contactGBase - 2.0 * closureLinearBase;
-        /* NB: the reference literally has W56 = M5*L6 - L5*L6 (both terms
-         * use L6, not L5 in the second product) -- reproduced exactly as
-         * written in jscatter's _sqfun for this branch.                 */
-        double bigScreeningElimW56 = bigScreeningM5 * bigScreeningL6 - bigScreeningL5 * bigScreeningL6;
+        /* Eliminating F^2 from M4 + M5 F + M6 F^2 = 0 and L4 + L5 F + L6 F^2 = 0
+         * gives W56 = M5*L6 - L5*M6 (as in Hayter & Penfold's code and in
+         * sasmodels' hayter_msa.c). jscatter's _sqfun has M5*L6 - L5*L6, a typo
+         * that made S(q) jump by up to 3% at screeningParam = 15.          */
+        double bigScreeningElimW56 = bigScreeningM5 * bigScreeningL6 - bigScreeningL5 * bigScreeningM6;
         double bigScreeningElimW46 = bigScreeningM4 * bigScreeningL6 - bigScreeningL4 * bigScreeningM6;
 
         double coshCoeffSolved = -bigScreeningElimW46 / bigScreeningElimW56;

@@ -13,7 +13,7 @@ scalar n_l_c_profile_PcsCyl(scalar x, sasfit_param *param) {
 	qmod = Q;
 	y = sasfit_sd_n_l_c__v(x,param,DISTRIBUTION_CUMULATIVE);
 	u=qmod*x;
-	fsp = N*(1-y)*2*M_PI*x*gsl_sf_bessel_J0(u);
+	fsp = (N-y)* /* 2026-11-28: y = CDF = N F (was N*(1-y)) */ 2*M_PI*x*gsl_sf_bessel_J0(u);
 	return fsp;
 }
 
@@ -22,7 +22,7 @@ scalar sasfit_ff_n_l_c_profile_PcsCyl(scalar q, sasfit_param * param)
     scalar tmp;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	SASFIT_CHECK_COND1((Q < 0.0), param, "q(%lg) < 0",q);
+	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q); // 2026-11-28: tested the stale Q
 	SASFIT_CHECK_COND1((THETA < 0.0), param, "theta(%lg) < 0",THETA); // modify condition to your needs
 	SASFIT_CHECK_COND1((SIGMA < 0.0), param, "sigma(%lg) < 0",SIGMA); // modify condition to your needs
 	param->p[1]=0;
@@ -36,7 +36,7 @@ scalar sasfit_ff_n_l_c_profile_PcsCyl_f(scalar q, sasfit_param * param)
 {
     SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	SASFIT_CHECK_COND1((Q < 0.0), param, "q(%lg) < 0",q);
+	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q); // 2026-11-28: tested the stale Q
 	SASFIT_CHECK_COND1((THETA < 0.0), param, "theta(%lg) < 0",THETA); // modify condition to your needs
 	SASFIT_CHECK_COND1((SIGMA < 0.0), param, "sigma(%lg) < 0",SIGMA); // modify condition to your needs
 	param->p[1]=0;

@@ -25,8 +25,8 @@ scalar sasfit_ff_ellipsoid_opo(scalar q, sasfit_param * param)
     SASFIT_CHECK_COND(SASFIT_EQUAL(opo_set_e(opod.ec,EC_X,EC_Y,EC_Z),0.0),param,"vector [EC_X,EC_Y,EC_Z] must have a norm != 0");
 
 	opod.a = A;
-	opod.b = B;
-	opod.c = C;
+	opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	opod.c = A*C;
     opod.Rotation.convention = yaw_pitch_roll;
     opo_setEulerAngles(&opod,ALPHA,BETA,GAMMA);
     opo_init(&opod);
@@ -54,8 +54,8 @@ scalar sasfit_ff_ellipsoid_opo_f(scalar q, sasfit_param * param)
     SASFIT_CHECK_COND(SASFIT_EQUAL(opo_set_e(opod.ec,EC_X,EC_Y,EC_Z),0.0),param,"vector [EC_X,EC_Y,EC_Z] must have a norm != 0");
 
 	opod.a = A;
-	opod.b = B;
-	opod.c = C;
+	opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	opod.c = A*C;
     opod.Rotation.convention = yaw_pitch_roll;
     opo_setEulerAngles(&opod,ALPHA,BETA,GAMMA);
     opo_init(&opod);
@@ -78,8 +78,8 @@ scalar sasfit_ff_ellipsoid_opo_v(scalar q, sasfit_param * param, int dist)
 	opo_set_e(opod.eb,EB_X,EB_Y,EB_Z);
 	opo_set_e(opod.ec,EC_X,EC_Y,EC_Z);
 	opod.a = A;
-	opod.b = B;
-	opod.c = C;
+	opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	opod.c = A*C;
     opo_init(&opod);
 
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid

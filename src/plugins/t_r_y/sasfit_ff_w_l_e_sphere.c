@@ -30,7 +30,7 @@ scalar sasfit_ff_w_l_e_sphere(scalar q, sasfit_param * param)
 	Q = q;
 
 	ystart = sasfit_invert_func_v(BL,&sasfit_sd_w_l_e__v,DISTRIBUTION_QUANTILE,0,1,param);
-	yend   = sasfit_invert_func_v(BU,&sasfit_sd_n_l_c__v,DISTRIBUTION_QUANTILE,0,1,param);
+	yend   = sasfit_invert_func_v(BU,&sasfit_sd_w_l_e__v, /* 2026-11-28: was the n_l_c quantile */ DISTRIBUTION_QUANTILE,0,1,param);
 	return sasfit_integrate(ystart,yend,&w_l_e_sphere,param);
 }
 

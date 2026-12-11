@@ -45,8 +45,8 @@ scalar sasfit_ff_rhombic_dodecahedra__opo__f(scalar q, sasfit_param * param)
     SASFIT_CHECK_COND(SASFIT_EQUAL(opo_set_e(opod.ec,EC_X,EC_Y,EC_Z),0.0),param,"vector [EC_X,EC_Y,EC_Z] must have a norm != 0");
 
 	opod.a = A;
-	opod.b = B;
-	opod.c = C;
+	opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	opod.c = A*C;
 	opod.param = param;
     opod.Rotation.convention = yaw_pitch_roll;
     opo_setEulerAngles(&opod,ALPHA,BETA,GAMMA);
@@ -84,8 +84,8 @@ scalar sasfit_ff_rhombic_dodecahedra__opo__v(scalar q, sasfit_param * param, int
     H_R = 1-DBL_EPSILON;
     param->p[18]=45;
 	opod.a = A;
-	opod.b = B;
-	opod.c = C;
+	opod.b = A*B;	// 2026-12-10: b = mu*a, c = nu*a for all opo objects
+	opod.c = A*C;
 	opod.param = param;
     opod.Rotation.convention = yaw_pitch_roll;
     opo_setEulerAngles(&opod,ALPHA,BETA,GAMMA);
