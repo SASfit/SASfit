@@ -32,4 +32,11 @@ double sw_Phat(int j, double k);
 /* P_hat_j(k=0) = 4*pi/(j+3), j=0..3 */
 extern const double SW_PHAT0[4];
 
+/* Kernels (1-cos x)/x^2, (sin x - x cos x)/x^3, (2x sin x-(x^2-2)cos x-2)/x^4 and
+ * ((4x^3-24x)sin x-(x^4-12x^2+24)cos x+24)/x^6, with Taylor series for |x| < 1 (2026-12-12). */
+double sw_kf1(double x);
+double sw_kf2(double x);
+double sw_kf3(double x);
+double sw_kf5(double x);
+
 #endif

@@ -42,7 +42,6 @@ scalar sasfit_ff_generalized_gaussian_coil_2_f(scalar q, sasfit_param * param)
     u = (2.0*NU+1.0)*(2.0*NU+2.0)*q*q*RG*RG/6.0;
 	beta = B_P - V*ETA_S;
 	i0 = beta*beta;
-	 u = (2.0*NU+1.0)*(2.0*NU+2.0)*q*q*RG*RG/6.0;
 
 	return sqrt(i0)*lower_gamma_ratio(1.0/(2.*NU),u)/(2*NU);
 }

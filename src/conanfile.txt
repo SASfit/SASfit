@@ -1,0 +1,16 @@
+# Optional Conan 2 dependency set for building SASfit (GSL, FFTW, zlib).
+# Tcl 8.4, SUNDIALS 7, bestlime, f2c and cephes stay in-tree.
+#
+# From the repository root in an MSYS2 UCRT64 shell:
+#   conan install src -pr msys2-ucrt64 --build=missing -of build/conan
+[requires]
+gsl/2.7.1
+fftw/3.3.10
+zlib/1.3.1
+
+[options]
+*:shared=False
+
+[generators]
+CMakeDeps
+CMakeToolchain

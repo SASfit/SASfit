@@ -189,12 +189,13 @@ double rmsa_structure_factor_derivative(const RMSASolution *solution, double K);
  *   radius           sigma/2 of the macroion (length units, e.g. nm)
  *   screeningLength  Debye screening length 1/kappa, same length units
  *                    (<=0 is treated as -> 0, i.e. screeningParam -> infinity)
- *   chargeParameter  contact potential "gamma" in kT (dimensionless;
+ *   chargeParameter  Hayter-Penfold "gamma" in kT (dimensionless;
  *                    NOT gamma*exp(-k), which is what rmsa_solve()
  *                    calls "contactPotential" -- rmsa_compute() applies
  *                    the exp(-k) itself). If deriving this from a
  *                    physical macroion charge yourself: gamma =
- *                    beta*(z_m*e)^2 / (pi*eps*eps0*sigma*(2+kappa*sigma)^2)
+ *                    beta*(z_m*e)^2*exp(kappa*sigma) / (pi*eps*eps0*sigma*(2+kappa*sigma)^2)
+ *                    (2026-12-13: the factor exp(kappa*sigma) was missing here)
  *                    (Hayter & Penfold eqs. 2-3a combined; sigma=2*radius,
  *                    kappa*sigma=2*radius/screeningLength, beta=1/(kB*T)) --
  *                    or use rmsa_physical.h's rmsa_physical_to_dimensionless()

@@ -26,16 +26,25 @@
  ================================================================================================== 
  */
 
-double TY_q22;
-double TY_qa12, TY_qa21, TY_qa22, TY_qa23, TY_qa32;
-double TY_qb12, TY_qb21, TY_qb22, TY_qb23, TY_qb32;
-double TY_qc112, TY_qc121, TY_qc122, TY_qc123, TY_qc132;
-double TY_qc212, TY_qc221, TY_qc222, TY_qc223, TY_qc232;
-double TY_A12, TY_A21, TY_A22, TY_A23, TY_A32, TY_A41, TY_A42, TY_A43, TY_A52;
-double TY_B12, TY_B14, TY_B21, TY_B22, TY_B23, TY_B24, TY_B25, TY_B32, TY_B34;
-double TY_F14, TY_F16, TY_F18, TY_F23, TY_F24, TY_F25, TY_F26, TY_F27, TY_F28, TY_F29, TY_F32, TY_F33, TY_F34, TY_F35, TY_F36, TY_F37, TY_F38, TY_F39, TY_F310;
-double TY_G13, TY_G14, TY_G15, TY_G16, TY_G17, TY_G18, TY_G19, TY_G110, TY_G111, TY_G112, TY_G113, TY_G22, TY_G23, TY_G24, TY_G25, TY_G26, TY_G27, TY_G28, TY_G29, TY_G210, TY_G211, TY_G212, TY_G213, TY_G214;
-double TY_w[23];
+// 2026-12-13: the coefficients below are written by TY_ReduceNonlinearSystem and read by TY_SolveEquations;
+// thread-local, so that two threads solving different parameter sets do not overwrite each other
+#ifndef SASFIT_THREAD_LOCAL
+#if defined(_MSC_VER)
+#define SASFIT_THREAD_LOCAL __declspec(thread)
+#else
+#define SASFIT_THREAD_LOCAL __thread
+#endif
+#endif
+SASFIT_THREAD_LOCAL double TY_q22;
+SASFIT_THREAD_LOCAL double TY_qa12, TY_qa21, TY_qa22, TY_qa23, TY_qa32;
+SASFIT_THREAD_LOCAL double TY_qb12, TY_qb21, TY_qb22, TY_qb23, TY_qb32;
+SASFIT_THREAD_LOCAL double TY_qc112, TY_qc121, TY_qc122, TY_qc123, TY_qc132;
+SASFIT_THREAD_LOCAL double TY_qc212, TY_qc221, TY_qc222, TY_qc223, TY_qc232;
+SASFIT_THREAD_LOCAL double TY_A12, TY_A21, TY_A22, TY_A23, TY_A32, TY_A41, TY_A42, TY_A43, TY_A52;
+SASFIT_THREAD_LOCAL double TY_B12, TY_B14, TY_B21, TY_B22, TY_B23, TY_B24, TY_B25, TY_B32, TY_B34;
+SASFIT_THREAD_LOCAL double TY_F14, TY_F16, TY_F18, TY_F23, TY_F24, TY_F25, TY_F26, TY_F27, TY_F28, TY_F29, TY_F32, TY_F33, TY_F34, TY_F35, TY_F36, TY_F37, TY_F38, TY_F39, TY_F310;
+SASFIT_THREAD_LOCAL double TY_G13, TY_G14, TY_G15, TY_G16, TY_G17, TY_G18, TY_G19, TY_G110, TY_G111, TY_G112, TY_G113, TY_G22, TY_G23, TY_G24, TY_G25, TY_G26, TY_G27, TY_G28, TY_G29, TY_G210, TY_G211, TY_G212, TY_G213, TY_G214;
+SASFIT_THREAD_LOCAL double TY_w[23];
 
 double TY_sigma( double s, 
 				 double Z1, double Z2, 

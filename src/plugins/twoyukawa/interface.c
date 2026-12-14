@@ -29,9 +29,8 @@ void do_at_init(void)
 {
 	// insert custom init code here (optional)
 
-	acc_spline = gsl_interp_accel_alloc ();
-	grlinear_T  = gsl_spline_alloc (gsl_interp_linear,   NR);
-	grsteffen_T = gsl_spline_alloc (gsl_interp_steffen , NR);
+	// 2026-12-13: the g(r) spline is thread-local and allocated on first use in each thread
+	// (sasfit_sq_two_yukawa_gr.c); grlinear_T was never used and is removed
 }
 
 #endif

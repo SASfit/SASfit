@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_sd.h>
+#include <sasfit_sd_stats.h>
 
 // define shortcuts for local parameters/variables
 #define N	param->p[0]
@@ -79,39 +80,43 @@ scalar sasfit_sd_wgb2_f(scalar x, sasfit_param * param)
 	return N*gsl_sf_beta_inc(P+K/A,Q-K/A,pow(x/B,A)/(1+pow(x/B,A)));
 }
 
+
+typedef struct { double a, b, c; } wgb2_ctx;
+static double wgb2_w(double x, void *v) { wgb2_ctx *c = (wgb2_ctx *) v; return pow(x / c->b, c->a); }
+static double wgb2_dw(double x, void *v) { wgb2_ctx *c = (wgb2_ctx *) v; return c->a * pow(x / c->b, c->a) / x; }
+static double wgb2_t(double w, void *v) { wgb2_ctx *c = (wgb2_ctx *) v; return c->b * pow(w, 1.0 / c->a); }
+/* E[X^k] = b^k B(p'+k/a, q'-k/a)/B(p', q') (BetaPrime) or b^k B(p'+k/a, q)/B(p', q) (Beta) */
+static double wgb2_moment(int k, void *v)
+{
+	sasfit_sdst_tr *tr = (sasfit_sdst_tr *) v;
+	wgb2_ctx *c = (wgb2_ctx *) tr->c;
+	double qk = (tr->base == SASFIT_SDST_BETAPRIME) ? tr->b - k / c->a : tr->b;
+	return pow(c->b, k) * exp(gsl_sf_lnbeta(tr->a + k / c->a, qk) - gsl_sf_lnbeta(tr->a, tr->b));
+}
+
 scalar sasfit_sd_wgb2_v(scalar u, sasfit_param * param, int dist)
 {
-    scalar x,y;
+    /*
+     *   statistics selected by dist (enum sasfit_dist, see sasfit_sd_stats.h): quantile, quantile density,
+     *   N p(x), N F(x), mode, mean, variance, median, Bowley skewness, Moors kurtosis.
+     *   (x/b)^a ~ BetaPrime(p+k/a, q-k/a); E[X^m] exists for m < a q - k (before 2026-12-12 a template returning 0).
+     */
+    wgb2_ctx c;
+    sasfit_sdst_tr tr;
+    sasfit_sdst_dist d;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	// insert your code here
-		// case 0: quantile distribution function Q(y)=x
-		// case 1: quantile density distribution function q(y)=dQ(y)/dy = 1/p(y)
-		// case 2: probability distribution function p(x)
-		// case 3: cumulative distribution function F(x)=y
-		// case 4: mode
-		// case 5: mean
-		// case 6: variance
-		// case 7: median
-		// case 8: skewness
-		// case 9: excess kurtosis
-
-	switch (dist) {
-	    case DISTRIBUTION_TYPE: return DISTRIBUTION_PROBABILITY;
-        case DISTRIBUTION_QUANTILE:
-                y=u;
-        case DISTRIBUTION_QUANTILE_DENS:
-                y=u;
-        case DISTRIBUTION_PROBABILITY:
-        case DISTRIBUTION_CUMULATIVE:
-        case DISTRIBUTION_MEAN:
-        case DISTRIBUTION_VARIANCE:
-        case DISTRIBUTION_MEDIAN:
-        case DISTRIBUTION_SKEWNESS:
-        case DISTRIBUTION_EXCESS_KURTOSIS:
-        case DISTRIBUTION_MODE:
-        default: sasfit_err("parameter distr=%d not defined",dist);
-    }
-    return 0.0;
+	c.a = A;
+	c.b = B;
+	tr.base = SASFIT_SDST_BETAPRIME;
+	tr.a = P + K / A;
+	tr.b = Q - K / A;
+	tr.w = &wgb2_w;
+	tr.dw = &wgb2_dw;
+	tr.t = &wgb2_t;
+	tr.c = &c;
+	sasfit_sdst_dist_tr(&d, &tr, 0.0, GSL_POSINF, A * Q - K);
+	d.moment = &wgb2_moment;   /* closed form */
+	return sasfit_sdst_stat(&d, u, dist, N);
 }
 

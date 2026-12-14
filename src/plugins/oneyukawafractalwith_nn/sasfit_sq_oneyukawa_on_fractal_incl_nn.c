@@ -43,6 +43,10 @@ scalar sasfit_sq_oneyukawa_on_fractal_incl_nn(scalar q, sasfit_param * param)
     subParam.p[5] = CPHI;
     subParam.p[6] = CMOLARITY;
     S1_yukawa=sasfit_sq_one_yukawa(q, &subParam);
+    if (subParam.errStatus) { // 2026-12-13: errors of the sub-function were lost (S = 0 without an error)
+        sasfit_param_set_err(param, "%s", subParam.errStr);
+        return 0.0;
+    }
 
 
     subParam.p[0] = CR;
@@ -51,6 +55,10 @@ scalar sasfit_sq_oneyukawa_on_fractal_incl_nn(scalar q, sasfit_param * param)
     subParam.p[3] = CD;
     subParam.p[4] = CN;
     S2_cluster=sasfit_sq_mass_fractal_incl__nn_pertubation(q, &subParam);
+    if (subParam.errStatus) { // 2026-12-13: errors of the sub-function were lost (S = 0 without an error)
+        sasfit_param_set_err(param, "%s", subParam.errStr);
+        return 0.0;
+    }
 	return S1_yukawa*S2_cluster;
 }
 

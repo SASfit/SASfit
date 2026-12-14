@@ -60,6 +60,7 @@ typedef struct
 #define CC (1./RM)
 scalar gammaBoolean(scalar, void *);
 scalar gammaDeadLeaves(scalar, void *);
+scalar sasfit_stoch_forward(scalar (*)(scalar, void *), sasfit_param *);	// 2026-12-12: I(0), intdeo is NaN at q = 0
 double ThetaK(scalar , sasfit_param *);
 scalar gamaY1(scalar, void *);
 scalar gamaY2(scalar, void *);

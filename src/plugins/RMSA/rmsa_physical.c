@@ -56,12 +56,21 @@ int rmsa_physical_to_dimensionless(const RMSAPhysicalParameters *physical, RMSAP
     double kappaPerMeter = sqrt(2.0 * beta * ionicStrengthTerm / permittivity);
     double debyeScreeningParam = kappaPerMeter * diameterMeters;
 
-    /* Hayter & Penfold eq. 2-3a: gamma*exp(-k) is the contact
-     * potential in kT; gamma itself (what rmsa_compute() wants) is
-     * this expression before the exp(-k) is applied by rmsa_compute()
-     * internally.                                                     */
-    double gamma = beta * chargeCoulomb * chargeCoulomb
+    /* Hayter & Penfold eqs. 2-3a: beta*u(x) = gamma*exp(-k x)/x with
+     * x = r/sigma and gamma = beta*pi*eps*eps0*sigma*psi0^2*exp(k),
+     * psi0 = Z e/(pi*eps*eps0*sigma*(2+k)). The contact potential is
+     * gamma*exp(-k) = beta Z^2 e^2/(pi eps eps0 sigma (2+k)^2); gamma
+     * itself (what rmsa_compute() wants, it applies the exp(-k)) is the
+     * contact potential times exp(k).
+     * 2026-12-13: the factor exp(k) was missing, so the contact potential
+     * used by rmsa_compute() was too small by exp(-k) (e.g. 0.074 at the
+     * default parameters, k = 2.6). Checked against SasView hayter_msa
+     * (S(q) identical to 1e-8 after the fix). k is capped at 200 here as
+     * in rmsa_compute(), so that the contact potential stays exact for
+     * k > 200 (where rmsa_compute() also uses k = 200).                 */
+    double contactPotential = beta * chargeCoulomb * chargeCoulomb
         / (M_PI * permittivity * diameterMeters * (2.0 + debyeScreeningParam) * (2.0 + debyeScreeningParam));
+    double gamma = contactPotential * exp(fmin(debyeScreeningParam, 200.0));
 
     result->gamma = gamma;
     result->screeningLength = (1.0 / kappaPerMeter) / physical->lengthUnitInMeters;

@@ -23,6 +23,7 @@ scalar sasfit_ff_dead_leaves_model(scalar q, sasfit_param * param)
 
 	// insert your code here
 	Q=q;
+	if (q == 0.0) return SCALE*sasfit_stoch_forward(&gammaDeadLeaves, param);	// 2026-12-12: intdeo is NaN at q = 0
     aw = (scalar *)malloc((lenaw)*sizeof(scalar));
     sasfit_intdeoini(lenaw, GSL_DBL_MIN, sasfit_eps_get_nriq(), aw);
     sasfit_intdeo(&gammaDeadLeaves,0,q, aw, &res, &err, param);

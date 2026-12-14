@@ -478,6 +478,15 @@ scalar sasfit_ff_Sphere_R_ma_Profile(scalar q, sasfit_param * param)
 
 	sasfit_get_param(param, 12, EMPTY, EMPTY, &Vsh, &rho_c, &rho_sh, &rho_solv, &alpha, &t, &L, &b, &xsolv_core,&exvol);
 
+	// smooth core-corona interface (2026-12-11): core and corona amplitudes times exp(-q^2 sigma^2/2),
+	// sigma = p[12]; before, rho_solv was taken as sigma and smoothie was set only after Fc had been computed
+	if ( param->kernelSelector == SPHERE_RMA_NAGG_SMOOTH ||
+	     param->kernelSelector == SPHERE_RMA_RC_SMOOTH )
+	{
+		SASFIT_CHECK_COND1((param->p[12] < 0.0), param, "sigma(%lg) < 0",param->p[12]);
+		smoothie = exp(-0.5 * q*q * param->p[12]*param->p[12]);
+	}
+
 	switch( param->kernelSelector )
 	{
 		case SPHERE_RMA:
@@ -534,17 +543,8 @@ scalar sasfit_ff_Sphere_R_ma_Profile(scalar q, sasfit_param * param)
 			SASFIT_ERR_UNKNOWN_KERNEL(param, "kernel");
 			break;
 	}
-	if ( param->kernelSelector == SPHERE_RMA_NAGG_SMOOTH ||
-	     param->kernelSelector == SPHERE_RMA_RC_SMOOTH )
-	{
-		b_c  = Vc	* rho_c;	// Vc  * Drho_c
-		b_sh = fabs(Vsh) * rho_sh;	// Vsh * Drho_sh
-		smoothie = exp(-0.5 * q*q * rho_solv*rho_solv);	// rho_solv == sigma
-	} else
-	{
-		b_c  = Vc	* (rho_c  - rho_solv);
-		b_sh = fabs(Vsh) * (rho_sh - rho_solv);
-	}
+	b_c  = Vc	* (rho_c  - rho_solv);
+	b_sh = fabs(Vsh) * (rho_sh - rho_solv);
 
 	if ((t == 0.0) || (b_sh == 0.0))
 	{

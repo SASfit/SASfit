@@ -313,6 +313,10 @@ int sasfit_ff_init(sasfit_analytpar * ap)
 	{
 		ff->fct = sasfit_ff_JuelichDoubleShell;
 	} else
+	if ( strcmp(ff->typestr, "CopolymerMicelleR^-a") == 0 )
+	{
+		ff->fct = sasfit_ff_CoPolymerMicelleSphericalProfile;
+	} else
 	if (strcmp(ff->typestr, "CopolymerMicelleRod") == 0 )
 	{
 		ff->fct = sasfit_ff_Rodlike_BlockCopolymerMicelle;
@@ -406,7 +410,7 @@ int sasfit_ff_init(sasfit_analytpar * ap)
 	{
 		ff->fct = sasfit_ff_Rod_R_ma_Profile;
 		ff->fct_v = sasfit_ff_Rod_R_ma_Profile_v;
-		ff->params.kernelSelector = ROD_RMA;
+		ff->params.kernelSelector = ROD_RMA_NAGG;
 	} else
 	if ( strcmp(ff->typestr, "ROD+R^-a_Rc") == 0 )
 	{

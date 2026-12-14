@@ -13,171 +13,103 @@
 #define K_EQUATORIAL	param->p[3]
 #define DELTA_ETA	param->p[4]
 
-#define Q   param->p[MAXPAR-1]
-#define THETA_E param->p[MAXPAR-2]
-#define THETA_P param->p[MAXPAR-3]
 
-/* Inverse normalized incomplete gamma function
- *   invigamma(a, p) returns z such that igamma(a, z) = p
- * Following the logic of Numerical Recipes (6.2.1) we
- * use Halley's method to improve an initial guess at z
- * Ethan A Merritt - April 2020
- */
+// implemented 2026-12-11 (the draft only returned 1): randomly oriented spheroids whose polar and equatorial semi
+// axes have independent gamma (Schulz-Zimm) distributions with the modes R_polar, R_equatorial and the shapes
+// k_polar, k_equatorial > 1 (theta = R/(k-1), mean k theta), as spheroid w. g-size distr. for each axis:
+//   I(q) = Delta_eta^2 <int_0^1 [V Phi(q r(mu))]^2 dmu>,  V = 4/3 pi Re^2 Rp,  r(mu) = sqrt(Re^2 (1-mu^2) + Rp^2 mu^2),
+// Phi(x) = 3 (sin x - x cos x)/x^3; the gamma averages run between the quantiles 1e-14 and 1 - 1e-14; all
+// integrals by Gauss-Legendre (12 nodes) on panels of at most 2 rad phase.
 
-static double
-inverse_incomplete_gamma( double a, double p, sasfit_param *param)
+#include <gsl/gsl_cdf.h>
+#include <gsl/gsl_randist.h>
+#include <gsl/gsl_integration.h>
+
+#define SDS_PTAIL 1e-14
+#define SDS_NGL 12
+
+static scalar sds_phi(scalar x)
 {
-    double t, u, z;
-    double err;
-    double lngamma_a = gsl_sf_lngamma(a);
-    double afac = exp( (a-1) * (log(a-1)-1.) - lngamma_a);
-    int j;
-    const double EPS = sqrt(GSL_MACH_EPS);
-    bool undefined;
-
-    SASFIT_CHECK_COND1((a <= 0.0), param, "a(%lg) <= 0, invigamma: a<=0 invalid",a);
-	SASFIT_CHECK_COND1((p < 0.0), param, "p(%lg) < 0, invigamma: p<0 invalid",a);
-	SASFIT_CHECK_COND1((p > 1.0), param, "p(%lg) > 1, invigamma: p>1 invalid",a);
-
-	if (p == 1.) {
-        return GSL_MAX( 100., a + 100.*sqrt(a) );
-    }
-    if (p == 0) {
-        return 0;
-    /* The normal case */
-    }
-
-    /* Initial guess based on Abramovitz & Stegun 26.2.22, 26.4.17 */
-    if (a > 1.) {
-        double pp = (p < 0.5) ? p : (1.-p);
-	/* Abramowitz & Stegun 26.2.22 */
-        t = sqrt(-2.*log(pp));
-        z = t - (2.30753 + 0.27061*t) / (1. + 0.99229*t + 0.04481*t*t);
-        if (p < 0.5) z = -z;
-	/* Abramowitz & Stegun 26.4.17 */
-            z = a * pow( (1. - 2./(9.*a) + z*sqrt(2./(9.*a))), 3 );
-
-    /* Initial guess based on NR 6.2.8 6.2.9 */
-    } else {
-        t = 1. - a * (0.253 + a * 0.12);
-        if (p < t)
-            z = pow( p/t, 1./a);
-        else
-            z = 1. - log(1. - (p-t)/(1.-t));
-    }
-
-    /* Halley's method */
-    for (j=0; j<12; j++) {
-        if (z <= 0)
-            return 0;
-        err = gsl_sf_gamma_inc(a,z) - p;
-        if (a > 1.)
-            t = afac * exp( -(z-(a-1)) + (a-1)*(log(z)-log(a-1)));
-        else
-            t = exp( -z + (a-1)*log(z) - lngamma_a);
-        u = err/t;
-        t = u / (1. - 0.5*GSL_MIN( 1., u * ((a-1)/z - 1.)));
-	/* FIXME: underflow OK? */
-        SASFIT_CHECK_COND1(errno, param, "z = %g\n",z);
-        z -= t;
-        if (z <= 0)
-            z = 0.5*(z+t);
-        if (fabs(t) < z * EPS)
-            break;
-    }
-
-    return z;
+	scalar x2 = x*x;
+	if (fabs(x) < 0.1)
+		return (1. - (211.*x2)/2860. + (2647.*x2*x2)/2162160.) / (1. + (15.*x2)/572. + (17.*x2*x2)/61776.);
+	return 3.0*(sin(x)-x*cos(x))/(x*x2);
 }
 
-
-scalar find_gammaSD_int_range (scalar dim, scalar mode, scalar k, scalar *Xstart, scalar *Xend, sasfit_param *param)
+// Gauss-Legendre nodes (SDS_NGL per panel) on [lo, hi] in npan panels; returns the number of nodes (malloc'ed)
+static int sds_nodes(scalar lo, scalar hi, int npan, scalar **x, scalar **w)
 {
+	gsl_integration_glfixed_table *t = gsl_integration_glfixed_table_alloc(SDS_NGL);
+	scalar h = (hi-lo)/npan;
+	int i, k, n = npan*SDS_NGL;
+	*x = (scalar *) malloc(n*sizeof(scalar)); *w = (scalar *) malloc(n*sizeof(scalar));
+	for (k = 0; k < npan; k++)
+		for (i = 0; i < SDS_NGL; i++)
+			gsl_integration_glfixed_point(lo+k*h, lo+(k+1)*h, i, &(*x)[k*SDS_NGL+i], &(*w)[k*SDS_NGL+i], t);
+	gsl_integration_glfixed_table_free(t);
+	return n;
+}
 
-/*
-	scalar a1,a2,a3,a4, X_0, X_50, X_n, nperc,sigma;
-	a2 = mode;
-	R_max = a3*a3/a2*(a2/a3*a2/a3-1+dim);
-    R_n = fabs(R_max);
-    n = 1;
-    tmp = 1.0;
-    if (R_max > 0.0)  tmp=R_max;
-	   while ( ((pow(n*R_n+tmp,dim) * sasfit_sd_gammaSD(n*R_n+tmp, &subParam) ) >
-		 (pow(R_max,moment)     * n_percent / 100.0
-					 * sasfit_sd_gammaSD(R_max, &subParam)) ) && (n < Nint-1)) {
-				n++;
+// gamma-pdf weighted nodes between the quantiles SDS_PTAIL and 1 - SDS_PTAIL, panels of <= 2 rad phase
+static int sds_gamma_nodes(scalar k, scalar theta, scalar q, scalar **x, scalar **w)
+{
+	scalar lo = gsl_cdf_gamma_Pinv(SDS_PTAIL, k, theta), hi = gsl_cdf_gamma_Qinv(SDS_PTAIL, k, theta);
+	int i, n = sds_nodes(lo, hi, GSL_MAX(8, (int) ceil(q*(hi-lo)/2.0)), x, w);
+	for (i = 0; i < n; i++) (*w)[i] *= gsl_ran_gamma_pdf((*x)[i], k, theta);
+	return n;
+}
+
+static scalar sds_average(scalar q, sasfit_param * param, int amplitude)
+{
+	scalar *re, *wre, *rp, *wrp, *mu, *wmu, sum = 0.0, s2, s3, f, r;
+	int nre, nrp, nmu, i, j, k;
+	nre = sds_gamma_nodes(K_EQUATORIAL, R_EQUATORIAL/(K_EQUATORIAL-1.0), q, &re, &wre);
+	nrp = sds_gamma_nodes(K_POLAR, R_POLAR/(K_POLAR-1.0), q, &rp, &wrp);
+	nmu = sds_nodes(0.0, 1.0, GSL_MAX(4, (int) ceil(q*GSL_MAX(re[nre-1], rp[nrp-1])/2.0)), &mu, &wmu);
+	for (i = 0; i < nre; i++) {
+		s2 = 0.0;
+		for (j = 0; j < nrp; j++) {
+			s3 = 0.0;
+			for (k = 0; k < nmu; k++) {
+				r = sqrt(re[i]*re[i]*(1.0-mu[k]*mu[k]) + rp[j]*rp[j]*mu[k]*mu[k]);
+				f = 4.0/3.0*M_PI*re[i]*re[i]*rp[j]*sds_phi(q*r);
+				s3 += wmu[k]*((amplitude) ? f : f*f);
 			}
-		R_n = n*R_n;
-		*Rstart = 0.0;
-		*Rend   = R_n+tmp;
-		if ((R_n+tmp) < R_max)  *Rstart=(R_max-(R_n+tmp));
-		*n_intervals = Nint * n;
-
-	SASFIT_CHECK_COND((X_50 == 0.0), param, "Can't guess good integration interval");
-
-	*Xstart = 0.0;
-	*Xend = X_n;
-
-	if ((X_n-X_0) < X_0)
-	{
-		*Xend = X_n;
-		*Xstart = 2.0*X_0-X_n;
+			s2 += wrp[j]*s3;
+		}
+		sum += wre[i]*s2;
 	}
-*/
-	return 0;
+	free(re); free(wre); free(rp); free(wrp); free(mu); free(wmu);
+	return sum;
 }
+
+#define SDS_CHECKS \
+	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q); \
+	SASFIT_CHECK_COND1((R_POLAR <= 0.0), param, "R_polar(%lg) <= 0",R_POLAR); \
+	SASFIT_CHECK_COND1((K_POLAR <= 1.0), param, "k_polar(%lg) <= 1",K_POLAR); \
+	SASFIT_CHECK_COND1((R_EQUATORIAL <= 0.0), param, "R_equatorial(%lg) <= 0",R_EQUATORIAL); \
+	SASFIT_CHECK_COND1((K_EQUATORIAL <= 1.0), param, "k_equatorial(%lg) <= 1",K_EQUATORIAL)
+
 scalar sasfit_ff_spheroid_w_dbl_sz_distr(scalar q, sasfit_param * param)
 {
-    /*
-     *   THIS IS THE PROBABILITY DISTRIBUTION FUNCTION
-     */
-	scalar sum;
-
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
-
-	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
-	SASFIT_CHECK_COND1((R_POLAR < 0.0), param, "R_polar(%lg) < 0",R_POLAR); // modify condition to your needs
-	SASFIT_CHECK_COND1((K_POLAR < 0.0), param, "k_polar(%lg) < 0",K_POLAR); // modify condition to your needs
-	SASFIT_CHECK_COND1((R_EQUATORIAL < 0.0), param, "R_equatorial(%lg) < 0",R_EQUATORIAL); // modify condition to your needs
-	SASFIT_CHECK_COND1((K_EQUATORIAL < 0.0), param, "k_equatorial(%lg) < 0",K_EQUATORIAL); // modify condition to your needs
-	SASFIT_CHECK_COND1((DELTA_ETA < 0.0), param, "Delta_eta(%lg) < 0",DELTA_ETA); // modify condition to your needs
-
-    THETA_E = R_EQUATORIAL/(K_EQUATORIAL-1);
-    THETA_P = R_POLAR/(K_POLAR-1);
-
-
-    Q=q;
-	sum=1;
-	return sum;
-
+	SDS_CHECKS;
+	return gsl_pow_2(DELTA_ETA)*sds_average(q, param, 0);
 }
 
 scalar sasfit_ff_spheroid_w_dbl_sz_distr_f(scalar q, sasfit_param * param)
 {
-    /*
-     *   THIS IS THE CUMMULITATIVE DISTRIBUTION FUNCTION
-     */
-
-	scalar sum;
-
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
-
-	// insert your code here
-    THETA_E = R_EQUATORIAL/(K_EQUATORIAL-1);
-    THETA_P = R_POLAR/(K_POLAR-1);
-    Q=q;
-	sum=1;
-	return sum;
-
+	SDS_CHECKS;
+	return DELTA_ETA*sds_average(q, param, 1);
 }
 
-scalar sasfit_ff_spheroid_w_dbl_sz_distr_v(scalar r, sasfit_param * param, int dist)
+scalar sasfit_ff_spheroid_w_dbl_sz_distr_v(scalar x, sasfit_param * param, int dist)
 {
-    /*
-     *   THIS IS THE QUANTILE DISTRIBUTION FUNCTION
-     */
+	scalar rp = R_POLAR, re = R_EQUATORIAL;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	// insert your code here
-	return 4./3.*M_PI*R_EQUATORIAL*R_EQUATORIAL*R_POLAR;
+	if (dist == 0) rp = x;
+	if (dist == 2) re = x;
+	return 4./3.*M_PI*re*re*rp;	// at the modes
 }
-

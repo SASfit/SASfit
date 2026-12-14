@@ -26,6 +26,7 @@ scalar sasfit_ff_boolean_union_model(scalar q, sasfit_param * param)
 
 	// insert your code here
 	Q=q;
+	if (q == 0.0) return SCALE*sasfit_stoch_forward(&gammaBoolean, param);	// 2026-12-12: intdeo is NaN at q = 0
     aw = (scalar *)malloc((lenaw)*sizeof(scalar));
 //    if (Q*MU*exp(-SIGMA*SIGMA) < 1e-1) {
 //        find_LogNorm_int_range(6,MU,SIGMA,&xstart,&xend,param);

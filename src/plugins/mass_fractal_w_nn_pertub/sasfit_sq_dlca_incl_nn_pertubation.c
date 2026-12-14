@@ -7,6 +7,7 @@
  // M. Lattuada et al. / Journal of Colloid and Interface Science 268 (2003) 106–120
  // doi:10.1016/j.jcis.2003.07.027
 
+#include <string.h>
 #include "include/private.h"
 #include <sasfit_error_sq.h>
 
@@ -69,6 +70,7 @@ scalar sasfit_sq_dlca_incl_nn_pertubation(scalar q, sasfit_param * param)
     scalar qR, Nnn;
     scalar *aw, res,err,eps_nriq;
     int lenaw=4000;
+	sasfit_param sub;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
@@ -76,7 +78,13 @@ scalar sasfit_sq_dlca_incl_nn_pertubation(scalar q, sasfit_param * param)
 	SASFIT_CHECK_COND1((N < 1.0), param, "N(%lg) < 1",N); // modify condition to your needs
 
 	// insert your code here
-	Q=q;
+	// 2026-12-13: q of the integrands in a local copy of the parameters (was written into param->p[MAXPAR-1] of the
+	// caller, a race when threads share the parameter block); q = 0: S(0) = N by the normalisation (the oscillatory
+	// quadrature gave NaN)
+	if (q == 0.0) return N;
+	sasfit_init_param(&sub);
+	memcpy(sub.p, param->p, sizeof(sub.p));
+	sub.p[MAXPAR-1] = q;
 //	return DLCA_F(q, 2.1976, 3.8377, -0.1784, 1);
 //	return gDLCA(q,param);
     qR= q*R;
@@ -85,9 +93,13 @@ scalar sasfit_sq_dlca_incl_nn_pertubation(scalar q, sasfit_param * param)
     sasfit_intdeoini(lenaw, GSL_DBL_MIN, eps_nriq, aw);
     // 2026-11-27: g(r) jumps at r = 4R: the shell 2R..4R by sasfit_integrate, only the smooth tail by sasfit_intdeo
     // (intdeo over the jump: errors ~1e-3)
-    sasfit_intdeo(&zDfunc,4*R,q, aw, &res, &err, param);
-    res += sasfit_integrate(2*R, 4*R, &zDfunc_shell, param);
+    sasfit_intdeo(&zDfunc,4*R,q, aw, &res, &err, &sub);
+    res += sasfit_integrate(2*R, 4*R, &zDfunc_shell, &sub);
     free(aw);
+    if (sub.errStatus) {
+        sasfit_param_set_err(param, "%s", sub.errStr);
+        return 0.0;
+    }
     Nnn = DLCA_F(N,2.0342, 1.1477, 0.9997, 1);
 	return (1+Nnn*gsl_sf_bessel_j0(2*qR)+res);
 }

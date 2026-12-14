@@ -64,9 +64,17 @@
 #include <math.h>
 #include <float.h>
 
-static double sr, si, tr, ti, pvr, pvi, are, mre, eta, infin;
-static int nn;
-static double *pr, *piw, *hr, *hi, *qpr, *qpi, *qhr, *qhi, *shr, *shi; 
+// 2026-12-13: working storage of cpoly is per thread (was shared between threads)
+#ifndef SASFIT_THREAD_LOCAL
+#if defined(_MSC_VER)
+#define SASFIT_THREAD_LOCAL __declspec(thread)
+#else
+#define SASFIT_THREAD_LOCAL __thread
+#endif
+#endif
+static SASFIT_THREAD_LOCAL double sr, si, tr, ti, pvr, pvi, are, mre, eta, infin;
+static SASFIT_THREAD_LOCAL int nn;
+static SASFIT_THREAD_LOCAL double *pr, *piw, *hr, *hi, *qpr, *qpi, *qhr, *qhi, *shr, *shi; 
 
 static void noshft( const int l1 );
 static void fxshft( const int l2, double *zr, double *zi, int *conv );

@@ -19,7 +19,7 @@ scalar sasfit_ff_polydispersestar(scalar q, sasfit_param * param)
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
 	SASFIT_CHECK_COND1((RG < 0.0), param, "Rg(%lg) < 0",RG); // modify condition to your needs
-	SASFIT_CHECK_COND1((F < 0.0), param, "f(%lg) < 0",F); // modify condition to your needs
+	SASFIT_CHECK_COND1((F <= 0.0), param, "f(%lg) <= 0",F); // f = 0 divides by zero // modify condition to your needs
 	// insert your code here
 
 	u2 = q*q*RG*RG;

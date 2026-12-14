@@ -50,16 +50,7 @@ scalar sasfit_ff_mmemberedtwistedring(scalar q, sasfit_param * param)
 	}
 	calcPmr(k,u,P1r,&Pmr);
 	calcPmr(k+1,u,P1r,&Pmr_p1);
-	return I0*((1-w)*Pmr+w*Pmr_p1);
-/*
-	for (i=1; i < k ;i++)
-	{
-		Pmr = Pmr + (k-i)*exp(-0.5*u*(i-1.0));
-	}
-
-	Pmr = P1r/(1.0*k) + 2.0/(1.0*k*k)*P1r*P1r*Pmr;
-*/
-	return I0*Pmr;
+	return I0*((1-w)*Pmr+w*Pmr_p1); // 2026-12-13: unreachable old code (q Rg instead of q^2 Rg^2) removed
 }
 
 scalar sasfit_ff_mmemberedtwistedring_f(scalar q, sasfit_param * param)

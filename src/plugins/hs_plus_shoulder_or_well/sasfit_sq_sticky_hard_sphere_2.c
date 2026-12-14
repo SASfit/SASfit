@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_sq.h>
+#include "include/squarewell_common.h"
 
 // define shortcuts for local parameters/variables
 #define RHS	param->p[0]
@@ -62,15 +63,14 @@ scalar sasfit_sq_sticky_hard_sphere_2(scalar q, sasfit_param * param)
 	B = 0.5*sigma*(mu-3.0*phi)/gsl_pow_2(1-phi);
 	C = -A*gsl_pow_2(sigma) -B*sigma+lambda*gsl_pow_2(sigma)/12.0;
 
-	I0 = sin(kappa)/kappa;
-	I1 = (cos(kappa)+kappa*sin(kappa)-1.0)/gsl_pow_2(kappa);
-	I2 = (gsl_pow_2(kappa)*sin(kappa)-2.0*sin(kappa)+2.0*kappa*cos(kappa))/gsl_pow_3(kappa);
+	// 2026-12-12: I_j, J_j with the kernels sw_kf* (the closed forms cancelled for small kappa, NaN at q = 0)
+	I0 = (kappa > 0 ? sin(kappa)/kappa : 1.0);
+	I1 = I0 - sw_kf1(kappa);
+	I2 = I0 - 2.0*sw_kf2(kappa);
 
-	J0 = (1-cos(kappa))/kappa;
-	J1 = (sin(kappa)-kappa*cos(kappa))/gsl_pow_2(kappa);
-	J2 = (2.0*sin(kappa)*kappa+2.0*cos(kappa)-gsl_pow_2(kappa)*cos(kappa)-2.0)/gsl_pow_3(kappa);
-	SQ = 1.0/(A*A+B*B);
-
+	J0 = kappa*sw_kf1(kappa);
+	J1 = kappa*sw_kf2(kappa);
+	J2 = kappa*sw_kf3(kappa);
 	alpha = 1.0-12.0*phi*(C/gsl_pow_2(sigma)*I0+B/sigma*I1+A*I2);
 	beta  =     12.0*phi*(C/gsl_pow_2(sigma)*J0+B/sigma*J1+A*J2);
 

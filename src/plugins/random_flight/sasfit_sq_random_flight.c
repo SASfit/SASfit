@@ -3,6 +3,7 @@
  *   Joachim Kohlbrecher (joachim.kohlbrecher@psi.ch)
  */
 
+#include <string.h>
 #include "include/private.h"
 #include <sasfit_error_sq.h>
 
@@ -35,6 +36,7 @@ scalar sasfit_sq_random_flight(scalar q, sasfit_param * param)
 {
 	scalar w;
 	long NN;
+	sasfit_param sub;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
@@ -42,11 +44,14 @@ scalar sasfit_sq_random_flight(scalar q, sasfit_param * param)
 	SASFIT_CHECK_COND1((N < 1.0), param, "N(%lg) < 1",N); // modify condition to your needs
 
 	// insert your code here
-	QD=q*D;
+	// 2026-12-13: q D in a local copy of the parameters (was written into param->p[MAXPAR-1] of the caller)
+	sasfit_init_param(&sub);
+	memcpy(sub.p, param->p, sizeof(sub.p));
+	sub.p[MAXPAR-1] = q*D;
 	NN = lround(floor(N));
 	w = N-floor(N);
 
-	return (1-w)*SQ_N_random_flight(NN,param)+w*SQ_N_random_flight(NN+1,param);
+	return (1-w)*SQ_N_random_flight(NN,&sub)+w*SQ_N_random_flight(NN+1,&sub);
 }
 
 scalar sasfit_sq_random_flight_f(scalar q, sasfit_param * param)

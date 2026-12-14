@@ -39,7 +39,7 @@
 /* ################ start sq_RMSA ################ */
 /**
  * \defgroup sq_RMSA RMSA (rescaled MSA charged sphere)
- * \ingroup sq_plugins_user1
+ * \ingroup sq_plugins_yukawa
  *
  * \brief Rescaled mean spherical approximation (RMSA) structure
  *        factor for charged colloidal spheres interacting via a
@@ -63,6 +63,10 @@
  * warm-started (Newton-refined from the previous solve) for small
  * parameter perturbations -- both automatic, requiring no action from
  * the GUI or a fit script calling this function repeatedly.
+ *
+ * 2026-12-13: the conversion to the Hayter-Penfold gamma lacked the factor
+ * exp(kappa*sigma), i.e. the contact potential was exp(-kappa*sigma) too
+ * small; S(Q) now agrees with SasView's hayter_msa.
  *
  * \note Default (Size) Distribution: \ref delta
  *
@@ -103,21 +107,21 @@
 /**
  * \ingroup sq_RMSA
  *
- * \sa sasfit_RMSA.h, sq_plugins_user1
+ * \sa sasfit_RMSA.h, sq_plugins_yukawa
  */
 sasfit_RMSA_DLLEXP scalar sasfit_sq_RMSA(scalar q, sasfit_param * p);
 
 /**
  * \ingroup sq_RMSA
  *
- * \sa sasfit_RMSA.h, sq_plugins_user1
+ * \sa sasfit_RMSA.h, sq_plugins_yukawa
  */
 sasfit_RMSA_DLLEXP scalar sasfit_sq_RMSA_f(scalar q, sasfit_param * p);
 
 /**
  * \ingroup sq_RMSA
  *
- * \sa sasfit_RMSA.h, sq_plugins_user1
+ * \sa sasfit_RMSA.h, sq_plugins_yukawa
  */
 sasfit_RMSA_DLLEXP scalar sasfit_sq_RMSA_v(scalar q, sasfit_param * p, int dist);
 /* ################ stop sq_RMSA ################ */

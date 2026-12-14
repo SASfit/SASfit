@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_sd.h>
+#include <sasfit_sd_stats.h>
 #include <math.h>
 
 // define shortcuts for local parameters/variables
@@ -58,39 +59,38 @@ scalar sasfit_sd_gb_f(scalar q, sasfit_param * param)
 	return 0.0;
 }
 
+
+typedef struct { double a, b, c; } gb_ctx;
+static double gb_w(double x, void *v) { gb_ctx *c = (gb_ctx *) v; double t = pow(x / c->b, c->a); return t / (1 + c->c * t); }
+static double gb_dw(double x, void *v) { gb_ctx *c = (gb_ctx *) v; double t = pow(x / c->b, c->a); return c->a * t / (x * gsl_pow_2(1 + c->c * t)); }
+static double gb_t(double y, void *v) { gb_ctx *c = (gb_ctx *) v; return c->b * pow(y / (1 - c->c * y), 1.0 / c->a); }
+
 scalar sasfit_sd_gb_v(scalar u, sasfit_param * param, int dist)
 {
-    scalar x,y;
+    /*
+     *   statistics selected by dist (enum sasfit_dist, see sasfit_sd_stats.h): quantile, quantile density,
+     *   N p(x), N F(x), mode, mean, variance, median, Bowley skewness, Moors kurtosis.
+     *   McDonald-Xu GB: Y = t/(1+c t) ~ Beta(p, q), t = (x/b)^a; support (0, b (1-c)^(-1/a)) for a > 0,
+     *   (b (1-c)^(-1/a), inf) for a < 0 (before 2026-12-12 a template returning 0).
+     */
+    gb_ctx c;
+    sasfit_sdst_tr tr;
+    sasfit_sdst_dist d;
+    double xe;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	// insert your code here
-		// case 0: quantile distribution function Q(y)=x
-		// case 1: quantile density distribution function q(y)=dQ(y)/dy = 1/p(y)
-		// case 2: probability distribution function p(x)
-		// case 3: cumulative distribution function F(x)=y
-		// case 4: mode
-		// case 5: mean
-		// case 6: variance
-		// case 7: median
-		// case 8: skewness
-		// case 9: excess kurtosis
-
-	switch (dist) {
-	    case DISTRIBUTION_TYPE: return DISTRIBUTION_PROBABILITY;
-        case DISTRIBUTION_QUANTILE:
-                y=u;
-        case DISTRIBUTION_QUANTILE_DENS:
-                y=u;
-        case DISTRIBUTION_PROBABILITY:
-        case DISTRIBUTION_CUMULATIVE:
-        case DISTRIBUTION_MEAN:
-        case DISTRIBUTION_VARIANCE:
-        case DISTRIBUTION_MEDIAN:
-        case DISTRIBUTION_SKEWNESS:
-        case DISTRIBUTION_EXCESS_KURTOSIS:
-        case DISTRIBUTION_MODE:
-        default: sasfit_err("parameter distr=%d not defined",dist);
-    }
-    return 0.0;
+	c.a = A;
+	c.b = B;
+	c.c = C;
+	xe = B * pow(1 - C, -1.0 / A);
+	tr.base = SASFIT_SDST_BETA;
+	tr.a = P;
+	tr.b = Q;
+	tr.w = &gb_w;
+	tr.dw = &gb_dw;
+	tr.t = &gb_t;
+	tr.c = &c;
+	sasfit_sdst_dist_tr(&d, &tr, A > 0 ? 0.0 : xe, A > 0 ? xe : GSL_POSINF, A > 0 ? GSL_POSINF : fabs(A) * P);
+	return sasfit_sdst_stat(&d, u, dist, N);
 }
 

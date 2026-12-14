@@ -39,62 +39,63 @@
 /* ################ start sq_oneyukawa_on_fractal_incl_nn ################ */
 /** 
  * \defgroup sq_oneyukawa_on_fractal_incl_nn OneYukawa_on_fractal_incl_nn
- * \ingroup sq_plugins_devel
+ * \ingroup sq_plugins_fractal_objects
  *
- * \brief \<some brief description of OneYukawa_on_fractal_incl_nn function\>
+ * \brief One-Yukawa MSA S(q) between clusters times the mass-fractal S(q) with nearest neighbours inside a cluster
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * S = S_1Y(q; Rcluster, K, lambda, phi) S_nn(q; R, z1, xi, D, N) (sq_one_yukawa and
+ * sq_mass_fractal_incl__nn_pertubation).
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b Rcluster</td>
- *       <td>radius of cluster, should be similar to xi</td>
+ *       <td>radius of the clusters (hard core of the Yukawa fluid)</td>
  *       <td>(default=50)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b K</td>
- *       <td>potential strength in units of kT, K>0 attraction, K<0 repulsion</td>
+ *       <td>Yukawa strength K in kT (positive attractive, negative repulsive)</td>
  *       <td>(default=-1)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
- *       <td>screening length in nm. The inverse sreening length is Z=1/lambda</td>
+ *       <td>Yukawa range lambda in units of 2 Rcluster</td>
  *       <td>(default=0.5)</td>
- *       <td>[0;+inf)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
- *       <td>volume fraction</td>
+ *       <td>volume fraction of the clusters</td>
  *       <td>(default=0.1)</td>
- *       <td>[0;+inf)</td>
+ *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b molarity</td>
- *       <td>concentration in units mol/l. Overrides phi if it larger than 0</td>
+ *       <td>cluster concentration in mol/l (replaces phi if positive)</td>
  *       <td>(default=0)</td>
- *       <td>(-inf;+inf)</td>
+ *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b R</td>
- *       <td>radius of particles in fractal</td>
+ *       <td>radius R of the particles in a cluster</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b z1</td>
- *       <td>number of particles in first shell</td>
+ *       <td>number z1 of nearest neighbours</td>
  *       <td>(default=3)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
- *       <td>fractal correlation length</td>
+ *       <td>cut-off length xi of the fractal</td>
  *       <td>(default=100)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
- *       <td>fractal dimension</td>
+ *       <td>mass fractal dimension D</td>
  *       <td>(default=2)</td>
  *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b N</td>
- *       <td>number of particles in the fractal aggregate</td>
+ *       <td>number N of particles per cluster</td>
  *       <td>(default=100)</td>
  *       <td>(0;+inf)</td>
  *      </tr></table>
@@ -103,21 +104,21 @@
 /**
  * \ingroup sq_oneyukawa_on_fractal_incl_nn
  *
- * \sa sasfit_oneyukawafractalwith_nn.h, sq_plugins_devel
+ * \sa sasfit_oneyukawafractalwith_nn.h, sq_plugins_fractal_objects
  */
 sasfit_oneyukawafractalwith_nn_DLLEXP scalar sasfit_sq_oneyukawa_on_fractal_incl_nn(scalar q, sasfit_param * p);
 
 /**
  * \ingroup sq_oneyukawa_on_fractal_incl_nn
  *
- * \sa sasfit_oneyukawafractalwith_nn.h, sq_plugins_devel
+ * \sa sasfit_oneyukawafractalwith_nn.h, sq_plugins_fractal_objects
  */
 sasfit_oneyukawafractalwith_nn_DLLEXP scalar sasfit_sq_oneyukawa_on_fractal_incl_nn_f(scalar q, sasfit_param * p);
 
 /**
  * \ingroup sq_oneyukawa_on_fractal_incl_nn
  *
- * \sa sasfit_oneyukawafractalwith_nn.h, sq_plugins_devel
+ * \sa sasfit_oneyukawafractalwith_nn.h, sq_plugins_fractal_objects
  */
 sasfit_oneyukawafractalwith_nn_DLLEXP scalar sasfit_sq_oneyukawa_on_fractal_incl_nn_v(scalar q, sasfit_param * p, int dist);
 /* ################ stop sq_oneyukawa_on_fractal_incl_nn ################ */

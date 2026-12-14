@@ -41,35 +41,37 @@
  * \defgroup sq_mass_fractal_incl__nn_pertubation mass fractal incl. nn pertubation
  * \ingroup sq_plugins_fractal_objects
  *
- * \brief \<some brief description of mass fractal incl. nn pertubation function\>
+ * \brief Mass fractal of N spheres with z1 nearest neighbours at contact 2R plus an exponential fractal tail
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * [Dimon et al., Phys. Rev. Lett. 57, 595 (1986); in this form S3 of Larsen, Pedersen & Arleth, J. Appl. Cryst. 53 (2020)]:
+ * S = 1 + z1 j0(2qR) + zA int_2R^inf r^(D-1) exp(-r/xi) j0(qr) dr,
+ * zA chosen so that S(0) = N (requires N - z1 - 1 not negative).
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R</td>
- *       <td>particle radius</td>
+ *       <td>radius R of the spheres; nearest neighbours at 2R</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b z1</td>
- *       <td>number of particles in first shell</td>
+ *       <td>number z1 of nearest neighbours in contact</td>
  *       <td>(default=3)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
- *       <td>fractal correlation length</td>
+ *       <td>cut-off length xi of the fractal correlations</td>
  *       <td>(default=100)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
- *       <td>fractal dimension</td>
+ *       <td>mass fractal dimension D</td>
  *       <td>(default=2)</td>
  *       <td>(1;+inf)</td>
  *      </tr><tr>
  *       <td>\b N</td>
- *       <td>number of particles in the fractal aggregate</td>
+ *       <td>number N of particles per cluster, S(0) = N</td>
  *       <td>(default=100)</td>
  *       <td>(0;+inf)</td>
  *      </tr></table>
@@ -102,20 +104,21 @@ sasfit_mass_fractal_w_nn_pertub_DLLEXP scalar sasfit_sq_mass_fractal_incl__nn_pe
  * \defgroup sq_rlca_incl_nn_pertubation RLCA incl. nn pertubation
  * \ingroup sq_plugins_fractal_objects
  *
- * \brief \<some brief description of RLCA incl. nn pertubation function\>
+ * \brief Structure factor of a reaction-limited (RLCA) cluster of N spheres: contact peak, near-neighbour shell and cut-off fractal tail
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * [Lattuada, Wu & Morbidelli, J. Colloid Interface Sci. 268, 106 (2003)]: g(r) with N-dependent fits,
+ * D_f = 2.05; S(0) = N. Meant for clusters of more than a few particles (the fits give g(r) below 0 for N below 3).
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R</td>
- *       <td>particle radius</td>
+ *       <td>radius R of the primary spheres</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b N</td>
- *       <td>number of particles in the fractal aggregate</td>
+ *       <td>number N of primary particles per cluster</td>
  *       <td>(default=100)</td>
  *       <td>[1;+inf)</td>
  *      </tr></table>
@@ -148,20 +151,21 @@ sasfit_mass_fractal_w_nn_pertub_DLLEXP scalar sasfit_sq_rlca_incl_nn_pertubation
  * \defgroup sq_dlca_incl_nn_pertubation DLCA incl. nn pertubation
  * \ingroup sq_plugins_fractal_objects
  *
- * \brief \<some brief description of DLCA incl. nn pertubation function\>
+ * \brief Structure factor of a diffusion-limited (DLCA) cluster of N spheres: contact peak, near-neighbour shell and cut-off fractal tail
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * [Lattuada, Wu & Morbidelli, J. Colloid Interface Sci. 268, 106 (2003)]: g(r) with N-dependent fits,
+ * D_f = 1.85; S(0) = N. Meant for clusters of more than a few particles (the fits give g(r) below 0 for N below 4).
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R</td>
- *       <td>particle radius</td>
+ *       <td>radius R of the primary spheres</td>
  *       <td>(default=5)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b N</td>
- *       <td>number of particles in the fractal aggregate</td>
+ *       <td>number N of primary particles per cluster</td>
  *       <td>(default=100)</td>
  *       <td>[1;+inf)</td>
  *      </tr></table>

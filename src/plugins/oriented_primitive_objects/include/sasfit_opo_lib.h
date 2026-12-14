@@ -98,6 +98,8 @@ scalar opo_Fratsupershape(void *);
 scalar opo_Fsuper_toroid_helix(void *);
 scalar opo_Fse_GQ962D(void *);
 scalar opo_FOH(opo_data *);
+scalar opo_FIco_unit(const scalar Qh[3]);
+scalar opo_FHex_unit(const scalar Qh[3]);
 scalar opo_Cot(scalar);
 scalar opo_sinc(scalar);
 void opo_init(opo_data *);

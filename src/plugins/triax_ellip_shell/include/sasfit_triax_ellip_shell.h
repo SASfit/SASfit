@@ -41,7 +41,7 @@
  * \defgroup ff_carved_triax_ellip_shell carved triax ellip shell
  * \ingroup ff_plugins_triax_ellshells
  *
- * \brief \<some brief description of a carved triax ellip shell function\>
+ * \brief Randomly oriented triaxial ellipsoidal shell (r0 <= r <= 1 in the frame x/a, y/b, z/c) cut to the belt |latitude| <= alpha around the equator; alpha = pi/2: complete shell (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -56,13 +56,13 @@
  *       <td>semi-axis</td>
  *      </tr><tr>
  *       <td>\b c</td>
- *       <td>semi-axis</td>
+ *       <td>semi-axis (polar axis of the belt)</td>
  *      </tr><tr>
  *       <td>\b r0</td>
  *       <td>ratio between core radius and outer radius r0 in [0,1)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
- *       <td>cavity in (0,pi/2]</td>
+ *       <td>half width of the belt (latitude) in (0,pi/2], in rad</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>

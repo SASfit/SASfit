@@ -41,16 +41,18 @@
  * \defgroup ff_disc_chain_rw__nagg DISC+Chain(RW)_nagg
  * \ingroup ff_local_planar_micelles
  *
- * \brief Disc with Gaussian chains attached, the micelle consists of block copolymers.\nThe core thickness L_core is calculated from nagg and V_core.
+ * \brief Local planar bilayer (core + Gaussian chains on both faces) forming a disc.\nThe micelle consists of block copolymers: L_core = 2 nagg V_core/(1-xsolv_core).
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * I(q) = Ps(q) [Nagg^2 rs^2 Fs^2 + Nagg(Nagg-1) rc^2 Scc + 2 Nagg^2 rs rc Ssc] + Nagg rc^2 Fc with the
+ * planar terms of DISC+Chains(RW) and the form factor Ps(q) (Ps(0)=1) of the infinitely thin mid surface,
+ * Nagg = 2 S nagg, rs = V_core (eta_core-eta_sol), rc = V_brush (eta_brush-eta_sol) (2026-12-10).
  *
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b nagg</td>
- *       <td>nagg: specific aggregation number\nnumber of chains per surface area</td>
+ *       <td>nagg: specific aggregation number\nnumber of chains per surface area and face (Nagg = 2 S nagg)</td>
  *      </tr><tr>
  *       <td>\b V_core</td>
  *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
@@ -59,7 +61,7 @@
  *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
- *       <td>eta_core: scattering length density of spherical core\n</td>
+ *       <td>eta_core: scattering length density of the core block\n</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>eta_brush: scattering length density of a Gaussian chain in corona\n</td>
@@ -111,16 +113,18 @@ sasfit_local_planar_micelles_DLLEXP scalar sasfit_ff_disc_chain_rw__nagg_v(scala
  * \defgroup ff_disc_chain_rw__lc DISC+Chain(RW)_Lc
  * \ingroup ff_local_planar_micelles
  *
- * \brief Disc with Gaussian chains attached, the micelle consists of block copolymers.\nThe aggregation number Nagg is calculated from L_core and V_core.
+ * \brief Local planar bilayer (core + Gaussian chains on both faces) forming a disc.\nThe micelle consists of block copolymers: nagg = L_core (1-xsolv_core)/(2 V_core).
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * I(q) = Ps(q) [Nagg^2 rs^2 Fs^2 + Nagg(Nagg-1) rc^2 Scc + 2 Nagg^2 rs rc Ssc] + Nagg rc^2 Fc with the
+ * planar terms of DISC+Chains(RW) and the form factor Ps(q) (Ps(0)=1) of the infinitely thin mid surface,
+ * Nagg = 2 S nagg, rs = V_core (eta_core-eta_sol), rc = V_brush (eta_brush-eta_sol) (2026-12-10).
  *
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b L_core</td>
- *       <td>L_core: thickness of the disc core</td>
+ *       <td>L_core: thickness of the core of the bilayer</td>
  *      </tr><tr>
  *       <td>\b V_core</td>
  *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
@@ -129,7 +133,7 @@ sasfit_local_planar_micelles_DLLEXP scalar sasfit_ff_disc_chain_rw__nagg_v(scala
  *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
- *       <td>eta_core: scattering length density of spherical core\n</td>
+ *       <td>eta_core: scattering length density of the core block\n</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>eta_brush: scattering length density of a Gaussian chain in corona\n</td>
@@ -181,25 +185,27 @@ sasfit_local_planar_micelles_DLLEXP scalar sasfit_ff_disc_chain_rw__lc_v(scalar 
  * \defgroup ff_disc_chain_rw_ DISC+Chain(RW)
  * \ingroup ff_local_planar_micelles
  *
- * \brief Disc with Gaussian chains attached\ndisc with Gaussian chains attached\nIn contrast to *_Lc and *_nagg this one does not need to consist of copolymers.
+ * \brief Local planar bilayer (core + Gaussian chains on both faces) forming a disc.\nIn contrast to *_Lc/_tc and *_nagg this one does not need to consist of copolymers; V_core = L_core (1-xsolv_core)/(2 nagg).
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * I(q) = Ps(q) [Nagg^2 rs^2 Fs^2 + Nagg(Nagg-1) rc^2 Scc + 2 Nagg^2 rs rc Ssc] + Nagg rc^2 Fc with the
+ * planar terms of DISC+Chains(RW) and the form factor Ps(q) (Ps(0)=1) of the infinitely thin mid surface,
+ * Nagg = 2 S nagg, rs = V_core (eta_core-eta_sol), rc = V_brush (eta_brush-eta_sol) (2026-12-10).
  *
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b L_core</td>
- *       <td>L_core: thickness of the disc core\n</td>
+ *       <td>L_core: thickness of the core of the bilayer</td>
  *      </tr><tr>
  *       <td>\b nagg</td>
- *       <td>nagg: specific aggregation number\nnumber of chains per surface area</td>
+ *       <td>nagg: specific aggregation number\nnumber of chains per surface area and face (Nagg = 2 S nagg)</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
  *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
- *       <td>eta_core: scattering length density of spherical core\n</td>
+ *       <td>eta_core: scattering length density of the core block\n</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>eta_brush: scattering length density of a Gaussian chain in corona\n</td>
@@ -251,16 +257,18 @@ sasfit_local_planar_micelles_DLLEXP scalar sasfit_ff_disc_chain_rw__v(scalar q, 
  * \defgroup ff_sphulv_chain_rw__nagg SphULV+Chain(RW)_nagg
  * \ingroup ff_local_planar_micelles
  *
- * \brief \<some brief description of SphULV+Chain(RW)_nagg function\>
+ * \brief Local planar bilayer (core + Gaussian chains on both faces) forming a spherical unilamellar vesicle.\nThe micelle consists of block copolymers: L_core = 2 nagg V_core/(1-xsolv_core).
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * I(q) = Ps(q) [Nagg^2 rs^2 Fs^2 + Nagg(Nagg-1) rc^2 Scc + 2 Nagg^2 rs rc Ssc] + Nagg rc^2 Fc with the
+ * planar terms of DISC+Chains(RW) and the form factor Ps(q) (Ps(0)=1) of the infinitely thin mid surface,
+ * Nagg = 2 S nagg, rs = V_core (eta_core-eta_sol), rc = V_brush (eta_brush-eta_sol) (2026-12-10).
  *
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b nagg</td>
- *       <td>nagg: specific aggregation number\nnumber of chains per surface area</td>
+ *       <td>nagg: specific aggregation number\nnumber of chains per surface area and face (Nagg = 2 S nagg)</td>
  *      </tr><tr>
  *       <td>\b V_core</td>
  *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
@@ -269,7 +277,7 @@ sasfit_local_planar_micelles_DLLEXP scalar sasfit_ff_disc_chain_rw__v(scalar q, 
  *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
- *       <td>eta_core: scattering length density of spherical core\n</td>
+ *       <td>eta_core: scattering length density of the core block\n</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
  *       <td>eta_brush: scattering length density of a Gaussian chain in corona\n</td>
@@ -287,7 +295,7 @@ sasfit_local_planar_micelles_DLLEXP scalar sasfit_ff_disc_chain_rw__v(scalar q, 
  *       <td>d: value should be around 1\nnon-penetration of the chains into the core is mimicked by d~1 for L_core>>Rg</td>
  *      </tr><tr>
  *       <td>\b R</td>
- *       <td>R: radius of spherical unilamellar vesicle\n</td>
+ *       <td>R: radius of the spherical unilamellar vesicle (mid surface of the bilayer)\n</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td>dummy\n</td>
@@ -321,16 +329,48 @@ sasfit_local_planar_micelles_DLLEXP scalar sasfit_ff_sphulv_chain_rw__nagg_v(sca
  * \defgroup ff_sphulv_chain_rw__tc SphULV+Chain(RW)_tc
  * \ingroup ff_local_planar_micelles
  *
- * \brief \<some brief description of SphULV+Chain(RW)_tc function\>
+ * \brief Local planar bilayer (core + Gaussian chains on both faces) forming a spherical unilamellar vesicle.\nThe micelle consists of block copolymers: nagg = L_core (1-xsolv_core)/(2 V_core).
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * I(q) = Ps(q) [Nagg^2 rs^2 Fs^2 + Nagg(Nagg-1) rc^2 Scc + 2 Nagg^2 rs rc Ssc] + Nagg rc^2 Fc with the
+ * planar terms of DISC+Chains(RW) and the form factor Ps(q) (Ps(0)=1) of the infinitely thin mid surface,
+ * Nagg = 2 S nagg, rs = V_core (eta_core-eta_sol), rc = V_brush (eta_brush-eta_sol) (2026-12-10).
  *
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b n</td>
- *       <td></td>
+ *       <td>\b t_core</td>
+ *       <td>t_core: thickness of the core of the bilayer</td>
+ *      </tr><tr>
+ *       <td>\b V_core</td>
+ *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b V_brush</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b eta_core</td>
+ *       <td>eta_core: scattering length density of the core block\n</td>
+ *      </tr><tr>
+ *       <td>\b eta_brush</td>
+ *       <td>eta_brush: scattering length density of a Gaussian chain in corona\n</td>
+ *      </tr><tr>
+ *       <td>\b eta_sol</td>
+ *       <td>eta_sol: scattering length density of solvent\n</td>
+ *      </tr><tr>
+ *       <td>\b xsolv_core</td>
+ *       <td>xsolv_core: amount of solvent in core\n</td>
+ *      </tr><tr>
+ *       <td>\b Rg</td>
+ *       <td>Rg: gyration radius of polymer chains in the corona\n</td>
+ *      </tr><tr>
+ *       <td>\b d</td>
+ *       <td>d: value should be around 1\nnon-penetration of the chains into the core is mimicked by d~1 for L_core>>Rg</td>
+ *      </tr><tr>
+ *       <td>\b R</td>
+ *       <td>R: radius of the spherical unilamellar vesicle (mid surface of the bilayer)\n</td>
+ *      </tr><tr>
+ *       <td>\b dummy</td>
+ *       <td>dummy\n</td>
  *      </tr></table>
  */
 
@@ -361,16 +401,48 @@ sasfit_local_planar_micelles_DLLEXP scalar sasfit_ff_sphulv_chain_rw__tc_v(scala
  * \defgroup ff_sphulv_chain_rw_ SphULV+Chain(RW)
  * \ingroup ff_local_planar_micelles
  *
- * \brief \<some brief description of SphULV+Chain(RW) function\>
+ * \brief Local planar bilayer (core + Gaussian chains on both faces) forming a spherical unilamellar vesicle.\nIn contrast to *_Lc/_tc and *_nagg this one does not need to consist of copolymers; V_core = L_core (1-xsolv_core)/(2 nagg).
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * I(q) = Ps(q) [Nagg^2 rs^2 Fs^2 + Nagg(Nagg-1) rc^2 Scc + 2 Nagg^2 rs rc Ssc] + Nagg rc^2 Fc with the
+ * planar terms of DISC+Chains(RW) and the form factor Ps(q) (Ps(0)=1) of the infinitely thin mid surface,
+ * Nagg = 2 S nagg, rs = V_core (eta_core-eta_sol), rc = V_brush (eta_brush-eta_sol) (2026-12-10).
  *
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b n</td>
- *       <td></td>
+ *       <td>\b t_core</td>
+ *       <td>t_core: thickness of the core of the bilayer</td>
+ *      </tr><tr>
+ *       <td>\b nagg</td>
+ *       <td>nagg: specific aggregation number\nnumber of chains per surface area and face (Nagg = 2 S nagg)</td>
+ *      </tr><tr>
+ *       <td>\b V_brush</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b eta_core</td>
+ *       <td>eta_core: scattering length density of the core block\n</td>
+ *      </tr><tr>
+ *       <td>\b eta_brush</td>
+ *       <td>eta_brush: scattering length density of a Gaussian chain in corona\n</td>
+ *      </tr><tr>
+ *       <td>\b eta_sol</td>
+ *       <td>eta_sol: scattering length density of solvent\n</td>
+ *      </tr><tr>
+ *       <td>\b xsolv_core</td>
+ *       <td>xsolv_core: amount of solvent in core\n</td>
+ *      </tr><tr>
+ *       <td>\b Rg</td>
+ *       <td>Rg: gyration radius of polymer chains in the corona\n</td>
+ *      </tr><tr>
+ *       <td>\b d</td>
+ *       <td>d: value should be around 1\nnon-penetration of the chains into the core is mimicked by d~1 for L_core>>Rg</td>
+ *      </tr><tr>
+ *       <td>\b R</td>
+ *       <td>R: radius of the spherical unilamellar vesicle (mid surface of the bilayer)\n</td>
+ *      </tr><tr>
+ *       <td>\b dummy</td>
+ *       <td>dummy\n</td>
  *      </tr></table>
  */
 
@@ -401,16 +473,48 @@ sasfit_local_planar_micelles_DLLEXP scalar sasfit_ff_sphulv_chain_rw__v(scalar q
  * \defgroup ff_ellulv_chain_rw__nagg EllULV+Chain(RW)_nagg
  * \ingroup ff_local_planar_micelles
  *
- * \brief \<some brief description of EllULV+Chain(RW)_nagg function\>
+ * \brief Local planar bilayer (core + Gaussian chains on both faces) forming a spheroidal (ellipsoidal) unilamellar vesicle.\nThe micelle consists of block copolymers: L_core = 2 nagg V_core/(1-xsolv_core).
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * I(q) = Ps(q) [Nagg^2 rs^2 Fs^2 + Nagg(Nagg-1) rc^2 Scc + 2 Nagg^2 rs rc Ssc] + Nagg rc^2 Fc with the
+ * planar terms of DISC+Chains(RW) and the form factor Ps(q) (Ps(0)=1) of the infinitely thin mid surface,
+ * Nagg = 2 S nagg, rs = V_core (eta_core-eta_sol), rc = V_brush (eta_brush-eta_sol) (2026-12-10).
  *
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b n</td>
- *       <td></td>
+ *       <td>\b nagg</td>
+ *       <td>nagg: specific aggregation number\nnumber of chains per surface area and face (Nagg = 2 S nagg)</td>
+ *      </tr><tr>
+ *       <td>\b V_core</td>
+ *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b V_brush</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b eta_core</td>
+ *       <td>eta_core: scattering length density of the core block\n</td>
+ *      </tr><tr>
+ *       <td>\b eta_brush</td>
+ *       <td>eta_brush: scattering length density of a Gaussian chain in corona\n</td>
+ *      </tr><tr>
+ *       <td>\b eta_sol</td>
+ *       <td>eta_sol: scattering length density of solvent\n</td>
+ *      </tr><tr>
+ *       <td>\b xsolv_core</td>
+ *       <td>xsolv_core: amount of solvent in core\n</td>
+ *      </tr><tr>
+ *       <td>\b Rg</td>
+ *       <td>Rg: gyration radius of polymer chains in the corona\n</td>
+ *      </tr><tr>
+ *       <td>\b d</td>
+ *       <td>d: value should be around 1\nnon-penetration of the chains into the core is mimicked by d~1 for L_core>>Rg</td>
+ *      </tr><tr>
+ *       <td>\b R</td>
+ *       <td>R: equatorial radius of the spheroidal unilamellar vesicle (mid surface)\n</td>
+ *      </tr><tr>
+ *       <td>\b epsilon</td>
+ *       <td>epsilon: axis ratio, polar semi-axis = epsilon R\n</td>
  *      </tr></table>
  */
 
@@ -441,16 +545,48 @@ sasfit_local_planar_micelles_DLLEXP scalar sasfit_ff_ellulv_chain_rw__nagg_v(sca
  * \defgroup ff_ellulv_chain_rw__tc EllULV+Chain(RW)_tc
  * \ingroup ff_local_planar_micelles
  *
- * \brief \<some brief description of EllULV+Chain(RW)_tc function\>
+ * \brief Local planar bilayer (core + Gaussian chains on both faces) forming a spheroidal (ellipsoidal) unilamellar vesicle.\nThe micelle consists of block copolymers: nagg = L_core (1-xsolv_core)/(2 V_core).
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * I(q) = Ps(q) [Nagg^2 rs^2 Fs^2 + Nagg(Nagg-1) rc^2 Scc + 2 Nagg^2 rs rc Ssc] + Nagg rc^2 Fc with the
+ * planar terms of DISC+Chains(RW) and the form factor Ps(q) (Ps(0)=1) of the infinitely thin mid surface,
+ * Nagg = 2 S nagg, rs = V_core (eta_core-eta_sol), rc = V_brush (eta_brush-eta_sol) (2026-12-10).
  *
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b n</td>
- *       <td></td>
+ *       <td>\b t_core</td>
+ *       <td>t_core: thickness of the core of the bilayer</td>
+ *      </tr><tr>
+ *       <td>\b V_core</td>
+ *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b V_brush</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b eta_core</td>
+ *       <td>eta_core: scattering length density of the core block\n</td>
+ *      </tr><tr>
+ *       <td>\b eta_brush</td>
+ *       <td>eta_brush: scattering length density of a Gaussian chain in corona\n</td>
+ *      </tr><tr>
+ *       <td>\b eta_sol</td>
+ *       <td>eta_sol: scattering length density of solvent\n</td>
+ *      </tr><tr>
+ *       <td>\b xsolv_core</td>
+ *       <td>xsolv_core: amount of solvent in core\n</td>
+ *      </tr><tr>
+ *       <td>\b Rg</td>
+ *       <td>Rg: gyration radius of polymer chains in the corona\n</td>
+ *      </tr><tr>
+ *       <td>\b d</td>
+ *       <td>d: value should be around 1\nnon-penetration of the chains into the core is mimicked by d~1 for L_core>>Rg</td>
+ *      </tr><tr>
+ *       <td>\b R</td>
+ *       <td>R: equatorial radius of the spheroidal unilamellar vesicle (mid surface)\n</td>
+ *      </tr><tr>
+ *       <td>\b epsilon</td>
+ *       <td>epsilon: axis ratio, polar semi-axis = epsilon R\n</td>
  *      </tr></table>
  */
 
@@ -481,16 +617,48 @@ sasfit_local_planar_micelles_DLLEXP scalar sasfit_ff_ellulv_chain_rw__tc_v(scala
  * \defgroup ff_ellulv_chain_rw_ EllULV+Chain(RW)
  * \ingroup ff_local_planar_micelles
  *
- * \brief \<some brief description of EllULV+Chain(RW) function\>
+ * \brief Local planar bilayer (core + Gaussian chains on both faces) forming a spheroidal (ellipsoidal) unilamellar vesicle.\nIn contrast to *_Lc/_tc and *_nagg this one does not need to consist of copolymers; V_core = L_core (1-xsolv_core)/(2 nagg).
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * I(q) = Ps(q) [Nagg^2 rs^2 Fs^2 + Nagg(Nagg-1) rc^2 Scc + 2 Nagg^2 rs rc Ssc] + Nagg rc^2 Fc with the
+ * planar terms of DISC+Chains(RW) and the form factor Ps(q) (Ps(0)=1) of the infinitely thin mid surface,
+ * Nagg = 2 S nagg, rs = V_core (eta_core-eta_sol), rc = V_brush (eta_brush-eta_sol) (2026-12-10).
  *
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b n</td>
- *       <td></td>
+ *       <td>\b t_core</td>
+ *       <td>t_core: thickness of the core of the bilayer</td>
+ *      </tr><tr>
+ *       <td>\b nagg</td>
+ *       <td>nagg: specific aggregation number\nnumber of chains per surface area and face (Nagg = 2 S nagg)</td>
+ *      </tr><tr>
+ *       <td>\b V_brush</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b eta_core</td>
+ *       <td>eta_core: scattering length density of the core block\n</td>
+ *      </tr><tr>
+ *       <td>\b eta_brush</td>
+ *       <td>eta_brush: scattering length density of a Gaussian chain in corona\n</td>
+ *      </tr><tr>
+ *       <td>\b eta_sol</td>
+ *       <td>eta_sol: scattering length density of solvent\n</td>
+ *      </tr><tr>
+ *       <td>\b xsolv_core</td>
+ *       <td>xsolv_core: amount of solvent in core\n</td>
+ *      </tr><tr>
+ *       <td>\b Rg</td>
+ *       <td>Rg: gyration radius of polymer chains in the corona\n</td>
+ *      </tr><tr>
+ *       <td>\b d</td>
+ *       <td>d: value should be around 1\nnon-penetration of the chains into the core is mimicked by d~1 for L_core>>Rg</td>
+ *      </tr><tr>
+ *       <td>\b R</td>
+ *       <td>R: equatorial radius of the spheroidal unilamellar vesicle (mid surface)\n</td>
+ *      </tr><tr>
+ *       <td>\b epsilon</td>
+ *       <td>epsilon: axis ratio, polar semi-axis = epsilon R\n</td>
  *      </tr></table>
  */
 
@@ -521,16 +689,48 @@ sasfit_local_planar_micelles_DLLEXP scalar sasfit_ff_ellulv_chain_rw__v(scalar q
  * \defgroup ff_cylulv_chain_rw__nagg CylULV+Chain(RW)_nagg
  * \ingroup ff_local_planar_micelles
  *
- * \brief \<some brief description of CylULV+Chain(RW)_nagg function\>
+ * \brief Local planar bilayer (core + Gaussian chains on both faces) forming a closed cylindrical unilamellar vesicle.\nThe micelle consists of block copolymers: L_core = 2 nagg V_core/(1-xsolv_core).
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * I(q) = Ps(q) [Nagg^2 rs^2 Fs^2 + Nagg(Nagg-1) rc^2 Scc + 2 Nagg^2 rs rc Ssc] + Nagg rc^2 Fc with the
+ * planar terms of DISC+Chains(RW) and the form factor Ps(q) (Ps(0)=1) of the infinitely thin mid surface,
+ * Nagg = 2 S nagg, rs = V_core (eta_core-eta_sol), rc = V_brush (eta_brush-eta_sol) (2026-12-10).
  *
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b n</td>
- *       <td></td>
+ *       <td>\b nagg</td>
+ *       <td>nagg: specific aggregation number\nnumber of chains per surface area and face (Nagg = 2 S nagg)</td>
+ *      </tr><tr>
+ *       <td>\b V_core</td>
+ *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b V_brush</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b eta_core</td>
+ *       <td>eta_core: scattering length density of the core block\n</td>
+ *      </tr><tr>
+ *       <td>\b eta_brush</td>
+ *       <td>eta_brush: scattering length density of a Gaussian chain in corona\n</td>
+ *      </tr><tr>
+ *       <td>\b eta_sol</td>
+ *       <td>eta_sol: scattering length density of solvent\n</td>
+ *      </tr><tr>
+ *       <td>\b xsolv_core</td>
+ *       <td>xsolv_core: amount of solvent in core\n</td>
+ *      </tr><tr>
+ *       <td>\b Rg</td>
+ *       <td>Rg: gyration radius of polymer chains in the corona\n</td>
+ *      </tr><tr>
+ *       <td>\b d</td>
+ *       <td>d: value should be around 1\nnon-penetration of the chains into the core is mimicked by d~1 for L_core>>Rg</td>
+ *      </tr><tr>
+ *       <td>\b R</td>
+ *       <td>R: radius of the closed cylindrical unilamellar vesicle (mid surface)\n</td>
+ *      </tr><tr>
+ *       <td>\b L</td>
+ *       <td>L: length of the cylindrical vesicle\n</td>
  *      </tr></table>
  */
 
@@ -561,16 +761,48 @@ sasfit_local_planar_micelles_DLLEXP scalar sasfit_ff_cylulv_chain_rw__nagg_v(sca
  * \defgroup ff_cylulv_chain_rw__tc CylULV+Chain(RW)_tc
  * \ingroup ff_local_planar_micelles
  *
- * \brief \<some brief description of CylULV+Chain(RW)_tc function\>
+ * \brief Local planar bilayer (core + Gaussian chains on both faces) forming a closed cylindrical unilamellar vesicle.\nThe micelle consists of block copolymers: nagg = L_core (1-xsolv_core)/(2 V_core).
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * I(q) = Ps(q) [Nagg^2 rs^2 Fs^2 + Nagg(Nagg-1) rc^2 Scc + 2 Nagg^2 rs rc Ssc] + Nagg rc^2 Fc with the
+ * planar terms of DISC+Chains(RW) and the form factor Ps(q) (Ps(0)=1) of the infinitely thin mid surface,
+ * Nagg = 2 S nagg, rs = V_core (eta_core-eta_sol), rc = V_brush (eta_brush-eta_sol) (2026-12-10).
  *
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b n</td>
- *       <td></td>
+ *       <td>\b t_core</td>
+ *       <td>t_core: thickness of the core of the bilayer</td>
+ *      </tr><tr>
+ *       <td>\b V_core</td>
+ *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b V_brush</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b eta_core</td>
+ *       <td>eta_core: scattering length density of the core block\n</td>
+ *      </tr><tr>
+ *       <td>\b eta_brush</td>
+ *       <td>eta_brush: scattering length density of a Gaussian chain in corona\n</td>
+ *      </tr><tr>
+ *       <td>\b eta_sol</td>
+ *       <td>eta_sol: scattering length density of solvent\n</td>
+ *      </tr><tr>
+ *       <td>\b xsolv_core</td>
+ *       <td>xsolv_core: amount of solvent in core\n</td>
+ *      </tr><tr>
+ *       <td>\b Rg</td>
+ *       <td>Rg: gyration radius of polymer chains in the corona\n</td>
+ *      </tr><tr>
+ *       <td>\b d</td>
+ *       <td>d: value should be around 1\nnon-penetration of the chains into the core is mimicked by d~1 for L_core>>Rg</td>
+ *      </tr><tr>
+ *       <td>\b R</td>
+ *       <td>R: radius of the closed cylindrical unilamellar vesicle (mid surface)\n</td>
+ *      </tr><tr>
+ *       <td>\b L</td>
+ *       <td>L: length of the cylindrical vesicle\n</td>
  *      </tr></table>
  */
 
@@ -601,16 +833,48 @@ sasfit_local_planar_micelles_DLLEXP scalar sasfit_ff_cylulv_chain_rw__tc_v(scala
  * \defgroup ff_cylulv_chain_rw_ CylULV+Chain(RW)
  * \ingroup ff_local_planar_micelles
  *
- * \brief \<some brief description of CylULV+Chain(RW) function\>
+ * \brief Local planar bilayer (core + Gaussian chains on both faces) forming a closed cylindrical unilamellar vesicle.\nIn contrast to *_Lc/_tc and *_nagg this one does not need to consist of copolymers; V_core = L_core (1-xsolv_core)/(2 nagg).
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * I(q) = Ps(q) [Nagg^2 rs^2 Fs^2 + Nagg(Nagg-1) rc^2 Scc + 2 Nagg^2 rs rc Ssc] + Nagg rc^2 Fc with the
+ * planar terms of DISC+Chains(RW) and the form factor Ps(q) (Ps(0)=1) of the infinitely thin mid surface,
+ * Nagg = 2 S nagg, rs = V_core (eta_core-eta_sol), rc = V_brush (eta_brush-eta_sol) (2026-12-10).
  *
  * \note Default (Size) Distribution: \ref delta
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b n</td>
- *       <td></td>
+ *       <td>\b t_core</td>
+ *       <td>t_core: thickness of the core of the bilayer</td>
+ *      </tr><tr>
+ *       <td>\b nagg</td>
+ *       <td>nagg: specific aggregation number\nnumber of chains per surface area and face (Nagg = 2 S nagg)</td>
+ *      </tr><tr>
+ *       <td>\b V_brush</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b eta_core</td>
+ *       <td>eta_core: scattering length density of the core block\n</td>
+ *      </tr><tr>
+ *       <td>\b eta_brush</td>
+ *       <td>eta_brush: scattering length density of a Gaussian chain in corona\n</td>
+ *      </tr><tr>
+ *       <td>\b eta_sol</td>
+ *       <td>eta_sol: scattering length density of solvent\n</td>
+ *      </tr><tr>
+ *       <td>\b xsolv_core</td>
+ *       <td>xsolv_core: amount of solvent in core\n</td>
+ *      </tr><tr>
+ *       <td>\b Rg</td>
+ *       <td>Rg: gyration radius of polymer chains in the corona\n</td>
+ *      </tr><tr>
+ *       <td>\b d</td>
+ *       <td>d: value should be around 1\nnon-penetration of the chains into the core is mimicked by d~1 for L_core>>Rg</td>
+ *      </tr><tr>
+ *       <td>\b R</td>
+ *       <td>R: radius of the closed cylindrical unilamellar vesicle (mid surface)\n</td>
+ *      </tr><tr>
+ *       <td>\b L</td>
+ *       <td>L: length of the cylindrical vesicle\n</td>
  *      </tr></table>
  */
 

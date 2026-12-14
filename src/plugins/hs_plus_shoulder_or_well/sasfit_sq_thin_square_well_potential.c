@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_sq.h>
+#include "include/squarewell_common.h"
 
 // define shortcuts for local parameters/variables
 #define RHS	param->p[0]
@@ -13,21 +14,19 @@
 #define FP	param->p[2]
 #define EPSILON	param->p[3]
 
+// 2026-12-12: the kernels cancelled as 1/x^n for small x (S(q) wrong for q sigma < ~0.1); series via sw_kf*
 scalar f1_TSW(scalar x) {
-	return (1.0-cos(x))/gsl_pow_2(x);
+	return sw_kf1(x);
 }
 
 scalar f2_TSW(scalar x) {
-	return (sin(x)-x*cos(x))/gsl_pow_3(x);
+	return sw_kf2(x);
 }
 scalar f3_TSW(scalar x) {
-	return (2.*x*sin(x)-(x*x-2.0)*cos(x)-2.0)/gsl_pow_4(x);
+	return sw_kf3(x);
 }
 scalar f5_TSW(scalar x) {
-	return ((4.*x*x*x-24.*x)*sin(x) -
-		    (x*x*x*x-12.*x*x+24.)*cos(x) +
-			24.
-			)/gsl_pow_6(x);
+	return sw_kf5(x);
 }
 
 scalar sasfit_sq_thin_square_well_potential(scalar q, sasfit_param * param)

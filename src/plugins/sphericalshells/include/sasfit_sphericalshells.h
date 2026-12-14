@@ -336,7 +336,7 @@ sasfit_sphericalshells_DLLEXP scalar sasfit_ff_sphere_v(scalar q, sasfit_param *
  * \defgroup ff_rnd_multilamellar_vesicle rnd multilamellar vesicle
  * \ingroup ff_plugins_spheres_shells
  *
- * \brief \<some brief description of rnd multilamellar vesicle function\>
+ * \brief Multilamellar vesicle with non-concentric shells: centres of successive shells displaced by random steps up to |Dt_sol| t_sol (exact average); Gauss distributions of R_c and t_sol (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -345,7 +345,31 @@ sasfit_sphericalshells_DLLEXP scalar sasfit_ff_sphere_v(scalar q, sasfit_param *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_c</td>
- *       <td></td>
+ *       <td>core radius, core contains solvent</td>
+ *      </tr><tr>
+ *       <td>\b t_sh</td>
+ *       <td>thickness of a shell</td>
+ *      </tr><tr>
+ *       <td>\b t_sol</td>
+ *       <td>thickness of the solvent layer between shells</td>
+ *      </tr><tr>
+ *       <td>\b Dt_sol</td>
+ *       <td>maximum displacement of successive shells in units of t_sol, |Dt_sol| <= 1</td>
+ *      </tr><tr>
+ *       <td>\b eta_sh</td>
+ *       <td>scattering length density of the shells</td>
+ *      </tr><tr>
+ *       <td>\b eta_sol</td>
+ *       <td>scattering length density of the solvent</td>
+ *      </tr><tr>
+ *       <td>\b n</td>
+ *       <td>number of shells (1...1000)</td>
+ *      </tr><tr>
+ *       <td>\b sigma_Rc</td>
+ *       <td>width of the Gauss distribution of R_c</td>
+ *      </tr><tr>
+ *       <td>\b sigma_tsol</td>
+ *       <td>width of the Gauss distribution of t_sol</td>
  *      </tr></table>
  */
 
@@ -376,7 +400,7 @@ sasfit_sphericalshells_DLLEXP scalar sasfit_ff_rnd_multilamellar_vesicle_v(scala
  * \defgroup ff_rnd_multilamellar_vesicle_2 rnd multilamellar vesicle 2
  * \ingroup ff_plugins_spheres_shells
  *
- * \brief \<some brief description of rnd multilamellar vesicle 2 function\>
+ * \brief Multilamellar vesicle with non-concentric shells and lognormal/Gauss distributions of the number of shells, core radius and thicknesses (exact average over the displacements, Monte Carlo over thickness fluctuations, 2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -384,8 +408,35 @@ sasfit_sphericalshells_DLLEXP scalar sasfit_ff_rnd_multilamellar_vesicle_v(scala
  *
  * \par Required parameters:
  *      <table border="0"><tr>
+ *       <td>\b t_sh</td>
+ *       <td>mean thickness of a shell</td>
+ *      </tr><tr>
+ *       <td>\b sigma_tsh</td>
+ *       <td>width of the Gauss distribution of the shell thickness</td>
+ *      </tr><tr>
  *       <td>\b R_c</td>
- *       <td></td>
+ *       <td>median core radius</td>
+ *      </tr><tr>
+ *       <td>\b sigma_Rc</td>
+ *       <td>width of the lognormal distribution of R_c</td>
+ *      </tr><tr>
+ *       <td>\b n</td>
+ *       <td>median number of shells (1...100)</td>
+ *      </tr><tr>
+ *       <td>\b sigma_n</td>
+ *       <td>width of the lognormal distribution of the number of shells</td>
+ *      </tr><tr>
+ *       <td>\b t_sol</td>
+ *       <td>mean thickness of the solvent layers</td>
+ *      </tr><tr>
+ *       <td>\b sigma_tsol</td>
+ *       <td>width of the Gauss distribution of t_sol</td>
+ *      </tr><tr>
+ *       <td>\b Dt_sol</td>
+ *       <td>displacement of successive shells in units of the solvent layer: uniform in [0, Dt_sol] (Dt_sol > 0) or fixed |Dt_sol| (Dt_sol <= 0)</td>
+ *      </tr><tr>
+ *       <td>\b Delta_eta</td>
+ *       <td>scattering contrast between shells and solvent</td>
  *      </tr></table>
  */
 
@@ -503,7 +554,7 @@ sasfit_sphericalshells_DLLEXP scalar sasfit_ff_mlv_frielinghaus_v(scalar q, sasf
  * \defgroup ff_bilayered_vesicle bilayered vesicle
  * \ingroup ff_plugins_spheres_shells
  *
- * \brief \<some brief description of bilayered vesicle function\>
+ * \brief Vesicle with a symmetric bilayer (head t_h, inner part t_t, head t_h) around a solvent core (plugin version of BiLayeredVesicle, 2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -511,8 +562,23 @@ sasfit_sphericalshells_DLLEXP scalar sasfit_ff_mlv_frielinghaus_v(scalar q, sasf
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b Rc</td>
- *       <td></td>
+ *       <td>\b R_c</td>
+ *       <td>core radius, core contains solvent</td>
+ *      </tr><tr>
+ *       <td>\b t_h</td>
+ *       <td>thickness of a head layer of the bilayer</td>
+ *      </tr><tr>
+ *       <td>\b t_t</td>
+ *       <td>thickness of the inner (tail) part of the bilayer</td>
+ *      </tr><tr>
+ *       <td>\b eta_sol</td>
+ *       <td>scattering length density of the solvent</td>
+ *      </tr><tr>
+ *       <td>\b eta_h</td>
+ *       <td>scattering length density of the head layers</td>
+ *      </tr><tr>
+ *       <td>\b eta_t</td>
+ *       <td>scattering length density of the inner part</td>
  *      </tr></table>
  */
 

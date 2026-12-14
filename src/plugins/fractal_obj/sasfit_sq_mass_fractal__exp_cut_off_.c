@@ -25,6 +25,9 @@ scalar sasfit_sq_mass_fractal__exp_cut_off_(scalar q, sasfit_param * param)
 	// insert your code here
 
 	if ((XI == 0) || (R0 == 0)) return 1.0;
+	// 2026-12-13: limit q -> 0 (the formula gave 0/0 = NaN at q = 0): Gamma(D+1) (xi/r0)^D; below q xi = 1e-6 the
+	// relative correction is below 1e-12
+	if (q*XI < 1e-6) return 1.0+gsl_sf_gamma(D+1.0)*pow(XI/R0,D);
 
 	P16 = 1.0/pow(q*R0,D);
 	P16 = P16*D*gsl_sf_gamma(D-1.0)/pow(1.0+1.0/(q*q*XI*XI),(D-1.0)/2.0);

@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_sq.h>
+#include <string.h>
 
 // define shortcuts for local parameters/variables
 #define N	param->p[0]
@@ -28,25 +29,40 @@ scalar modifiedcaille_core(scalar x, void * pam)
 
 /* 2026-11-27: exact integral of G(x; |N|, sigma) S(x) over [|N|-2 sigma, |N|+12 sigma], S linear between the integers
    (sasfit_intdeo is a rule for Fourier integrals int f(x) sin(w x) dx: errors 1e-6 at small q, up to 70% at large q
-   for this piecewise linear integrand) */
+   for this piecewise linear integrand)
+   2026-12-13: divided by the weight of the truncated Gaussian (0.977), so that the N distribution is normalised;
+   S(x) is evaluated with a local copy of the parameters (the caller's N and p[MAXPAR-4..MAXPAR-1] are left alone,
+   reentrant), errors of S are passed on */
 static scalar ml_sd_exact(scalar q, sasfit_param *param, scalar (*S)(scalar, sasfit_param *))
 {
-    scalar mu = NMEAN, s = SIGMA_SD, a = mu-2*s, b = mu+12*s, res = 0, lo, hi, P, X, T, Sm, Sm1, Nsave = N;
-    long m, m0 = (long)floor(a), m1 = (long)ceil(b);
+    sasfit_param sub;
+    scalar mu = fabs(N), s, a, b, res = 0, wsum = 0, lo, hi, P, X, T, Sm, Sm1;
+    long m, m0, m1;
+    s = (mu >= 5) ? sqrt(mu) : 0.5*(mu-1);
+    a = mu-2*s;
+    b = mu+12*s;
+    m0 = (long)floor(a);
+    m1 = (long)ceil(b);
+    sasfit_init_param(&sub);
+    memcpy(sub.p, param->p, sizeof(sub.p));
     for (m = m0; m < m1; m++) {
         lo = GSL_MAX(m, a);
         hi = GSL_MIN(m+1, b);
         P = 0.5*(gsl_sf_erf((hi-mu)/(s*M_SQRT2)) - gsl_sf_erf((lo-mu)/(s*M_SQRT2)));
         X = mu*P - s*s*(exp(-gsl_pow_2((hi-mu)/s)/2.) - exp(-gsl_pow_2((lo-mu)/s)/2.))/(s*sqrt(2*M_PI));
         T = X - m*P;
-        N = m;
-        Sm = S(q, param) - NU;
-        N = m+1;
-        Sm1 = S(q, param) - NU;
+        sub.p[0] = m;
+        Sm = S(q, &sub) - NU;
+        sub.p[0] = m+1;
+        Sm1 = S(q, &sub) - NU;
+        if (sub.errStatus) {
+            sasfit_param_set_err(param, "%s", sub.errStr);
+            return 0.0;
+        }
         res += (P-T)*Sm + T*Sm1;
+        wsum += P;
     }
-    N = Nsave;
-    return res + NU;
+    return res/wsum + NU;
 }
 
 scalar sasfit_sq_modifiedcaille_sd(scalar q, sasfit_param * param)
@@ -57,22 +73,15 @@ scalar sasfit_sq_modifiedcaille_sd(scalar q, sasfit_param * param)
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
-	SASFIT_CHECK_COND1((N < 0.0), param, "N(%lg) < 0",N); // modify condition to your needs
+//	SASFIT_CHECK_COND1((N < 0.0), param, "N(%lg) < 0",N); // 2026-12-13: |N| is used, as in the other lamellar models
 	SASFIT_CHECK_COND1((D < 0.0), param, "d(%lg) < 0",D); // modify condition to your needs
 	SASFIT_CHECK_COND1((ETA < 0.0), param, "eta(%lg) < 0",ETA); // modify condition to your needs
 	SASFIT_CHECK_COND1((NU < 0.0), param, "Nu(%lg) < 0",NU); // modify condition to your needs
 	SASFIT_CHECK_COND1((fabs(N) <= 1.0), param, "|N|(%lg) <= 1",N); // 2026-11-27: sigma = 0.5 (|N|-1) must be > 0
 
 	// insert your code here
-    if (fabs(N)>=5) {
-        SIGMA_SD = sqrt(fabs(N));
-    } else {
-        SIGMA_SD = 0.5*(fabs(N)-1);
-    }
-    NMEAN = fabs(N);
-    Q = q;
-    NSIGN = GSL_SIGN(N);
 
+	// 2026-12-13: no scratch values in p[MAXPAR-4..MAXPAR-1] any more (ml_sd_exact works on a copy)
 	return ml_sd_exact(q, param, &sasfit_sq_modifiedcaille);
 //    return sasfit_integrate(NMEAN-2*SIGMA_SD,NMEAN+2*SIGMA_SD,&modifiedcaille_core,param)+NU;
 }

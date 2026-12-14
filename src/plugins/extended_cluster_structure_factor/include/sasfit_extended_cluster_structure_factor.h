@@ -41,30 +41,31 @@
  * \defgroup sq_extended_cluster_sq extended cluster Sq
  * \ingroup sq_plugins_fractal_objects
  *
- * \brief \<some brief description of extended cluster Sq function\>
+ * \brief Hard spheres (PY) plus clusters with a DAB-like density profile: S = S_HS + (N - S_HS) P_c(q)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * P_c(q) is the normalised form factor of a cluster of volume V_c = 8 pi epsilon xi^3 (DAB with anisotropy
+ * epsilon), N = V_c/(4/3 pi R^3) the number of particles per cluster; xi = 0 gives S_HS.
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R</td>
- *       <td>radius of particles in cluster</td>
+ *       <td>hard-sphere radius R of the particles</td>
  *       <td>(default=50)</td>
- *       <td>[0;+inf)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi</td>
- *       <td>local volume fraction inside cluster</td>
+ *       <td>volume fraction of the particles</td>
  *       <td>(default=0.1)</td>
  *       <td>[0;1]</td>
  *      </tr><tr>
  *       <td>\b xi</td>
- *       <td>size (correlation length) of cluster</td>
+ *       <td>correlation length xi of the clusters</td>
  *       <td>(default=100)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b epsilon</td>
- *       <td>shape parameter of cluster (<1:disc; >1:rod)</td>
+ *       <td>anisotropy epsilon of the DAB clusters</td>
  *       <td>(default=1)</td>
  *       <td>(0;+inf)</td>
  *      </tr></table>

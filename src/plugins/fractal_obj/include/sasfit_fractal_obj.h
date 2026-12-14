@@ -41,30 +41,31 @@
  * \defgroup sq_mass_fractal__exp__x_a__cut_off_ Mass Fractal (Exp(-x^a) Cut-Off)
  * \ingroup sq_plugins_fractal_objects
  *
- * \brief \<some brief description of Mass Fractal (Exp(-x^a) Cut-Off) function\>
+ * \brief Mass fractal with stretched-exponential cut-off exp(-(r/xi)^alpha), by numerical integration
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * S = 1 + D/r0^D int_0^inf r^(D-1) exp(-(r/xi)^alpha) j0(q r) dr; alpha = 1 is the Teixeira and alpha = 2 the
+ * Gaussian cut-off. For q xi > 100 the power law matched at q xi = 100 is used.
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b r0</td>
- *       <td>r0: characteristic dimension of individual scatterers</td>
+ *       <td>radius r0 of the building blocks (monomers)</td>
  *       <td>(default=5)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
- *       <td>xi: size of fractal aggregate</td>
+ *       <td>cut-off length xi of the fractal correlations</td>
  *       <td>(default=100)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
- *       <td>D: fractal dimension</td>
+ *       <td>mass fractal dimension D</td>
  *       <td>(default=2)</td>
  *       <td>(1;3]</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
- *       <td>alpha: exponent in cut-off function exp(-x^alpha)</td>
+ *       <td>exponent alpha of the cut-off function exp(-(r/xi)^alpha)</td>
  *       <td>(default=2)</td>
  *       <td>(0;+inf)</td>
  *      </tr></table>
@@ -97,25 +98,26 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_sq_mass_fractal__exp__x_a__cut_off__v(sc
  * \defgroup sq_mass_fractal__overapsph_cut_off_ Mass Fractal (OverapSph Cut-Off)
  * \ingroup sq_plugins_fractal_objects
  *
- * \brief \<some brief description of Mass Fractal (OverapSph Cut-Off) function\>
+ * \brief Mass fractal with overlap-sphere cut-off (1 + r/(4 xi))(1 - r/(2 xi))^2 for r below 2 xi
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * [Sorensen, Aerosol Sci. Technol. 35, 648 (2001)]: cut-off = overlap volume of two spheres of radius xi.
+ * Numerical integration; for q xi > 50 the power law matched at q xi = 50.
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b r0</td>
- *       <td>r0: characteristic dimension of individual scatterers</td>
+ *       <td>radius r0 of the building blocks (monomers)</td>
  *       <td>(default=5)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
- *       <td>xi: size of fractal aggregate</td>
+ *       <td>radius xi of the cluster (the correlations end at 2 xi)</td>
  *       <td>(default=100)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
- *       <td>D: fractal dimension</td>
+ *       <td>mass fractal dimension D</td>
  *       <td>(default=2)</td>
  *       <td>(1;3]</td>
  *      </tr></table>
@@ -148,25 +150,26 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_sq_mass_fractal__overapsph_cut_off__v(sc
  * \defgroup sq_mass_fractal__gaussian_cut_off_ Mass Fractal (Gaussian Cut-Off)
  * \ingroup sq_plugins_fractal_objects
  *
- * \brief \<some brief description of Mass Fractal (Gaussian Cut-Off) function\>
+ * \brief Mass fractal with Gaussian cut-off: S = 1 + (D/2) Gamma(D/2) (xi/r0)^D 1F1(D/2; 3/2; -(q xi)^2/4)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * [Sorensen, Aerosol Sci. Technol. 35, 648 (2001)]: cut-off function exp(-(r/xi)^2);
+ * S(0) = 1 + Gamma(D/2+1) (xi/r0)^D.
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b r0</td>
- *       <td>r0: characteristic dimension of individual scatterers</td>
+ *       <td>radius r0 of the building blocks (monomers)</td>
  *       <td>(default=5)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
- *       <td>xi: size of fractal aggregate</td>
+ *       <td>cut-off length xi of the fractal correlations (at least r0)</td>
  *       <td>(default=100)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
- *       <td>D: fractal dimension</td>
+ *       <td>mass fractal dimension D</td>
  *       <td>(default=2)</td>
  *       <td>(1;+inf)</td>
  *      </tr></table>
@@ -199,25 +202,26 @@ sasfit_fractal_obj_DLLEXP scalar sasfit_sq_mass_fractal__gaussian_cut_off__v(sca
  * \defgroup sq_mass_fractal__exp_cut_off_ Mass Fractal (Exp Cut-Off)
  * \ingroup sq_plugins_fractal_objects
  *
- * \brief \<some brief description of Mass Fractal (Exp Cut-Off) function\>
+ * \brief Mass fractal with exponential cut-off (Teixeira): S = 1 + D Gamma(D-1) sin((D-1) atan(q xi)) / ((q r0)^D (1+1/(q xi)^2)^((D-1)/2))
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * [Teixeira, J. Appl. Cryst. 21, 781 (1988)]: pair correlation n g(r) = D/(4 pi r0^D) r^(D-3) exp(-r/xi);
+ * S(0) = 1 + Gamma(D+1) (xi/r0)^D.
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b r0</td>
- *       <td>r0: characteristic dimension of individual scatterers</td>
+ *       <td>radius r0 of the building blocks (monomers)</td>
  *       <td>(default=5)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b xi</td>
- *       <td>xi: size of fractal aggregate</td>
+ *       <td>cut-off length xi of the fractal correlations (at least r0)</td>
  *       <td>(default=100)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b D</td>
- *       <td>D: fractal dimension</td>
+ *       <td>mass fractal dimension D</td>
  *       <td>(default=2)</td>
  *       <td>(1;+inf)</td>
  *      </tr></table>

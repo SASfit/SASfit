@@ -20,7 +20,8 @@ scalar sasfit_ff_gauspoly(scalar q, sasfit_param * param)
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
 	SASFIT_CHECK_COND1((RG < 0.0), param, "Rg(%lg) < 0",RG); // modify condition to your needs
 	SASFIT_CHECK_COND1((MW < 0.0), param, "Mw(%lg) < 0",MW); // modify condition to your needs
-	SASFIT_CHECK_COND1((MN < 0.0), param, "Mn(%lg) < 0",MN); // modify condition to your needs
+	SASFIT_CHECK_COND1((MN <= 0.0), param, "Mn(%lg) <= 0",MN); // was Mn < 0: Mn = 0 divides by zero
+	SASFIT_CHECK_COND2((MW < MN), param, "Mw(%lg) < Mn(%lg)",MW,MN); // U = Mw/Mn-1 < 0: (1+U k)^(-1/U) undefined for k > 1/|U|
 
 	// insert your code here
 	na = 6.0221415e23;

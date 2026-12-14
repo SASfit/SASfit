@@ -52,5 +52,25 @@
 #define R param->p[MAXPAR-2]
 #define Q param->p[MAXPAR-1]
 
+//
+// local defines and helpers (implemented 2026-12-11 from the libsasfit functions CYL/WORM/ROD+Chains(RW),
+// ROD+R^-a, ROD+Gauss and ROD+Exp, see lcm_utils in utils_loc_cyl.c)
+//
+#define LCM_PLAIN 0
+#define LCM_RC    1
+#define LCM_NAGG  2
+
+#define LCM_CHAINS 0
+#define LCM_RMA    1
+#define LCM_GAUSS  2
+#define LCM_EXP    3
+
+scalar lcm_rod_pp(scalar q, scalar len);
+scalar lcm_kholodenko(scalar q, scalar l, scalar L, sasfit_param * param);
+scalar lcm_cyl_chains(scalar q, sasfit_param * param, int variant);
+scalar lcm_worm_chains(scalar q, sasfit_param * param, int variant);
+scalar lcm_rod_profile(scalar q, sasfit_param * param, int profile, int variant);
+scalar lcm_volume(scalar x, sasfit_param * param, int dist, int shape, int variant);
+
 #endif // end of file
 

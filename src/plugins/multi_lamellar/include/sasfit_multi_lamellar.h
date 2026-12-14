@@ -41,30 +41,34 @@
  * \defgroup sq_perfect_ordered Perfect Finite Stack
  * \ingroup sq_plugins_multi_lamellar
  *
- * \brief \<some brief description of Perfect Finite Stack function\>
+ * \brief Finite stack of N equidistant layers: S(q) = Nu + N + 2 sum_{k=1}^{N-1} (N-k) cos(k q d) = Nu + sin^2(N q d/2)/sin^2(q d/2)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Structure factor of a stack of N parallel layers with mean spacing d,
+ * S(q) = Nu + S_N(q),   S_N(q) = N + 2 sum_{k=1}^{N-1} (N-k) c_k(q), with
+ * c_k = cos(k q d) (no disorder; the closed form sin^2(N q d/2)/sin^2(q d/2) is used for N < 0).
+ * S_N(0) = N^2 and S_N -> N between the Bragg peaks q = 2 pi n/d. Non-integer |N| interpolate linearly between
+ * S_floor(|N|) and S_floor(|N|)+1; the sign of N does not change the result.
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b N</td>
- *       <td>total number of layers in stack</td>
+ *       <td>number N of layers in the stack, |N| is used</td>
  *       <td>(default=10)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
- *       <td>stacking separation</td>
+ *       <td>stacking distance d (repeat distance)</td>
  *       <td>(default=50)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
- *       <td>dummy</td>
+ *       <td>not used</td>
  *       <td>(default=0)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
- *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>additive constant Nu (diffuse scattering)</td>
  *       <td>(default=0)</td>
  *       <td>[0;+inf)</td>
  *      </tr></table>
@@ -97,30 +101,37 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_perfect_ordered_v(scalar q, sasfit
  * \defgroup sq_perfect_ordered_sum Perfect Finite Stack (polydisp.,sum.)
  * \ingroup sq_plugins_multi_lamellar
  *
- * \brief \<some brief description of Perfect Finite Stack (polydisp.,sum.) function\>
+ * \brief Finite stack of N equidistant layers: S(q) = Nu + N + 2 sum_{k=1}^{N-1} (N-k) cos(k q d) = Nu + sin^2(N q d/2)/sin^2(q d/2) (Gaussian distribution of N, sum)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Structure factor of a stack of N parallel layers with mean spacing d,
+ * S(q) = Nu + S_N(q),   S_N(q) = N + 2 sum_{k=1}^{N-1} (N-k) c_k(q), with
+ * c_k = cos(k q d) (no disorder; the closed form sin^2(N q d/2)/sin^2(q d/2) is used for N < 0).
+ * S_N(0) = N^2 and S_N -> N between the Bragg peaks q = 2 pi n/d. Non-integer |N| interpolate linearly between
+ * S_floor(|N|) and S_floor(|N|)+1; the sign of N does not change the result.
+ * Stack sizes distributed: S = Nu + sum_n g_n S_N(n) / sum_n g_n with Gaussian weights g_n = exp(-(n-floor|N|)^2/(2 sigma^2)),
+ * n = round(floor|N| - 2 sigma) ... round(floor|N| + 2 sigma), sigma = sqrt(|N|) for |N| >= 5, else (|N|-1)/2.
+ * [2026-12-13: weights normalised; scratch values no longer written into the parameter block]
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b N</td>
- *       <td>total number of layers in stack</td>
+ *       <td>number N of layers in the stack (mean of the distribution), |N| is used</td>
  *       <td>(default=10)</td>
- *       <td>(-inf;+inf)</td>
+ *       <td>|N| > 1</td>
  *      </tr><tr>
  *       <td>\b d</td>
- *       <td>stacking separation</td>
+ *       <td>stacking distance d (repeat distance)</td>
  *       <td>(default=50)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
- *       <td>dummy</td>
+ *       <td>not used</td>
  *       <td>(default=0)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
- *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>additive constant Nu (diffuse scattering)</td>
  *       <td>(default=0)</td>
  *       <td>[0;+inf)</td>
  *      </tr></table>
@@ -153,30 +164,38 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_perfect_ordered_sum_v(scalar q, sa
  * \defgroup sq_perfect_ordered_sd Perfect Finite Stack (polydisp.,int.)
  * \ingroup sq_plugins_multi_lamellar
  *
- * \brief \<some brief description of Perfect Finite Stack (polydisp.,int.) function\>
+ * \brief Finite stack of N equidistant layers: S(q) = Nu + N + 2 sum_{k=1}^{N-1} (N-k) cos(k q d) = Nu + sin^2(N q d/2)/sin^2(q d/2) (Gaussian distribution of N, integral)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Structure factor of a stack of N parallel layers with mean spacing d,
+ * S(q) = Nu + S_N(q),   S_N(q) = N + 2 sum_{k=1}^{N-1} (N-k) c_k(q), with
+ * c_k = cos(k q d) (no disorder; the closed form sin^2(N q d/2)/sin^2(q d/2) is used for N < 0).
+ * S_N(0) = N^2 and S_N -> N between the Bragg peaks q = 2 pi n/d. Non-integer |N| interpolate linearly between
+ * S_floor(|N|) and S_floor(|N|)+1; the sign of N does not change the result.
+ * Stack sizes distributed continuously: S = Nu + int G(x) S_x dx / int G(x) dx with a Gaussian G(x) of mean |N| and width
+ * sigma = sqrt(|N|) for |N| >= 5, else (|N|-1)/2, truncated to [|N| - 2 sigma, |N| + 12 sigma]; S_x linear between
+ * the integers, so that the integral is exact per interval. [2026-12-13: normalised by the weight of the truncated
+ * Gaussian; the parameters are no longer modified]
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b N</td>
- *       <td>total number of layers in stack</td>
+ *       <td>number N of layers in the stack (mean of the distribution), |N| is used</td>
  *       <td>(default=10)</td>
- *       <td>(-inf;+inf)</td>
+ *       <td>|N| > 1</td>
  *      </tr><tr>
  *       <td>\b d</td>
- *       <td>stacking separation</td>
+ *       <td>stacking distance d (repeat distance)</td>
  *       <td>(default=50)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
- *       <td>dummy</td>
+ *       <td>not used</td>
  *       <td>(default=0)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
- *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>additive constant Nu (diffuse scattering)</td>
  *       <td>(default=0)</td>
  *       <td>[0;+inf)</td>
  *      </tr></table>
@@ -210,30 +229,34 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_perfect_ordered_sd_v(scalar q, sas
  * \defgroup sq_thermaldisorder Thermal Disorder
  * \ingroup sq_plugins_multi_lamellar
  *
- * \brief \<some brief description of Thermal Disorder function\>
+ * \brief Finite stack with thermal (first-kind) disorder: S(q) = Nu + N (1-exp(-q^2 Delta^2/2)) + exp(-q^2 Delta^2/2) S_perfect(q)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Structure factor of a stack of N parallel layers with mean spacing d,
+ * S(q) = Nu + S_N(q),   S_N(q) = N + 2 sum_{k=1}^{N-1} (N-k) c_k(q), with
+ * c_k = cos(k q d) exp(-q^2 Delta^2/2): the layers fluctuate about the sites of a perfect lattice; Delta^2 is the mean square relative displacement of two layers (Debye-Waller factor).
+ * S_N(0) = N^2 and S_N -> N between the Bragg peaks q = 2 pi n/d. Non-integer |N| interpolate linearly between
+ * S_floor(|N|) and S_floor(|N|)+1; the sign of N does not change the result.
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b N</td>
- *       <td>total number of layers in stack</td>
+ *       <td>number N of layers in the stack, |N| is used</td>
  *       <td>(default=10)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
- *       <td>stacking distance</td>
+ *       <td>stacking distance d (repeat distance)</td>
  *       <td>(default=50)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
- *       <td>Debye-Waller temperature factor</td>
+ *       <td>rms relative displacement Delta of two layers (Debye-Waller factor exp(-q^2 Delta^2/2))</td>
  *       <td>(default=2)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
- *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>additive constant Nu (diffuse scattering)</td>
  *       <td>(default=0)</td>
  *       <td>[0;+inf)</td>
  *      </tr></table>
@@ -266,30 +289,37 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_thermaldisorder_v(scalar q, sasfit
  * \defgroup sq_thermaldisorder_sum Thermal Disorder (polydisp.,sum.)
  * \ingroup sq_plugins_multi_lamellar
  *
- * \brief \<some brief description of Thermal Disorder (polydisp.,sum.) function\>
+ * \brief Finite stack with thermal (first-kind) disorder: S(q) = Nu + N (1-exp(-q^2 Delta^2/2)) + exp(-q^2 Delta^2/2) S_perfect(q) (Gaussian distribution of N, sum)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Structure factor of a stack of N parallel layers with mean spacing d,
+ * S(q) = Nu + S_N(q),   S_N(q) = N + 2 sum_{k=1}^{N-1} (N-k) c_k(q), with
+ * c_k = cos(k q d) exp(-q^2 Delta^2/2): the layers fluctuate about the sites of a perfect lattice; Delta^2 is the mean square relative displacement of two layers (Debye-Waller factor).
+ * S_N(0) = N^2 and S_N -> N between the Bragg peaks q = 2 pi n/d. Non-integer |N| interpolate linearly between
+ * S_floor(|N|) and S_floor(|N|)+1; the sign of N does not change the result.
+ * Stack sizes distributed: S = Nu + sum_n g_n S_N(n) / sum_n g_n with Gaussian weights g_n = exp(-(n-floor|N|)^2/(2 sigma^2)),
+ * n = round(floor|N| - 2 sigma) ... round(floor|N| + 2 sigma), sigma = sqrt(|N|) for |N| >= 5, else (|N|-1)/2.
+ * [2026-12-13: weights normalised; scratch values no longer written into the parameter block]
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b N</td>
- *       <td>total number of layers in stack</td>
+ *       <td>number N of layers in the stack (mean of the distribution), |N| is used</td>
  *       <td>(default=10)</td>
- *       <td>(-inf;+inf)</td>
+ *       <td>|N| > 1</td>
  *      </tr><tr>
  *       <td>\b d</td>
- *       <td>stacking distance</td>
+ *       <td>stacking distance d (repeat distance)</td>
  *       <td>(default=50)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
- *       <td>Debye-Waller temperature factor</td>
+ *       <td>rms relative displacement Delta of two layers (Debye-Waller factor exp(-q^2 Delta^2/2))</td>
  *       <td>(default=2)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
- *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>additive constant Nu (diffuse scattering)</td>
  *       <td>(default=0)</td>
  *       <td>[0;+inf)</td>
  *      </tr></table>
@@ -322,30 +352,38 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_thermaldisorder_sum_v(scalar q, sa
  * \defgroup sq_thermaldisorder_sd Thermal Disorder (polydisp.,int.)
  * \ingroup sq_plugins_multi_lamellar
  *
- * \brief \<some brief description of Thermal Disorder (polydisp.,int.) function\>
+ * \brief Finite stack with thermal (first-kind) disorder: S(q) = Nu + N (1-exp(-q^2 Delta^2/2)) + exp(-q^2 Delta^2/2) S_perfect(q) (Gaussian distribution of N, integral)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Structure factor of a stack of N parallel layers with mean spacing d,
+ * S(q) = Nu + S_N(q),   S_N(q) = N + 2 sum_{k=1}^{N-1} (N-k) c_k(q), with
+ * c_k = cos(k q d) exp(-q^2 Delta^2/2): the layers fluctuate about the sites of a perfect lattice; Delta^2 is the mean square relative displacement of two layers (Debye-Waller factor).
+ * S_N(0) = N^2 and S_N -> N between the Bragg peaks q = 2 pi n/d. Non-integer |N| interpolate linearly between
+ * S_floor(|N|) and S_floor(|N|)+1; the sign of N does not change the result.
+ * Stack sizes distributed continuously: S = Nu + int G(x) S_x dx / int G(x) dx with a Gaussian G(x) of mean |N| and width
+ * sigma = sqrt(|N|) for |N| >= 5, else (|N|-1)/2, truncated to [|N| - 2 sigma, |N| + 12 sigma]; S_x linear between
+ * the integers, so that the integral is exact per interval. [2026-12-13: normalised by the weight of the truncated
+ * Gaussian; the parameters are no longer modified]
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b N</td>
- *       <td>total number of layers in stack</td>
+ *       <td>number N of layers in the stack (mean of the distribution), |N| is used</td>
  *       <td>(default=10)</td>
- *       <td>(-inf;+inf)</td>
+ *       <td>|N| > 1</td>
  *      </tr><tr>
  *       <td>\b d</td>
- *       <td>stacking distance</td>
+ *       <td>stacking distance d (repeat distance)</td>
  *       <td>(default=50)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
- *       <td>Debye-Waller temperature factor</td>
+ *       <td>rms relative displacement Delta of two layers (Debye-Waller factor exp(-q^2 Delta^2/2))</td>
  *       <td>(default=2)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
- *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>additive constant Nu (diffuse scattering)</td>
  *       <td>(default=0)</td>
  *       <td>[0;+inf)</td>
  *      </tr></table>
@@ -378,30 +416,34 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_thermaldisorder_sd_v(scalar q, sas
  * \defgroup sq_paracrystalline Paracrystalline
  * \ingroup sq_plugins_multi_lamellar
  *
- * \brief \<some brief description of Paracrystalline function\>
+ * \brief Finite paracrystalline stack (disorder of the second kind): c_k = cos(k q d) exp(-k q^2 Delta^2/2)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Structure factor of a stack of N parallel layers with mean spacing d,
+ * S(q) = Nu + S_N(q),   S_N(q) = N + 2 sum_{k=1}^{N-1} (N-k) c_k(q), with
+ * c_k = cos(k q d) exp(-k q^2 Delta^2/2): the nearest-neighbour distances fluctuate independently with rms Delta (Hosemann paracrystal), the positional disorder grows with the distance k.
+ * S_N(0) = N^2 and S_N -> N between the Bragg peaks q = 2 pi n/d. Non-integer |N| interpolate linearly between
+ * S_floor(|N|) and S_floor(|N|)+1; the sign of N does not change the result.
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b N</td>
- *       <td>total number of layers in stack</td>
+ *       <td>number N of layers in the stack, |N| is used</td>
  *       <td>(default=10)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
- *       <td>stacking separation</td>
+ *       <td>stacking distance d (repeat distance)</td>
  *       <td>(default=50)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
- *       <td>stacking disorder parameter</td>
+ *       <td>rms fluctuation Delta of the distance between neighbouring layers</td>
  *       <td>(default=2)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
- *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>additive constant Nu (diffuse scattering)</td>
  *       <td>(default=0)</td>
  *       <td>[0;+inf)</td>
  *      </tr></table>
@@ -434,30 +476,37 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_paracrystalline_v(scalar q, sasfit
  * \defgroup sq_paracrystalline_sum Paracrystalline (polydisp.,sum.)
  * \ingroup sq_plugins_multi_lamellar
  *
- * \brief \<some brief description of Paracrystalline (polydisp.,sum.) function\>
+ * \brief Finite paracrystalline stack (disorder of the second kind): c_k = cos(k q d) exp(-k q^2 Delta^2/2) (Gaussian distribution of N, sum)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Structure factor of a stack of N parallel layers with mean spacing d,
+ * S(q) = Nu + S_N(q),   S_N(q) = N + 2 sum_{k=1}^{N-1} (N-k) c_k(q), with
+ * c_k = cos(k q d) exp(-k q^2 Delta^2/2): the nearest-neighbour distances fluctuate independently with rms Delta (Hosemann paracrystal), the positional disorder grows with the distance k.
+ * S_N(0) = N^2 and S_N -> N between the Bragg peaks q = 2 pi n/d. Non-integer |N| interpolate linearly between
+ * S_floor(|N|) and S_floor(|N|)+1; the sign of N does not change the result.
+ * Stack sizes distributed: S = Nu + sum_n g_n S_N(n) / sum_n g_n with Gaussian weights g_n = exp(-(n-floor|N|)^2/(2 sigma^2)),
+ * n = round(floor|N| - 2 sigma) ... round(floor|N| + 2 sigma), sigma = sqrt(|N|) for |N| >= 5, else (|N|-1)/2.
+ * [2026-12-13: weights normalised; scratch values no longer written into the parameter block]
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b N</td>
- *       <td>total number of layers in stack</td>
+ *       <td>number N of layers in the stack (mean of the distribution), |N| is used</td>
  *       <td>(default=10)</td>
- *       <td>(-inf;+inf)</td>
+ *       <td>|N| > 1</td>
  *      </tr><tr>
  *       <td>\b d</td>
- *       <td>stacking separation</td>
+ *       <td>stacking distance d (repeat distance)</td>
  *       <td>(default=50)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
- *       <td>stacking disorder parameter</td>
+ *       <td>rms fluctuation Delta of the distance between neighbouring layers</td>
  *       <td>(default=2)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
- *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>additive constant Nu (diffuse scattering)</td>
  *       <td>(default=0)</td>
  *       <td>[0;+inf)</td>
  *      </tr></table>
@@ -490,30 +539,38 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_paracrystalline_sum_v(scalar q, sa
  * \defgroup sq_paracrystalline_sd Paracrystalline (polydisp.,int.)
  * \ingroup sq_plugins_multi_lamellar
  *
- * \brief \<some brief description of Paracrystalline (polydisp.,int.) function\>
+ * \brief Finite paracrystalline stack (disorder of the second kind): c_k = cos(k q d) exp(-k q^2 Delta^2/2) (Gaussian distribution of N, integral)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Structure factor of a stack of N parallel layers with mean spacing d,
+ * S(q) = Nu + S_N(q),   S_N(q) = N + 2 sum_{k=1}^{N-1} (N-k) c_k(q), with
+ * c_k = cos(k q d) exp(-k q^2 Delta^2/2): the nearest-neighbour distances fluctuate independently with rms Delta (Hosemann paracrystal), the positional disorder grows with the distance k.
+ * S_N(0) = N^2 and S_N -> N between the Bragg peaks q = 2 pi n/d. Non-integer |N| interpolate linearly between
+ * S_floor(|N|) and S_floor(|N|)+1; the sign of N does not change the result.
+ * Stack sizes distributed continuously: S = Nu + int G(x) S_x dx / int G(x) dx with a Gaussian G(x) of mean |N| and width
+ * sigma = sqrt(|N|) for |N| >= 5, else (|N|-1)/2, truncated to [|N| - 2 sigma, |N| + 12 sigma]; S_x linear between
+ * the integers, so that the integral is exact per interval. [2026-12-13: normalised by the weight of the truncated
+ * Gaussian; the parameters are no longer modified]
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b N</td>
- *       <td>total number of layers in stack</td>
+ *       <td>number N of layers in the stack (mean of the distribution), |N| is used</td>
  *       <td>(default=10)</td>
- *       <td>(-inf;+inf)</td>
+ *       <td>|N| > 1</td>
  *      </tr><tr>
  *       <td>\b d</td>
- *       <td>stacking separation</td>
+ *       <td>stacking distance d (repeat distance)</td>
  *       <td>(default=50)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
- *       <td>stacking disorder parameter</td>
+ *       <td>rms fluctuation Delta of the distance between neighbouring layers</td>
  *       <td>(default=2)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
- *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>additive constant Nu (diffuse scattering)</td>
  *       <td>(default=0)</td>
  *       <td>[0;+inf)</td>
  *      </tr></table>
@@ -546,30 +603,34 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_paracrystalline_sd_v(scalar q, sas
  * \defgroup sq_modifiedcaille Modified Caille
  * \ingroup sq_plugins_multi_lamellar
  *
- * \brief \<some brief description of Modified Caille function\>
+ * \brief Finite smectic stack with bending fluctuations (modified Caille theory): c_k = cos(k q d) exp[-(q d/2 pi)^2 eta (gamma_E + ln(pi k))]
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Structure factor of a stack of N parallel layers with mean spacing d,
+ * S(q) = Nu + S_N(q),   S_N(q) = N + 2 sum_{k=1}^{N-1} (N-k) c_k(q), with
+ * c_k = cos(k q d) exp[-(q d/(2 pi))^2 eta (gamma_E + ln(pi k))] (Zhang, Suter & Nagle 1994; Pabst et al. 2000): the Bragg peaks have power-law tails; eta = pi k_B T/(2 d^2 sqrt(B K)) is the Caille parameter.
+ * S_N(0) = N^2 and S_N -> N between the Bragg peaks q = 2 pi n/d. Non-integer |N| interpolate linearly between
+ * S_floor(|N|) and S_floor(|N|)+1; the sign of N does not change the result.
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b N</td>
- *       <td>total number of layers in stack</td>
+ *       <td>number N of layers in the stack, |N| is used</td>
  *       <td>(default=10)</td>
- *       <td>[0;+inf)</td>
+ *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b d</td>
- *       <td>stacking separation</td>
+ *       <td>stacking distance d (repeat distance)</td>
  *       <td>(default=50)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta_1</td>
- *       <td>Caille parameter as a measure for bilayer bending fluctuation</td>
+ *       <td>Caille parameter eta = pi k_B T/(2 d^2 sqrt(B K)) (B: compression modulus, K: bending modulus per volume)</td>
  *       <td>(default=0.1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
- *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>additive constant Nu (diffuse scattering)</td>
  *       <td>(default=0)</td>
  *       <td>[0;+inf)</td>
  *      </tr></table>
@@ -602,30 +663,37 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_modifiedcaille_v(scalar q, sasfit_
  * \defgroup sq_modifiedcaille_sum Modified Caille (polydisp.,sum.)
  * \ingroup sq_plugins_multi_lamellar
  *
- * \brief \<some brief description of Modified Caille (polydisp.,sum.) function\>
+ * \brief Finite smectic stack with bending fluctuations (modified Caille theory): c_k = cos(k q d) exp[-(q d/2 pi)^2 eta (gamma_E + ln(pi k))] (Gaussian distribution of N, sum)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Structure factor of a stack of N parallel layers with mean spacing d,
+ * S(q) = Nu + S_N(q),   S_N(q) = N + 2 sum_{k=1}^{N-1} (N-k) c_k(q), with
+ * c_k = cos(k q d) exp[-(q d/(2 pi))^2 eta (gamma_E + ln(pi k))] (Zhang, Suter & Nagle 1994; Pabst et al. 2000): the Bragg peaks have power-law tails; eta = pi k_B T/(2 d^2 sqrt(B K)) is the Caille parameter.
+ * S_N(0) = N^2 and S_N -> N between the Bragg peaks q = 2 pi n/d. Non-integer |N| interpolate linearly between
+ * S_floor(|N|) and S_floor(|N|)+1; the sign of N does not change the result.
+ * Stack sizes distributed: S = Nu + sum_n g_n S_N(n) / sum_n g_n with Gaussian weights g_n = exp(-(n-floor|N|)^2/(2 sigma^2)),
+ * n = round(floor|N| - 2 sigma) ... round(floor|N| + 2 sigma), sigma = sqrt(|N|) for |N| >= 5, else (|N|-1)/2.
+ * [2026-12-13: weights normalised; scratch values no longer written into the parameter block]
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b N</td>
- *       <td>total number of layers in stack</td>
+ *       <td>number N of layers in the stack (mean of the distribution), |N| is used</td>
  *       <td>(default=10)</td>
- *       <td>[0;+inf)</td>
+ *       <td>|N| > 1</td>
  *      </tr><tr>
  *       <td>\b d</td>
- *       <td>stacking separation</td>
+ *       <td>stacking distance d (repeat distance)</td>
  *       <td>(default=50)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
- *       <td>Caille parameter as a measure for bilayer bending fluctuation</td>
+ *       <td>Caille parameter eta = pi k_B T/(2 d^2 sqrt(B K)) (B: compression modulus, K: bending modulus per volume)</td>
  *       <td>(default=0.1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
- *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>additive constant Nu (diffuse scattering)</td>
  *       <td>(default=0)</td>
  *       <td>[0;+inf)</td>
  *      </tr></table>
@@ -658,30 +726,38 @@ sasfit_multi_lamellar_DLLEXP scalar sasfit_sq_modifiedcaille_sum_v(scalar q, sas
  * \defgroup sq_modifiedcaille_sd Modified Caille (polydisp.,int.)
  * \ingroup sq_plugins_multi_lamellar
  *
- * \brief \<some brief description of Modified Caille (polydisp.,int.) function\>
+ * \brief Finite smectic stack with bending fluctuations (modified Caille theory): c_k = cos(k q d) exp[-(q d/2 pi)^2 eta (gamma_E + ln(pi k))] (Gaussian distribution of N, integral)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Structure factor of a stack of N parallel layers with mean spacing d,
+ * S(q) = Nu + S_N(q),   S_N(q) = N + 2 sum_{k=1}^{N-1} (N-k) c_k(q), with
+ * c_k = cos(k q d) exp[-(q d/(2 pi))^2 eta (gamma_E + ln(pi k))] (Zhang, Suter & Nagle 1994; Pabst et al. 2000): the Bragg peaks have power-law tails; eta = pi k_B T/(2 d^2 sqrt(B K)) is the Caille parameter.
+ * S_N(0) = N^2 and S_N -> N between the Bragg peaks q = 2 pi n/d. Non-integer |N| interpolate linearly between
+ * S_floor(|N|) and S_floor(|N|)+1; the sign of N does not change the result.
+ * Stack sizes distributed continuously: S = Nu + int G(x) S_x dx / int G(x) dx with a Gaussian G(x) of mean |N| and width
+ * sigma = sqrt(|N|) for |N| >= 5, else (|N|-1)/2, truncated to [|N| - 2 sigma, |N| + 12 sigma]; S_x linear between
+ * the integers, so that the integral is exact per interval. [2026-12-13: normalised by the weight of the truncated
+ * Gaussian; the parameters are no longer modified]
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b N</td>
- *       <td>total number of layers in stack</td>
+ *       <td>number N of layers in the stack (mean of the distribution), |N| is used</td>
  *       <td>(default=10)</td>
- *       <td>[0;+inf)</td>
+ *       <td>|N| > 1</td>
  *      </tr><tr>
  *       <td>\b d</td>
- *       <td>stacking separation</td>
+ *       <td>stacking distance d (repeat distance)</td>
  *       <td>(default=50)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b eta</td>
- *       <td>Caille parameter as a measure for bilayer bending fluctuation</td>
+ *       <td>Caille parameter eta = pi k_B T/(2 d^2 sqrt(B K)) (B: compression modulus, K: bending modulus per volume)</td>
  *       <td>(default=0.1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Nu</td>
- *       <td>scaling constant for additional diffuse scattering term</td>
+ *       <td>additive constant Nu (diffuse scattering)</td>
  *       <td>(default=0)</td>
  *       <td>[0;+inf)</td>
  *      </tr></table>

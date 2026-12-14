@@ -1016,7 +1016,7 @@ sasfit_t_r_y_DLLEXP scalar sasfit_ff_egu_w_l_sphere_v(scalar q, sasfit_param * p
  * \defgroup sd_g_c_e__ G-C{E}
  * \ingroup sd_plugins_try
  *
- * \brief (doi:10.1186/s40488-016-0050-3)
+ * \brief gamma-Cauchy{exponential} (doi:10.1186/s40488-016-0050-3): F = P(alpha, -log(1-F_Cauchy(x;theta))/beta), clipped to [bl, bu]
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -1024,7 +1024,7 @@ sasfit_t_r_y_DLLEXP scalar sasfit_ff_egu_w_l_sphere_v(scalar q, sasfit_param * p
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b N</td>
- *       <td></td>
+ *       <td>number density</td>
  *      </tr><tr>
  *       <td>\b bl</td>
  *       <td>lower boundary</td>
@@ -1036,13 +1036,13 @@ sasfit_t_r_y_DLLEXP scalar sasfit_ff_egu_w_l_sphere_v(scalar q, sasfit_param * p
  *       <td></td>
  *      </tr><tr>
  *       <td>\b theta</td>
- *       <td></td>
+ *       <td>scale of the Cauchy distribution (>0)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
- *       <td></td>
+ *       <td>shape of the gamma distribution (>0)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
- *       <td></td>
+ *       <td>scale of the gamma distribution (>0)</td>
  *      </tr></table>
  */
 
@@ -1073,7 +1073,7 @@ sasfit_t_r_y_DLLEXP scalar sasfit_sd_g_c_e___v(scalar q, sasfit_param * p, int d
  * \defgroup sd_ll_l_gl__ LL-L{GL}
  * \ingroup sd_plugins_try
  *
- * \brief (doi:10.1186/s40488-017-0081-4)
+ * \brief log-logistic-logistic{generalised lambda} (doi:10.1186/s40488-017-0081-4): F = g/(1+g), g = ((1+e^z)^w-1)/c, z = (x-mu)/sigma, clipped to [bl, bu]
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -1081,23 +1081,22 @@ sasfit_t_r_y_DLLEXP scalar sasfit_sd_g_c_e___v(scalar q, sasfit_param * p, int d
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b N</td>
- *       <td></td>
+ *       <td>number density</td>
  *      </tr><tr>
  *       <td>\b bl</td>
  *       <td>lower boundary</td>
  *      </tr><tr>
  *       <td>\b bu</td>
  *       <td>upper boundary</td>
- *       <td></td>
+ *      </tr><tr>
  *       <td>\b dummy</td>
- *       <td></td>
  *       <td></td>
  *      </tr><tr>
  *       <td>\b mu</td>
- *       <td>mu element R</td>
+ *       <td>location of the logistic distribution</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
- *       <td>sigma>0</td>
+ *       <td>scale of the logistic distribution (>0)</td>
  *      </tr><tr>
  *       <td>\b c</td>
  *       <td>c>0</td>
@@ -1134,7 +1133,7 @@ sasfit_t_r_y_DLLEXP scalar sasfit_sd_ll_l_gl___v(scalar q, sasfit_param * p, int
  * \defgroup sd_p_w_gl__ P-W{GL}
  * \ingroup sd_plugins_try
  *
- * \brief (doi:10.1186/s40488-017-0081-4)
+ * \brief Pareto-Weibull{generalised lambda} (doi:10.1186/s40488-017-0081-4): F = 1-(1+(exp((x/gamma)^c)-1)/beta)^(-s), x >= 0
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -1142,19 +1141,19 @@ sasfit_t_r_y_DLLEXP scalar sasfit_sd_ll_l_gl___v(scalar q, sasfit_param * p, int
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b N</td>
- *       <td></td>
+ *       <td>number density</td>
  *      </tr><tr>
  *       <td>\b s</td>
- *       <td>>0</td>
+ *       <td>Pareto shape (>0)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
  *       <td>>0</td>
  *      </tr><tr>
  *       <td>\b c</td>
- *       <td>>0</td>
+ *       <td>Weibull shape (>0)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
- *       <td>>0</td>
+ *       <td>Weibull scale (>0)</td>
  *      </tr></table>
  */
 
@@ -2239,7 +2238,7 @@ sasfit_t_r_y_DLLEXP scalar sasfit_ff_n_l_c_profile_PcsPlanar_v(scalar q, sasfit_
  * \defgroup sd_e_l_ll_ E-L{LL}
  * \ingroup sd_plugins_try
  *
- * \brief https://doi.org/10.1186/s40488-021-00127-y
+ * \brief exponential-Lindley{log-logistic} (https://doi.org/10.1186/s40488-021-00127-y): F = 1-exp(-alpha r^(1/beta)), r = F_L/(1-F_L), F_L Lindley(theta), x >= 0
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -2247,7 +2246,7 @@ sasfit_t_r_y_DLLEXP scalar sasfit_ff_n_l_c_profile_PcsPlanar_v(scalar q, sasfit_
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b N</td>
- *       <td></td>
+ *       <td>number density</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
  *       <td></td>
@@ -2259,13 +2258,13 @@ sasfit_t_r_y_DLLEXP scalar sasfit_ff_n_l_c_profile_PcsPlanar_v(scalar q, sasfit_
  *       <td></td>
  *      </tr><tr>
  *       <td>\b theta</td>
- *       <td></td>
+ *       <td>Lindley parameter (>0)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
- *       <td></td>
+ *       <td>>0</td>
  *      </tr><tr>
  *       <td>\b beta</td>
- *       <td></td>
+ *       <td>>0</td>
  *      </tr></table>
  */
 

@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_sq.h>
+#include "include/squarewell_common.h"
 
 // define shortcuts for local parameters/variables
 #define RHS	param->p[0]
@@ -41,24 +42,11 @@ scalar sasfit_sq_sticky_hard_sphere(scalar q, sasfit_param * param)
 	mu = lamb*FP*(1-FP);
 	beta = -(3.*FP*pow(2.+FP,2.0)-2.*mu*(1.+7.*FP+FP*FP)+mu*mu*(2.+FP)) / (2.*pow(1.-FP,4.));
 	alpha = pow(1.+2.*FP-mu,2.)/pow(1-FP,4.);
-	if (kappa>1e-2) {
-        CQ = -24.*FP*pow(kappa,-6.)*
-			  ( alpha*pow(kappa,3.)*(sin(kappa)-kappa*cos(kappa))
-			 +beta*pow(kappa,2.)*(2.*kappa*sin(kappa)-(pow(kappa,2.)-2.)*cos(kappa)-2.)
-			 +0.5*FP*alpha*((4.*pow(kappa,3.)-24.*kappa)*sin(kappa)-(pow(kappa,4.)-12.*pow(kappa,2.)+24)*cos(kappa)+24)
-			)
-            -2*pow(FP*lamb,2.)*(1.-cos(kappa))*pow(kappa,-2.)
-            +2.*FP*lamb/kappa*sin(kappa);
-	} else {
-	    scalar eta;
-	    eta = FP;
-	    CQ=1/(1 - 2*eta*(4*alpha + 3*beta + alpha*eta) - 2*eta*lamb -
-            gsl_pow_int(eta,2)*gsl_pow_int(lamb,2)) -
-            (gsl_pow_int(kappa,2)*(48*alpha*eta + 40*beta*eta + 15*alpha*gsl_pow_int(eta,2) +
-            20*eta*lamb + 5*gsl_pow_int(eta,2)*gsl_pow_int(lamb,2)))/
-            (60.*gsl_pow_int(1 - 2*eta*(4*alpha + 3*beta + alpha*eta) - 2*eta*lamb -
-            gsl_pow_int(eta,2)*gsl_pow_int(lamb,2),2));
-	}
+	// 2026-12-12: written with the kernels sw_kf* for all kappa. The former small-kappa series (kappa <= 1e-2)
+	// was wrong (S(0) = 0.714 instead of 0.296 at fp = 0.2, tau = 1) and the closed form cancelled as 1/kappa^6.
+	CQ = -24.*FP*( alpha*sw_kf2(kappa) + beta*sw_kf3(kappa) + 0.5*FP*alpha*sw_kf5(kappa) )
+	     -2.*gsl_pow_2(FP*lamb)*sw_kf1(kappa)
+	     +2.*FP*lamb*(kappa > 0 ? sin(kappa)/kappa : 1.0);
 	SQ = 1. / (1.-CQ);
 
 	return SQ;

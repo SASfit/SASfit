@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_sd.h>
+#include <sasfit_sd_stats.h>
 
 // define shortcuts for local parameters/variables
 #define N	param->p[0]
@@ -90,14 +91,38 @@ scalar sasfit_sd_johnson_su_f(scalar x, sasfit_param * param)
 	return N*0.5*(1+gsl_sf_erf((GAMMA+DELTA*gsl_asinh(z))/sqrt(2)));
 }
 
-scalar sasfit_sd_johnson_su_v(scalar p, sasfit_param * param, int dist)
+
+typedef struct { double xi, lam, d, g; } johnson_su_ctx;
+static double johnson_su_w(double x, void *v) { johnson_su_ctx *c = (johnson_su_ctx *) v; return c->g + c->d * asinh((x - c->xi) / c->lam); }
+static double johnson_su_dw(double x, void *v) { johnson_su_ctx *c = (johnson_su_ctx *) v; return c->d / hypot(x - c->xi, c->lam); }
+static double johnson_su_t(double w, void *v) { johnson_su_ctx *c = (johnson_su_ctx *) v; return c->xi + c->lam * sinh((w - c->g) / c->d); }
+
+scalar sasfit_sd_johnson_su_v(scalar u, sasfit_param * param, int dist)
 {
     /*
-     *   THIS IS THE QUANTILE DISTRIBUTION FUNCTION
+     *   statistics selected by dist (enum sasfit_dist, see sasfit_sd_stats.h): quantile, quantile density,
+     *   N p(x), N F(x), mode, mean, variance, median, Bowley skewness, Moors kurtosis of the unclipped
+     *   distribution. Before 2026-12-12 this returned the quantile divided by N for every dist
+     *   (and the S_U/S_N/S_L quantiles were wrong).
      */
+    johnson_su_ctx c;
+    sasfit_sdst_tr tr;
+    sasfit_sdst_dist d;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	// insert your code here
-	return (XI + LAMBDA*sinh(DELTA*(sqrt(2)*sasfit_erfinv(-1 + 2*p)-GAMMA)))/N;;
+	c.xi = XI;
+	c.lam = LAMBDA;
+	c.d = fabs(param->p[5]);
+	c.g = GAMMA;
+	tr.base = SASFIT_SDST_NORMAL;
+	tr.w = &johnson_su_w;
+	tr.dw = &johnson_su_dw;
+	tr.t = &johnson_su_t;
+	tr.c = &c;
+	sasfit_sdst_dist_tr(&d, &tr, GSL_NEGINF, GSL_POSINF, GSL_POSINF);
+	d.has_mean = d.has_var = 1;   /* closed forms */
+	d.mean = c.xi - c.lam * sinh(c.g / c.d) * exp(0.5 / (c.d * c.d));
+	d.var = 0.5 * c.lam * c.lam * expm1(1.0 / (c.d * c.d)) * (exp(1.0 / (c.d * c.d)) * cosh(2.0 * c.g / c.d) + 1.0);
+	return sasfit_sdst_stat(&d, u, dist, N);
 }
 

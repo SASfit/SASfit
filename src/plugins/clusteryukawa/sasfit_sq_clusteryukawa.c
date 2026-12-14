@@ -43,6 +43,10 @@ scalar sasfit_sq_clusteryukawa(scalar q, sasfit_param * param)
     subParam.p[6] = CYMOLARITY;
 
 	S1_yukawa=sasfit_sq_one_yukawa(q, &subParam);
+	if (subParam.errStatus) { // 2026-12-13: errors of the sub-function were lost (S = 0 without an error)
+	    sasfit_param_set_err(param, "%s", subParam.errStr);
+	    return 0.0;
+	}
 
 
 	subParam.p[0] = CYD;
@@ -50,6 +54,10 @@ scalar sasfit_sq_clusteryukawa(scalar q, sasfit_param * param)
     subParam.p[1] =	CYDELTA;
 
 	S2_cluster=sasfit_sq_paracrystal_1d_random(q, &subParam);
+	if (subParam.errStatus) { // 2026-12-13: errors of the sub-function were lost (S = 0 without an error)
+	    sasfit_param_set_err(param, "%s", subParam.errStr);
+	    return 0.0;
+	}
 
 	return S1_yukawa*S2_cluster;
 }

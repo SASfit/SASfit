@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_ff.h>
+#include <string.h>
 
 // define shortcuts for local parameters/variables
 #define I0	param->p[0]
@@ -12,7 +13,6 @@
 #define LB	param->p[2]
 
 #define F	param->p[4]
-#define Q   param->p[MAXPAR-1]
 
 typedef struct
 {
@@ -84,8 +84,9 @@ scalar koyama_worm_Fkernel(scalar x, sasfit_param *param) {
 }
 
 scalar sasfit_ff_broken_worms_star(scalar q, sasfit_param * param)
-{	scalar PNW, FNW,X;
+{	scalar PNW, FNW;
 	koyama_param cparam;
+	sasfit_param sub;
 
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
@@ -96,13 +97,20 @@ scalar sasfit_ff_broken_worms_star(scalar q, sasfit_param * param)
 
 	// insert your code here
 
-	Q=q;
-	cparam.param = param;
+	// 2026-12-13: the integrals use a local copy of the parameters (p[MAXPAR-1] and moreparam of the caller were
+	// overwritten: not reentrant), errors of the integration are passed on
+	sasfit_init_param(&sub);
+	memcpy(sub.p, param->p, sizeof(sub.p));
+	cparam.param = &sub;
 	cparam.s=(q*LB/2.);
 	cparam.X = 2*L/LB;
-    param->moreparam=&cparam;
-    PNW=sasfit_integrate(0.0,cparam.X, &koyama_worm_Pkernel, param);
-    FNW=sasfit_integrate(0.0,cparam.X, &koyama_worm_Fkernel, param);
+	sub.moreparam=&cparam;
+	PNW=sasfit_integrate(0.0,cparam.X, &koyama_worm_Pkernel, &sub);
+	FNW=sasfit_integrate(0.0,cparam.X, &koyama_worm_Fkernel, &sub);
+	if (sub.errStatus) {
+		sasfit_param_set_err(param, "%s", sub.errStr);
+		return 0.0;
+	}
 	return (PNW+(F-1)*FNW*FNW)*I0/F;
 }
 

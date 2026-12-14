@@ -6,6 +6,9 @@
 #include "include/private.h"
 #include "float.h"
 #include <sasfit_error_sd.h>
+#include <sasfit_sd_stats.h>
+
+static scalar egu_w_l_v0(scalar u, sasfit_param * param, int dist);
 
 // define shortcuts for local parameters/variables
 
@@ -31,7 +34,7 @@ scalar sasfit_sd_egu_w_l_f(scalar x, sasfit_param * param)
 	return sasfit_sd_egu_w_l_v(x,param,DISTRIBUTION_CUMULATIVE);
 }
 
-scalar sasfit_sd_egu_w_l_v(scalar u, sasfit_param * param, int dist)
+static scalar egu_w_l_v0(scalar u, sasfit_param * param, int dist)
 {
     scalar Qegu_w_l,qegu_w_l,delta,x,y,Fegu_w_l,z, t,LQ, UQ, IQR, M,K;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
@@ -133,5 +136,42 @@ scalar sasfit_sd_egu_w_l_v(scalar u, sasfit_param * param, int dist)
     }
     return 0.0;
 
+}
+
+scalar sasfit_sd_egu_w_l_v(scalar u, sasfit_param * param, int dist)
+{
+    /*
+     *   the selectors that egu_w_l_v0 does not give (DISTRIBUTION_MODE, DISTRIBUTION_MEAN, DISTRIBUTION_VARIANCE) are computed
+     *   from its quantile (and density) by sasfit_sd_stats.h (2026-12-12): mode = Q(argmin q), mean and variance by
+     *   quadrature of the quantile function (tails by quadrature of the density)
+     */
+    sasfit_param par;
+    sasfit_sdst_vctx c;
+    sasfit_sdst_dist d;
+	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
+
+	switch (dist) {
+	case DISTRIBUTION_MODE:
+	case DISTRIBUTION_MEAN:
+	case DISTRIBUTION_VARIANCE:
+		break;
+	default:
+		return egu_w_l_v0(u, param, dist);
+	}
+	par = *param;
+	par.p[0] = 1.0;   /* N = 1: PROBABILITY is the normalised density */
+	c.v = &egu_w_l_v0;
+	c.param = &par;
+	c.amp = 1.0;
+	sasfit_sdst_dist_init(&d, &c);
+	d.quant = &sasfit_sdst__vQ;
+	d.q = &sasfit_sdst__vq;
+	d.pdf = &sasfit_sdst__vp;
+	d.native = DISTRIBUTION_QUANTILE;
+	d.mode_from_q = 1;
+	d.tails_from_pdf = 0;   /* the density comes from inverting Q */
+	d.lo = 0.0;
+	d.hi = GSL_POSINF;
+	return sasfit_sdst_stat(&d, u, dist, param->p[0]);
 }
 

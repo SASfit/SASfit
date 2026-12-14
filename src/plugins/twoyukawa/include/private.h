@@ -20,13 +20,19 @@
 #include <gsl/gsl_spline.h>
 
 #define NR 65536
+
+#ifndef SASFIT_THREAD_LOCAL
+#if defined(_MSC_VER)
+#define SASFIT_THREAD_LOCAL __declspec(thread)
+#else
+#define SASFIT_THREAD_LOCAL __thread
+#endif
+#endif
 //#define NR 16384
 
-static gsl_interp_accel * acc_spline=NULL;
-static gsl_spline * grakima_T;
-static gsl_spline * grcspline_T;
-static gsl_spline * grsteffen_T=NULL;
-static gsl_spline * grlinear_T;
+// 2026-12-13: g(r) spline of sq_two_yukawa_gr per thread (was shared between threads)
+static SASFIT_THREAD_LOCAL gsl_interp_accel * acc_spline=NULL;
+static SASFIT_THREAD_LOCAL gsl_spline * grsteffen_T=NULL;
 
 // mandatory, no adjustments necessary
 #include <sasfit_common.h>
@@ -45,6 +51,9 @@ static gsl_spline * grlinear_T;
 
 // adjust according to the plugins name
 #include "sasfit_twoyukawa.h"
+
+// sasfit_sq_two_yukawa.c: phi, Z1 > Z2 and K1, K2 from the parameters, without changing them (2026-12-13)
+int twoyukawa_reduced_params(sasfit_param * param, scalar *phi, scalar *Z1, scalar *Z2, scalar *K1, scalar *K2);
 
 //
 // add local defines here:

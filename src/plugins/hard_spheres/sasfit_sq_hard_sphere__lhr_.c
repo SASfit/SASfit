@@ -15,29 +15,23 @@ double Z_LHR(double volf, void * pam){
     ETA3=gsl_pow_3(volf);
     ETA4=gsl_pow_4(volf);
     ETA5=gsl_pow_5(volf);
-    return    (1 + 0.153555*volf - 0.428476*ETA2 - 2.7987*ETA3 - 0.317417*ETA4 - 0.105806*ETA5)
+    // Robles & Lopez de Haro, Europhys. Lett. 62, 56 (2003), Eq. (15) (arXiv:cond-mat/0203603).
+    // 2026-12-13: eta^2 coefficient 0.428376 as printed there (was 0.428476, a digit slip; the value 0.428376
+    // is also the one implied by the denominator and the Carnahan-Starling virial coefficients).
+    return    (1 + 0.153555*volf - 0.428376*ETA2 - 2.7987*ETA3 - 0.317417*ETA4 - 0.105806*ETA5)
             / (1 - 3.84644*volf  + 4.9574*ETA2   - 2.16386*ETA3);
 }
 
 scalar sasfit_sq_hard_sphere__lhr_(scalar q, sasfit_param * param)
 {
-  gsl_function F;
-  double result, abserr;
-
-    F.function = &Z_LHR;
-    F.params = param;
-    gsl_deriv_central (&F, ETA, 1e-8, &result, &abserr);
-    ZHS=Z_LHR(ETA,param);
-    CHI=1./(ETA*result+ZHS);
-    set_params(param);
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
 	SASFIT_CHECK_COND1((R < 0.0), param, "R(%lg) < 0",R); // modify condition to your needs
 	SASFIT_CHECK_COND1((ETA < 0.0), param, "eta(%lg) < 0",ETA); // modify condition to your needs
 
-	// insert your code here
-	return 1-24*ETA*ReGfunc(q,param);
+	// 2026-12-13: reentrant (RFA coefficients on the stack, see hs_rfa_sq in sasfit_sq_hard_sphere_utils.c)
+	return hs_rfa_sq(q, R, ETA, &Z_LHR, param);
 }
 
 scalar sasfit_sq_hard_sphere__lhr__f(scalar q, sasfit_param * param)

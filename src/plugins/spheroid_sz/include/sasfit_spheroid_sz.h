@@ -119,7 +119,7 @@ sasfit_spheroid_sz_DLLEXP scalar sasfit_ff_spheroid_w__sz_distr_v(scalar q, sasf
  * \defgroup ff_spheroid_w_dbl_sz_distr spheroid w. double g-size distr
  * \ingroup ff_spheroid_obj
  *
- * \brief \<some brief description of spheroid w. double gamma size distr function\>
+ * \brief Randomly oriented spheroids, polar and equatorial semi axes with independent gamma (Schulz-Zimm) distributions (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -128,16 +128,16 @@ sasfit_spheroid_sz_DLLEXP scalar sasfit_ff_spheroid_w__sz_distr_v(scalar q, sasf
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_polar</td>
- *       <td>most probable polar radius</td>
+ *       <td>most probable polar semi axis (mode)</td>
  *      </tr><tr>
  *       <td>\b k_polar</td>
- *       <td>width parameter of gamma SD</td>
+ *       <td>width parameter of the gamma distribution of R_polar (k>1)\nmode = (k-1) theta, variance = k theta^2</td>
  *      </tr><tr>
  *       <td>\b R_equatorial</td>
- *       <td>most probable equatorial radius</td>
+ *       <td>most probable equatorial semi axis (mode)</td>
  *      </tr><tr>
  *       <td>\b k_equatorial</td>
- *       <td>width parameter of gamma SD</td>
+ *       <td>width parameter of the gamma distribution of R_equatorial (k>1)</td>
  *      </tr><tr>
  *       <td>\b Delta_eta</td>
  *       <td>scattering length density contrast</td>

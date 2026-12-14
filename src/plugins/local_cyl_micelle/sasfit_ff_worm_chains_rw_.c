@@ -6,25 +6,20 @@
 #include "include/private.h"
 #include <sasfit_error_ff.h>
 
-// define shortcuts for local parameters/variables
-#define R_CORE	param->p[0]
+// implemented 2026-12-11 (plugin version of the libsasfit function), see utils_loc_cyl.c
 
 scalar sasfit_ff_worm_chains_rw_(scalar q, sasfit_param * param)
 {
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
-	SASFIT_CHECK_COND1((R_CORE < 0.0), param, "R_core(%lg) < 0",R_CORE); // modify condition to your needs
-
-	// insert your code here
-	return 0.0;
+	return lcm_worm_chains(q, param, LCM_PLAIN);
 }
 
 scalar sasfit_ff_worm_chains_rw__f(scalar q, sasfit_param * param)
 {
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	// insert your code here
+	// no single scattering amplitude (self term of the chains)
 	return 0.0;
 }
 
@@ -32,7 +27,5 @@ scalar sasfit_ff_worm_chains_rw__v(scalar q, sasfit_param * param, int dist)
 {
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	// insert your code here
-	return 0.0;
+	return lcm_volume(q, param, dist, LCM_CHAINS, LCM_PLAIN);
 }
-

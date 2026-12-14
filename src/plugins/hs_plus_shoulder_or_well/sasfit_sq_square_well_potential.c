@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_sq.h>
+#include "include/squarewell_common.h"
 
 // define shortcuts for local parameters/variables
 #define RHS	param->p[0]
@@ -34,14 +35,10 @@ scalar sasfit_sq_square_well_potential(scalar q, sasfit_param * param)
 	kappa = q*sigma;
 	lkappa = kappa*LAMBDA;
 
-	Ck = -24.0*FP/gsl_pow_6(kappa) *(
-			alpha*gsl_pow_3(kappa)*(sin(kappa)-kappa*cos(kappa))
-		   +beta*gsl_pow_2(kappa)*(2.0*kappa*sin(kappa)-(gsl_pow_2(kappa)-2.0)*cos(kappa)-2.0)
-		   +gamma*(  (4*gsl_pow_3(kappa)-24.0*kappa)*sin(kappa)
-		            -(gsl_pow_4(kappa)-12.0*gsl_pow_2(kappa)+24.0)*cos(kappa)+24.0)
-		   -EPSI_KT*gsl_pow_3(kappa)*(sin(lkappa)-lkappa*cos(lkappa)
-		                  +kappa*cos(kappa)-sin(kappa))
-		);
+	// 2026-12-12: written with the kernels sw_kf* (the closed form cancelled as 1/kappa^6, S(q) was wrong for
+	// q sigma < ~0.1 and undefined at q = 0)
+	Ck = -24.0*FP*( alpha*sw_kf2(kappa) + beta*sw_kf3(kappa) + gamma*sw_kf5(kappa)
+	               - EPSI_KT*(gsl_pow_3(LAMBDA)*sw_kf2(lkappa) - sw_kf2(kappa)) );
 	return 1.0/(1.0-Ck);
 }
 

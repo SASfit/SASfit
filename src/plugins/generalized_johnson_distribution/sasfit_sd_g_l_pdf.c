@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_sd.h>
+#include <sasfit_sd_stats.h>
 
 // define shortcuts for local parameters/variables
 #define N	param->p[0]
@@ -44,14 +45,49 @@ scalar sasfit_sd_g_l_pdf_f(scalar x, sasfit_param * param)
    (1 + exp((-(DELTA*GAMMA) + asinh((x - XI)/LAMBDA))/DELTA));
 }
 
-scalar sasfit_sd_g_l_pdf_v(scalar p, sasfit_param * param, int dist)
+
+typedef struct { double lb, ub, xi, lam, d, g, a; sasfit_sdst_tr G; } gjohnson_g_l_pdf_ctx;
+
+static double gjohnson_g_l_pdf_w(double x, void *v) { gjohnson_g_l_pdf_ctx *c = (gjohnson_g_l_pdf_ctx *) v; return (asinh((x - c->xi) / c->lam) - c->d * c->g) / c->d; }
+static double gjohnson_g_l_pdf_dw(double x, void *v) { gjohnson_g_l_pdf_ctx *c = (gjohnson_g_l_pdf_ctx *) v; return 1.0 / (c->d * hypot(x - c->xi, c->lam)); }
+static double gjohnson_g_l_pdf_t(double w, void *v) { gjohnson_g_l_pdf_ctx *c = (gjohnson_g_l_pdf_ctx *) v; return c->xi + c->lam * sinh(c->d * (c->g + w)); }
+
+scalar sasfit_sd_g_l_pdf_v(scalar u, sasfit_param * param, int dist)
 {
     /*
-     *   THIS IS THE QUANTILE DISTRIBUTION FUNCTION
+     *   statistics selected by dist (enum sasfit_dist, see sasfit_sd_stats.h): quantile, quantile density,
+     *   N p(x), N F(x), mode, mean, variance, median, Bowley skewness, Moors kurtosis of the distribution
+     *   without the clipping to (l, u)
      */
+    gjohnson_g_l_pdf_ctx c;
+    sasfit_sdst_tr tr;
+    sasfit_sdst_dist d;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	// insert your code here
-	return (XI + LAMBDA*sinh(DELTA*(GAMMA + log(p/(1 - p)))))/N;
+	c.lb = L;
+	c.ub = U;
+	c.xi = XI;
+	c.lam = LAMBDA;
+	c.d = DELTA;
+	c.g = GAMMA;
+	c.a = asinh(DELTA * GAMMA);
+	c.G.base = SASFIT_SDST_LOGISTIC;
+	tr.base = SASFIT_SDST_LOGISTIC;
+	tr.w = &gjohnson_g_l_pdf_w;
+	tr.dw = &gjohnson_g_l_pdf_dw;
+	tr.t = &gjohnson_g_l_pdf_t;
+	tr.c = &c;
+	sasfit_sdst_dist_tr(&d, &tr, GSL_NEGINF, GSL_POSINF, 1.0 / c.d);
+	/* closed forms (logistic W: M(t) = pi t/sin(pi t), |t| < 1); the quadrature converges badly for delta -> 1 */
+	if (fabs(c.d) < 1) {
+		d.has_mean = 1;
+		d.mean = c.xi + c.lam * sinh(c.d * c.g) * M_PI * c.d / sin(M_PI * c.d);
+	}
+	if (fabs(c.d) < 0.5) {
+		d.has_var = 1;
+		d.var = c.lam * c.lam * (0.5 * (cosh(2 * c.d * c.g) * 2 * M_PI * c.d / sin(2 * M_PI * c.d) - 1)
+		        - gsl_pow_2(sinh(c.d * c.g) * M_PI * c.d / sin(M_PI * c.d)));
+	}
+	return sasfit_sdst_stat(&d, u, dist, N);
 }
 

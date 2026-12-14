@@ -1,0 +1,121 @@
+/*
+ * Author(s) of this file:
+ *   <your name> (<email address>)
+ */
+
+#include "include/private.h"
+#include <sasfit_error_ff.h>
+#include <math.h>
+
+
+// define shortcuts for local parameters/variables
+#define R0	param->p[0]
+#define D	param->p[1]
+#define L	param->p[2]
+#define NL	param->p[3]
+#define I0	param->p[4]
+#define Q   param->p[MAXPAR-1]
+#define SA   param->p[MAXPAR-2]
+
+scalar DKp_cubature(const scalar *x, size_t ndim, void *pam) {
+	sasfit_param *param;
+	scalar A, B, mu, nu, ad2_4;
+	param = (sasfit_param *) pam;
+
+	mu=x[0];
+	nu=x[1];
+	ad2_4 = SA*D*D/4.;
+	A =  ad2_4
+        -ad2_4*exp(-SA*(mu+nu))
+        +ad2_4/2.*exp(-2*SA*nu)
+        +ad2_4/2.*exp(-2*SA*mu)
+        -ad2_4*exp(-SA*fabs(mu-nu));
+
+	B=ad2_4*fabs(x[0]-x[1]);
+	if ( (B-A)<0) {
+        // sasfit_out("B<A!\n");
+        return 0;
+	}
+	if (fabs(Q*sqrt(B-A))<1e-4) {
+        return  (2/sqrt(M_PI)-2/(3.*sqrt(M_PI))*gsl_pow_2(Q*sqrt(fabs(B-A)))) * exp(-A*Q*Q);
+	} else {
+        return gsl_sf_erf(Q*sqrt(fabs(B-A)))/(Q*sqrt(fabs(B-A))) *exp(-A*Q*Q);
+	}
+}
+
+scalar X21p(int N, int p, sasfit_param * param) {
+    return 1./(24*N/(L*L)*gsl_pow_2(sin(M_PI*p/(2*N))) + 4/(D*D));
+}
+
+scalar X23p(int N, int p, sasfit_param * param) {
+    return 1./(24*N/(L*L)*gsl_pow_2(sin(M_PI*p/(2*N))));
+}
+
+scalar sasfit_ff_dolgushev_krutyeva_polymer(scalar q, sasfit_param * param)
+{
+    scalar xmin[2], xmax[2], res,err;
+    int status,m,n,N,p;
+    scalar Rg, fres, A, B;
+	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
+
+	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
+	SASFIT_CHECK_COND1((D < 0.0), param, "d(%lg) < 0",D); // modify condition to your needs
+	SASFIT_CHECK_COND1((L < 0.0), param, "l(%lg) < 0",L); // modify condition to your needs
+	SASFIT_CHECK_COND1((NL < 0.0), param, "Nl(% g) < 0",NL); // modify condition to your needs
+
+	// insert your code here
+
+	SA = sqrt(2./3.*NL/L)*L/D;
+	Rg=sqrt(NL*L*(1./18.+(SA*cosh(SA)/sinh(SA)-1)/SA));
+	Q=q;
+	res = 0;
+	A = 0;
+	B = 0;
+	N=lround(NL/L);
+	if (I0<0) {
+        for (m=1;m<=N;m++) {
+            for (n=1;n<=N;n++) {
+                A=0;B=0;
+                for (p=1;p<=N-1;p++) {
+                    A = A + 2*X21p(N, p, param)*gsl_pow_2(cos(p*M_PI*n/N) - cos(p*M_PI*m/N));
+                    B = B + 2*X23p(N, p, param)*gsl_pow_2(cos(p*M_PI*n/N) - cos(p*M_PI*m/N));
+                }
+                if (fabs(Q*sqrt(B-A))<1e-4) {
+                    res = res + (2/sqrt(M_PI)-2/(3.*sqrt(M_PI))*gsl_pow_2(Q*sqrt(fabs(B-A)))) * exp(-A*Q*Q);
+                } else {
+                    res = res + gsl_sf_erf(Q*sqrt(fabs(B-A)))/(Q*sqrt(fabs(B-A))) *exp(-A*Q*Q);
+                }
+                res = -I0*res*sqrt(M_PI)/(2*N*N);
+            }
+        }
+        return res;
+	}
+	xmin[0]=0;
+	xmin[1]=0;
+	xmax[0]=1;
+	xmax[1]=1;
+	status = sasfit_cubature(2,xmin,xmax,DKp_cubature,param,sasfit_eps_get_nriq(),&res,&err);
+	return I0*sqrt(M_PI)/2. * (res-fres);
+	Q=q*1e6*Rg;
+	status = sasfit_cubature(2,xmin,xmax,DKp_cubature,param,sasfit_eps_get_nriq(),&fres,&err);
+	return I0*sqrt(M_PI)/2. * (res-fres);
+}
+
+
+
+scalar sasfit_ff_dolgushev_krutyeva_polymer_f(scalar q, sasfit_param * param)
+{
+	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
+
+	// insert your code here
+	return 0.0;
+}
+
+scalar sasfit_ff_dolgushev_krutyeva_polymer_v(scalar q, sasfit_param * param, int dist)
+{
+	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
+
+	// insert your code here
+	return 0.0;
+}
+

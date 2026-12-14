@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_sd.h>
+#include <sasfit_sd_stats.h>
 
 // define shortcuts for local parameters/variables
 #define N	param->p[0]
@@ -40,11 +41,53 @@ scalar sasfit_sd_g_l_pdf_b_f(scalar q, sasfit_param * param)
 	return 0.0;
 }
 
-scalar sasfit_sd_g_l_pdf_b_v(scalar q, sasfit_param * param, int dist)
+
+typedef struct { double lb, ub, xi, lam, d, g, a; sasfit_sdst_tr G; } gjohnson_g_l_pdf_b_ctx;
+
+static double gjohnson_g_l_pdf_b_w(double x, void *v)
 {
+	gjohnson_g_l_pdf_b_ctx *c = (gjohnson_g_l_pdf_b_ctx *) v;
+	double y = sasfit_sdst__gppf(&c->G, (x - c->lb) / (c->ub - c->lb), 0);
+	return c->g + asinh((c->xi - y) / c->lam) / c->d;
+}
+static double gjohnson_g_l_pdf_b_dw(double x, void *v)
+{
+	gjohnson_g_l_pdf_b_ctx *c = (gjohnson_g_l_pdf_b_ctx *) v;
+	double y = sasfit_sdst__gppf(&c->G, (x - c->lb) / (c->ub - c->lb), 0);
+	return -1.0 / (c->d * hypot(c->xi - y, c->lam) * (c->ub - c->lb) * sasfit_sdst__gpdf(&c->G, y));
+}
+static double gjohnson_g_l_pdf_b_t(double w, void *v)
+{
+	gjohnson_g_l_pdf_b_ctx *c = (gjohnson_g_l_pdf_b_ctx *) v;
+	return c->lb + (c->ub - c->lb) * sasfit_sdst__gcdf(&c->G, c->xi - c->lam * sinh(c->d * (w - c->g)), 0);
+}
+
+scalar sasfit_sd_g_l_pdf_b_v(scalar u, sasfit_param * param, int dist)
+{
+    /*
+     *   statistics selected by dist (enum sasfit_dist, see sasfit_sd_stats.h): quantile, quantile density,
+     *   N p(x), N F(x), mode, mean, variance, median, Bowley skewness, Moors kurtosis of the distribution
+     *   without the clipping to (l, u)
+     */
+    gjohnson_g_l_pdf_b_ctx c;
+    sasfit_sdst_tr tr;
+    sasfit_sdst_dist d;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	// insert your code here
-	return 0.0;
+	c.lb = L;
+	c.ub = U;
+	c.xi = XI;
+	c.lam = LAMBDA;
+	c.d = DELTA;
+	c.g = GAMMA;
+	c.a = asinh(DELTA * GAMMA);
+	c.G.base = SASFIT_SDST_LOGISTIC;
+	tr.base = SASFIT_SDST_LOGISTIC;
+	tr.w = &gjohnson_g_l_pdf_b_w;
+	tr.dw = &gjohnson_g_l_pdf_b_dw;
+	tr.t = &gjohnson_g_l_pdf_b_t;
+	tr.c = &c;
+	sasfit_sdst_dist_tr(&d, &tr, L, U, GSL_POSINF);
+	return sasfit_sdst_stat(&d, u, dist, N);
 }
 

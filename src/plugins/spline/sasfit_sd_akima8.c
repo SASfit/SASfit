@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_sd.h>
+#include <sasfit_sd_stats.h>
 
 // define shortcuts for local parameters/variables
 #define XMIN	param->p[0]
@@ -58,11 +59,61 @@ scalar sasfit_sd_akima8_f(scalar x, sasfit_param * param)
 	return 0.0;
 }
 
-scalar sasfit_sd_akima8_v(scalar x, sasfit_param * param, int dist)
+
+/* spline through (xmin, 0), 8 equidistant nodes, (xmax, 0) as a distribution (statistics of _v, 2026-12-12) */
+typedef struct { gsl_spline *s; double lo, hi, I; } akima8_ctx;
+static double akima8_pdf(double x, void *v)
 {
+	akima8_ctx *c = (akima8_ctx *) v;
+	if (x < c->lo || x > c->hi) return 0.0;
+	return gsl_spline_eval(c->s, x, NULL) / c->I;
+}
+static double akima8_cdf(double x, void *v)
+{
+	akima8_ctx *c = (akima8_ctx *) v;
+	if (x <= c->lo) return 0.0;
+	if (x >= c->hi) return 1.0;
+	return gsl_spline_eval_integ(c->s, c->lo, x, NULL) / c->I;
+}
+
+scalar sasfit_sd_akima8_v(scalar u, sasfit_param * param, int dist)
+{
+    /*
+     *   statistics selected by dist (enum sasfit_dist, see sasfit_sd_stats.h) of the normalised spline
+     *   (meaningful for a non-negative spline): quantile, quantile density, PROBABILITY = the spline itself,
+     *   CUMULATIVE = its integral from xmin (N = the integral over [xmin, xmax]), mode, mean, variance, median,
+     *   Bowley skewness, Moors kurtosis. Before 2026-12-12 this function returned 0.
+     */
+    akima8_ctx c;
+    sasfit_sdst_dist d;
+    double xcs[10], ycs[10], res;
+    int i;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	// insert your code here
-	return 0.0;
+	if (!(XMIN < XMAX)) return GSL_NAN;
+	xcs[0] = XMIN;
+	ycs[0] = 0;
+	xcs[9] = XMAX;
+	ycs[9] = 0;
+	for (i = 1; i <= 8; i++) {
+		xcs[i] = XMIN + i * (XMAX - XMIN) / (8.0 + 1.0);
+		ycs[i] = param->p[1 + i];
+	}
+	c.s = gsl_spline_alloc(gsl_interp_akima, 10);
+	gsl_spline_init(c.s, xcs, ycs, 10);
+	c.lo = XMIN;
+	c.hi = XMAX;
+	c.I = gsl_spline_eval_integ(c.s, XMIN, XMAX, NULL);
+	sasfit_sdst_dist_init(&d, &c);
+	d.pdf = &akima8_pdf;
+	d.cdf = &akima8_cdf;
+	d.lo = XMIN;
+	d.hi = XMAX;
+	d.moments_from_pdf = 1;
+	d.breaks = &xcs[1];
+	d.nbreaks = 8;
+	res = sasfit_sdst_stat(&d, u, dist, c.I);
+	gsl_spline_free(c.s);
+	return res;
 }
 

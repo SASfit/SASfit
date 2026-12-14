@@ -11,6 +11,15 @@
 #include <gsl/gsl_vector.h>
 #include <gsl/gsl_multiroots.h>
 
+/* thread-local storage for caches and warm starts (2026-12-13: were plain statics, shared between threads) */
+#ifndef SASFIT_THREAD_LOCAL
+#if defined(_MSC_VER)
+#define SASFIT_THREAD_LOCAL __declspec(thread)
+#else
+#define SASFIT_THREAD_LOCAL __thread
+#endif
+#endif
+
 // define shortcuts for local parameters/variables
 #define RHS	param->p[0]
 #define DUMMY param->p[1]
@@ -367,7 +376,8 @@ int findB1B2(double complex *B1, double complex *B2,sasfit_param *param) {
 
   gsl_multiroot_function f = {&B12_f, n, param};
 
-  static double x_init[4] = {10.0, 0.0, 0.0, 0.0};
+  // warm start from the previous call of the same thread (2026-12-13: thread-local, was shared between threads)
+  static SASFIT_THREAD_LOCAL double x_init[4] = {10.0, 0.0, 0.0, 0.0};
   gsl_vector *x = gsl_vector_alloc (n);
 
   gsl_vector_set (x, 0, x_init[0]);
@@ -419,34 +429,56 @@ int findB1B2(double complex *B1, double complex *B2,sasfit_param *param) {
   gsl_vector_free (x);
   return status;
 }
-double complex cS(scalar q, double complex B1, double complex A1, double complex B2, double complex A2, sasfit_param * param){
+static double complex cS_k(double complex k, double complex B1, double complex A1, double complex B2, double complex A2, sasfit_param * param){
 
-    double complex SS1, SS2, SS3;
+    double complex SS1, SS2, SS3, BB0;
 
     double complex Gp, Gm, F, R0, R1, R2, s;
 
     SS1=S1(B1,A1,B2,A2,param);
     SS2=S2(B1,A1,B2,A2,param);
     SS3=S3(B1,A1,B2,A2,param);
+    BB0=B0(B1,A1,B2,A2,param);
 
-	s = I*q*2*RHS;
-	R0 = -1/(12*ETA) *(A0+B0(B1,A1,B2,A2,param)*s)/(1+SS1*s+SS2*s*s+SS3*s*s*s);
-	R1 = -1/(12*ETA) *(A1+B1                   *s)/(1+SS1*s+SS2*s*s+SS3*s*s*s);
-	R2 = -1/(12*ETA) *(A2+B2                   *s)/(1+SS1*s+SS2*s*s+SS3*s*s*s);
+	s = I*k;
+	R0 = -1/(12*ETA) *(A0+BB0*s)/(1+SS1*s+SS2*s*s+SS3*s*s*s);
+	R1 = -1/(12*ETA) *(A1+B1 *s)/(1+SS1*s+SS2*s*s+SS3*s*s*s);
+	R2 = -1/(12*ETA) *(A2+B2 *s)/(1+SS1*s+SS2*s*s+SS3*s*s*s);
 	F  = R0+R1*cexp(-(LAMBDA1-1)*s)
 	       +R2*cexp(-(LAMBDA2-1)*s);
 	Gp = s*F*cexp(-s)/(1+12*ETA*F*cexp(-s));
 
-	s = -I*q*2*RHS;
-	R0 = -1/(12*ETA) *(A0+B0(B1,A1,B2,A2,param)*s)/(1+SS1*s+SS2*s*s+SS3*s*s*s);
-	R1 = -1/(12*ETA) *(A1+B1                   *s)/(1+SS1*s+SS2*s*s+SS3*s*s*s);
-	R2 = -1/(12*ETA) *(A2+B2                   *s)/(1+SS1*s+SS2*s*s+SS3*s*s*s);
+	s = -I*k;
+	R0 = -1/(12*ETA) *(A0+BB0*s)/(1+SS1*s+SS2*s*s+SS3*s*s*s);
+	R1 = -1/(12*ETA) *(A1+B1 *s)/(1+SS1*s+SS2*s*s+SS3*s*s*s);
+	R2 = -1/(12*ETA) *(A2+B2 *s)/(1+SS1*s+SS2*s*s+SS3*s*s*s);
 	F  = R0+R1*cexp(-(LAMBDA1-1)*s)
 	       +R2*cexp(-(LAMBDA2-1)*s);
 	Gm = s*F*cexp(-s)/(1+12*ETA*F*cexp(-s));
 
 //	cS = 1 - 2*M_PI*rho*(Gp-Gm)/(I*q*2*RHS);
-	return 1 - 12*ETA*(Gp-Gm)/(I*q*2*RHS);
+	return 1 - 12*ETA*(Gp-Gm)/(I*k);
+}
+
+/*
+ * S as an analytic function of k = 2 RHS q. The RFA denominator vanishes to third order at s = 0, so (G(s)-G(-s))/s
+ * cancels badly for small k (before 2026-12-12 S was wrong below k ~ 0.03, ~1e7 at k = 2e-5, NaN at q = 0). For
+ * |k| < 0.25 Cauchy's integral formula on |k| = 0.5 (64-point trapezoid rule) is used, as in the Python port.
+ */
+double complex cS(scalar q, double complex B1, double complex A1, double complex B2, double complex A2, sasfit_param * param){
+    double k;
+    double complex w, sum;
+    int j;
+    const int n = 64;
+    const double rho = 0.5;
+    k = q*2*RHS;
+    if (fabs(k) >= 0.25) return cS_k(k,B1,A1,B2,A2,param);
+    sum = 0;
+    for (j=0; j<n; j++) {
+        w = rho*cexp(I*2*M_PI*j/n);
+        sum += cS_k(w,B1,A1,B2,A2,param)*w/(w-k);
+    }
+    return sum/n;
 }
 
 double complex SQ_piecewiseRFA1(scalar q, sasfit_param * param)

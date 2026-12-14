@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_sd.h>
+#include <sasfit_sd_stats.h>
 
 // define shortcuts for local parameters/variables
 #define N	param->p[0]
@@ -669,11 +670,44 @@ scalar sasfit_sd_skew_normal_f(scalar x, sasfit_param * param)
 	return PHI(z)-2*GSL_SIGN(ALPHA)*tfn(z,fabs(ALPHA)); // T(z,-a) = -T(z,a): the sign was lost for alpha < 0 (2026-11-24)
 }
 
-scalar sasfit_sd_skew_normal_v(scalar q, sasfit_param * param, int dist)
+
+/* the distribution normalised on x >= 0 (as the intensity): p(x) = f(x)/(1 - F(0)), F_0(x) = (F(x) - F(0))/(1 - F(0)) */
+typedef struct { sasfit_param par; double F0; } skn_ctx;
+static double skn_pdf(double x, void *v)
 {
+	skn_ctx *c = (skn_ctx *) v;
+	double r;
+	if (x < 0) return 0.0;
+	r = sasfit_sd_skew_normal(x, &c->par);   /* N = 1 in c->par */
+	return gsl_finite(r) ? r : 0.0;   /* inf*0 far in the tail */
+}
+static double skn_cdf(double x, void *v)
+{
+	skn_ctx *c = (skn_ctx *) v;
+	double r;
+	if (x <= 0) return 0.0;
+	r = (sasfit_sd_skew_normal_f(x, &c->par) - c->F0) / (1.0 - c->F0);
+	return gsl_finite(r) ? r : 1.0;   /* nan far in the upper tail */
+}
+
+scalar sasfit_sd_skew_normal_v(scalar u, sasfit_param * param, int dist)
+{
+    /*
+     *   statistics selected by dist (enum sasfit_dist, see sasfit_sd_stats.h) of the distribution normalised on
+     *   x >= 0 like the intensity: quantile, quantile density, N p(x), N F(x), mode, mean, variance, median,
+     *   Bowley skewness, Moors kurtosis. Before 2026-12-12 this function returned 0.
+     */
+    skn_ctx c;
+    sasfit_sdst_dist d;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	// insert your code here
-	return 0.0;
+	c.par = *param;
+	c.par.p[0] = 1.0;
+	c.F0 = sasfit_sd_skew_normal_f(0.0, &c.par);
+	sasfit_sdst_dist_init(&d, &c);
+	d.pdf = &skn_pdf;
+	d.cdf = &skn_cdf;
+	d.lo = 0.0;
+	return sasfit_sdst_stat(&d, u, dist, param->p[0]);
 }
 

@@ -41,19 +41,14 @@
 
 #define R	param->p[0]
 #define ETA	param->p[1]
-#define CHI param->p[MAXPAR-1]
-#define ZHS param->p[MAXPAR-2]
-#define CHIPY param->p[MAXPAR-3]
-#define ZPY param->p[MAXPAR-4]
-#define S1  param->p[MAXPAR-5]
-#define S2  param->p[MAXPAR-6]
-#define S3  param->p[MAXPAR-7]
-#define S4  param->p[MAXPAR-8]
 
-#define L1  param->p[MAXPAR-9]
-#define L2  param->p[MAXPAR-10]
-
-scalar ReGfunc(scalar q,sasfit_param *param);
-void set_params(sasfit_param * param);
+// Rational-function approximation (RFA) of Yuste & Santos: coefficients of Phi(t) = (1+S1 t+S2 t^2+S3 t^3+S4 t^4)/
+// (1+L1 t+L2 t^2). 2026-12-13: kept in a local struct (before: param->p[MAXPAR-1..MAXPAR-10], not reentrant).
+typedef struct {
+    double eta, S1, S2, S3, S4, L1, L2;
+} hs_rfa_coef;
+void hs_rfa_set(hs_rfa_coef *c, double eta, double zhs, double chi);
+scalar hs_rfa_regfunc(scalar q, scalar r_hs, const hs_rfa_coef *c);
+scalar hs_rfa_sq(scalar q, scalar r_hs, scalar eta, double (*Z)(double, void *), void *pam);
 #endif // end of file
 

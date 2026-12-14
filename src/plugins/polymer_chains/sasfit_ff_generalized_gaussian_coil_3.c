@@ -37,10 +37,15 @@ scalar sasfit_ff_generalized_gaussian_coil_3(scalar q, sasfit_param * param)
 
 scalar sasfit_ff_generalized_gaussian_coil_3_f(scalar q, sasfit_param * param)
 {
+    scalar u,na,v,beta;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	// insert your code here
-	return 0.0;
+	// amplitude as in _f of generalized_gaussian_coil(_2) (was 0)
+	u = (2.0*NU+1.0)*(2.0*NU+2.0)*q*q*RG*RG/6.0;
+	na 	= 6.0221415e23;
+	v	= MW/RHO_P/na;
+	beta	= B_P - v*ETA_S;
+	return fabs(beta)*lower_gamma_ratio(1.0/(2.*NU),u)/(2*NU);
 }
 
 scalar sasfit_ff_generalized_gaussian_coil_3_v(scalar q, sasfit_param * param, int dist)

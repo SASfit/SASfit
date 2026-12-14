@@ -144,8 +144,11 @@ B*L)/(RG*RG*RG*RG)/L/(p1-p2);
 		}
 	} else { // with excluded volume effects: EXVOL >= 1
 		if (L>4*B) {
-//			RG = sqrt(falpha2(L,B)*L*B/6.0);
-			RG = sqrt(falpha2(L,B)*fRg2(L,B));
+			// 2026-12-13: Rg^2 = alpha^2 L b/6 as in method 3 of Pedersen & Schurtenberger (1996) (S_EXV and the b/L term of
+			// the Sharp-Bloomfield correction already describe the finite length; Chen, Butler & Magid, Langmuir 22 (2006)
+			// 6539, eq. A.2; sasmodels). The finite-size Rg0^2 alpha^2 (Pedersen & Schurtenberger 2004, eqs. 3-4) belongs
+			// to method 1. Was RG = sqrt(falpha2(L,B)*fRg2(L,B)): up to 22 % off around q b ~ 3 for L ~ 5b.
+			RG = sqrt(falpha2(L,B)*L*B/6.0);
 			if (L>10.0*B) {
 				CLB = a4/pow(L/B,p3);
 			} else {

@@ -41,20 +41,20 @@
  * \defgroup sq_simple_sq_power_law simple SQ power-law
  * \ingroup sq_plugins_fractal_objects
  *
- * \brief \<some brief description of simple SQ power-law function\>
+ * \brief Power-law structure factor S = 1 + A q^-alpha (e.g. a fractal or cluster upturn at small q)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Phenomenological; S diverges for q -> 0 when alpha > 0.
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b A</td>
- *       <td>scaling factor</td>
+ *       <td>amplitude A (in units of q^alpha)</td>
  *       <td>(default=0.001)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
- *       <td>power law q^-alpha</td>
+ *       <td>exponent alpha</td>
  *       <td>(default=2)</td>
  *       <td>[0;+inf)</td>
  *      </tr></table>

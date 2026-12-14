@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_sd.h>
+#include <sasfit_sd_stats.h>
 
 // define shortcuts for local parameters/variables
 #define FP	param->p[0]
@@ -114,74 +115,46 @@ scalar sasfit_sd_lognorm_fp_f(scalar X, sasfit_param * param)
 	return 0.0;
 }
 
-scalar sasfit_sd_lognorm_fp_v(scalar X, sasfit_param * param, int dist)
+
+/* lognormal loc + scale exp(s W), W ~ N(0,1) (statistics of the _v function, 2026-12-12) */
+typedef struct { double loc, scale, s; } fpln_ln;
+static double fpln_ln_w(double x, void *v) { fpln_ln *c = (fpln_ln *) v; return log((x - c->loc) / c->scale) / c->s; }
+static double fpln_ln_dw(double x, void *v) { fpln_ln *c = (fpln_ln *) v; return 1.0 / (c->s * (x - c->loc)); }
+static double fpln_ln_t(double w, void *v) { fpln_ln *c = (fpln_ln *) v; return c->loc + c->scale * exp(c->s * w); }
+static void fpln_ln_dist(sasfit_sdst_dist *d, sasfit_sdst_tr *tr, fpln_ln *c)
 {
-    scalar Vav __attribute__((unused));
+	tr->base = SASFIT_SDST_NORMAL;
+	tr->w = &fpln_ln_w;
+	tr->dw = &fpln_ln_dw;
+	tr->t = &fpln_ln_t;
+	tr->c = c;
+	sasfit_sdst_dist_tr(d, tr, c->loc, GSL_POSINF, GSL_POSINF);
+	d->has_mean = d->has_var = 1;
+	d->mean = c->loc + c->scale * exp(0.5 * c->s * c->s);
+	d->var = c->scale * c->scale * exp(c->s * c->s) * expm1(c->s * c->s);
+	d->has_mode = 1;
+	d->mode = c->loc + c->scale * exp(-c->s * c->s);
+}
+
+scalar sasfit_sd_lognorm_fp_v(scalar u, sasfit_param * param, int dist)
+{
+    /*
+     *   statistics selected by dist (enum sasfit_dist, see sasfit_sd_stats.h): quantile, quantile density,
+     *   N p(x), N F(x), mode, mean, variance, median, Bowley skewness, Moors kurtosis.
+     *   Lognormal with scale mu exp((1-p) sigma^2); N from the volume fraction fp and the shape (set by
+     *   sasfit_sd_lognorm_fp). Before 2026-12-12 this function returned 0.
+     */
+    fpln_ln c;
+    sasfit_sdst_tr tr;
+    sasfit_sdst_dist d;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	// insert your code here
-		switch (lround(SHAPE)) {
-	    case 1:  // Sphere dR
-	        Vav = 4./3.*M_PI *gsl_pow_3(X);
-	        break;
-        case 2:  // Cylinder dR
-	        Vav = M_PI *gsl_pow_2(X)*LENGTH2;
-	        break;
-        case 3:  // Cylinder dL
-            Vav = M_PI *gsl_pow_2(LENGTH2)*X;
-	        break;
-        case 4:  // Sph. Sh. iii dR;  volume fraction of core plus shell
-            Vav = 4.*M_PI *(gsl_pow_2(X)*LENGTH2 + X*gsl_pow_2(LENGTH2)+1./3.*gsl_pow_3(LENGTH2)+1./3.*gsl_pow_3(X));
-	        break;
-        case 5:  // Sph. Sh. iii d DeltaR;  volume fraction of core plus shell
-            Vav = 4.*M_PI *(gsl_pow_2(LENGTH2)*X + LENGTH2*gsl_pow_2(X)+1./3.*gsl_pow_3(X)+1./3.*gsl_pow_3(LENGTH2));
-	        break;
-        case 6:  // Sph. Sh. iii dR;  volume fraction of core
-            Vav = 4./3.*M_PI *gsl_pow_3(X);
-	        break;
-        case 7:  // Sph. Sh. iii d DeltaR;  volume fraction of core
-            Vav = 4./3.*M_PI *gsl_pow_3(LENGTH2);
-	        break;
-        case 8:  // Sph. Sh. iii d R;  volume fraction of shell
-            Vav = 4*M_PI*(gsl_pow_2(X)*LENGTH2+X*gsl_pow_2(LENGTH2)+gsl_pow_3(LENGTH2)/3.);
-	        break;
-        case 9:  // Sph. Sh. iii d DeltaR;  volume fraction of shell
-            Vav = 4*M_PI*(gsl_pow_2(LENGTH2)*X+LENGTH2*gsl_pow_2(X)+gsl_pow_3(X)/3.);
-	        break;
-        case 10: // CylShell1 dR;  volume fraction of core plus shell
-            Vav = M_PI*LENGTH3*(gsl_pow_2(LENGTH2)+2*X*LENGTH2+gsl_pow_2(X));
-	        break;
-        case 11: // CylShell1 d DeltaR;  volume fraction of core plus shell
-            Vav = M_PI*LENGTH3*(gsl_pow_2(LENGTH2)+2*X*LENGTH2+gsl_pow_2(X));
-	        break;
-        case 12: // CylShell1 d L;  volume fraction of core plus shell
-            Vav = M_PI*X*(gsl_pow_2(LENGTH2)+2*LENGTH3*LENGTH2+gsl_pow_2(LENGTH3));
-	        break;
-        case 13: // CylShell1 dR;  volume fraction of core
-            Vav = M_PI*LENGTH3*gsl_pow_2(X);
-	        break;
-        case 14: // CylShell1 d DeltaR;  volume fraction of core
-            Vav = M_PI*LENGTH3*gsl_pow_2(LENGTH2) ;
-	        break;
-        case 15: // CylShell1 dL;  volume fraction of core
-            Vav =  M_PI*X*gsl_pow_2(LENGTH2);
-	        break;
-        case 16: // CylShell1 dR;  volume fraction of shell
-            Vav = M_PI*LENGTH3*(gsl_pow_2(LENGTH2)+2*X*LENGTH2);
-	        break;
-        case 17: // CylShell1 d DeltaR;  volume fraction of shell
-            Vav = M_PI*LENGTH3*(gsl_pow_2(X)+2*LENGTH2*X);
-	        break;
-        case 18: // CylShell1 dL;  volume fraction of shell
-            Vav = M_PI*X*(gsl_pow_2(LENGTH3)+2*LENGTH2*LENGTH3);
-	        break;
-        default:
-            sasfit_err("UNKNOWN shape parameter, SHAPE in [1,18]\n");
-	        return 0;
-	}
-	// TODO: not yet implemented -- Vav is computed above but this function
-	// never branches on dist (mean/variance/quantile/...) the way its
-	// sibling _v() functions do, and never uses Vav to produce a result.
-	return 0.0;
+	sasfit_sd_lognorm_fp(MU, param);   /* checks the parameters and sets N = param->p[MAXPAR-1] */
+	if (param->errStatus) return 0.0;
+	c.loc = 0.0;
+	c.s = SIGMA;
+	c.scale = MU * exp((1 - P) * SIGMA * SIGMA);
+	fpln_ln_dist(&d, &tr, &c);
+	return sasfit_sdst_stat(&d, u, dist, N);
 }
 

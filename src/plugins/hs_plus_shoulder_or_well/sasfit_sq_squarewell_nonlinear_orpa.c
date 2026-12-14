@@ -9,6 +9,15 @@
 #include "include/private.h"
 #include <sasfit_error_sq.h>
 
+/* thread-local storage for caches and warm starts (2026-12-13: were plain statics, shared between threads) */
+#ifndef SASFIT_THREAD_LOCAL
+#if defined(_MSC_VER)
+#define SASFIT_THREAD_LOCAL __declspec(thread)
+#else
+#define SASFIT_THREAD_LOCAL __thread
+#endif
+#endif
+
 // define shortcuts for local parameters/variables
 #define RHS	param->p[0]
 #define FP	param->p[1]
@@ -142,12 +151,14 @@ double sw_nonlinear_orpa_S(const sw_nonlinear_orpa_t *m, double k)
 
 scalar sasfit_sq_square_well_nonlin_orpa(scalar q, sasfit_param * param)
 {
-    scalar S;
-	static scalar FP_old=-1.0;
-	static scalar LAMBDA_old=-1.0;
-	static scalar EPSI_KT_old=-1.0;
-	static sw_nonlinear_orpa_t *orpa = NULL;
-	static int solve_opra = 0; // 2026-11-27: static (was uninitialised when the cached solution is reused)
+    scalar S = 0.0;
+	// cache of the last solution, one per thread (2026-12-13: thread-local; before plain statics, so parallel
+	// evaluations with different parameters overwrote each other's solution)
+	static SASFIT_THREAD_LOCAL scalar FP_old=-1.0;
+	static SASFIT_THREAD_LOCAL scalar LAMBDA_old=-1.0;
+	static SASFIT_THREAD_LOCAL scalar EPSI_KT_old=-1.0;
+	static SASFIT_THREAD_LOCAL sw_nonlinear_orpa_t *orpa = NULL;
+	static SASFIT_THREAD_LOCAL int solve_opra = 0; // 2026-11-27: static (was uninitialised when the cached solution is reused)
 
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 

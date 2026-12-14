@@ -39,7 +39,7 @@ scalar sasfit_ff_gauss_v(scalar q, sasfit_param * param, int dist)
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	// insert your code here
-	rho=8/3/M_SQRTPI;
+	rho=8.0/(3.0*M_SQRTPI); // R_g/R_h of a Gaussian coil: V = 4/3 pi R_h^3 (was 8/3/M_SQRTPI = 2/sqrt(pi) by integer division)
 	return 4/3.*M_PI*gsl_pow_3(RG/rho);
 }
 

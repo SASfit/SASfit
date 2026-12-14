@@ -73,14 +73,14 @@ scalar sasfit_sq_p__q___kholodenko_worm(scalar q, sasfit_param * param)
 	Q = q;
 
     if (N > 1) {
-        if (q > 10.*M_PI/LB) {
-            sum=L*L*M_PI/(L*q);
+        if (q > 10.*M_PI/LB) { // 2026-12-13: asymptote with the next terms (was pi/(qL), up to 2 % off at the switch; now < 2e-4)
+            sum=L*L*(M_PI/(L*sqrt(q*q-9.0/(LB*LB)))-2.0/gsl_pow_2(q*L));
         } else {
             sum=L*L*sasfit_integrate(0.0, 3.0*N, sasfit_sq_Pprime_KholodenkoWorm_core,param);
         }
     } else {
         if (q > 10.*M_PI/L) {
-            sum=L*L*M_PI/(L*q);
+            sum=L*L*(M_PI/(L*sqrt(q*q-9.0/(LB*LB)))-2.0/gsl_pow_2(q*L));
         } else {
             sum=L*L*sasfit_integrate(0.0, 3.0*N, sasfit_sq_Pprime_KholodenkoWorm_core,param);
         }

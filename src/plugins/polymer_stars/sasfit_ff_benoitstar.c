@@ -19,7 +19,7 @@ scalar sasfit_ff_benoitstar(scalar q, sasfit_param * param)
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
-	SASFIT_CHECK_COND1((F < (2.0/3.0)), param, "f(%lg) < 2/3",F);
+	SASFIT_CHECK_COND1((F <= (2.0/3.0)), param, "f(%lg) <= 2/3",F); // f = 2/3 divides by zero (3f-2)
 	SASFIT_CHECK_COND1((RG < 0.0), param, "Rg(%lg) < 0",RG);
 	// insert your code here
 

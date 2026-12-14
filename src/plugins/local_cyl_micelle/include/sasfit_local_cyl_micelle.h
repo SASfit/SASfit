@@ -41,7 +41,7 @@
  * \defgroup ff_cyl_chains_rw__nagg cyl_chains(RW)_nagg
  * \ingroup ff_local_cyl_micelles
  *
- * \brief \<some brief description of cyl_chains(RW)_nagg function\>
+ * \brief Finite cylinder with Gaussian chains attached (orientation averaged), as CYL+Chains(RW) of libsasfit.\nR_core = sqrt(Nagg V_core/((1-xsolv_core) pi H)). (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -50,34 +50,34 @@
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b Nagg</td>
- *       <td>aggregation number of copolymer per micelle</td>
+ *       <td>Nagg: aggregation number (number of chains of the micelle)</td>
  *      </tr><tr>
  *       <td>\b V_core</td>
- *       <td>molecular volume of the copolymer block unit inside core</td>
+ *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
- *       <td>molecular volume of the copolymer block unit in corona</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
- *       <td>scattering length density of cylindrical core</td>
+ *       <td>eta_core: scattering length density of the core block</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
- *       <td>scattering length density of Gaussian chains in corona</td>
+ *       <td>eta_brush: scattering length density of the corona block</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
- *       <td>scattering length density of solvent</td>
+ *       <td>eta_solv: scattering length density of solvent</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
- *       <td>amounnt of solvent in core</td>
+ *       <td>xsolv_core: amount of solvent in core</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
- *       <td>gyration radius of polymer chains in corona</td>
+ *       <td>Rg: gyration radius of the Gaussian chains in the corona</td>
  *      </tr><tr>
  *       <td>\b d</td>
- *       <td>d: value should be around 1; non-penetration of chains into the core is mimicked by d~1 for R_core>>Rg</td>
+ *       <td>d: value should be around 1\nnon-penetration of the chains into the core is mimicked by d~1</td>
  *      </tr><tr>
  *       <td>\b H</td>
- *       <td>height of cylinder</td>
+ *       <td>H: length of the cylinder/rod</td>
  *      </tr></table>
  */
 
@@ -108,7 +108,7 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_cyl_chains_rw__nagg_v(scalar q,
  * \defgroup ff_cyl_chains_rw__rc cyl_chains(RW)_Rc
  * \ingroup ff_local_cyl_micelles
  *
- * \brief \<some brief description of cyl_chains(RW)_Rc function\>
+ * \brief Finite cylinder with Gaussian chains attached (orientation averaged), as CYL+Chains(RW) of libsasfit.\nNagg from the core volume and V_core. (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -117,25 +117,34 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_cyl_chains_rw__nagg_v(scalar q,
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>R_core: core radius</td>
  *      </tr><tr>
  *       <td>\b V_core</td>
- *       <td>molecular volume of the copolymer block unit inside core</td>
+ *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
- *       <td>molecular volume of the copolymer block unit in corona</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
- *       <td>scattering length density of cylindrical core</td>
+ *       <td>eta_core: scattering length density of the core block</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
- *       <td>scattering length density of Gaussian chains in corona</td>
+ *       <td>eta_brush: scattering length density of the corona block</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
- *       <td>scattering length density of solvent</td>
+ *       <td>eta_solv: scattering length density of solvent</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
- *       <td>amounnt of solvent in core</td>
+ *       <td>xsolv_core: amount of solvent in core</td>
+ *      </tr><tr>
+ *       <td>\b Rg</td>
+ *       <td>Rg: gyration radius of the Gaussian chains in the corona</td>
+ *      </tr><tr>
+ *       <td>\b d</td>
+ *       <td>d: value should be around 1\nnon-penetration of the chains into the core is mimicked by d~1</td>
+ *      </tr><tr>
+ *       <td>\b H</td>
+ *       <td>H: length of the cylinder/rod</td>
  *      </tr></table>
  */
 
@@ -166,7 +175,7 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_cyl_chains_rw__rc_v(scalar q, s
  * \defgroup ff_cyl_chains_rw_ cyl_chains(RW)
  * \ingroup ff_local_cyl_micelles
  *
- * \brief \<some brief description of cyl_chains(RW) function\>
+ * \brief Finite cylinder with Gaussian chains attached (orientation averaged), as CYL+Chains(RW) of libsasfit.\nNagg = n_agg S, V_core from the core volume. (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -175,25 +184,34 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_cyl_chains_rw__rc_v(scalar q, s
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>R_core: core radius</td>
  *      </tr><tr>
  *       <td>\b n_agg</td>
- *       <td>aggregation number density, chains per surface area</td>
+ *       <td>n_agg: number of chains per core surface area</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
- *       <td>molecular volume of the copolymer block unit in corona</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
- *       <td>scattering length density of cylindrical core</td>
+ *       <td>eta_core: scattering length density of the core block</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
- *       <td>scattering length density of Gaussian chains in corona</td>
+ *       <td>eta_brush: scattering length density of the corona block</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
- *       <td>scattering length density of solvent</td>
+ *       <td>eta_solv: scattering length density of solvent</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
- *       <td>amounnt of solvent in core</td>
+ *       <td>xsolv_core: amount of solvent in core</td>
+ *      </tr><tr>
+ *       <td>\b Rg</td>
+ *       <td>Rg: gyration radius of the Gaussian chains in the corona</td>
+ *      </tr><tr>
+ *       <td>\b d</td>
+ *       <td>d: value should be around 1\nnon-penetration of the chains into the core is mimicked by d~1</td>
+ *      </tr><tr>
+ *       <td>\b H</td>
+ *       <td>H: length of the cylinder/rod</td>
  *      </tr></table>
  */
 
@@ -224,7 +242,7 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_cyl_chains_rw__v(scalar q, sasf
  * \defgroup ff_worm_chains_rw__nagg worm_chains(RW)_nagg
  * \ingroup ff_local_cyl_micelles
  *
- * \brief \<some brief description of worm_chains(RW)_nagg function\>
+ * \brief Worm-like (Kholodenko) micelle with Gaussian chains attached, as WORM+Chains(RW) of libsasfit.\nR_core = 2 n_agg V_core/(1-xsolv_core). (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -232,26 +250,35 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_cyl_chains_rw__v(scalar q, sasf
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b Nagg</td>
- *       <td>aggregation number of copolymer per micelle</td>
+ *       <td>\b n_agg</td>
+ *       <td>n_agg: number of chains per core surface area</td>
  *      </tr><tr>
  *       <td>\b V_core</td>
- *       <td>molecular volume of the copolymer block unit inside core</td>
+ *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
- *       <td>molecular volume of the copolymer block unit in corona</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
- *       <td>scattering length density of cylindrical core</td>
+ *       <td>eta_core: scattering length density of the core block</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
- *       <td>scattering length density of Gaussian chains in corona</td>
+ *       <td>eta_brush: scattering length density of the corona block</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
- *       <td>scattering length density of solvent</td>
+ *       <td>eta_solv: scattering length density of solvent</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
- *       <td>amounnt of solvent in core</td>
+ *       <td>xsolv_core: amount of solvent in core</td>
+ *      </tr><tr>
+ *       <td>\b Rg</td>
+ *       <td>Rg: gyration radius of the Gaussian chains in the corona</td>
+ *      </tr><tr>
+ *       <td>\b l</td>
+ *       <td>l: Kuhn length of the worm-like micelle</td>
+ *      </tr><tr>
+ *       <td>\b L</td>
+ *       <td>L: contour length of the worm-like micelle</td>
  *      </tr></table>
  */
 
@@ -282,7 +309,7 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_worm_chains_rw__nagg_v(scalar q
  * \defgroup ff_worm_chains_rw__rc worm_chains(RW)_Rc
  * \ingroup ff_local_cyl_micelles
  *
- * \brief \<some brief description of worm_chains(RW)_Rc function\>
+ * \brief Worm-like (Kholodenko) micelle with Gaussian chains attached, as WORM+Chains(RW) of libsasfit.\nNagg from the core volume and V_core. (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -291,25 +318,34 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_worm_chains_rw__nagg_v(scalar q
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>R_core: core radius</td>
  *      </tr><tr>
  *       <td>\b V_core</td>
- *       <td>molecular volume of the copolymer block unit inside core</td>
+ *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
- *       <td>molecular volume of the copolymer block unit in corona</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
- *       <td>scattering length density of cylindrical core</td>
+ *       <td>eta_core: scattering length density of the core block</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
- *       <td>scattering length density of Gaussian chains in corona</td>
+ *       <td>eta_brush: scattering length density of the corona block</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
- *       <td>scattering length density of solvent</td>
+ *       <td>eta_solv: scattering length density of solvent</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
- *       <td>amounnt of solvent in core</td>
+ *       <td>xsolv_core: amount of solvent in core</td>
+ *      </tr><tr>
+ *       <td>\b Rg</td>
+ *       <td>Rg: gyration radius of the Gaussian chains in the corona</td>
+ *      </tr><tr>
+ *       <td>\b l</td>
+ *       <td>l: Kuhn length of the worm-like micelle</td>
+ *      </tr><tr>
+ *       <td>\b L</td>
+ *       <td>L: contour length of the worm-like micelle</td>
  *      </tr></table>
  */
 
@@ -340,7 +376,7 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_worm_chains_rw__rc_v(scalar q, 
  * \defgroup ff_worm_chains_rw_ worm_chains(RW)
  * \ingroup ff_local_cyl_micelles
  *
- * \brief \<some brief description of worm_chains(RW) function\>
+ * \brief Worm-like (Kholodenko) micelle with Gaussian chains attached, as WORM+Chains(RW) of libsasfit.\nNagg = n_agg S, V_core from the core volume. (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -349,25 +385,34 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_worm_chains_rw__rc_v(scalar q, 
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b R_core</td>
- *       <td>core radius</td>
+ *       <td>R_core: core radius</td>
  *      </tr><tr>
  *       <td>\b n_agg</td>
- *       <td>aggregation number density, chains per surface area</td>
+ *       <td>n_agg: number of chains per core surface area</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
- *       <td>molecular volume of the copolymer block unit in corona</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
- *       <td>scattering length density of cylindrical core</td>
+ *       <td>eta_core: scattering length density of the core block</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
- *       <td>scattering length density of Gaussian chains in corona</td>
+ *       <td>eta_brush: scattering length density of the corona block</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
- *       <td>scattering length density of solvent</td>
+ *       <td>eta_solv: scattering length density of solvent</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
- *       <td>amounnt of solvent in core</td>
+ *       <td>xsolv_core: amount of solvent in core</td>
+ *      </tr><tr>
+ *       <td>\b Rg</td>
+ *       <td>Rg: gyration radius of the Gaussian chains in the corona</td>
+ *      </tr><tr>
+ *       <td>\b l</td>
+ *       <td>l: Kuhn length of the worm-like micelle</td>
+ *      </tr><tr>
+ *       <td>\b L</td>
+ *       <td>L: contour length of the worm-like micelle</td>
  *      </tr></table>
  */
 
@@ -398,7 +443,7 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_worm_chains_rw__v(scalar q, sas
  * \defgroup ff_rod_chains_rw__nagg rod_chains(RW)_nagg
  * \ingroup ff_local_cyl_micelles
  *
- * \brief \<some brief description of rod_chains(RW)_nagg function\>
+ * \brief Long rod-like micelle with Gaussian chains attached, as ROD+Chains(RW) of libsasfit.\nR_core = 2 n_agg V_core/(1-xsolv_core). (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -406,26 +451,35 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_worm_chains_rw__v(scalar q, sas
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b nagg</td>
- *       <td></td>
+ *       <td>\b n_agg</td>
+ *       <td>n_agg: number of chains per core surface area</td>
  *      </tr><tr>
  *       <td>\b V_core</td>
- *       <td>molecular volume of the copolymer block unit inside core</td>
+ *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
- *       <td>molecular volume of the copolymer block unit in corona</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
- *       <td>scattering length density of cylindrical core</td>
+ *       <td>eta_core: scattering length density of the core block</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
- *       <td>scattering length density of Gaussian chains in corona</td>
+ *       <td>eta_brush: scattering length density of the corona block</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
- *       <td>scattering length density of solvent</td>
+ *       <td>eta_solv: scattering length density of solvent</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
- *       <td>amounnt of solvent in core</td>
+ *       <td>xsolv_core: amount of solvent in core</td>
+ *      </tr><tr>
+ *       <td>\b Rg</td>
+ *       <td>Rg: gyration radius of the Gaussian chains in the corona</td>
+ *      </tr><tr>
+ *       <td>\b d</td>
+ *       <td>d: value should be around 1\nnon-penetration of the chains into the core is mimicked by d~1</td>
+ *      </tr><tr>
+ *       <td>\b H</td>
+ *       <td>H: length of the cylinder/rod</td>
  *      </tr></table>
  */
 
@@ -456,7 +510,7 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod_chains_rw__nagg_v(scalar q,
  * \defgroup ff_rod_chains_rw__rc rod_chains(RW)_Rc
  * \ingroup ff_local_cyl_micelles
  *
- * \brief \<some brief description of rod_chains(RW)_Rc function\>
+ * \brief Long rod-like micelle with Gaussian chains attached, as ROD+Chains(RW) of libsasfit.\nNagg from the core volume and V_core. (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -464,26 +518,35 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod_chains_rw__nagg_v(scalar q,
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b Rc</td>
- *       <td></td>
+ *       <td>\b R_core</td>
+ *       <td>R_core: core radius</td>
  *      </tr><tr>
  *       <td>\b V_core</td>
- *       <td>molecular volume of the copolymer block unit inside core</td>
+ *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
- *       <td>molecular volume of the copolymer block unit in corona</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
- *       <td>scattering length density of cylindrical core</td>
+ *       <td>eta_core: scattering length density of the core block</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
- *       <td>scattering length density of Gaussian chains in corona</td>
+ *       <td>eta_brush: scattering length density of the corona block</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
- *       <td>scattering length density of solvent</td>
+ *       <td>eta_solv: scattering length density of solvent</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
- *       <td>amounnt of solvent in core</td>
+ *       <td>xsolv_core: amount of solvent in core</td>
+ *      </tr><tr>
+ *       <td>\b Rg</td>
+ *       <td>Rg: gyration radius of the Gaussian chains in the corona</td>
+ *      </tr><tr>
+ *       <td>\b d</td>
+ *       <td>d: value should be around 1\nnon-penetration of the chains into the core is mimicked by d~1</td>
+ *      </tr><tr>
+ *       <td>\b H</td>
+ *       <td>H: length of the cylinder/rod</td>
  *      </tr></table>
  */
 
@@ -514,7 +577,7 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod_chains_rw__rc_v(scalar q, s
  * \defgroup ff_rod_chains_rw_ rod_chains(RW)
  * \ingroup ff_local_cyl_micelles
  *
- * \brief \<some brief description of rod_chains(RW) function\>
+ * \brief Long rod-like micelle with Gaussian chains attached, as ROD+Chains(RW) of libsasfit.\nNagg = n_agg S, V_core from the core volume. (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -522,26 +585,35 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod_chains_rw__rc_v(scalar q, s
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b Rc</td>
- *       <td></td>
+ *       <td>\b R_core</td>
+ *       <td>R_core: core radius</td>
  *      </tr><tr>
  *       <td>\b n_agg</td>
- *       <td>aggregation number density, chains per surface area</td>
+ *       <td>n_agg: number of chains per core surface area</td>
  *      </tr><tr>
  *       <td>\b V_brush</td>
- *       <td>molecular volume of the copolymer block unit in corona</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
  *      </tr><tr>
  *       <td>\b eta_core</td>
- *       <td>scattering length density of cylindrical core</td>
+ *       <td>eta_core: scattering length density of the core block</td>
  *      </tr><tr>
  *       <td>\b eta_brush</td>
- *       <td>scattering length density of Gaussian chains in corona</td>
+ *       <td>eta_brush: scattering length density of the corona block</td>
  *      </tr><tr>
  *       <td>\b eta_solv</td>
- *       <td>scattering length density of solvent</td>
+ *       <td>eta_solv: scattering length density of solvent</td>
  *      </tr><tr>
  *       <td>\b xsolv_core</td>
- *       <td>amounnt of solvent in core</td>
+ *       <td>xsolv_core: amount of solvent in core</td>
+ *      </tr><tr>
+ *       <td>\b Rg</td>
+ *       <td>Rg: gyration radius of the Gaussian chains in the corona</td>
+ *      </tr><tr>
+ *       <td>\b d</td>
+ *       <td>d: value should be around 1\nnon-penetration of the chains into the core is mimicked by d~1</td>
+ *      </tr><tr>
+ *       <td>\b H</td>
+ *       <td>H: length of the cylinder/rod</td>
  *      </tr></table>
  */
 
@@ -572,7 +644,7 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod_chains_rw__v(scalar q, sasf
  * \defgroup ff_rod__r__a_nagg rod_+R^-a_nagg
  * \ingroup ff_local_cyl_micelles
  *
- * \brief \<some brief description of rod_+R^-a_nagg function\>
+ * \brief Long rod-like micelle with a corona profile r^-alpha, as ROD+R^-a of libsasfit.\nR_core = 2 n_agg V_core/(1-xsolv_core). (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -580,8 +652,35 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod_chains_rw__v(scalar q, sasf
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b nagg</td>
- *       <td></td>
+ *       <td>\b n_agg</td>
+ *       <td>n_agg: number of chains per core surface area</td>
+ *      </tr><tr>
+ *       <td>\b V_core</td>
+ *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b V_brush</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b eta_core</td>
+ *       <td>eta_core: scattering length density of the core block</td>
+ *      </tr><tr>
+ *       <td>\b eta_brush</td>
+ *       <td>eta_brush: scattering length density of the corona block</td>
+ *      </tr><tr>
+ *       <td>\b eta_solv</td>
+ *       <td>eta_solv: scattering length density of solvent</td>
+ *      </tr><tr>
+ *       <td>\b xsolv_core</td>
+ *       <td>xsolv_core: amount of solvent in core</td>
+ *      </tr><tr>
+ *       <td>\b alpha</td>
+ *       <td>alpha: exponent of the corona profile</td>
+ *      </tr><tr>
+ *       <td>\b t</td>
+ *       <td>t: corona thickness</td>
+ *      </tr><tr>
+ *       <td>\b H</td>
+ *       <td>H: length of the cylinder/rod</td>
  *      </tr></table>
  */
 
@@ -612,7 +711,7 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod__r__a_nagg_v(scalar q, sasf
  * \defgroup ff_rod__r__a_rc rod_+R^-a_Rc
  * \ingroup ff_local_cyl_micelles
  *
- * \brief \<some brief description of rod_+R^-a_Rc function\>
+ * \brief Long rod-like micelle with a corona profile r^-alpha, as ROD+R^-a of libsasfit.\nNagg from the core volume and V_core. (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -620,8 +719,35 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod__r__a_nagg_v(scalar q, sasf
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b Rc</td>
- *       <td></td>
+ *       <td>\b R_core</td>
+ *       <td>R_core: core radius</td>
+ *      </tr><tr>
+ *       <td>\b V_core</td>
+ *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b V_brush</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b eta_core</td>
+ *       <td>eta_core: scattering length density of the core block</td>
+ *      </tr><tr>
+ *       <td>\b eta_brush</td>
+ *       <td>eta_brush: scattering length density of the corona block</td>
+ *      </tr><tr>
+ *       <td>\b eta_solv</td>
+ *       <td>eta_solv: scattering length density of solvent</td>
+ *      </tr><tr>
+ *       <td>\b xsolv_core</td>
+ *       <td>xsolv_core: amount of solvent in core</td>
+ *      </tr><tr>
+ *       <td>\b alpha</td>
+ *       <td>alpha: exponent of the corona profile</td>
+ *      </tr><tr>
+ *       <td>\b t</td>
+ *       <td>t: corona thickness</td>
+ *      </tr><tr>
+ *       <td>\b H</td>
+ *       <td>H: length of the cylinder/rod</td>
  *      </tr></table>
  */
 
@@ -652,7 +778,7 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod__r__a_rc_v(scalar q, sasfit
  * \defgroup ff_rod__r__a rod_+R^-a
  * \ingroup ff_local_cyl_micelles
  *
- * \brief \<some brief description of rod_+R^-a function\>
+ * \brief Long rod-like micelle with a corona profile r^-alpha, as ROD+R^-a of libsasfit.\nNagg = n_agg S, V_core from the core volume. (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -660,8 +786,35 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod__r__a_rc_v(scalar q, sasfit
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b Rc</td>
- *       <td></td>
+ *       <td>\b R_core</td>
+ *       <td>R_core: core radius</td>
+ *      </tr><tr>
+ *       <td>\b n_agg</td>
+ *       <td>n_agg: number of chains per core surface area</td>
+ *      </tr><tr>
+ *       <td>\b V_brush</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b eta_core</td>
+ *       <td>eta_core: scattering length density of the core block</td>
+ *      </tr><tr>
+ *       <td>\b eta_brush</td>
+ *       <td>eta_brush: scattering length density of the corona block</td>
+ *      </tr><tr>
+ *       <td>\b eta_solv</td>
+ *       <td>eta_solv: scattering length density of solvent</td>
+ *      </tr><tr>
+ *       <td>\b xsolv_core</td>
+ *       <td>xsolv_core: amount of solvent in core</td>
+ *      </tr><tr>
+ *       <td>\b alpha</td>
+ *       <td>alpha: exponent of the corona profile</td>
+ *      </tr><tr>
+ *       <td>\b t</td>
+ *       <td>t: corona thickness</td>
+ *      </tr><tr>
+ *       <td>\b H</td>
+ *       <td>H: length of the cylinder/rod</td>
  *      </tr></table>
  */
 
@@ -692,7 +845,7 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod__r__a_v(scalar q, sasfit_pa
  * \defgroup ff_rod_gauss_nagg rod_Gauss_nagg
  * \ingroup ff_local_cyl_micelles
  *
- * \brief \<some brief description of rod_Gauss_nagg function\>
+ * \brief Long rod-like micelle with a corona of constant density and a Gaussian tail, as ROD+Gauss of libsasfit.\nR_core = 2 n_agg V_core/(1-xsolv_core). (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -700,8 +853,35 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod__r__a_v(scalar q, sasfit_pa
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b nagg</td>
- *       <td></td>
+ *       <td>\b n_agg</td>
+ *       <td>n_agg: number of chains per core surface area</td>
+ *      </tr><tr>
+ *       <td>\b V_core</td>
+ *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b V_brush</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b eta_core</td>
+ *       <td>eta_core: scattering length density of the core block</td>
+ *      </tr><tr>
+ *       <td>\b eta_brush</td>
+ *       <td>eta_brush: scattering length density of the corona block</td>
+ *      </tr><tr>
+ *       <td>\b eta_solv</td>
+ *       <td>eta_solv: scattering length density of solvent</td>
+ *      </tr><tr>
+ *       <td>\b xsolv_core</td>
+ *       <td>xsolv_core: amount of solvent in core</td>
+ *      </tr><tr>
+ *       <td>\b t</td>
+ *       <td>t: corona thickness</td>
+ *      </tr><tr>
+ *       <td>\b sigma</td>
+ *       <td>sigma: width of the Gaussian tail of the corona profile</td>
+ *      </tr><tr>
+ *       <td>\b H</td>
+ *       <td>H: length of the cylinder/rod</td>
  *      </tr></table>
  */
 
@@ -732,7 +912,7 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod_gauss_nagg_v(scalar q, sasf
  * \defgroup ff_rod_gauss_rc rod_Gauss_Rc
  * \ingroup ff_local_cyl_micelles
  *
- * \brief \<some brief description of rod_Gauss_Rc function\>
+ * \brief Long rod-like micelle with a corona of constant density and a Gaussian tail, as ROD+Gauss of libsasfit.\nNagg from the core volume and V_core. (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -740,8 +920,35 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod_gauss_nagg_v(scalar q, sasf
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b Rc</td>
- *       <td></td>
+ *       <td>\b R_core</td>
+ *       <td>R_core: core radius</td>
+ *      </tr><tr>
+ *       <td>\b V_core</td>
+ *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b V_brush</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b eta_core</td>
+ *       <td>eta_core: scattering length density of the core block</td>
+ *      </tr><tr>
+ *       <td>\b eta_brush</td>
+ *       <td>eta_brush: scattering length density of the corona block</td>
+ *      </tr><tr>
+ *       <td>\b eta_solv</td>
+ *       <td>eta_solv: scattering length density of solvent</td>
+ *      </tr><tr>
+ *       <td>\b xsolv_core</td>
+ *       <td>xsolv_core: amount of solvent in core</td>
+ *      </tr><tr>
+ *       <td>\b t</td>
+ *       <td>t: corona thickness</td>
+ *      </tr><tr>
+ *       <td>\b sigma</td>
+ *       <td>sigma: width of the Gaussian tail of the corona profile</td>
+ *      </tr><tr>
+ *       <td>\b H</td>
+ *       <td>H: length of the cylinder/rod</td>
  *      </tr></table>
  */
 
@@ -772,7 +979,7 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod_gauss_rc_v(scalar q, sasfit
  * \defgroup ff_rod_gauss rod_Gauss
  * \ingroup ff_local_cyl_micelles
  *
- * \brief \<some brief description of rod_Gauss function\>
+ * \brief Long rod-like micelle with a corona of constant density and a Gaussian tail, as ROD+Gauss of libsasfit.\nNagg = n_agg S, V_core from the core volume. (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -780,8 +987,35 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod_gauss_rc_v(scalar q, sasfit
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b Rc</td>
- *       <td></td>
+ *       <td>\b R_core</td>
+ *       <td>R_core: core radius</td>
+ *      </tr><tr>
+ *       <td>\b n_agg</td>
+ *       <td>n_agg: number of chains per core surface area</td>
+ *      </tr><tr>
+ *       <td>\b V_brush</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b eta_core</td>
+ *       <td>eta_core: scattering length density of the core block</td>
+ *      </tr><tr>
+ *       <td>\b eta_brush</td>
+ *       <td>eta_brush: scattering length density of the corona block</td>
+ *      </tr><tr>
+ *       <td>\b eta_solv</td>
+ *       <td>eta_solv: scattering length density of solvent</td>
+ *      </tr><tr>
+ *       <td>\b xsolv_core</td>
+ *       <td>xsolv_core: amount of solvent in core</td>
+ *      </tr><tr>
+ *       <td>\b t</td>
+ *       <td>t: corona thickness</td>
+ *      </tr><tr>
+ *       <td>\b sigma</td>
+ *       <td>sigma: width of the Gaussian tail of the corona profile</td>
+ *      </tr><tr>
+ *       <td>\b H</td>
+ *       <td>H: length of the cylinder/rod</td>
  *      </tr></table>
  */
 
@@ -812,7 +1046,7 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod_gauss_v(scalar q, sasfit_pa
  * \defgroup ff_rod_exp_nagg rod_exp_nagg
  * \ingroup ff_local_cyl_micelles
  *
- * \brief \<some brief description of rod_exp_nagg function\>
+ * \brief Long rod-like micelle with an exponential corona profile, as ROD+Exp of libsasfit.\nR_core = 2 n_agg V_core/(1-xsolv_core). (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -820,8 +1054,35 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod_gauss_v(scalar q, sasfit_pa
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b nagg</td>
- *       <td></td>
+ *       <td>\b n_agg</td>
+ *       <td>n_agg: number of chains per core surface area</td>
+ *      </tr><tr>
+ *       <td>\b V_core</td>
+ *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b V_brush</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b eta_core</td>
+ *       <td>eta_core: scattering length density of the core block</td>
+ *      </tr><tr>
+ *       <td>\b eta_brush</td>
+ *       <td>eta_brush: scattering length density of the corona block</td>
+ *      </tr><tr>
+ *       <td>\b eta_solv</td>
+ *       <td>eta_solv: scattering length density of solvent</td>
+ *      </tr><tr>
+ *       <td>\b ro</td>
+ *       <td>ro: corona density at Rc+t relative to the one at Rc</td>
+ *      </tr><tr>
+ *       <td>\b t</td>
+ *       <td>t: corona thickness</td>
+ *      </tr><tr>
+ *       <td>\b alpha</td>
+ *       <td>alpha: decay parameter of the exponential corona profile</td>
+ *      </tr><tr>
+ *       <td>\b H</td>
+ *       <td>H: length of the cylinder/rod</td>
  *      </tr></table>
  */
 
@@ -852,7 +1113,7 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod_exp_nagg_v(scalar q, sasfit
  * \defgroup ff_rod_exp_rc rod_exp_Rc
  * \ingroup ff_local_cyl_micelles
  *
- * \brief \<some brief description of rod_exp_Rc function\>
+ * \brief Long rod-like micelle with an exponential corona profile, as ROD+Exp of libsasfit.\nNagg from the core volume and V_core. (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -860,8 +1121,35 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod_exp_nagg_v(scalar q, sasfit
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b Rc</td>
- *       <td></td>
+ *       <td>\b R_core</td>
+ *       <td>R_core: core radius</td>
+ *      </tr><tr>
+ *       <td>\b V_core</td>
+ *       <td>V_core: molecular volume of the copolymer block unit inside core\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b V_brush</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b eta_core</td>
+ *       <td>eta_core: scattering length density of the core block</td>
+ *      </tr><tr>
+ *       <td>\b eta_brush</td>
+ *       <td>eta_brush: scattering length density of the corona block</td>
+ *      </tr><tr>
+ *       <td>\b eta_solv</td>
+ *       <td>eta_solv: scattering length density of solvent</td>
+ *      </tr><tr>
+ *       <td>\b ro</td>
+ *       <td>ro: corona density at Rc+t relative to the one at Rc</td>
+ *      </tr><tr>
+ *       <td>\b t</td>
+ *       <td>t: corona thickness</td>
+ *      </tr><tr>
+ *       <td>\b alpha</td>
+ *       <td>alpha: decay parameter of the exponential corona profile</td>
+ *      </tr><tr>
+ *       <td>\b H</td>
+ *       <td>H: length of the cylinder/rod</td>
  *      </tr></table>
  */
 
@@ -892,7 +1180,7 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod_exp_rc_v(scalar q, sasfit_p
  * \defgroup ff_rod_exp rod_exp
  * \ingroup ff_local_cyl_micelles
  *
- * \brief \<some brief description of rod_exp function\>
+ * \brief Long rod-like micelle with an exponential corona profile, as ROD+Exp of libsasfit.\nNagg = n_agg S, V_core from the core volume. (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -900,8 +1188,35 @@ sasfit_local_cyl_micelle_DLLEXP scalar sasfit_ff_rod_exp_rc_v(scalar q, sasfit_p
  *
  * \par Required parameters:
  *      <table border="0"><tr>
- *       <td>\b Rc</td>
- *       <td></td>
+ *       <td>\b R_core</td>
+ *       <td>R_core: core radius</td>
+ *      </tr><tr>
+ *       <td>\b n_agg</td>
+ *       <td>n_agg: number of chains per core surface area</td>
+ *      </tr><tr>
+ *       <td>\b V_brush</td>
+ *       <td>V_brush: molecular volume of the copolymer block unit in corona\n in \[nm^3\] for Q in nm^-1 and in \[A^3\] for Q in A^-1</td>
+ *      </tr><tr>
+ *       <td>\b eta_core</td>
+ *       <td>eta_core: scattering length density of the core block</td>
+ *      </tr><tr>
+ *       <td>\b eta_brush</td>
+ *       <td>eta_brush: scattering length density of the corona block</td>
+ *      </tr><tr>
+ *       <td>\b eta_solv</td>
+ *       <td>eta_solv: scattering length density of solvent</td>
+ *      </tr><tr>
+ *       <td>\b ro</td>
+ *       <td>ro: corona density at Rc+t relative to the one at Rc</td>
+ *      </tr><tr>
+ *       <td>\b t</td>
+ *       <td>t: corona thickness</td>
+ *      </tr><tr>
+ *       <td>\b alpha</td>
+ *       <td>alpha: decay parameter of the exponential corona profile</td>
+ *      </tr><tr>
+ *       <td>\b H</td>
+ *       <td>H: length of the cylinder/rod</td>
  *      </tr></table>
  */
 

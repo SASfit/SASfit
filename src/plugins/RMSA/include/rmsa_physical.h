@@ -45,8 +45,11 @@
  *   generalized to        screeningLength = 1/kappa
  *   include added salt):  debyeScreeningParam = kappa*sigma
  *
- *   contact potential      gamma = beta*(macroionCharge*e)^2
- *   (eqs. 2-3a combined):          / (pi*eps*eps0*sigma*(2+kappa*sigma)^2)
+ *   contact potential      gamma*exp(-k) = beta*(macroionCharge*e)^2
+ *   (eqs. 2-3a combined):          / (pi*eps*eps0*sigma*(2+kappa*sigma)^2),
+ *                          gamma = that * exp(k), k = kappa*sigma
+ *                          (2026-12-13: gamma was set to the contact
+ *                          potential itself, i.e. exp(k) too small)
  *
  * This is the same physics (and, for its charge/salt/screening
  * formulas, the same specific convention) as SasView's hayter_msa.c,

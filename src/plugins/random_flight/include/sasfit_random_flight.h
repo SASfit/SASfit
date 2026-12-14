@@ -41,20 +41,22 @@
  * \defgroup sq_random_flight random flight
  * \ingroup sq_plugins_fractal_objects
  *
- * \brief \<some brief description of random flight function\>
+ * \brief Random flight (freely jointed chain) of n points with step length D: S = 1 + (2/n) sum_k (n-k) sinc(qD)^k
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * [Burchard & Kajiwara, Proc. R. Soc. A 316, 185 (1970)] Interference of n point scatterers on a random walk with
+ * fixed step length D (no excluded volume);
+ * non-integer n interpolates linearly between floor(n) and floor(n)+1.
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b D</td>
- *       <td>step width</td>
+ *       <td>step length D between neighbouring points</td>
  *       <td>(default=50)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n</td>
- *       <td>number of random flight steps</td>
+ *       <td>number n of points (n >= 1)</td>
  *       <td>(default=10)</td>
  *       <td>[1;+inf)</td>
  *      </tr></table>
@@ -88,25 +90,26 @@ sasfit_random_flight_DLLEXP scalar sasfit_sq_random_flight_v(scalar q, sasfit_pa
  * \defgroup sq_pc_random_flight PC random flight
  * \ingroup sq_plugins_fractal_objects
  *
- * \brief \<some brief description of PC random flight function\>
+ * \brief Random flight with Gaussian spread Delta of the step length: as sq_random_flight with sinc(qD) exp(-(q Delta)^2/2)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Approximation for steps D +- Delta: the factor exp(-(q Delta)^2/2) damps each step;
+ * non-integer n interpolates linearly between floor(n) and floor(n)+1.
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b D</td>
- *       <td>step width</td>
+ *       <td>mean step length D</td>
  *       <td>(default=50)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b n</td>
- *       <td>number of random flight steps</td>
+ *       <td>number n of points (n >= 1)</td>
  *       <td>(default=10)</td>
  *       <td>[1;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta</td>
- *       <td>Gaussian uncertainty in flight steps width</td>
+ *       <td>standard deviation Delta of the step length</td>
  *       <td>(default=5)</td>
  *       <td>(0;+inf)</td>
  *      </tr></table>

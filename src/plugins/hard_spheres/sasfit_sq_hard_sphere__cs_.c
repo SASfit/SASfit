@@ -19,24 +19,14 @@ double Z_CS(double volf, void * pam){
 
 scalar sasfit_sq_hard_sphere__cs_(scalar q, sasfit_param * param)
 {
-  gsl_function F;
-  double result, abserr;
-
-    F.function = &Z_CS;
-    F.params = param;
-    gsl_deriv_central (&F, ETA, 1e-8, &result, &abserr);
-    ZHS=Z_CS(ETA,param);
-    CHI=1./(ETA*result+ZHS);
-    set_params(param);
-
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
 	SASFIT_CHECK_COND1((R < 0.0), param, "R(%lg) < 0",R); // modify condition to your needs
 	SASFIT_CHECK_COND1((ETA < 0.0), param, "eta(%lg) < 0",ETA); // modify condition to your needs
 
-	// insert your code here
-	return 1-24*ETA*ReGfunc(q,param);
+	// 2026-12-13: reentrant (RFA coefficients on the stack, see hs_rfa_sq in sasfit_sq_hard_sphere_utils.c)
+	return hs_rfa_sq(q, R, ETA, &Z_CS, param);
 }
 
 scalar sasfit_sq_hard_sphere__cs__f(scalar q, sasfit_param * param)

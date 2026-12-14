@@ -3647,7 +3647,7 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_rhombic_dodecahedra__o
  * \defgroup ff_icosahedra__opo_ Icosahedron (OPO)
  * \ingroup ff_plugins_oriented_primitive_objects
  *
- * \brief \<some brief description of Icosahedron (OPO) function\>
+ * \brief Oriented regular icosahedron of edge a (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -3656,7 +3656,58 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_rhombic_dodecahedra__o
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b a</td>
- *       <td></td>
+ *       <td>edge length along e_a</td>
+ *      </tr><tr>
+ *       <td>\b ea_x</td>
+ *       <td>x component of e_a</td>
+ *      </tr><tr>
+ *       <td>\b ea_y</td>
+ *       <td>y component of e_a</td>
+ *      </tr><tr>
+ *       <td>\b ea_z</td>
+ *       <td>z component of e_a</td>
+ *      </tr><tr>
+ *       <td>\b mu=b/a</td>
+ *       <td>ratio of the edge lengths along e_b and e_a</td>
+ *      </tr><tr>
+ *       <td>\b eb_x</td>
+ *       <td>x component of e_b</td>
+ *      </tr><tr>
+ *       <td>\b eb_y</td>
+ *       <td>y component of e_b</td>
+ *      </tr><tr>
+ *       <td>\b eb_z</td>
+ *       <td>z component of e_b</td>
+ *      </tr><tr>
+ *       <td>\b nu=c/a</td>
+ *       <td>ratio of the edge lengths along e_c and e_a</td>
+ *      </tr><tr>
+ *       <td>\b ec_x</td>
+ *       <td>x component of e_c</td>
+ *      </tr><tr>
+ *       <td>\b ec_y</td>
+ *       <td>y component of e_c</td>
+ *      </tr><tr>
+ *       <td>\b ec_z</td>
+ *       <td>z component of e_c</td>
+ *      </tr><tr>
+ *       <td>\b eta_p</td>
+ *       <td>scattering length density of the particle</td>
+ *      </tr><tr>
+ *       <td>\b eta_m</td>
+ *       <td>scattering length density of the matrix</td>
+ *      </tr><tr>
+ *       <td>\b alpha</td>
+ *       <td>Euler angle alpha (yaw) in deg</td>
+ *      </tr><tr>
+ *       <td>\b beta</td>
+ *       <td>Euler angle beta (pitch) in deg</td>
+ *      </tr><tr>
+ *       <td>\b gamma</td>
+ *       <td>Euler angle gamma (roll) in deg</td>
+ *      </tr><tr>
+ *       <td>\b psi</td>
+ *       <td>azimuthal angle of q on the detector in deg</td>
  *      </tr></table>
  */
 
@@ -3687,7 +3738,7 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_icosahedra__opo__v(sca
  * \defgroup ff_icosahedra__opo_random_ Icosahedron (OPO,random)
  * \ingroup ff_plugins_oriented_primitive_objects
  *
- * \brief \<some brief description of Icosahedron (OPO,random) function\>
+ * \brief Randomly oriented regular icosahedron of edge a (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -3696,7 +3747,46 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_icosahedra__opo__v(sca
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b a</td>
- *       <td></td>
+ *       <td>edge length along e_a</td>
+ *      </tr><tr>
+ *       <td>\b ea_x</td>
+ *       <td>x component of e_a</td>
+ *      </tr><tr>
+ *       <td>\b ea_y</td>
+ *       <td>y component of e_a</td>
+ *      </tr><tr>
+ *       <td>\b ea_z</td>
+ *       <td>z component of e_a</td>
+ *      </tr><tr>
+ *       <td>\b mu=b/a</td>
+ *       <td>ratio of the edge lengths along e_b and e_a</td>
+ *      </tr><tr>
+ *       <td>\b eb_x</td>
+ *       <td>x component of e_b</td>
+ *      </tr><tr>
+ *       <td>\b eb_y</td>
+ *       <td>y component of e_b</td>
+ *      </tr><tr>
+ *       <td>\b eb_z</td>
+ *       <td>z component of e_b</td>
+ *      </tr><tr>
+ *       <td>\b nu=c/a</td>
+ *       <td>ratio of the edge lengths along e_c and e_a</td>
+ *      </tr><tr>
+ *       <td>\b ec_x</td>
+ *       <td>x component of e_c</td>
+ *      </tr><tr>
+ *       <td>\b ec_y</td>
+ *       <td>y component of e_c</td>
+ *      </tr><tr>
+ *       <td>\b ec_z</td>
+ *       <td>z component of e_c</td>
+ *      </tr><tr>
+ *       <td>\b eta_p</td>
+ *       <td>scattering length density of the particle</td>
+ *      </tr><tr>
+ *       <td>\b eta_m</td>
+ *       <td>scattering length density of the matrix</td>
  *      </tr></table>
  */
 
@@ -3727,7 +3817,7 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_icosahedra__opo_random
  * \defgroup ff_hexahedra__opo_ Hexahedron (OPO)
  * \ingroup ff_plugins_oriented_primitive_objects
  *
- * \brief \<some brief description of Hexahedron (OPO) function\>
+ * \brief Oriented cube (hexahedron) of edge a, mu a, nu a (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -3736,7 +3826,58 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_icosahedra__opo_random
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b a</td>
- *       <td></td>
+ *       <td>edge length along e_a</td>
+ *      </tr><tr>
+ *       <td>\b ea_x</td>
+ *       <td>x component of e_a</td>
+ *      </tr><tr>
+ *       <td>\b ea_y</td>
+ *       <td>y component of e_a</td>
+ *      </tr><tr>
+ *       <td>\b ea_z</td>
+ *       <td>z component of e_a</td>
+ *      </tr><tr>
+ *       <td>\b mu=b/a</td>
+ *       <td>ratio of the edge lengths along e_b and e_a</td>
+ *      </tr><tr>
+ *       <td>\b eb_x</td>
+ *       <td>x component of e_b</td>
+ *      </tr><tr>
+ *       <td>\b eb_y</td>
+ *       <td>y component of e_b</td>
+ *      </tr><tr>
+ *       <td>\b eb_z</td>
+ *       <td>z component of e_b</td>
+ *      </tr><tr>
+ *       <td>\b nu=c/a</td>
+ *       <td>ratio of the edge lengths along e_c and e_a</td>
+ *      </tr><tr>
+ *       <td>\b ec_x</td>
+ *       <td>x component of e_c</td>
+ *      </tr><tr>
+ *       <td>\b ec_y</td>
+ *       <td>y component of e_c</td>
+ *      </tr><tr>
+ *       <td>\b ec_z</td>
+ *       <td>z component of e_c</td>
+ *      </tr><tr>
+ *       <td>\b eta_p</td>
+ *       <td>scattering length density of the particle</td>
+ *      </tr><tr>
+ *       <td>\b eta_m</td>
+ *       <td>scattering length density of the matrix</td>
+ *      </tr><tr>
+ *       <td>\b alpha</td>
+ *       <td>Euler angle alpha (yaw) in deg</td>
+ *      </tr><tr>
+ *       <td>\b beta</td>
+ *       <td>Euler angle beta (pitch) in deg</td>
+ *      </tr><tr>
+ *       <td>\b gamma</td>
+ *       <td>Euler angle gamma (roll) in deg</td>
+ *      </tr><tr>
+ *       <td>\b psi</td>
+ *       <td>azimuthal angle of q on the detector in deg</td>
  *      </tr></table>
  */
 
@@ -3767,7 +3908,7 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_hexahedra__opo__v(scal
  * \defgroup ff_hexahedra__opo_random_ Hexahedron (OPO,random)
  * \ingroup ff_plugins_oriented_primitive_objects
  *
- * \brief \<some brief description of Hexahedron (OPO,random) function\>
+ * \brief Randomly oriented cube (hexahedron) of edge a, mu a, nu a (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -3776,7 +3917,46 @@ sasfit_oriented_primitive_objects_DLLEXP scalar sasfit_ff_hexahedra__opo__v(scal
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b a</td>
- *       <td></td>
+ *       <td>edge length along e_a</td>
+ *      </tr><tr>
+ *       <td>\b ea_x</td>
+ *       <td>x component of e_a</td>
+ *      </tr><tr>
+ *       <td>\b ea_y</td>
+ *       <td>y component of e_a</td>
+ *      </tr><tr>
+ *       <td>\b ea_z</td>
+ *       <td>z component of e_a</td>
+ *      </tr><tr>
+ *       <td>\b mu=b/a</td>
+ *       <td>ratio of the edge lengths along e_b and e_a</td>
+ *      </tr><tr>
+ *       <td>\b eb_x</td>
+ *       <td>x component of e_b</td>
+ *      </tr><tr>
+ *       <td>\b eb_y</td>
+ *       <td>y component of e_b</td>
+ *      </tr><tr>
+ *       <td>\b eb_z</td>
+ *       <td>z component of e_b</td>
+ *      </tr><tr>
+ *       <td>\b nu=c/a</td>
+ *       <td>ratio of the edge lengths along e_c and e_a</td>
+ *      </tr><tr>
+ *       <td>\b ec_x</td>
+ *       <td>x component of e_c</td>
+ *      </tr><tr>
+ *       <td>\b ec_y</td>
+ *       <td>y component of e_c</td>
+ *      </tr><tr>
+ *       <td>\b ec_z</td>
+ *       <td>z component of e_c</td>
+ *      </tr><tr>
+ *       <td>\b eta_p</td>
+ *       <td>scattering length density of the particle</td>
+ *      </tr><tr>
+ *       <td>\b eta_m</td>
+ *       <td>scattering length density of the matrix</td>
  *      </tr></table>
  */
 

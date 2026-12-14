@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_ff.h>
+#include <gsl/gsl_integration.h>
 
 scalar gy1(scalar r, sasfit_param *param) {
     scalar r_xi;
@@ -227,10 +228,13 @@ double ThetaK(scalar r, sasfit_param * param) {
     mu2_r=2*MU/r;
     logfp=log(FP);
     if (r/MU < 1e-10) return -logfp + (3*r*logfp)/(4.*exp((5*sigma2)/2.)*MU);
+    // 2026-12-12: monodisperse limit SIGMA = 0 (sphere covariogram; was 0/0 at r = 2 MU), and erfc(-x) instead of
+    // 1+erf(x), which cancelled for r >> MU (relative error ~1e-8 in the forward scattering for SIGMA = 0.5)
+    if (SIGMA == 0) return (r < 2*MU) ? -logfp*(1.0 - 0.75*r/MU + gsl_pow_3(r/MU)/16.0) : 0.0;
 
-    return -((gsl_pow_3(r)*(1 + gsl_sf_erf(log(mu2_r)/(sqrt(2)*SIGMA))) -
-        12*exp(2*sigma2)*mu2*r*(1 + gsl_sf_erf((2*sigma2 + log(mu2_r))/(sqrt(2)*SIGMA))) +
-        16*exp((9*sigma2)/2.)*mu3*(1 + gsl_sf_erf((3*sigma2 + log(mu2_r))/(sqrt(2)*SIGMA))))*
+    return -((gsl_pow_3(r)*gsl_sf_erfc(-log(mu2_r)/(sqrt(2)*SIGMA)) -
+        12*exp(2*sigma2)*mu2*r*gsl_sf_erfc(-(2*sigma2 + log(mu2_r))/(sqrt(2)*SIGMA)) +
+        16*exp((9*sigma2)/2.)*mu3*gsl_sf_erfc(-(3*sigma2 + log(mu2_r))/(sqrt(2)*SIGMA)))*
       logfp)/(32.*exp((9*sigma2)/2.)*mu3);
 }
 
@@ -239,6 +243,34 @@ scalar gammaBoolean(scalar r, void *pam){
 	param = (sasfit_param *) pam;
     // gamma = (e^K - 1)/(1/phi - 1) (2026-11-23, was exp(K-1))
     return 4*M_PI*r*r*gsl_sf_bessel_j0(Q*r)*(expm1(ThetaK(r,param))/(1.0/FP-1.0));
+}
+
+// 2026-12-12: forward scattering I(0)/Scale = int_0^oo 4 pi r^2 gamma(r) dr of the Boolean-type models. The Ooura
+// Fourier transform sasfit_intdeo(f,0,q,...) divides by q and gives NaN at q = 0; f must be evaluated with Q = 0
+// (j0 = 1). gamma vanishes for r > 2 R_max, R log-normal (median MU, width SIGMA): integrate up to
+// 2 MU exp(3 SIGMA^2 + 9 SIGMA) in panels [0, 2 MU e^{-3 SIGMA}], then geometric panels of ratio max(e^{SIGMA}, 1.25).
+scalar sasfit_stoch_forward(scalar (*f)(scalar, void *), sasfit_param *param)
+{
+	gsl_integration_cquad_workspace *w;
+	gsl_function F;
+	scalar a, b, rmax, ratio, res, sum, err;
+	size_t nev;
+	F.function = f;
+	F.params = param;
+	rmax = 2.0*MU*exp(3.0*SIGMA*SIGMA + 9.0*SIGMA)*1.05;
+	ratio = GSL_MAX(exp(SIGMA), 1.25);
+	w = gsl_integration_cquad_workspace_alloc(200);
+	a = 0.0;
+	b = 2.0*MU*exp(-3.0*SIGMA)/1.05;
+	sum = 0.0;
+	while (a < rmax) {
+		gsl_integration_cquad(&F, a, b, 0.0, 1e-12, w, &res, &err, &nev);
+		sum += res;
+		a = b;
+		b = GSL_MIN(b*ratio, rmax);
+	}
+	gsl_integration_cquad_workspace_free(w);
+	return sum;
 }
 
 scalar gammaDeadLeaves(scalar r, void *pam){

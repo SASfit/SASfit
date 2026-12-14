@@ -960,7 +960,7 @@ sasfit_stochastic_models_DLLEXP scalar sasfit_ff_clipped_random_waves_twocut_int
  * \defgroup ff_boolean_intersection_model boolean (intersection model)
  * \ingroup ff_stochastic
  *
- * \brief \<some brief description of boolean (intersection model) function\>
+ * \brief Boolean intersection model: solid = intersection of the sphere phases of two independent Boolean models of overlapping spheres with log-normal radii, pores (fraction phi_0) the rest (2026-12-11)
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -972,10 +972,10 @@ sasfit_stochastic_models_DLLEXP scalar sasfit_ff_clipped_random_waves_twocut_int
  *       <td>scale parameter</td>
  *      </tr><tr>
  *       <td>\b phi_0</td>
- *       <td>volume fraction of pores</td>
+ *       <td>volume fraction of pores (0 < phi_0 < 1)</td>
  *      </tr><tr>
  *       <td>\b mu</td>
- *       <td>median of LogNorm distribution</td>
+ *       <td>median of LogNorm distribution of the sphere radii</td>
  *      </tr><tr>
  *       <td>\b sigma</td>
  *       <td>width of LogNorm distribution</td>

@@ -18,17 +18,25 @@
 
 double sw_zepeda_lopez_S(double Q, double sigma, double eta, double eps_kT, double lam)
 {
-    /* NOTE ON UNITS: the paper's formulas are written entirely in reduced
-     * units (k*=Q*sigma dimensionless), so the density factor multiplying
-     * c0_hat and the perturbation term must be the REDUCED density
-     * rho*=rho*sigma^3=6*eta/pi, not the dimensional number density. */
-    double rho_star = 6.0 * eta / M_PI;
+    /* NOTE ON UNITS: the paper's formulas are written in reduced units, the
+     * density factor of each term is the number density times the cube of the
+     * length unit of that term.
+     * - Mayer-function term (units sigma): rho* = n sigma^3 = 6 eta/pi.
+     * - Hard-sphere term: c0_hat is the PY transform in units of sigma_VW at
+     *   (k sigma_VW, phi_VW). Verlet & Weis (Phys. Rev. A 5, 939 (1972), Eq. 2.5)
+     *   keep the number density, phi_VW/sigma_VW^3 = phi/sigma^3, so its factor is
+     *   n sigma_VW^3 = 6 phi_VW/pi (2026-12-13; was 6 eta/pi, too large by
+     *   1/(1 - eta/16): S(0) = 0.211 instead of 0.213 at eta = 0.2, eps = 0). */
+    double rho_star, phi_vw, rho_star_vw, sigma_vw, kstar, c0;
+    if (eta == 0.0) return 1.0;
+    rho_star = 6.0 * eta / M_PI;
 
-    double phi_vw = eta * (1.0 - eta / 16.0);
-    double sigma_vw = sigma * cbrt(phi_vw / eta);
+    phi_vw = eta * (1.0 - eta / 16.0);
+    rho_star_vw = 6.0 * phi_vw / M_PI;
+    sigma_vw = sigma * cbrt(phi_vw / eta);
 
-    double kstar = Q * sigma_vw;
-    double c0 = sw_c0_hat(kstar, phi_vw);
+    kstar = Q * sigma_vw;
+    c0 = sw_c0_hat(kstar, phi_vw);
 
     double x = exp(eps_kT) - 1.0;
     double kp = Q * sigma;
@@ -38,7 +46,7 @@ double sw_zepeda_lopez_S(double Q, double sigma, double eta, double eps_kT, doub
      * An earlier version used "+rho_star*pert", which flips the sign of
      * attraction's effect on S(Q) -- caught via an independent low-density
      * virial check (see squarewell_zepeda_lopez.py's Python twin for details). */
-    return 1.0 / (1.0 - rho_star * c0 - rho_star * pert);
+    return 1.0 / (1.0 - rho_star_vw * c0 - rho_star * pert);
 }
 
 

@@ -25,7 +25,7 @@ scalar sasfit_ff_broken_rods_star(scalar q, sasfit_param * param)
 	// insert your code here
 
 	u = q*L;
-	if (fabs(u<1e-6)) {
+	if (u < 1e-6) { // was fabs(u<1e-6)
 		Gmma = 1 - gsl_pow_2(u)/18. + gsl_pow_4(u)/600. - gsl_pow_6(u)/35280. + gsl_pow_8(u)/3265920.;
     } else {
 		Gmma = gsl_sf_Si(u)/u;

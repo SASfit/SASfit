@@ -273,6 +273,7 @@ set(SOURCE_sasfit_ff
 	sasfit_ff_BiLayeredVesicle.c
 	sasfit_ff_BiLayerGauss.c
 	sasfit_ff_BroadPeak.c
+	sasfit_ff_CoPolymerMicelleSphericalProfile.c
 	sasfit_ff_cyl_mic.c
 	cyl_rwbrush/utils.c
 	cyl_rwbrush/sasfit_ff_cyl_rwbrush.c

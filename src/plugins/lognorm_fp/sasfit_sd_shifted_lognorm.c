@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_sd.h>
+#include <sasfit_sd_stats.h>
 
 // define shortcuts for local parameters/variables
 #define N	param->p[0]
@@ -37,11 +38,43 @@ scalar sasfit_sd_shifted_lognorm_f(scalar x, sasfit_param * param)
 	return N*0.5*(1+gsl_sf_erf(log((x-X0)/MU)/(sqrt(2)*S)));
 }
 
-scalar sasfit_sd_shifted_lognorm_v(scalar y, sasfit_param * param, int dist)
+
+/* lognormal loc + scale exp(s W), W ~ N(0,1) (statistics of the _v function, 2026-12-12) */
+typedef struct { double loc, scale, s; } shln_ln;
+static double shln_ln_w(double x, void *v) { shln_ln *c = (shln_ln *) v; return log((x - c->loc) / c->scale) / c->s; }
+static double shln_ln_dw(double x, void *v) { shln_ln *c = (shln_ln *) v; return 1.0 / (c->s * (x - c->loc)); }
+static double shln_ln_t(double w, void *v) { shln_ln *c = (shln_ln *) v; return c->loc + c->scale * exp(c->s * w); }
+static void shln_ln_dist(sasfit_sdst_dist *d, sasfit_sdst_tr *tr, shln_ln *c)
 {
+	tr->base = SASFIT_SDST_NORMAL;
+	tr->w = &shln_ln_w;
+	tr->dw = &shln_ln_dw;
+	tr->t = &shln_ln_t;
+	tr->c = c;
+	sasfit_sdst_dist_tr(d, tr, c->loc, GSL_POSINF, GSL_POSINF);
+	d->has_mean = d->has_var = 1;
+	d->mean = c->loc + c->scale * exp(0.5 * c->s * c->s);
+	d->var = c->scale * c->scale * exp(c->s * c->s) * expm1(c->s * c->s);
+	d->has_mode = 1;
+	d->mode = c->loc + c->scale * exp(-c->s * c->s);
+}
+
+scalar sasfit_sd_shifted_lognorm_v(scalar u, sasfit_param * param, int dist)
+{
+    /*
+     *   statistics selected by dist (enum sasfit_dist, see sasfit_sd_stats.h): quantile, quantile density,
+     *   N p(x), N F(x), mode, mean, variance, median, Bowley skewness, Moors kurtosis.
+     *   lognormal (s, mu) shifted by x0. Before 2026-12-12 this returned the quantile divided by N for every dist.
+     */
+    shln_ln c;
+    sasfit_sdst_tr tr;
+    sasfit_sdst_dist d;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	// insert your code here
-	 return (X0+ MU*exp(sqrt(2)*S*sasfit_erfinv(2*y-1)))/N;
+	c.loc = X0;
+	c.s = S;
+	c.scale = MU;
+	shln_ln_dist(&d, &tr, &c);
+	return sasfit_sdst_stat(&d, u, dist, N);
 }
 

@@ -834,7 +834,7 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_r__a_rc_v(s
  * \defgroup ff_sphere_smooth_interface_r__a_nagg sphere_smooth_interface+R^-a_Nagg
  * \ingroup ff_spherical_micelles
  *
- * \brief sphere with a radial profile r^-alpha, the micelle consists of block copolymers, the core radius R_core is calculated from the aggregation number Nagg and the molecular volume V_core of the copolymer block unit in the core
+ * \brief sphere with a radial profile r^-alpha, the micelle consists of block copolymers, the core radius R_core is calculated from the aggregation number Nagg and the molecular volume V_core of the copolymer block unit in the core. The core-corona interface is smooth (width sigma).
  *
  * <more detailed documentation, see 'doxygen' docs>
  *
@@ -877,7 +877,10 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_r__a_rc_v(s
  *      </tr><tr>
  *       <td>\b exvol</td>
  *       <td>excluded volume parameter \n exvol = 0 without excluded volume, exvol = 1 with excluded volume, otherwise use of generalized Gaussian coil</td>
- *      </tr>
+ *      </tr><tr>
+ *       <td>\b sigma</td>
+ *       <td>width of the smooth core-corona interface: core and corona amplitude times exp(-q^2 sigma^2/2)</td>
+ *      </tr></table>
  */
 
 /**
