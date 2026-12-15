@@ -32,6 +32,27 @@
 #ifndef SASFIT_SD_STATS_H
 #define SASFIT_SD_STATS_H
 
+/*
+ * Plugins define short parameter shortcuts in their private.h (e.g. "#define N param->p[0]",
+ * "#define Q param->p[MAXPAR-1]") and typically include this header afterwards. The GSL prototypes use the same
+ * short names as parameter names (gsl_cdf_beta_Qinv(const double Q, ...), gsl_ran_multinomial(..., N, ...)), so the
+ * macros would rewrite them to "param->p[...]" and break the declarations ("expected ';', ',' or ')' before '->'",
+ * followed by implicit declarations of the affected GSL functions). Hide such macros while the system and GSL
+ * headers are read, then restore them for the plugin code.
+ */
+#pragma push_macro("N")
+#pragma push_macro("P")
+#pragma push_macro("Q")
+#pragma push_macro("K")
+#pragma push_macro("M")
+#pragma push_macro("R")
+#undef N
+#undef P
+#undef Q
+#undef K
+#undef M
+#undef R
+
 #include <math.h>
 #include <stddef.h>
 #include <gsl/gsl_math.h>
@@ -40,6 +61,13 @@
 #include <gsl/gsl_cdf.h>
 #include <gsl/gsl_randist.h>
 #include <gsl/gsl_sf_gamma.h>
+
+#pragma pop_macro("R")
+#pragma pop_macro("M")
+#pragma pop_macro("K")
+#pragma pop_macro("Q")
+#pragma pop_macro("P")
+#pragma pop_macro("N")
 
 typedef double (*sasfit_sdst_fn)(double, void *);
 

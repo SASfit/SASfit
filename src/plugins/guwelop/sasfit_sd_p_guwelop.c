@@ -13,7 +13,6 @@ static scalar p_guwelop_v0(scalar u, sasfit_param * param, int dist);
 
 scalar sasfit_sd_p_guwelop(scalar x, sasfit_param * param)
 {
-    scalar pGUWELOP;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	// insert your code here
