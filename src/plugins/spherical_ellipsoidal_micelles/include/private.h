@@ -75,6 +75,7 @@
 //
 scalar sasfit_ff_Sphere_RWbrush(scalar, sasfit_param *);
 scalar sasfit_ff_Sphere_R_ma_Profile(scalar, sasfit_param *);
+scalar sasfit_ff_Sphere_R_ma_Profile_v(scalar, sasfit_param *, int);
 scalar sasfit_ff_ellip_rwbrush(scalar, sasfit_param *);
 scalar sasfit_ff_ellip_rwbrush_rc(scalar, sasfit_param *);
 scalar sasfit_ff_ellip_rwbrush_nagg(scalar, sasfit_param *);
