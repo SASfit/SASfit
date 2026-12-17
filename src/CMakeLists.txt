@@ -172,7 +172,7 @@ add_definitions(
 # GSL
 messageSection("Looking for GSL:")
 find_package(GSL REQUIRED)
-cmake_print_variables(GSL_FOUND GSL_LIBRARIES)
+sasfit_print_variables(GSL_FOUND GSL_LIBRARIES)
 if(NOT GSL_FOUND)
     return()
 endif()
@@ -212,7 +212,7 @@ endif()
 # FFTW
 messageSection("Looking for FFTW3:")
 find_package(FFTW3 QUIET REQUIRED)
-cmake_print_variables(FFTW3_FOUND FFTW3_INCLUDE_DIRS FFTW3_fftw3_LIBRARY)
+sasfit_print_variables(FFTW3_FOUND FFTW3_INCLUDE_DIRS FFTW3_fftw3_LIBRARY)
 if(NOT FFTW3_FOUND)
     return()
 endif()
@@ -461,7 +461,7 @@ if(CREATE_BINARY)
     message(STATUS "Using saskit file: '${SASKIT_FILENAME}'")
     appveyor_set_var(SASFIT_SASKIT_EXEC "${SASFIT_ROOT_DIR}/saskit/${SASKIT_FILENAME}")
 
-    cmake_print_variables(CMAKE_BINARY_DIR)
+    sasfit_print_variables(CMAKE_BINARY_DIR)
     if(IS_LINUX)
         # cleanup local linux build from $HOME with
         # (cd /mnt/hgfs/shared/sasfit-code && rm -Rf AppDir appimage-build build && cd saskit && ./saskit_linux64 gen/buildkit cleanupall && rm -f saskit_linux64)

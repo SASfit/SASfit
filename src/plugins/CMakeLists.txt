@@ -7,23 +7,26 @@ set(SASFIT_VFS_PLUGINS ${SASFIT_VFS}/lib/app-sasfit/plugins)
 
 # copy plugin definition files to sasfit.vfs
 # (virtual filesystem for tclkit/saskit usage)
-if(IS_DIRECTORY ${SASFIT_VFS_PLUGINS})
-	file(GLOB GROUP_DEF_FILES RELATIVE ${CURRENT_DIR} "groups*.def")
-	foreach(DEF_FILE ${GROUP_DEF_FILES})
+file(GLOB GROUP_DEF_FILES RELATIVE ${CURRENT_DIR} "groups*.def")
+foreach(DEF_FILE ${GROUP_DEF_FILES})
+	if(IS_DIRECTORY ${SASFIT_VFS_PLUGINS})
 		configure_file(${CURRENT_DIR}/${DEF_FILE} 
 		               ${SASFIT_VFS_PLUGINS}/${DEF_FILE}
 		               COPYONLY
 		)
+	endif(IS_DIRECTORY ${SASFIT_VFS_PLUGINS})
 #
-# groups.*.def files are also copied to plugin directory and delivered with the binary packaged
-# so that SASstudio the gui structure can be reproduced by other external tools like SASstudio.
+# groups.*.def files are also copied to <sasfit-root>/plugins/def and delivered with the binary package
+# (listed in cmake/create_bin_package.list) so that the gui structure can be reproduced by other
+# external tools like SASstudio. This copy is deliberately independent of the sasfit.vfs copy above, so
+# the package gets the files even if the sasfit.vfs plugin directory does not exist in a fresh checkout.
+# The source of truth is always src/plugins/groups*.def; edit them there, not in the copies.
 #
-		configure_file(${CURRENT_DIR}/${DEF_FILE} 
-		               ${CURRENT_DIR}/../../plugins/def/${DEF_FILE}
-		               COPYONLY
-		)
-	endforeach(DEF_FILE)
-endif(IS_DIRECTORY ${SASFIT_VFS_PLUGINS})
+	configure_file(${CURRENT_DIR}/${DEF_FILE} 
+	               ${CURRENT_DIR}/../../plugins/def/${DEF_FILE}
+	               COPYONLY
+	)
+endforeach(DEF_FILE)
 
 
 #
