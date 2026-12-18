@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_ff.h>
+#include <string.h>
 
 // define shortcuts for local parameters/variables
 #define I0	param->p[0]
@@ -41,6 +42,8 @@ scalar tube_model_HSH(scalar x, sasfit_param *param) {
 
 scalar sasfit_ff_hsh__deformed_polym__netw_(scalar q, sasfit_param * param)
 {
+	sasfit_param sub;
+	scalar res;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
@@ -51,9 +54,18 @@ scalar sasfit_ff_hsh__deformed_polym__netw_(scalar q, sasfit_param * param)
 	SASFIT_CHECK_COND1((GAMA < 1.0), param, "gamma(%lg) < 1",GAMA); // modify condition to your needs
 
 	// insert your code here
-	Q=q;
-	PSI = sasfit_param_override_get_psi(PSI_DEG*M_PI/180.);
-	return I0*sasfit_integrate(0.0,1.0,&tube_model_HSH,param);
+	// the scratch values Q and PSI live in a local copy of the parameters (before 2026-12-18 they were
+	// written into p[MAXPAR-2..MAXPAR-1] of the caller: not reentrant); errors of the integration are passed on
+	sasfit_init_param(&sub);
+	memcpy(sub.p, param->p, sizeof(sub.p));
+	sub.p[MAXPAR-1] = q;
+	sub.p[MAXPAR-2] = sasfit_param_override_get_psi(PSI_DEG*M_PI/180.);
+	res = sasfit_integrate(0.0,1.0,&tube_model_HSH,&sub);
+	if (sub.errStatus) {
+		sasfit_param_set_err(param, "%s", sub.errStr);
+		return 0.0;
+	}
+	return I0*res;
 }
 
 scalar sasfit_ff_hsh__deformed_polym__netw__f(scalar q, sasfit_param * param)

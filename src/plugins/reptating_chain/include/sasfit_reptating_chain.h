@@ -41,41 +41,48 @@
  * \defgroup ff_reptating_chain reptating chain
  * \ingroup ff_plugins_deformed_textured
  *
- * \brief \<some brief description of reptating chain function\>
+ * \brief reptating chain after a uniaxial stretching step (Hong & Noolandi 1983), 2D
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * K. M. Hong, J. Noolandi, Makromol. Chem., Rapid Commun. 4 (1983) 617, eq. 5: with alpha = (q Rg)^2,
+ * beta = (lambda^2 q_ll^2 + q_perp^2/lambda) Rg^2/E, E = [lambda + asinh(sqrt(lambda^3-1))/sqrt(lambda(lambda^3-1))]/2,
+ * I/I0 = D(alpha) + (alpha-beta)/6 (1+exp(-alpha)) H(alpha,t/tau)
+ *        + (alpha-beta)^2/6 exp(-beta) int_0^1 y^3 exp(beta y) (1+exp(-alpha y)) H(alpha y, t/(tau y^2)) dy,
+ * H(x,t/tau) = 96/pi^2 sum_(n odd) exp(-n^2 t/tau)/(n^2 (n^2 pi^2 + x^2)), D: Debye function.
+ * t = 0: D(beta) (affinely deformed, retracted chain); t >> tau: D(alpha) (isotropic coil).
+ * q_ll = q cos(psi-theta_0), q_perp = q sin(psi-theta_0).
  *
  * \note Default (Size) Distribution: \ref delta
+ *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b I0</td>
- *       <td>forward scattering</td>
+ *       <td>forward scattering I(q=0)</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg</td>
- *       <td>radius of gyration of unstreched polymer</td>
+ *       <td>radius of gyration Rg of the undeformed chain</td>
  *       <td>(default=10)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lambda</td>
- *       <td>streching factor</td>
+ *       <td>stretch ratio lambda (>= 1)</td>
  *       <td>(default=1.5)</td>
  *       <td>[1;+inf)</td>
  *      </tr><tr>
  *       <td>\b t/tau</td>
- *       <td>ralaxation time in units of Rouse time</td>
+ *       <td>time after the step in units of the reptation time, t/tau</td>
  *       <td>(default=0.1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta_0</td>
- *       <td>stretching direction in the detector plane</td>
+ *       <td>theta_0: stretching direction on the detector (deg)</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
- *       <td>q-direction on the detector plane</td>
+ *       <td>psi: direction of q on the detector (deg)</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr></table>

@@ -13,11 +13,10 @@
 #define I0	param->p[3]
 #define THETA_0	param->p[4]*M_PI/180.
 #define PSIDEG	param->p[5]
-#define PSI	param->p[MAXPAR-1]
 
 scalar sasfit_ff_deformed_generalized_gaussian_chain(scalar q, sasfit_param * param)
 {
-	scalar Dpsi, q_ll, q_perp, beta, u, a, b, term, sum;
+	scalar Dpsi, psi, q_ll, q_perp, beta, u, a, b, term, sum;
 	int k;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
@@ -28,8 +27,9 @@ scalar sasfit_ff_deformed_generalized_gaussian_chain(scalar q, sasfit_param * pa
 	SASFIT_CHECK_COND1((I0 < 0.0), param, "I0(%lg) < 0",I0); // modify condition to your needs
 
 	// insert your code here
-    PSI = sasfit_param_override_get_psi(PSIDEG*M_PI/180.);
-	Dpsi = PSI-THETA_0;
+    // psi is a local variable (before 2026-12-18 it was stored in p[MAXPAR-1] of the caller)
+    psi = sasfit_param_override_get_psi(PSIDEG*M_PI/180.);
+	Dpsi = psi-THETA_0;
 	q_ll = q*cos(Dpsi);
 	q_perp = q*sin(Dpsi);
 

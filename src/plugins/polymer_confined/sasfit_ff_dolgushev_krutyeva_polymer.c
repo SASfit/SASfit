@@ -6,6 +6,7 @@
 #include "include/private.h"
 #include <sasfit_error_ff.h>
 #include <math.h>
+#include <string.h>
 
 
 // define shortcuts for local parameters/variables
@@ -59,17 +60,22 @@ static scalar dk_ratio(scalar a, scalar mu, scalar nu) {
 	return sum/(-expm1(-2*a));
 }
 
+/*
+ * Integrand on the triangle mu <= nu in the variables (x0, x1) in [0,1]^2: t = nu - mu = x0^4, mu = (1-t) x1,
+ * Jacobian 4 x0^3 (1-t). At large q the integrand is concentrated in a layer t <~ 6/(q^2 N l^2) along the diagonal;
+ * the substitution resolves it and removes the kink of the former formulation on the full square (integrand 0
+ * for mu > nu; 2026-12-18).
+ */
 scalar DKp_cubature(const scalar *x, size_t ndim, void *pam) {
 	sasfit_param *param;
-	scalar A, B, mu, nu, R2, a, xx;
+	scalar A, B, mu, nu, R2, a, xx, t, jac;
 	param = (sasfit_param *) pam;
 
-	if (x[1]>=x[0]) {
-        mu=x[0];
-        nu=x[1];
-	} else {
-	    return 0;   // the symmetric half mu > nu is accounted for by the factor 2 in the caller
-	}
+	t = gsl_pow_4(x[0]);
+	jac = 4*gsl_pow_3(x[0])*(1-t);
+	if (jac == 0) return 0;
+	mu = (1-t)*x[1];
+	nu = mu+t;
 	R2=NL*L*L;
 	a = SA*M_PI;
 
@@ -78,9 +84,9 @@ scalar DKp_cubature(const scalar *x, size_t ndim, void *pam) {
 	if ( (B-A)<0) A = B;   // rounding for nu -> mu
 	xx = Q*sqrt(B-A);
 	if (xx<1e-4) {
-        return  (2/sqrt(M_PI)-2/(3.*sqrt(M_PI))*xx*xx) * exp(-A*Q*Q);
+        return  jac*(2/sqrt(M_PI)-2/(3.*sqrt(M_PI))*xx*xx) * exp(-A*Q*Q);
 	} else {
-        return gsl_sf_erf(xx)/xx *exp(-A*Q*Q);
+        return jac*gsl_sf_erf(xx)/xx *exp(-A*Q*Q);
 	}
 }
 
@@ -97,14 +103,20 @@ scalar sasfit_ff_dolgushev_krutyeva_polymer(scalar q, sasfit_param * param)
     scalar xmin[2], xmax[2], res,err;
     int status,m,n,N,p;
     scalar A, B;
+    sasfit_param sub, *caller;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
-	SASFIT_CHECK_COND1((D < 0.0), param, "d(%lg) < 0",D); // modify condition to your needs
+	SASFIT_CHECK_COND1((D <= 0.0), param, "d(%lg) <= 0",D);
 	SASFIT_CHECK_COND1((L < 0.0), param, "l(%lg) < 0",L); // modify condition to your needs
-	SASFIT_CHECK_COND1((NL < 0.0), param, "Nl(% g) < 0",NL); // modify condition to your needs
+	SASFIT_CHECK_COND1((NL <= 0.0), param, "Nl(%lg) <= 0",NL);
 
-	// insert your code here
+	// scratch values Q and SA live in a local copy of the parameters (before 2026-12-18 they were written into
+	// p[MAXPAR-2..MAXPAR-1] of the caller: not reentrant)
+	sasfit_init_param(&sub);
+	memcpy(sub.p, param->p, sizeof(sub.p));
+	caller = param;
+	param = &sub;
 
 	SA = sqrt(8./3.)*NL*L/D/M_PI;   // a/pi, a = sqrt(8/3) N l/d (2026-12-12, was sqrt(2N/3) l/d/pi)
 	Q=q;
@@ -138,8 +150,11 @@ scalar sasfit_ff_dolgushev_krutyeva_polymer(scalar q, sasfit_param * param)
 	xmax[0]=1;
 	xmax[1]=1;
 	status = sasfit_cubature(2,xmin,xmax,DKp_cubature,param,sasfit_eps_get_nriq(),&res,&err);
-	// 2026-11-27: the kernel is 0 for mu > nu: factor 2 for the other half of the symmetric double integral
-	// (I(0) was I0/2; the discrete branch I0 < 0 gives |I0|)
+	if (sub.errStatus) {
+		sasfit_param_set_err(caller, "%s", sub.errStr);
+		return 0.0;
+	}
+	// integral over the triangle mu < nu = half of the symmetric double integral; I(0) = I0 (2026-11-27: was I0/2)
 	return I0*sqrt(M_PI) * res;
 }
 

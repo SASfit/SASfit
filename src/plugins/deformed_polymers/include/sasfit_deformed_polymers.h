@@ -41,41 +41,47 @@
  * \defgroup ff_deformed_ring_polymer__bmb_ deformed ring polymer (BMB)
  * \ingroup ff_plugins_deformed_textured
  *
- * \brief \<some brief description of deformed ring polymer (BMB) function\>
+ * \brief affinely deformed ring polymer with excluded volume (Bensafi, Maschke & Benmouna 2000)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Affine deformation: the isotropic form factor evaluated at (q Rg)^2 = beta,
+ * beta = q^2 [Rg_ll^2 cos^2(psi-theta_0) + Rg_perp^2 sin^2(psi-theta_0)]; theta_0 is the main deformation axis
+ * on the detector, psi the direction of q. Uniaxial stretch at constant volume: Rg_ll = lambda Rg,
+ * Rg_perp = Rg/sqrt(lambda). Only psi - theta_0 matters.
+ * Isotropic part: ff_ringpolymerBMB, I = I0 2 int_0^1 (1-x) exp(-mu [x(1-x)]^(2nu)) dx, mu = beta/(6 K),
+ * K = Gamma(2nu+1) Gamma(2nu+2)/Gamma(4nu+3); Rg is the radius of gyration of the ring.
  *
  * \note Default (Size) Distribution: \ref delta
+ *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b Rg_ll</td>
- *       <td>radius of gyration parallel to deformation direction</td>
+ *       <td>radius of gyration Rg_ll along the main deformation axis</td>
  *       <td>(default=12)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg_perp</td>
- *       <td>radius of gyration perpendicular to deformation direction</td>
+ *       <td>radius of gyration Rg_perp perpendicular to it</td>
  *       <td>(default=8)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
- *       <td>Flory exponent</td>
+ *       <td>Flory exponent nu (0.5 Gaussian, 0.588 good solvent)</td>
  *       <td>(default=0.5)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
- *       <td>forward scattering</td>
+ *       <td>forward scattering I(q=0)</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta_0</td>
- *       <td>stretching direction</td>
+ *       <td>theta_0: direction of the main deformation axis on the detector (deg)</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
- *       <td>angle between q and horizontal direction</td>
+ *       <td>psi: direction of q on the detector (deg)</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr></table>
@@ -108,41 +114,47 @@ sasfit_deformed_polymers_DLLEXP scalar sasfit_ff_deformed_ring_polymer__bmb__v(s
  * \defgroup ff_deformed_generalized_gaussian_chain deformed generalized Gaussian chain
  * \ingroup ff_plugins_deformed_textured
  *
- * \brief \<some brief description of deformed generalized Gaussian chain function\>
+ * \brief affinely deformed generalized Gaussian chain (anisotropic, 2D)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Affine deformation: the isotropic form factor evaluated at (q Rg)^2 = beta,
+ * beta = q^2 [Rg_ll^2 cos^2(psi-theta_0) + Rg_perp^2 sin^2(psi-theta_0)]; theta_0 is the main deformation axis
+ * on the detector, psi the direction of q. Uniaxial stretch at constant volume: Rg_ll = lambda Rg,
+ * Rg_perp = Rg/sqrt(lambda). Only psi - theta_0 matters.
+ * Isotropic part: generalized Gaussian coil (Hammouda 1993), u = (2nu+1)(2nu+2) beta/6,
+ * I = I0/nu [u^(-1/2nu) gamma(1/2nu,u) - u^(-1/nu) gamma(1/nu,u)]; nu = 1/2: Debye function D(beta).
  *
  * \note Default (Size) Distribution: \ref delta
+ *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b Rg_ll</td>
- *       <td>radius of gyration parallel to deformation direction</td>
+ *       <td>radius of gyration Rg_ll along the main deformation axis</td>
  *       <td>(default=12)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg_perp</td>
- *       <td>radius of gyration perpendicular to deformation direction</td>
+ *       <td>radius of gyration Rg_perp perpendicular to it</td>
  *       <td>(default=8)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
- *       <td>Flory exponent</td>
+ *       <td>Flory exponent nu (0.5 Gaussian, 0.588 good solvent)</td>
  *       <td>(default=0.5)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
- *       <td>forward scattering</td>
+ *       <td>forward scattering I(q=0)</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta_0</td>
- *       <td>stretching direction</td>
+ *       <td>theta_0: direction of the main deformation axis on the detector (deg)</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
- *       <td>angle between q and horizontal direction</td>
+ *       <td>psi: direction of q on the detector (deg)</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr></table>
@@ -175,41 +187,47 @@ sasfit_deformed_polymers_DLLEXP scalar sasfit_ff_deformed_generalized_gaussian_c
  * \defgroup ff_deformed_ring_polymer__bz_ deformed ring polymer (BZ)
  * \ingroup ff_plugins_deformed_textured
  *
- * \brief \<some brief description of deformed ring polymer (BZ) function\>
+ * \brief affinely deformed ring polymer with excluded volume (Bloomfield-Zimm distances)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Affine deformation: the isotropic form factor evaluated at (q Rg)^2 = beta,
+ * beta = q^2 [Rg_ll^2 cos^2(psi-theta_0) + Rg_perp^2 sin^2(psi-theta_0)]; theta_0 is the main deformation axis
+ * on the detector, psi the direction of q. Uniaxial stretch at constant volume: Rg_ll = lambda Rg,
+ * Rg_perp = Rg/sqrt(lambda). Only psi - theta_0 matters.
+ * Isotropic part: ff_ringpolymerBZ, I = I0 2 int_0^1 (1-x) exp(-mu [x(1-x)]^a/((1-x)^a + x^a)) dx, a = 2nu,
+ * mu = beta/(6 K) with K normalising the Guinier term; nu = 1/2: Casassa ring.
  *
  * \note Default (Size) Distribution: \ref delta
+ *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b Rg_ll</td>
- *       <td>radius of gyration parallel to deformation direction</td>
+ *       <td>radius of gyration Rg_ll along the main deformation axis</td>
  *       <td>(default=12)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg_perp</td>
- *       <td>radius of gyration perpendicular to deformation direction</td>
+ *       <td>radius of gyration Rg_perp perpendicular to it</td>
  *       <td>(default=8)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
- *       <td>Flory exponent</td>
+ *       <td>Flory exponent nu (0.5 Gaussian, 0.588 good solvent)</td>
  *       <td>(default=0.5)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
- *       <td>forward scattering</td>
+ *       <td>forward scattering I(q=0)</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta_0</td>
- *       <td>stretching direction</td>
+ *       <td>theta_0: direction of the main deformation axis on the detector (deg)</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi</td>
- *       <td>angle between q and horizontal direction</td>
+ *       <td>psi: direction of q on the detector (deg)</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr></table>

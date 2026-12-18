@@ -41,26 +41,33 @@
  * \defgroup ff_fract_branched_polym fract branched polym
  * \ingroup ff_polymer_branched
  *
- * \brief doi:10.1002/mats.201100111
+ * \brief branched polymer as a mass fractal of a minimum path with excluded volume (Hammouda 2012)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * The minimum path (backbone) of n_m segments is a chain with Flory exponent nu; the total number of segments
+ * is n_t = n_m^c (B. Hammouda, Macromol. Theory Simul. 21 (2012) 372, doi:10.1002/mats.201100111, eq. 17):
+ * I(q) = I0 c(c+1)/(2 nu) [U^(-c/2nu) gamma(c/2nu,U) - U^(-(c+1)/2nu) gamma((c+1)/2nu,U)],
+ * U = q^2 Rg^2 (2 nu + c)(2 nu + c + 1)/6, gamma = lower incomplete gamma function.
+ * Rg is R_gB of eq. 23 of the paper, which omits the normalisation of the weight x^(c-1)(1-x): the true radius
+ * of gyration (Guinier) is Rg sqrt(c(c+1)/2); both agree for c = 1 (linear generalized Gaussian coil).
+ * At large q I ~ q^(-c/nu) (mass-fractal dimension c/nu).
  *
  * \note Default (Size) Distribution: \ref delta
+ *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
- *       <td>radius of gyration</td>
+ *       <td>R_gB of the paper (true radius of gyration: Rg sqrt(c(c+1)/2))</td>
  *       <td>(default=10)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b vm</td>
- *       <td>excluded volume</td>
+ *       <td>Flory exponent nu of the minimum path (0.5 theta solvent, 0.588 good solvent)</td>
  *       <td>(default=0.588)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
- *       <td>scaling</td>
+ *       <td>scaling exponent c, n_t = n_m^c (1: linear chain)</td>
  *       <td>(default=1.5)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
