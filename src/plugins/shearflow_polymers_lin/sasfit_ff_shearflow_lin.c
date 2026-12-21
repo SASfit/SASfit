@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_ff.h>
+#include <string.h>
 
 // define shortcuts for local parameters/variables
 
@@ -88,12 +89,20 @@ scalar sasfit_ff_shearflow_lin_core(sasfit_param *param)
 
 scalar sasfit_ff_shearflow_lin(scalar q, sasfit_param * param)
 {
+	sasfit_param sub, *caller_param;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
 	SASFIT_CHECK_COND1((I0 < 0.0), param, "I0(%lg) < 0",I0); // modify condition to your needs
+	SASFIT_CHECK_COND1((FP > 1.0), param, "|fp|(%lg) > 1",FP);
 
 	// insert your code here
+	// the scratch values (Q, PSI, ...) live in a local copy of the parameters (before 2026-12-19 they were written
+	// into p[MAXPAR-k] of the caller: not reentrant)
+	sasfit_init_param(&sub);
+	memcpy(sub.p, param->p, sizeof(sub.p));
+	caller_param = param;
+	param = &sub;
 	QMOD = q;
 	VARPHI = sasfit_param_override_get_psi(VARPHI_DEG*M_PI/180.);
     PHI = PHI_DEG*M_PI/180.;

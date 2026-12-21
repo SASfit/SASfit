@@ -41,31 +41,35 @@
  * \defgroup ff_def_rnd_oriented_gGc stretched random oriented generalized gaussian coil
  * \ingroup ff_devel
  *
- * \brief \<some brief description of stretched random oriented generalized gaussian coil function\>
+ * \brief randomly oriented, affinely stretched generalized Gaussian coil
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Isotropic form factor of uniaxially deformed coils whose stretching axes are randomly oriented (e.g. a
+ * polydomain sample): the generalized Gaussian coil with R_g(mu)^2 = R_g,p^2 mu^2 + R_g,e^2 (1 - mu^2),
+ * averaged over mu = cos of the angle between q and the stretching axis. Guinier radius:
+ * R_g^2 = (R_g,p^2 + 2 R_g,e^2)/3.
  *
  * \note Default (Size) Distribution: \ref delta
+ *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b Rg_p</td>
- *       <td>Rg in stretching direction</td>
+ *       <td>R_g,p along the stretching direction (nm)</td>
  *       <td>(default=20)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b Rg_e</td>
- *       <td>Rg perpendicular to stretching direction</td>
+ *       <td>R_g,e perpendicular to it (nm)</td>
  *       <td>(default=10)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b nu</td>
- *       <td>Flory exponent</td>
+ *       <td>Flory exponent (0.5: theta solvent)</td>
  *       <td>(default=0.5)</td>
- *       <td>[0;+inf)</td>
+ *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
- *       <td>forward scattering</td>
+ *       <td>forward scattering I(0)</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr></table>

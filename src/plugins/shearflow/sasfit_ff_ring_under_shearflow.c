@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_ff.h>
+#include <string.h>
 
 // define shortcuts for local parameters/variables
 #define RG	param->p[0]
@@ -65,6 +66,7 @@ scalar sasfit_ff_ring_under_shearflow(scalar q, sasfit_param * param)
 {	scalar *aw, res,err,sum, ierr;
     scalar cubxmin[2], cubxmax[2], fval[1], ferr[1];
     int intstrategy, lenaw=4000;
+	sasfit_param sub, *caller_param;
 
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
@@ -75,6 +77,12 @@ scalar sasfit_ff_ring_under_shearflow(scalar q, sasfit_param * param)
 
 	// insert your code here
 
+	// the scratch values (Q, PSI, ...) live in a local copy of the parameters (before 2026-12-19 they were written
+	// into p[MAXPAR-k] of the caller: not reentrant)
+	sasfit_init_param(&sub);
+	memcpy(sub.p, param->p, sizeof(sub.p));
+	caller_param = param;
+	param = &sub;
 	PSI = sasfit_param_override_get_psi(PSI_DEG*M_PI/180.) - THETA0_DEG*M_PI/180.;
     DTHETA0 = DELTA_THETA0DEG*M_PI/180.;  // full opening angle: sector theta_0 +- Delta_theta_0/2 (was +-/4)
 	cubxmin[0]=0;
@@ -87,6 +95,10 @@ scalar sasfit_ff_ring_under_shearflow(scalar q, sasfit_param * param)
     } else {
         ierr  = sasfit_cubature(2,cubxmin,cubxmax,rshearflow_kernel_sasfit_cubature,param,sasfit_eps_get_nriq(), &sum,&err);
     }
+	if (sub.errStatus) {
+		sasfit_param_set_err(caller_param, "%s", sub.errStr);
+		return 0.0;
+	}
     return I0*sum;
 }
 

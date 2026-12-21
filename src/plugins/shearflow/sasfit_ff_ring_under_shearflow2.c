@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_ff.h>
+#include <string.h>
 
 // define shortcuts for local parameters/variables
 #define RG	param->p[0]
@@ -85,13 +86,22 @@ scalar sasfit_ff_ring_under_shearflow2(scalar q, sasfit_param * param)
 {	scalar *aw, res,err,sum;
     scalar cubxmin[2], cubxmax[2], fval[1], ferr[1];
     int intstrategy, lenaw=4000, ierr;
+	sasfit_param sub, *caller_param;
 
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
 	SASFIT_CHECK_COND1((RG < 0.0), param, "Rg(%lg) < 0",RG); // modify condition to your needs
+	// the path t(x) has kinks at x = f and 1-f: f > 1/2 is not defined
+	SASFIT_CHECK_COND1((FP < 0.0 || FP > 0.5), param, "f(%lg) not in [0, 1/2]",FP);
 	// insert your code here
 
+	// the scratch values (Q, PSI, ...) live in a local copy of the parameters (before 2026-12-19 they were written
+	// into p[MAXPAR-k] of the caller: not reentrant)
+	sasfit_init_param(&sub);
+	memcpy(sub.p, param->p, sizeof(sub.p));
+	caller_param = param;
+	param = &sub;
 	PSI = sasfit_param_override_get_psi(PSI_DEG * M_PI/180.);
 	Q = q;
 
@@ -108,6 +118,10 @@ scalar sasfit_ff_ring_under_shearflow2(scalar q, sasfit_param * param)
         sum = sum/DELTA_THETA0;  // mean over the sector (the integral was not divided by its width)
     }
 
+	if (sub.errStatus) {
+		sasfit_param_set_err(caller_param, "%s", sub.errStr);
+		return 0.0;
+	}
     return I0*sum;
 }
 

@@ -41,93 +41,100 @@
  * \defgroup ff_shearflow_lin shearflow_lin
  * \ingroup ff_devel
  *
- * \brief \<some brief description of shearflow_lin function\>
+ * \brief chain in shear flow, two-stage mean-square distance, arbitrary orientation of the flow frame
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Form factor of a chain in shear flow with the two-stage mean-square distance of Korolkovas et al. (2019) in
+ * three dimensions: slopes b = R_g^2 (alpha^2 q_f^2 + beta^2 q_v^2 + gamma^2 q_g^2) up to the contour fraction fp
+ * and c = R_g^2 (A^2 q_f^2 + B^2 q_v^2 + C^2 q_g^2) beyond; q_f, q_v, q_g are the components of q along the
+ * flow, vorticity and velocity-gradient axes. With all slopes 1 this is the Debye function.
+ * The flow frame is rotated by the Euler angles (phi, theta, psi; z-y-z) against the detector (x, y) and
+ * the beam (z); varphi is the direction of q on the detector. phi = theta = psi = 0: flow along x,
+ * vorticity along y, velocity gradient along the beam.
  *
  * \note Default (Size) Distribution: \ref delta
+ *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
- *       <td></td>
+ *       <td>radius of gyration R_g of the chain at rest (nm)</td>
  *       <td>(default=10)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b fp</td>
- *       <td></td>
+ *       <td>fraction f of the contour at which the slope changes (|fp| is used)</td>
  *       <td>(default=0.5)</td>
- *       <td>[0;1]</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
- *       <td></td>
+ *       <td>alpha: first slope along the flow</td>
  *       <td>(default=1)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
- *       <td></td>
+ *       <td>beta: first slope along the vorticity</td>
  *       <td>(default=0.5)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
- *       <td></td>
+ *       <td>gamma: first slope along the velocity gradient</td>
  *       <td>(default=1)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
- *       <td></td>
+ *       <td>A: second slope along the flow</td>
  *       <td>(default=1)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
- *       <td></td>
+ *       <td>B: second slope along the vorticity</td>
  *       <td>(default=0.5)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b C</td>
- *       <td></td>
+ *       <td>C: second slope along the velocity gradient</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi (deg)</td>
- *       <td></td>
+ *       <td>Euler angle phi (deg)</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta (deg)</td>
- *       <td></td>
+ *       <td>Euler angle theta (deg)</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi (deg)</td>
- *       <td></td>
+ *       <td>Euler angle psi (deg)</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b varphi (deg)</td>
- *       <td></td>
+ *       <td>direction varphi of q on the detector (deg)</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy(</td>
- *       <td></td>
+ *       <td>not used</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
- *       <td></td>
+ *       <td>not used</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
- *       <td></td>
+ *       <td>not used</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
- *       <td></td>
+ *       <td>forward scattering I(0)</td>
  *       <td>(default=1)</td>
- *       <td>(-inf;+inf)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
 
  */
@@ -159,93 +166,98 @@ sasfit_shearflow_polymers_lin_DLLEXP scalar sasfit_ff_shearflow_lin_v(scalar q, 
  * \defgroup ff_shearflow_lin_g1 shearflow_lin_g1
  * \ingroup ff_devel
  *
- * \brief \<some brief description of shearflow_lin_g1 function\>
+ * \brief chain in shear flow, two-stage mean-square distance, averaged over the flow direction
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Form factor of a chain in shear flow with the two-stage mean-square distance of Korolkovas et al. (2019) in
+ * three dimensions: slopes b = R_g^2 (alpha^2 q_f^2 + beta^2 q_v^2 + gamma^2 q_g^2) up to the contour fraction fp
+ * and c = R_g^2 (A^2 q_f^2 + B^2 q_v^2 + C^2 q_g^2) beyond; q_f, q_v, q_g are the components of q along the
+ * flow, vorticity and velocity-gradient axes. With all slopes 1 this is the Debye function.
+ * The flow direction is averaged uniformly over phi_0 +- Delta_phi/2 in the detector plane (theta = psi = 0).
  *
  * \note Default (Size) Distribution: \ref delta
+ *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
- *       <td></td>
+ *       <td>radius of gyration R_g of the chain at rest (nm)</td>
  *       <td>(default=10)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b fp</td>
- *       <td></td>
+ *       <td>fraction f of the contour at which the slope changes (|fp| is used)</td>
  *       <td>(default=0.5)</td>
- *       <td>[0;1]</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
- *       <td></td>
+ *       <td>alpha: first slope along the flow</td>
  *       <td>(default=1)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
- *       <td></td>
+ *       <td>beta: first slope along the vorticity</td>
  *       <td>(default=0.5)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
- *       <td></td>
+ *       <td>gamma: first slope along the velocity gradient</td>
  *       <td>(default=1)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
- *       <td></td>
+ *       <td>A: second slope along the flow</td>
  *       <td>(default=1)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
- *       <td></td>
+ *       <td>B: second slope along the vorticity</td>
  *       <td>(default=0.5)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b C</td>
- *       <td></td>
+ *       <td>C: second slope along the velocity gradient</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
- *       <td></td>
+ *       <td>not used</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
- *       <td></td>
+ *       <td>not used</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
- *       <td></td>
+ *       <td>not used</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b varphi (deg)</td>
- *       <td></td>
+ *       <td>direction varphi of q on the detector (deg)</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b phi_0 (deg)</td>
- *       <td></td>
+ *       <td>mean flow direction phi_0 (deg)</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b Delta_phi (deg)</td>
- *       <td></td>
+ *       <td>full width Delta_phi of the distribution of flow directions (deg)</td>
  *       <td>(default=0)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
- *       <td></td>
+ *       <td>not used</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
- *       <td></td>
+ *       <td>forward scattering I(0)</td>
  *       <td>(default=1)</td>
- *       <td>(-inf;+inf)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 
@@ -276,93 +288,100 @@ sasfit_shearflow_polymers_lin_DLLEXP scalar sasfit_ff_shearflow_lin_g1_v(scalar 
  * \defgroup ff_shearflow_lin_g2 shearflow_lin_g2
  * \ingroup ff_devel
  *
- * \brief \<some brief description of shearflow_lin_g2 function\>
+ * \brief chain in shear flow, two-stage mean-square distance, Legendre distribution of the Euler angle psi
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Form factor of a chain in shear flow with the two-stage mean-square distance of Korolkovas et al. (2019) in
+ * three dimensions: slopes b = R_g^2 (alpha^2 q_f^2 + beta^2 q_v^2 + gamma^2 q_g^2) up to the contour fraction fp
+ * and c = R_g^2 (A^2 q_f^2 + B^2 q_v^2 + C^2 q_g^2) beyond; q_f, q_v, q_g are the components of q along the
+ * flow, vorticity and velocity-gradient axes. With all slopes 1 this is the Debye function.
+ * The Euler angle psi is averaged over [0, pi] with the weight 1 + 5/2 P2 P_2(cos(psi-psi_0)) +
+ * 9/2 P4 P_4(cos(psi-psi_0)) (phi = 0, theta = theta_0), divided by its mean over psi,
+ * 1 + 5/8 P2 + 81/128 P4 (must be > 0), so that I(0) = I0.
  *
  * \note Default (Size) Distribution: \ref delta
+ *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b Rg</td>
- *       <td></td>
+ *       <td>radius of gyration R_g of the chain at rest (nm)</td>
  *       <td>(default=10)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b fp</td>
- *       <td></td>
+ *       <td>fraction f of the contour at which the slope changes (|fp| is used)</td>
  *       <td>(default=0.5)</td>
- *       <td>[0;1]</td>
+ *       <td>[-1;1]</td>
  *      </tr><tr>
  *       <td>\b alpha</td>
- *       <td></td>
+ *       <td>alpha: first slope along the flow</td>
  *       <td>(default=1)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b beta</td>
- *       <td></td>
+ *       <td>beta: first slope along the vorticity</td>
  *       <td>(default=0.5)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b gamma</td>
- *       <td></td>
+ *       <td>gamma: first slope along the velocity gradient</td>
  *       <td>(default=1)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b A</td>
- *       <td></td>
+ *       <td>A: second slope along the flow</td>
  *       <td>(default=1)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b B</td>
- *       <td></td>
+ *       <td>B: second slope along the vorticity</td>
  *       <td>(default=0.5)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b C</td>
- *       <td></td>
+ *       <td>C: second slope along the velocity gradient</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b psi_0 (deg)</td>
- *       <td></td>
+ *       <td>centre psi_0 of the distribution (deg)</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b P2</td>
- *       <td></td>
+ *       <td>P2: weight of the second Legendre polynomial</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b P4</td>
- *       <td></td>
+ *       <td>P4: weight of the fourth Legendre polynomial</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b varphi (deg)</td>
- *       <td></td>
+ *       <td>direction varphi of q on the detector (deg)</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
- *       <td></td>
+ *       <td>not used</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b dummy</td>
- *       <td></td>
+ *       <td>not used</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b theta_0 (deg)</td>
- *       <td></td>
+ *       <td>Euler angle theta_0 (deg)</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b I0</td>
- *       <td></td>
+ *       <td>forward scattering I(0)</td>
  *       <td>(default=1)</td>
- *       <td>(-inf;+inf)</td>
+ *       <td>[0;+inf)</td>
  *      </tr></table>
  */
 

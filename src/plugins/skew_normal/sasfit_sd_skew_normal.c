@@ -651,6 +651,8 @@ scalar sasfit_sd_skew_normal(scalar x, sasfit_param * param)
 
 	SASFIT_CHECK_COND1((OMEGA == 0.0), param, "omega(%lg) == 0",OMEGA); // modify condition to your needs
 	// insert your code here
+	// normalised on x >= 0 (division by 1 - F(0)): 0 for x < 0 (2026-12-19; before, the density continued to x < 0)
+	if (x < 0) return 0.0;
 	z=(x-XI)/OMEGA;
 	if ((1.0-sasfit_sd_skew_normal_f(0,param))==0) {
         sasfit_out("z:%lf alpha:%lf Towen(z,alpha):%lg\n",z,ALPHA,tfn(z,ALPHA));

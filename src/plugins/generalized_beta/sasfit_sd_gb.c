@@ -9,15 +9,14 @@
 #include <math.h>
 
 // define shortcuts for local parameters/variables
+// 2026-12-19: the unused parameters bl, bu and alpha (p[1] ... p[3]) were removed; the McDonald-Xu GB(a, b, c, p, q)
+// has five parameters (plus the amplitude N here), its support follows from a, b, c
 #define N	param->p[0]
-#define BL	GSL_MIN(param->p[1],param->p[2])
-#define BU	GSL_MAX(param->p[1],param->p[2])
-#define ALPHA	param->p[3]
-#define A	param->p[4]
-#define B	fabs(param->p[5])
-#define C	(1.0/(1.0+exp(-param->p[6])))
-#define P	fabs(param->p[7])
-#define Q	fabs(param->p[8])
+#define A	param->p[1]
+#define B	fabs(param->p[2])
+#define C	(1.0/(1.0+exp(-param->p[3])))
+#define P	fabs(param->p[4])
+#define Q	fabs(param->p[5])
 // reference: https://doi.org/10.1016/0304-4076(94)01612-4
 
 scalar sasfit_sd_gb(scalar x, sasfit_param * param)

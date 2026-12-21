@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_ff.h>
+#include <string.h>
 
 // define shortcuts for local parameters/variables
 #define RG	param->p[0]
@@ -36,6 +37,7 @@ scalar sasfit_ff_polymer_under_shearflow1(scalar q, sasfit_param * param)
 {	scalar *aw, res,err,sum;
     scalar cubxmin[2], cubxmax[2], fval[1], ferr[1];
     int intstrategy, lenaw=4000;
+	sasfit_param sub, *caller_param;
 
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
@@ -46,10 +48,20 @@ scalar sasfit_ff_polymer_under_shearflow1(scalar q, sasfit_param * param)
 
 	// insert your code here
 
+	// the scratch values (Q, PSI, ...) live in a local copy of the parameters (before 2026-12-19 they were written
+	// into p[MAXPAR-k] of the caller: not reentrant)
+	sasfit_init_param(&sub);
+	memcpy(sub.p, param->p, sizeof(sub.p));
+	caller_param = param;
+	param = &sub;
 	PSI = sasfit_param_override_get_psi(PSI_DEG * M_PI/180.);
 	Q = q;
 
 	sum = sasfit_integrate(0,1,&gsl_f1expQRn2,param);
+	if (sub.errStatus) {
+		sasfit_param_set_err(caller_param, "%s", sub.errStr);
+		return 0.0;
+	}
     return I0*sum;
 }
 

@@ -240,55 +240,46 @@ sasfit_generalized_beta_DLLEXP scalar sasfit_sd_wgb2_v(scalar q, sasfit_param * 
  * \defgroup sd_gb generalized beta
  * \ingroup sd_plugins_beta
  *
- * \brief generalized beta distribution\n(https://doi.org/10.1016/0304-4076(94)01612-4)
+ * \brief generalized beta distribution GB(a,b,c,p,q) of McDonald & Xu (1995): f = N |a| x^(ap-1) (1-(1-c)(x/b)^a)^(q-1) / (b^(ap) B(p,q) (1+c (x/b)^a)^(p+q))
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * McDonald, J. B. & Xu, Y. J. (1995). J. Econometrics 66, 133-152 (https://doi.org/10.1016/0304-4076(94)01612-4).
+ * Y = t/(1+c t) with t = (x/b)^a is Beta(p,q) distributed; the support is 0 < x < b (1-c)^(-1/a) for a > 0.
+ * GB contains GB1 (c = 0) and GB2 (c = 1), and with them the beta, generalized gamma, Burr, Dagum, log-logistic,
+ * Weibull, ... distributions as special or limiting cases.
+ * 2026-12-19: the unused parameters bl, bu and alpha were removed (parameters before: N, bl, bu, alpha, a, b, c, p, q).
+ *
+ * \note Default (Size) Distribution: \ref delta
  *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
  *       <td>\b N</td>
- *       <td></td>
+ *       <td>number density (integral of f)</td>
  *       <td>(default=1)</td>
  *       <td>[0;+inf)</td>
  *      </tr><tr>
- *       <td>\b bl</td>
- *       <td>lower boundary</td>
- *       <td>(default=0)</td>
- *       <td>[0;+inf)</td>
- *      </tr><tr>
- *       <td>\b bu</td>
- *       <td>uper boundary</td>
- *       <td>(default=100)</td>
- *       <td>[0;+inf)</td>
- *      </tr><tr>
- *       <td>\b alpha</td>
- *       <td>number/volume/intensity distribution: 0/3/6</td>
- *       <td>(default=0)</td>
- *       <td>(-inf;+inf)</td>
- *      </tr><tr>
  *       <td>\b a</td>
- *       <td>a>0</td>
+ *       <td>exponent a (a != 0; a < 0: support above b (1-c)^(-1/a))</td>
  *       <td>(default=2)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b b</td>
- *       <td>b>0</td>
+ *       <td>scale b</td>
  *       <td>(default=20)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b c</td>
- *       <td>c in [-inf,+inf], so that 0<=1/(1+exp(c))<=1</td>
+ *       <td>c' with c = 1/(1+exp(-c')) in (0,1); c -> 0: GB1, c -> 1: GB2</td>
  *       <td>(default=0)</td>
  *       <td>(-inf;+inf)</td>
  *      </tr><tr>
  *       <td>\b p</td>
- *       <td>p>0</td>
+ *       <td>shape p</td>
  *       <td>(default=2)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b q</td>
- *       <td>q>0</td>
+ *       <td>shape q</td>
  *       <td>(default=3)</td>
  *       <td>(0;+inf)</td>
  *      </tr></table>

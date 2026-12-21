@@ -42,6 +42,8 @@ scalar sasfit_sd_exponentially_modified_gaussian(scalar x, sasfit_param * param)
 	SASFIT_CHECK_COND1((SIGMA == 0.0), param, "sigma(%lg) == 0",SIGMA); // modify condition to your needs
 
 	// insert your code here
+	// normalised on x >= 0 (division by 1 - F(0)): 0 for x < 0 (2026-12-19; before, the density continued to x < 0)
+	if (x < 0) return 0.0;
 	z=1/sqrt(2.)*(SIGMA/TAU-(x-MU)/SIGMA);
 	if (z<0) {
         choice=1;

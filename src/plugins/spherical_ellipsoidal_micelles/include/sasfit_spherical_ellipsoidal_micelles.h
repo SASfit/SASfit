@@ -297,11 +297,18 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_chains_rw__
  * \defgroup ff_sphere_chains_saw__nagg sphere+chains(SAW)_Nagg
  * \ingroup ff_spherical_micelles
  *
- * \brief \<some brief description of sphere+chains(SAW)_Nagg function\>
+ * \brief spherical micelle with self-avoiding worm-like chains in the corona (N_agg, V_core)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Block copolymer micelle (Pedersen, model with interacting chains): homogeneous spherical core and a corona
+ * of self-avoiding worm-like chains (Pedersen-Schurtenberger, excluded volume, R_g^2 = alpha^2(L/b) R_g,ideal^2)
+ * whose radial density decays as a half Gaussian of width R_g from the core surface. The chain-chain
+ * interactions in the corona are approximated by an RPA-like factor 1/(1 + nu P(qR_g)), nu = 1.4 sigma^1.04,
+ * sigma = N R_g^2/(4 (R + R_g)^2) the surface coverage. I(0) = N^2 (beta_core + beta_brush)^2.
+ * Parametrised by the aggregation number and the molecular volume of the core block:
+ * R_core = (3 N V_core/(4 pi (1-xsolv)))^(1/3).
  *
  * \note Default (Size) Distribution: \ref delta
+ *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
@@ -341,12 +348,12 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_chains_rw__
  *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b L</td>
- *       <td>contour length</td>
+ *       <td>contour length L of a corona chain (nm)</td>
  *       <td>(default=40)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lb</td>
- *       <td>Kuhn length</td>
+ *       <td>Kuhn length b of a corona chain (nm)</td>
  *       <td>(default=4)</td>
  *       <td>[0;+inf)</td>
  *      </tr></table>
@@ -379,11 +386,17 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_chains_saw_
  * \defgroup ff_sphere_chains_saw_ sphere+chains(SAW)
  * \ingroup ff_spherical_micelles
  *
- * \brief \<some brief description of sphere+chains(SAW) function\>
+ * \brief spherical micelle with self-avoiding worm-like chains in the corona (R_core, n_agg)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Block copolymer micelle (Pedersen, model with interacting chains): homogeneous spherical core and a corona
+ * of self-avoiding worm-like chains (Pedersen-Schurtenberger, excluded volume, R_g^2 = alpha^2(L/b) R_g,ideal^2)
+ * whose radial density decays as a half Gaussian of width R_g from the core surface. The chain-chain
+ * interactions in the corona are approximated by an RPA-like factor 1/(1 + nu P(qR_g)), nu = 1.4 sigma^1.04,
+ * sigma = N R_g^2/(4 (R + R_g)^2) the surface coverage. I(0) = N^2 (beta_core + beta_brush)^2.
+ * Parametrised by the core radius and the number of chains per surface area, N = 4 pi R^2 n_agg.
  *
  * \note Default (Size) Distribution: \ref delta
+ *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
@@ -423,12 +436,12 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_chains_saw_
  *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b L</td>
- *       <td>contour length</td>
+ *       <td>contour length L of a corona chain (nm)</td>
  *       <td>(default=40)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lb</td>
- *       <td>Kuhn length</td>
+ *       <td>Kuhn length b of a corona chain (nm)</td>
  *       <td>(default=4)</td>
  *       <td>[0;+inf)</td>
  *      </tr></table>
@@ -461,11 +474,17 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_chains_saw_
  * \defgroup ff_sphere_chains_saw__rc sphere+chains(SAW)_Rc
  * \ingroup ff_spherical_micelles
  *
- * \brief \<some brief description of sphere+chains(SAW)_Rc function\>
+ * \brief spherical micelle with self-avoiding worm-like chains in the corona (R_core, V_core)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Block copolymer micelle (Pedersen, model with interacting chains): homogeneous spherical core and a corona
+ * of self-avoiding worm-like chains (Pedersen-Schurtenberger, excluded volume, R_g^2 = alpha^2(L/b) R_g,ideal^2)
+ * whose radial density decays as a half Gaussian of width R_g from the core surface. The chain-chain
+ * interactions in the corona are approximated by an RPA-like factor 1/(1 + nu P(qR_g)), nu = 1.4 sigma^1.04,
+ * sigma = N R_g^2/(4 (R + R_g)^2) the surface coverage. I(0) = N^2 (beta_core + beta_brush)^2.
+ * Parametrised by the core radius and the molecular volume of the core block: N = 4/3 pi R^3 (1-xsolv)/V_core.
  *
  * \note Default (Size) Distribution: \ref delta
+ *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
@@ -505,12 +524,12 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_chains_saw_
  *       <td>[0;1)</td>
  *      </tr><tr>
  *       <td>\b L</td>
- *       <td>contour length</td>
+ *       <td>contour length L of a corona chain (nm)</td>
  *       <td>(default=40)</td>
  *       <td>(0;+inf)</td>
  *      </tr><tr>
  *       <td>\b lb</td>
- *       <td>Kuhn length</td>
+ *       <td>Kuhn length b of a corona chain (nm)</td>
  *       <td>(default=4)</td>
  *       <td>[0;+inf)</td>
  *      </tr></table>
@@ -543,11 +562,18 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_chains_saw_
  * \defgroup ff_sphere_r__a_nagg sphere+R^-a_Nagg
  * \ingroup ff_spherical_micelles
  *
- * \brief sphere with a radial profile r^-alpha, the micelle consists of block copolymers, the core radius R_core is calculated from the aggregation number Nagg and the molecular volume V_core of the copolymer block unit in the core
+ * \brief spherical micelle with r^-alpha corona (N_agg, V_core)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Block copolymer micelle: homogeneous spherical core and a corona whose radial density decays as r^-alpha
+ * between R_core and R_core + t (alpha = 0: homogeneous shell, 4/3: star-like, 2: polyelectrolyte brush).
+ * I = N^2 b_c^2 Phi^2 + N(N-1) b_sh^2 F_sh^2 + 2 N^2 b_c b_sh Phi F_sh + N b_sh^2 P_chain, F_sh the normalised
+ * corona amplitude; P_chain is the worm-like chain of Pedersen-Schurtenberger (exvol = 0 without, 1 with
+ * excluded volume; L, b) or the generalized Gaussian coil (exvol >= 2; then L is R_g and b is nu).
+ * V_brush < 0 returns only the chain term N b_sh^2 P_chain. I(0) = N^2 (b_c + b_sh)^2.
+ * Parametrised by N_agg and V_core: R_core = (3 N V_core/(4 pi (1-xsolv)))^(1/3).
  *
  * \note Default (Size) Distribution: \ref delta
+ *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
@@ -640,11 +666,18 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_r__a_nagg_v
  * \defgroup ff_sphere_r__a sphere+R^-a
  * \ingroup ff_spherical_micelles
  *
- * \brief <sphere with a radial profile r^-alpha, in contrast to the form factor *_Rc and *_Nagg this one does not neccassary consist of copolymers>
+ * \brief spherical micelle with r^-alpha corona (R_core, n_agg)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Block copolymer micelle: homogeneous spherical core and a corona whose radial density decays as r^-alpha
+ * between R_core and R_core + t (alpha = 0: homogeneous shell, 4/3: star-like, 2: polyelectrolyte brush).
+ * I = N^2 b_c^2 Phi^2 + N(N-1) b_sh^2 F_sh^2 + 2 N^2 b_c b_sh Phi F_sh + N b_sh^2 P_chain, F_sh the normalised
+ * corona amplitude; P_chain is the worm-like chain of Pedersen-Schurtenberger (exvol = 0 without, 1 with
+ * excluded volume; L, b) or the generalized Gaussian coil (exvol >= 2; then L is R_g and b is nu).
+ * V_brush < 0 returns only the chain term N b_sh^2 P_chain. I(0) = N^2 (b_c + b_sh)^2.
+ * Parametrised by R_core and the chains per surface area, N = 4 pi R^2 n_agg.
  *
  * \note Default (Size) Distribution: \ref delta
+ *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
@@ -737,11 +770,18 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_r__a_v(scal
  * \defgroup ff_sphere_r__a_rc sphere+R^-a_Rc
  * \ingroup ff_spherical_micelles
  *
- * \brief sphere with a radial profile of r^-alpha, the micelle consists of block copolymers, the aggregation number Nagg is calculated from the core radius R_core and the molecular volume V_core of the copolymer block unit in the core
+ * \brief spherical micelle with r^-alpha corona (R_core, V_core)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Block copolymer micelle: homogeneous spherical core and a corona whose radial density decays as r^-alpha
+ * between R_core and R_core + t (alpha = 0: homogeneous shell, 4/3: star-like, 2: polyelectrolyte brush).
+ * I = N^2 b_c^2 Phi^2 + N(N-1) b_sh^2 F_sh^2 + 2 N^2 b_c b_sh Phi F_sh + N b_sh^2 P_chain, F_sh the normalised
+ * corona amplitude; P_chain is the worm-like chain of Pedersen-Schurtenberger (exvol = 0 without, 1 with
+ * excluded volume; L, b) or the generalized Gaussian coil (exvol >= 2; then L is R_g and b is nu).
+ * V_brush < 0 returns only the chain term N b_sh^2 P_chain. I(0) = N^2 (b_c + b_sh)^2.
+ * Parametrised by R_core and V_core: N = 4/3 pi R^3 (1-xsolv)/V_core.
  *
  * \note Default (Size) Distribution: \ref delta
+ *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
@@ -834,11 +874,19 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_r__a_rc_v(s
  * \defgroup ff_sphere_smooth_interface_r__a_nagg sphere_smooth_interface+R^-a_Nagg
  * \ingroup ff_spherical_micelles
  *
- * \brief sphere with a radial profile r^-alpha, the micelle consists of block copolymers, the core radius R_core is calculated from the aggregation number Nagg and the molecular volume V_core of the copolymer block unit in the core. The core-corona interface is smooth (width sigma).
+ * \brief spherical micelle with r^-alpha corona and smooth core-corona interface (N_agg, V_core)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Block copolymer micelle: homogeneous spherical core and a corona whose radial density decays as r^-alpha
+ * between R_core and R_core + t (alpha = 0: homogeneous shell, 4/3: star-like, 2: polyelectrolyte brush).
+ * I = N^2 b_c^2 Phi^2 + N(N-1) b_sh^2 F_sh^2 + 2 N^2 b_c b_sh Phi F_sh + N b_sh^2 P_chain, F_sh the normalised
+ * corona amplitude; P_chain is the worm-like chain of Pedersen-Schurtenberger (exvol = 0 without, 1 with
+ * excluded volume; L, b) or the generalized Gaussian coil (exvol >= 2; then L is R_g and b is nu).
+ * V_brush < 0 returns only the chain term N b_sh^2 P_chain. I(0) = N^2 (b_c + b_sh)^2.
+ * As sphere+R^-a_Nagg, with core and corona amplitudes multiplied by exp(-q^2 sigma^2/2) (interface
+ * smeared by a Gaussian of width sigma).
  *
  * \note Default (Size) Distribution: \ref delta
+ *
  *
  * \par Required parameters:
  *      <table border="0"><tr>
@@ -910,11 +958,13 @@ sasfit_spherical_ellipsoidal_micelles_DLLEXP scalar sasfit_ff_sphere_smooth_inte
  * \defgroup ff_sphere_2nd_r__a_rc sphere_2nd+R^-a_Rc
  * \ingroup ff_spherical_micelles
  *
- * \brief \<some brief description of sphere_2nd+R^-a_Rc function\>
+ * \brief spherical micelle with r^-alpha corona (R_core, total molecular volume V_tot)
  *
- * <more detailed documentation, see 'doxygen' docs>
+ * Same model as sphere+R^-a_Rc, but the second parameter is the total molecular volume of the copolymer:
+ * the core block has V_core = V_tot - |V_brush| (must be > 0). N = 4/3 pi R^3 (1-xsolv)/V_core.
  *
  * \note Default (Size) Distribution: \ref delta
+ *
  *
  * \par Required parameters:
  *      <table border="0"><tr>

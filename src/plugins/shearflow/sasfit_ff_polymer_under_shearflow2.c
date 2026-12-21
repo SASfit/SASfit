@@ -5,6 +5,7 @@
 
 #include "include/private.h"
 #include <sasfit_error_ff.h>
+#include <string.h>
 
 // define shortcuts for local parameters/variables
 #define RG	param->p[0]
@@ -70,6 +71,8 @@ scalar sasfit_ff_polymer_under_shearflow2_core(scalar theta, sasfit_param * para
 
 scalar sasfit_ff_polymer_under_shearflow2(scalar q, sasfit_param * param)
 {
+	scalar sum;
+	sasfit_param sub, *caller_param;
 
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
@@ -80,11 +83,22 @@ scalar sasfit_ff_polymer_under_shearflow2(scalar q, sasfit_param * param)
 
 	// insert your code here
 
+	// the scratch values (Q, PSI, ...) live in a local copy of the parameters (before 2026-12-19 they were written
+	// into p[MAXPAR-k] of the caller: not reentrant)
+	sasfit_init_param(&sub);
+	memcpy(sub.p, param->p, sizeof(sub.p));
+	caller_param = param;
+	param = &sub;
 	Q = q;
 	PSI = sasfit_param_override_get_psi(PSI_DEG * M_PI/180.);
 
 	if (DELTA_THETA0 == 0) return I0*sasfit_ff_polymer_under_shearflow2_core(0,param);
-	return I0*sasfit_integrate(-DELTA_THETA0/2.,DELTA_THETA0/2.,&sasfit_ff_polymer_under_shearflow2_core,param)/DELTA_THETA0;
+	sum = sasfit_integrate(-DELTA_THETA0/2.,DELTA_THETA0/2.,&sasfit_ff_polymer_under_shearflow2_core,param)/DELTA_THETA0;
+	if (sub.errStatus) {
+		sasfit_param_set_err(caller_param, "%s", sub.errStr);
+		return 0.0;
+	}
+	return I0*sum;
 }
 
 scalar sasfit_ff_polymer_under_shearflow2_f(scalar q, sasfit_param * param)
