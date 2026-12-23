@@ -36,15 +36,17 @@ scalar sasfit_ff_ellip_rwbrush(scalar q, sasfit_param * param)
 	V[N_AGG]	= V[PARAM1];
 	vol = 4./3. * M_PI * pow(V[RC],3.)*V[EPSILON];
 
+	// surface of the spheroid (R, R, epsilon R) (2026-12-23: was epsilon instead of epsilon^2 for epsilon < 1 and
+	// ae/tan(ae) instead of ae/sin(ae) for epsilon > 1, as already fixed in the plugin spherical_ellipsoidal_micelles)
 	if (V[EPSILON] < 1.0)
 	{
-		ae = acos(V[EPSILON]);
-		s = 2.*M_PI*V[RC]*V[RC]*(1.+V[EPSILON]*gsl_atanh(sin(ae))/sin(ae));
+		ae = acos(V[EPSILON]);	// oblate: 2 pi R^2 (1 + epsilon^2 atanh(e)/e), e = sin(ae) = sqrt(1-epsilon^2)
+		s = 2.*M_PI*V[RC]*V[RC]*(1.+gsl_pow_2(V[EPSILON])*gsl_atanh(sin(ae))/sin(ae));
 	} 
 	else if (V[EPSILON] > 1.0)
 	{
-		ae = acos(1.0/V[EPSILON]);
-		s = 2.*M_PI*V[RC]*V[RC]*(1.0+V[EPSILON]*ae/tan(ae));
+		ae = acos(1.0/V[EPSILON]);	// prolate: 2 pi R^2 (1 + epsilon asin(e)/e), e = sin(ae) = sqrt(1-1/epsilon^2)
+		s = 2.*M_PI*V[RC]*V[RC]*(1.0+V[EPSILON]*ae/sin(ae));
 	} else 
 	{
 		s = 4.*M_PI*V[RC]*V[RC];

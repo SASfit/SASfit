@@ -687,7 +687,7 @@ described by a log-normal distribution according to eq.\ \ref{eq:LogNormal}.
 \begin{equation}
 \begin{split}
     P_\textrm{cs}(Q) = & \int_0^\infty \textrm{LogNorm}(t',1,\sigma_{t},1,t)  \quad \int_0^\infty \textrm{LogNorm}(R',1,\sigma_{R_{0}},1,R)  \quad \times\\
-        & \int_0^{\pi/2}
+        & \frac{2}{\pi}\int_0^{\pi/2}
 \Big[\left( \eta_\textrm{shell}-\eta_\textrm{solv}\right)F_\textrm{cs,ell}(Q,R'+t',\epsilon,\phi) \\
 & \quad + \left(\eta_\textrm{core}-\eta_\textrm{shell}\right)F_\textrm{cs,ell}(Q,R',\epsilon,\phi)
 \Big]^2 \, \mathrm{d}\phi  \, \mathrm{d}R'  \, \mathrm{d}t'
@@ -695,7 +695,7 @@ described by a log-normal distribution according to eq.\ \ref{eq:LogNormal}.
 \end{equation}
 with
 \begin{subeqnarray}
-F_\textrm{cs,ell}\left(Q,R,\epsilon,\Delta\eta\phi\right) &=&  \frac{2 \mathrm{J}_1(Qr(R,\epsilon,\phi))}{Qr(R,\epsilon,\phi)}   \\
+F_\textrm{cs,ell}\left(Q,R,\epsilon,\phi\right) &=&  \frac{2 \mathrm{J}_1(Qr(R,\epsilon,\phi))}{Qr(R,\epsilon,\phi)}   \\
 r(R,\epsilon,\phi) &=& R\sqrt{\sin^2\phi+\epsilon^2\cos^2\phi}
 \end{subeqnarray}
 
@@ -726,6 +726,8 @@ local cylindrical objects which are implemented as structure  plugins
 under "\texttt{[by plugin|thin obj.|P'(Q): local cylindrical obj.]}".
 \item As the form factor already has the width distribution included one normally uses in \SASfit as a size distribution
 the \texttt{Delta}-distribution.
+\item The average over $\phi$ is normalised by $2/\pi$ (until 2026 this factor was missing for $\epsilon\neq 1$, so that
+$P_\mathrm{cs}$ was $\pi/2$ too large and jumped at $\epsilon=1$).
 \end{itemize}
 
 \begin{figure}[htb]
@@ -1128,13 +1130,23 @@ under "\texttt{[by plugin|thin obj.|Pcs(Q): local planar obj.]}".
 \label{fig:ThinEllipsoidalShell}
 \end{figure}
 
+The amplitude of the thin shell is the limit $t\to 0$ of the amplitude of the ellipsoidal shell between the spheroids
+$(R,R,\epsilon R)$ and $(R+t,R+t,\epsilon R+t)$ (form factor \texttt{Ellipsoidal Shell}, sec.\
+\ref{sect:EllipsoidalCoreShell}), divided by $t$:
 \begin{align}
-\mathrm{S}(R,\epsilon) &= 2\pi R^2\left(1+\epsilon^2 {}_2F_1\left(\frac12,1;\frac32;1-\epsilon^2\right)\right) \\
-u &= QR'\sqrt{\sin^2\alpha+\epsilon^2\cos^2\alpha} \\
-P'(Q,R,\epsilon) &=  \int_0^\infty \mathrm{LogNorm}(R',\sigma,1,R)\, \mathrm{S}^2(R',\epsilon) \mathrm{j}_0^2(Qu)\sin\alpha \, \mathrm{d}\alpha\,\mathrm{d}R'
+F(Q,R,\epsilon,\alpha) &= \frac{\mathrm{d}}{\mathrm{d}t}\Big[V(t)\,\Phi\big(Qr(t,\alpha)\big)\Big]_{t=0} \nonumber\\
+ &= V'\,\Phi(u) + 3V\frac{r'}{r}\Big(\mathrm{j}_0(u)-\Phi(u)\Big) \nonumber\\
+ &= \frac{4\pi}{3}R^2\Bigg[(1+2\epsilon)\,\Phi(u) \nonumber\\
+ &\qquad + \frac{3\epsilon\left(\epsilon\cos^2\alpha+\sin^2\alpha\right)}{\sin^2\alpha+\epsilon^2\cos^2\alpha}\Big(\mathrm{j}_0(u)-\Phi(u)\Big)\Bigg] \\
+u &= QR\sqrt{\sin^2\alpha+\epsilon^2\cos^2\alpha} \nonumber\\
+\Phi(u) &= 3\,\frac{\sin u-u\cos u}{u^3}, \qquad \mathrm{j}_0(u)=\frac{\sin u}{u} \nonumber\\
+P'(Q,R,\epsilon) &=  \int_0^\infty \mathrm{LogNorm}(R',\sigma,1,R) \int_0^{\pi/2} F^2(Q,R',\epsilon,\alpha)\sin\alpha \, \mathrm{d}\alpha\,\mathrm{d}R'
 \label{eq:PprimeEllSh}
 \end{align}
-with $\mathrm{j}_0$ being the regular spherical Bessel function of zeroth order.
+with $V=\frac{4\pi}{3}\epsilon R^3$, $V'=\frac{4\pi}{3}R^2(1+2\epsilon)$ (volume per thickness of this thin shell) and
+$rr'=R^2(\epsilon\cos^2\alpha+\sin^2\alpha)$. $F(0)=V'$, so that $P'(Q\to 0)=V'^2$ for $\sigma=0$. For $u<0.1$, $\Phi$ and
+the cancelling difference $\mathrm{j}_0-\Phi$ are evaluated by their Taylor series. For a sphere ($\epsilon=1$),
+$F=4\pi R^2\mathrm{j}_0(QR)$.
 
 \vspace{5mm}
 
@@ -1152,6 +1164,12 @@ with $\mathrm{j}_0$ being the regular spherical Bessel function of zeroth order.
   \item This structure factor is supposed to be combined with a form factor of local planar objects which are implemented as form factor plugins
 under "\texttt{[by plugin|thin obj.|Pcs(Q): local planar obj.]}".
 \item The structure factor already has a log-normal width distribution for one parameter included.
+\item Until 2026 the amplitude was $\mathrm{S}(R,\epsilon)\,\mathrm{j}_0(u)$, the thin limit of a shell whose thickness grows
+in proportion to the radius, with the surface $\mathrm{S}$ of the spheroid. For $\epsilon\neq 1$ this differed from the
+form factor \texttt{Ellipsoidal Shell} with a thin shell by up to a factor of 2 near the minima. The present amplitude
+agrees with it to $\mathcal{O}(t/R)$. Compared with the exact amplitude of a layer of uniform thickness on the spheroid
+(a surface integral for every orientation, 50--360 times slower) it is within 3\,\% for $0.5\leq\epsilon\leq 1.25$ and
+within about 10\,\% ($\epsilon=0.3$, 2) to 16\,\% ($\epsilon=3$) near the first minimum.
 \end{itemize}
 
 \begin{figure}[htb]
@@ -1418,6 +1436,10 @@ E = \sqrt{1-\left(\frac{l_bQ}{3}\right)^2} \quad \text{and} \quad F = \sqrt{\lef
 under "\texttt{[by plugin|thin obj.|Pcs(Q): local cylindrical obj.]}".
 \item The equivalent solution of J.S. Pedersen \cite{Pedersen96Macrom} would be the expressions of wormlike structures without excluded volume effects.
   \item scattering function is normalized to $P'(Q,L,l_b) \xrightarrow[Q\rightarrow 0]{} L^2$
+  \item Beyond $Q=10\pi/l_b$ (for $L>l_b$, else $10\pi/L$) the asymptote
+  \[ \frac{P'}{L^2} \simeq \frac{\pi}{L\sqrt{Q^2-9/l_b^2}} - \frac{2}{(QL)^2} \]
+  is used, which follows from $\int_0^\infty \sin(Fz)/\sinh(z)\,\mathrm{d}z=\frac{\pi}{2}\tanh\frac{\pi F}{2}$ and the end
+  term of a rod (relative error $<2\times 10^{-4}$ at the switch; until 2026 $\pi/(QL)$, up to 2\,\% off).
 \end{itemize}
 
 \begin{figure}[htb]
@@ -1708,7 +1730,7 @@ q_0 &=
 R_G^2 &=
 \begin{cases}
 \frac{Ll_B}{6} & \mbox{for~} L > 4l_B \wedge \mbox{without excl. vol.} \\
-\frac{Ll_B}{6} f\left(\frac{L}{l_B}\right) & \mbox{for~} L > 4l_B \wedge \mbox{with excl. vol.} \\
+\frac{Ll_B}{6} \alpha^2\left(\frac{L}{l_B}\right) & \mbox{for~} L > 4l_B \wedge \mbox{with excl. vol.} \\
 \frac{Ll_B}{6} f\left(\frac{L}{l_B}\right)& \mbox{for~} L\leq 4l_B \wedge \mbox{without excl. vol.}\\
 \frac{Ll_B}{6} f\left(\frac{L}{l_B}\right)\alpha^2\left(\frac{L}{l_B}\right) & \mbox{for~} L\leq 4l_B \wedge \mbox{with excl. vol.}\\
 \end{cases} \\
@@ -1721,7 +1743,9 @@ a_4/\left(\frac{L}{l_B}\right)^{p_3} & \mbox{for~} L > 10l_B \wedge \mbox{with e
 1 & \mbox{ otherwise}\\
 \end{cases}
 \end{align}
-with  $a_3=2.02$, $a_4=3.06$, and $p_3=0.44$.
+with  $a_3=2.02$, $a_4=3.06$, and $p_3=0.44$. For $L>4l_B$ with excluded volume $R_G^2=\alpha^2Ll_B/6$ follows
+\cite{Pedersen96Macrom,Chen2006}; until 2026 \SASfit used $\alpha^2$ times the Benoit-Doty $R_G^2$ (method 1,
+\cite{Pedersen2004}), up to 22\,\% different at $L=5l_B$.
 \begin{align}
 S(Q,L,l_B) &= L^2
 \begin{cases}
@@ -1929,7 +1953,7 @@ In this form factor the cross section term of a lipid bilayer (eq.\ \ref{eq:PcsB
 \begin{description}
 \item[\texttt{t}] most probable layer distance between layer centers $t$
 \item[\texttt{sigma\_t}] width of distance distribution $\sigma_t$
-\item[\texttt{R0}] most probable disc radius $R_0$
+\item[\texttt{R0}] most probable equatorial radius $R_0$ of the ellipsoidal shell $(R_0,R_0,\epsilon R_0)$
 \item[\texttt{sigma\_R0}] width of radii distribution $\sigma_{R_0}$
 \item[\texttt{epsilon}] stretching factor
 \item[\texttt{dummy}] not used
@@ -1945,7 +1969,7 @@ In this form factor the cross section term of a lipid bilayer (eq.\ \ref{eq:PcsB
 \subsubsection{EllSh+SD+homoXS} ~\\
 
 \noindent
-In this form factor the cross section term of a homogeneous plate (eq.\ \ref{eq:PcsHomogeneousPlate}) is combined with a shape factor of a thin ellipsoidal shell (eq.\ \ref{eq:PprimeEllSh}).
+In this form factor the cross section term of a homogeneous plate (eq.\ \ref{eq:PcsHomogeneousPlate}) is combined with a shape factor of a thin ellipsoidal shell (eq.\ \ref{eq:PprimeEllSh}). The volume (\texttt{\_v}) is that of the thin shell, $V'R_0^2\,t=\frac{4\pi}{3}(1+2\epsilon)R_0^2\,t$, averaged over the distributions.
 
 \vspace{5mm}
 
@@ -1954,7 +1978,7 @@ In this form factor the cross section term of a homogeneous plate (eq.\ \ref{eq:
 \begin{description}
 \item[\texttt{t}] most probable layer thickness $t$
 \item[\texttt{sigma\_t}] width of thickness distribution $\sigma_t$
-\item[\texttt{R0}] most probable disc radius $R_0$
+\item[\texttt{R0}] most probable equatorial radius $R_0$ of the ellipsoidal shell $(R_0,R_0,\epsilon R_0)$
 \item[\texttt{sigma\_R0}] width of radii distribution $\sigma_{R_0}$
 \item[\texttt{epsilon}] stretching factor
 \item[\texttt{dummy}] not used

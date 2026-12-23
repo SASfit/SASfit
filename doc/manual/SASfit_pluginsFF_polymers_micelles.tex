@@ -357,8 +357,8 @@ I_\text{Star}(Q,R_G,f)= I_0 \frac{2}{f\nu^2}
 \end{align}
 with $\DS u=R_G^2Q^2$, $\DS \nu=\frac{uf}{3f-2}$ and $\DS
 \lim_{Q=0}I_\text{Star}(Q,R_G,f)=I_0$. $f$
-denotes the number of arms and $R_G$ the Guinier radius of a
-single arm.
+denotes the number of arms and $R_G$ the radius of gyration of the whole star (the Guinier
+expansion is $1-Q^2R_G^2/3$). The radius of gyration of a single arm is $R_{G,\mathrm{arm}}^2=fR_G^2/(3f-2)$.
 
 \vspace{5mm}
 
@@ -401,10 +401,11 @@ single arm.
 
 \begin{align}
  P_\mathrm{star}(Q) &= I_0/f\left(P_\mathrm{sb} + (f-1)P_\mathrm{ib} \right) \\
- P_\mathrm{sb} &= 2 \mathrm{Si}(qL)/(qL)-\mathrm{j}_0(qL/2) \\
+ P_\mathrm{sb} &= 2 \mathrm{Si}(qL)/(qL)-\mathrm{j}_0^2(qL/2) \\
  P_\mathrm{ib} &= \left( \mathrm{Si}(qL)/(qL)\right)^2
 \end{align}
 with $\mathrm{j}_0(x)=\frac{\sin(x)}{x}$ being the spherical Bessel function of first kind and zero order.
+The radius of gyration of the star is $R_G^2=L^2(4f-3)/(12f)$.
 
 \vspace{5mm}
 
@@ -457,22 +458,21 @@ K &= \frac{\langle r^4\rangle}{\langle r^2\rangle^2} \\
 \langle r^2\rangle &= \frac{l_b^2}{2} \left(x-\left(1-e^{-x}\right)\right)\\
 \langle r^4\rangle &= \frac{l_b^4}{4} \left\{\frac53 x^2 -\frac{52}{9}x-\frac{2}{27}\left(1-e^{-3x}\right)+8\left(1-e^{-x}\right)-2xe^{-x}\right\}
 \end{align}
-The radius of gyration of a star polymer with semi-flexible arms is \cite{Mansfield1980,Huber1989}
+The radius of gyration of a star polymer with semi-flexible (Kratky-Porod) arms follows from the radius of
+gyration $R_{g,\mathrm{arm}}$ of one arm and the mean square distance of points on different arms
+\cite{Mansfield1980,Huber1989}:
 \begin{align}
-\begin{split}
-R_\mathrm{G} &=
-\Bigg[(3f - 2)\frac{2L}{3l_b} + 1 - 2f +
-   \frac{l_b}{L} + 2(f - 1)\frac{l_b}{2L} x_1 \\
-   & -2\left(\frac{l_b}{2L}\right)^2 x_1 + \left(1 - x_1\frac{l_b}{2L}\right)^2\Bigg]\frac{l_b^2}{4f}
-\end{split} \\[3mm]
-x_1 &= 1-\exp\left(-2L/l_b\right)
+R_\mathrm{G}^2 &= \frac{R_{g,\mathrm{arm}}^2}{f} + \frac{f-1}{fL}\,\frac{l_b^3}{4}\left(\frac{X^2}{2}-X+1-e^{-X}\right),
+\qquad X = \frac{2L}{l_b} \\
+R_{g,\mathrm{arm}}^2 &= \frac{Ll_b}{6}-\frac{l_b^2}{4}+\frac{l_b^3}{4L}-\frac{l_b^4}{8L^2}\left(1-e^{-2L/l_b}\right)
 \end{align}
 The limiting cases
 \begin{align}
-\lim_{l_b\to\infty} R_\mathrm{G} &= L^2/3 \\
-\lim_{l_b\to 0} R_\mathrm{G} &= \frac{3f-2}{6f} Ll_b
+\lim_{l_b\to\infty} R_\mathrm{G}^2 &= \frac{4f-3}{12f}L^2 \\
+\lim_{l_b\to 0} R_\mathrm{G}^2 &= \frac{3f-2}{6f} Ll_b
 \end{align}
-correspond to the cases of a star with rigid rod and a star with Gaussian arms.
+correspond to the cases of a star with rigid rods and a star with Gaussian arms. (Earlier versions of this manual
+gave an expression which did not reproduce these limits.)
 
 \vspace{5mm}
 
@@ -504,9 +504,10 @@ In \cite{Hammouda2016} the star form factor including excluded volume effects ta
  P_\mathrm{star}(q) &= I_0/f\left(P_\mathrm{sb}(q,R_G) + (f-1)P_\mathrm{ib}(q,R_G) \right) \\
  P_\mathrm{sb}(q,R_G) &= \frac{1}{\nu U^{\frac{1}{2\nu}}}\gamma\left(\frac{1}{2\nu},U\right) -
  \frac{1}{\nu U^{\frac{1}{\nu}}}\gamma\left(\frac{1}{\nu},U\right)\\
- P_\mathrm{ib} &= 2P_\mathrm{sb}(q,2^{2\nu}R_G)-P_\mathrm{sb}(q,R_G)
+ P_\mathrm{ib} &= 2P_\mathrm{sb}(q,2^{\nu}R_G)-P_\mathrm{sb}(q,R_G)
 \end{align}
-with $\gamma(d,U)$ being the lower incomplete gamma-function and the definition of $U$ as
+with $\gamma(d,U)$ being the lower incomplete gamma-function and the definition of $U$ as (a chain of two arms has
+$2^{2\nu}$ times the mean square size of one arm, hence the radius $2^\nu R_G$ in $P_\mathrm{ib}$)
 \begin{align}
 \gamma(d,U) &= \int_0^U \exp(-t) t^{d-1}\mathrm{d}t \\
 U &= q^2R_G^2\frac{(2\nu+1)(2\nu+2)}{6}
@@ -552,7 +553,8 @@ I_\text{PolydisperseStar}(Q) &= I_0
 \frac{1+\frac{u^2}{3 f}}{\left(1+\frac{u^2(f +1)}{6 f }\right)^2}
 \end{align}
 where $f$ is the number of arms and $u^2 = \langle R_g^2 \rangle_z \,Q^2$, where
-$\langle R_g^2 \rangle_z$ is the $z$-average radius of gyration squared of an arm.
+$\langle R_g^2 \rangle_z$ is the $z$-average radius of gyration squared of the star (the Guinier expansion is
+$1-Q^2\langle R_g^2 \rangle_z/3$).
 
 \vspace{5mm}
 
@@ -646,7 +648,9 @@ I_\text{DozierStar2}(Q,I_0,R_G,f,\nu)=
     \frac{\sin(\mu\arctan(Q\xi))}{(1+Q^2\xi^2)^{\mu/2}} \nonumber
 \Biggr)
 \end{align}
-with $\mu=1/\nu-1$ and $\xi=2R_G/\sqrt{f}$.
+with $\mu=1/\nu-1$ and $\xi=2R_G/\sqrt{f}$. For $Q\to 0$ the blob term tends to $\Gamma(\mu)\,\mu=\Gamma(1+\mu)$,
+so that $I_\text{DozierStar2}(0) = I_0\left(f-1+\Gamma(1+\mu)\right)/f$ (equal to $I_0$ only for $\nu=1/2$; until 2026
+\SASfit returned $I_0$ at $Q=0$, which made the curve discontinuous there).
 \begin{align}
 I_0      & : \text{scale parameter} \nonumber \\
 R_G      & : \text{radius of gyration of the star} \nonumber \\
@@ -699,8 +703,9 @@ The classical form factor of Casassa for a flexible ring polymer following Gauss
 P_{1r}(q) & = \sqrt{\frac{2}{u_{1r}^2}} D\left[ \sqrt{\frac{u_{1r}^2}{2}} \right] \\
 u_{1r}^2 &= q^2R^2_{g,1r} \\
 R^2_{g,1r} &= \frac{b^2N}{12} \\
-D(X) &= \exp\left(X^2\right) \int_0^X \exp(t^2)\, \mathrm{d}t
+D(X) &= \exp\left(-X^2\right) \int_0^X \exp(t^2)\, \mathrm{d}t
 \end{align}
+$D(X)$ is Dawson's integral. For $q\to 0$, $P_{1r}\to 1-q^2R^2_{g,1r}/3$, and for large $q$, $q^2R^2_{g,1r}P_{1r}\to 1$.
 
 For ring polymers in a poor or very good solvent show excluded volume effects for which Bloomfeld and Zimm \cite{Bloomfield1966,Bensafi2000,Goosen2015} have calculated the radius of gyration. The corresponding scattering function can be found in \cite{Bensafi2000}.
 \begin{align}\label{eq:rinpolymerBZ}
@@ -711,9 +716,9 @@ For ring polymers in a poor or very good solvent show excluded volume effects fo
 \end{align}
 
 
-Bensafi et al.\  \cite{Bensafi2000} also have given a semi-empirical description of a ring polymer with excluded volume effects
+Bensafi, Maschke and Benmouna (BMB) \cite{Bensafi2000} also have given a semi-empirical description of a ring polymer with excluded volume effects
 \begin{align}\label{eq:rinpolymerBMB}
-  P_{BMP,1r}(q) &= 2 \int_{0}^{1}(1-x)\exp\left(-\mu (1-x)^{1+\epsilon}x^{1+\epsilon}\right)\mathrm{d}x \\
+  P_{BMB,1r}(q) &= 2 \int_{0}^{1}(1-x)\exp\left(-\mu (1-x)^{1+\epsilon}x^{1+\epsilon}\right)\mathrm{d}x \\
   \mu &= \frac{q^2 R^2_{g,1r}}{6 K_{BMB}} \\
   K_{BMB} &= \int_0^1 (1-X)^{2+\epsilon}X^{1+\epsilon} \mathrm{d}X \\
   \epsilon &= 2\nu-1
@@ -774,12 +779,12 @@ Bensafi et al.\  \cite{Bensafi2000} also have given a semi-empirical description
 P_{mr}(q) & = I_0\left(\frac{P_{1r}(q)}{m} + \frac{2}{m^2}P_{1r}^2(q)\sum_{j=1}^{m-1}(m-j)\exp\left(-\frac{q^2R^2_{g,1r}}{2}(j-1)\right)\right) \\
 P_{1r}(q) & = \sqrt{\frac{2}{u_{1r}^2}} D\left[ \sqrt{\frac{u_{1r}^2}{2}} \right] \\
 u_{1r}^2 &= q^2R^2_{g,1r} \\
-R^2_{g,1r} &= \sqrt{\frac{b^2N}{12}} \\
-D(X) &= \exp\left(X^2\right) \int_0^X \exp(t^2)\, \mathrm{d}t
+R^2_{g,1r} &= \frac{b^2N}{12} \\
+D(X) &= \exp\left(-X^2\right) \int_0^X \exp(t^2)\, \mathrm{d}t
 \end{align}
 The above formula is defined for integer values of $m$ larger or equal 1. For non-integer values of $m$ a mixture between $\lfloor m\rfloor$ and $\lfloor m\rfloor+1$ is assumed where $\lfloor m \rfloor$ denotes the greatest integer less than or equal to $m$. (\texttt{\texttt{floor}}-function). We finally get
 \begin{align}
-P_r{q} &= (1-w)P_{\lfloor m\rfloor r}(q) + w P_{(\lfloor m\rfloor+1) r}(q)
+P_{mr}(q) &= (1-w)P_{\lfloor m\rfloor r}(q) + w P_{(\lfloor m\rfloor+1) r}(q)
 \end{align}
 with $w=m-\lfloor m\rfloor$.
 
@@ -789,7 +794,8 @@ with $w=m-\lfloor m\rfloor$.
 \uline{Input Parameters for model \texttt{mMemberedTwistedRing}:}
 \begin{description}
 \item[\texttt{R\_G,1r}] radius of gyration $R_{G,1r}$ of one of $m$ loop
-\item[\texttt{m}]  number of twists $m$
+\item[\texttt{m}] number of twists $m$
+\item[\texttt{dummy}] not used
 \item[\texttt{I0}] forward scattering $I_0$
 \end{description}
 
@@ -820,8 +826,8 @@ with $w=m-\lfloor m\rfloor$.
 P_{mr}(q) & = \frac{I_0}{m}\left(P_{1r}(q) + (m-1)P_{1r}^2(q)\right) \\
 P_{1r}(q) & = \sqrt{\frac{2}{u_{1r}^2}} D\left[ \sqrt{\frac{u_{1r}^2}{2}} \right] \\
 u_{1r}^2 &= q^2R^2_{g,1r} \\
-R^2_{g,1r} &= \sqrt{\frac{b^2N}{12}} \\
-D(X) &= \exp(X^2) \int_0^X \exp(t^2)\, \mathrm{d}t
+R^2_{g,1r} &= \frac{b^2N}{12} \\
+D(X) &= \exp(-X^2) \int_0^X \exp(t^2)\, \mathrm{d}t
 \end{align}
 
 \vspace{5mm}
@@ -830,7 +836,8 @@ D(X) &= \exp(X^2) \int_0^X \exp(t^2)\, \mathrm{d}t
 \uline{Input Parameters for model \texttt{DaisyLikeRing}:}
 \begin{description}
 \item[\texttt{R\_G,1r}] radius of gyration $R_{G,1r}$ of one of $m$ loop
-\item[\texttt{m}]  number of loops $m$
+\item[\texttt{m}] number of loops $m$
+\item[\texttt{dummy}] not used
 \item[\texttt{I0}] forward scattering $I_0$
 \end{description}
 
@@ -898,7 +905,7 @@ This second form factor for a semi-flexible polymer  according to \cite{Pedersen
 \subsubsection{wormlike polymer (PS3)}
 \label{sect:ffWorm(PS3)}
 ~\\
-This third form factor for a semi-flexible polymer without excluded volume effects according to \cite{Pedersen96Macrom} is given in eq.\ \ref{eq:PprimePS3} for both without and with excluded volume effects. The form factors is normalized to $I(Q=0)=I_0$.
+This third form factor for a semi-flexible polymer without excluded volume effects according to \cite{Pedersen96Macrom} is given in eq.\ \ref{eq:PprimePS3} for both without and with excluded volume effects. The form factors is normalized to $I(Q=0)=I_0$. With excluded volume effects and $L>4l_B$ the radius of gyration is $R_G^2=\alpha^2(L/l_B)\,Ll_B/6$ \cite{Pedersen96Macrom,Chen2006}.
 
 \vspace{5mm}
 
@@ -982,19 +989,65 @@ Polymers can be synthesized in a large variety of architectures, like architectu
 \subsubsection{random $f$-functional polycondensates}
 \label{sect:ff_functional_homopolycondensates}
 ~\\
-\cite{Kajiwara1970,Burchard2015,Burchard2015a,Burchard1977}
+Randomly branched polycondensates of $f$-functional monomers (units) are described by the cascade theory
+\cite{Kajiwara1970,Burchard1977,Burchard}. $f$ is the functionality, $\alpha$ the fraction of functionalities which
+have reacted, and $\sigma^2$ the mean-square distance between two units directly connected by a link. With
+$\varphi = \exp(-q^2\sigma^2/6)$, the Fourier transform of a Gaussian link, the exact z-averaged particle scattering
+factor and radius of gyration are \cite[eqs.\ 17, 20]{Kajiwara1970}
 \begin{align}\label{eq:f-functionalHomoPolym}
-  I_{f-\mathrm{pc}} &= \frac{I_0}{1+R_g^2q^2/3} \\
-  R_g^2 &= \frac{1}{2}\sigma^2 \left(\frac{\alpha(f-1)}{1-\alpha(f-1)}+\frac{\alpha}{1+\alpha}\right)
+I_{f-\mathrm{pc},1}(q) &= I_0\,\frac{1+\alpha\varphi}{1-\alpha(f-1)\varphi}\,\frac{1-\alpha(f-1)}{1+\alpha} \\
+R_g^2 = \langle S^2\rangle_z &= \frac{\sigma^2 f\alpha}{2(1+\alpha)\left(1-\alpha(f-1)\right)}
+= \frac{1}{2}\sigma^2 \left(\frac{\alpha(f-1)}{1-\alpha(f-1)}+\frac{\alpha}{1+\alpha}\right)
 \end{align}
-where $f$ is the functionality, $\alpha$ the fraction of functionalities which have reacted and $\sigma^2$ may be defined as the mean-square distance between two units directly connected by a link.
+The intensity diverges at the gel point $\alpha_c = 1/(f-1)$. At large $q$ only the self term of the units survives,
+$I\to I_0/\mathrm{DP}_w = I_0(1-\alpha(f-1))/(1+\alpha)$, with the weight average degree of polymerisation
+$\mathrm{DP}_w$. Zimm's approximation, a straight line in the Zimm plot, is
+\begin{align}
+I_{f-\mathrm{pc},0}(q) &= \frac{I_0}{1+R_g^2q^2/3}
+\end{align}
+Two further variants (\texttt{type} 2 and 3) are \SASfit's own heuristics for excluded volume: an average of the
+factor $\exp(-(q\sigma)^2n^{2\nu}/6)$ of a path of $n$ units ($\nu=0.588$) over an exponential distribution of path
+lengths,
+\begin{align}
+I_{f-\mathrm{pc},2}(q) &= I_0\int_0^\infty (1-\alpha_s)\,e^{-(1-\alpha_s)n}\,
+\exp\left(-\frac{(q\sigma)^2 n^{2\nu}}{6}\right)\mathrm{d}n, \qquad \alpha_s = \alpha(1-f)
+\end{align}
+and type 3 the same with $n^{2.18\nu}$ and the denominator 6.2.
+
+\noindent \uline{Input Parameters for model \texttt{f-functional polycondensate}:}\\
+\begin{description}
+\item[\texttt{sigma}] rms length $\sigma$ of one link
+\item[\texttt{f}] functionality $f$ of the monomers, $f>1$
+\item[\texttt{alpha}] extent of reaction $\alpha$, $0\leq\alpha<1/(f-1)$
+\item[\texttt{I0}] forward scattering $I_0$
+\item[\texttt{type}] 0: Zimm form, 1: cascade theory (exact), 2, 3: excluded volume variants
+\end{description}
 
 ~\\
 \subsubsection{hyperbranched polymer: fractal approach}
 \label{sect:ffhyperbranched_fractal}
 ~\\
+For unperturbed hyperbranched chains Burchard derived
+$P_\mathrm{hb}(u) = (1 + C u^2/3)/\left[1 + (C+1)u^2/6\right]^2$ with $u=qR_g$, the ratio of a Debye-Bueche term and
+the particle scattering factor of polydisperse linear chains. In a good solvent both are replaced by the corresponding
+fractal functions (Fourier transforms of $r^{d-3}e^{-r/\xi}$) \cite[eqs.\ 12-13]{Burchard2004}:
+\begin{align}
+I_\mathrm{hb}(q) &= I_0\,\frac{P_\mathrm{DB}(q\xi_b)}{P_\mathrm{lin}(q\xi_l)}, \qquad P_\mathrm{DB} = P_\mathrm{lin}^2\\
+P_\mathrm{lin}(x) &= \frac{\sin\left[(d-1)\arctan x\right]}{(d-1)\,x\,(1+x^2)^{(d-1)/2}} \\
+\xi_b^2 &= \frac{C+1}{d(d+1)}R_g^2, \qquad \xi_l^2 = \frac{2C}{d(d+1)}R_g^2
+\end{align}
+The correlation lengths are chosen so that the initial slope is $-R_g^2/3$ for all $d$ and $C$. $d=2$ gives
+$P_\mathrm{hb}$, $C=1$ polydisperse linear chains and $C=0$ the Debye-Bueche structure. At large $q$,
+$I\propto q^{-d}$ for $C>0$ and $q^{-2d}$ for $C=0$. For $d\to 1$ the limit
+$\arctan(x)/x\left[1-\frac{d-1}{2}\ln(1+x^2)\right]$ is used.
 
-\cite{Burchard2004}
+\noindent \uline{Input Parameters for model \texttt{hyperbranched polymer (fractal)}:}\\
+\begin{description}
+\item[\texttt{Rg}] radius of gyration $R_g$ of the molecule
+\item[\texttt{d}] fractal dimension $d$ (2: $\theta$-solvent, $\simeq 1.7$: good solvent), $1\leq d\leq 3$
+\item[\texttt{C}] branching parameter $C$ ($1/C$ branching points per molecule), $0\leq C\leq 1$
+\item[\texttt{I0}] forward scattering $I_0$
+\end{description}
 
 
 ~\\
@@ -1002,8 +1055,9 @@ where $f$ is the functionality, $\alpha$ the fraction of functionalities which h
 volume interaction}
 \label{sect:ffhyperbranched_exvol}
 ~\\
-
-\cite{Burchard2015,Burchard2015a}
+Hyperbranched $AB_2$ polymers perturbed by excluded volume have been discussed in \cite{Burchard2015,Burchard2015a}.
+No separate plugin is available; the fractal approach of sec.\ \ref{sect:ffhyperbranched_fractal} with $d\simeq 1.7$
+describes the good solvent case.
 
 ~\\
 \subsubsection{comb}
@@ -1021,7 +1075,7 @@ The form factor of a regular comb reads as \cite{Casassa1966,von_Ferber_2013}
 with
 \begin{align}
   x & = q^2a^2 \\
-  a^2 = N l_b^2 /6 \\
+  a^2 &= N l_b^2 /6 \\
   N &= N_0+\zeta n_\zeta \\
   \lambda &= N_0/N
 \end{align}
@@ -1054,9 +1108,9 @@ In fig.\ \ref{fig:comb} The scattering intensity of am comb with 10 branches is 
 
 \noindent \uline{Input Parameters for models \texttt{comb (regular)}, \texttt{comb (random)}, and \texttt{comb} \texttt{(heterogeneous)}:}\\
 \begin{description}
-\item[\texttt{a}] radius of gyration of a linear chain with the same number of polymer units $a$ as the comb
-\item[\texttt{zeta}] functionality or number of branches $\zeta$
-\item[\texttt{lambda}] density of side chains $\lambda$
+\item[\texttt{a}] radius of gyration $a$ of a linear chain with the same total number of segments as the comb (not the radius of gyration of the comb)
+\item[\texttt{zeta}] functionality or number of side chains $\zeta$
+\item[\texttt{lambda}] fraction $\lambda=N_0/N$ of the segments in the backbone
 \item[\texttt{I0}] forward scattering $I_0$
 \end{description}
 
@@ -1065,6 +1119,9 @@ In fig.\ \ref{fig:comb} The scattering intensity of am comb with 10 branches is 
 \item $0\leq \lambda \leq 1$
 \item $\zeta > 1$
 \item $a>0$
+\item The regular comb is identical to a comb of Gaussian chains with $\zeta+1$ backbone sections of equal length
+and $\zeta$ side chains, built with the scattering equation formalism (agreement to $10^{-14}$).
+\item For $\lambda=1$ all models reduce to the Debye function of a linear chain.
 \end{itemize}
 
 ~\\
@@ -1130,6 +1187,47 @@ P_\textrm{cs}^{\mathstack{\text{\tiny emp}}{\text{\tiny sim}}} (q) = \left[2\pi\
 \item $0< R_1 \ll R_2 $
 \item $x_1 > 0$
 \item $x_2 > 0$
+\end{itemize}
+
+~\\
+\subsubsection{ideal dendrimer}
+\label{sect:ideal_dendrimer}
+~\\
+A tri-functional dendrimer of Gaussian segments of equal length \cite{Burchard1982,Hammouda1992,Jura_2023}: three
+branches start at the core, and every segment ends in a branching point from which two further segments grow, up to
+$g$ shells. With $g$ shells the molecule has $n = 3(2^g-1)$ segments ($g=1$: star of three arms; $g=2,\ldots,10$:
+9, 21, 45, 93, 189, 381, 765, 1533, 3069 segments; $g=0$: linear chain). The parameter $a$ is the radius of gyration
+of the linear chain of all $n$ segments, so one segment has the Debye variable $v=q^2a^2/n$. Summing over all pairs of
+segments gives
+\begin{align}
+I_\mathrm{dendr}(q) &= \frac{I_0}{n^2}\left[2n\,g(v) + h(v)^2\sum_{d\geq 0} N_d\,e^{-dv}\right] \\
+g(v) &= \frac{e^{-v}-1+v}{v^2}, \qquad h(v) = \frac{1-e^{-v}}{v}
+\end{align}
+where $N_d$ is the number of ordered pairs of different segments with $d$ segments between them. Counting the pairs
+through their lowest common branch point ($l_i$, $l_j$: shells of the two segments, $m$: shell of the branch point)
+gives
+\begin{align}
+N_d = \sum_{l_i,l_j=1}^{g}\Bigg[ & 6\cdot 2^{l_j-1}\,\delta_{d,\,l_j-l_i-1}\big|_{l_j>l_i}
+ + 6\cdot 2^{l_i+l_j-2}\,\delta_{d,\,l_i+l_j-2} \nonumber\\
+ & + \sum_{m=1}^{\min(l_i,l_j)-1} 3\cdot 2^{l_i+l_j-m-2}\,\delta_{d,\,l_i+l_j-2m-2}\Bigg]
+\end{align}
+$N_d/2$ equals the path counts of Jura and Bishop \cite[Table I]{Jura_2023}. The ratio
+$R_{g,\mathrm{dendr}}^2/a^2$ is 1, 0.7778, 0.6049, 0.4415, 0.3051, 0.2009, 0.1271, 0.0777, 0.0462, 0.0269, 0.0153
+for $g=0,\ldots,10$. Non-integer values of $g$ interpolate linearly between $\lfloor g\rfloor$ and
+$\lfloor g\rfloor+1$. Jura's generation $G$ corresponds to $g-1$.
+
+\noindent \uline{Input Parameters for model \texttt{ideal dendrimer}:}\\
+\begin{description}
+\item[\texttt{a}] radius of gyration $a$ of the linear chain of all $n$ segments
+\item[\texttt{dummy}] not used
+\item[\texttt{g}] number of branching shells $g$, $0\leq g\leq 10$
+\item[\texttt{I0}] forward scattering $I_0$
+\end{description}
+
+\noindent\uline{Note:}
+\begin{itemize}
+\item Until 2026 the implementation used tabulated closed forms which skipped the dendrimer with 45 segments, so that
+$g=4,\ldots,9$ were in fact the dendrimers with 5 to 10 shells.
 \end{itemize}
 
 ~\\

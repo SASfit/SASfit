@@ -33,7 +33,7 @@ scalar sasfit_ff_ellip_rwbrush_rc(scalar q, sasfit_param * param)
 
 	V[RC]		= V[PARAM0];
 	V[V_CORE]	= V[PARAM1];
-	SASFIT_CHECK_COND1((V[V_CORE] < 0.0), param, "V_core(%lg) < 0",V[V_CORE]);
+	SASFIT_CHECK_COND1((V[V_CORE] < 0.0), caller, "V_core(%lg) < 0",V[V_CORE]);	// param is the local copy here
 	V[R] = V[RC];
 	V[NAGG] = 4./3.*M_PI*V[R]*V[R]*V[R]*V[EPSILON]*(1.0-V[XSOLV_CORE])/V[V_CORE];
 

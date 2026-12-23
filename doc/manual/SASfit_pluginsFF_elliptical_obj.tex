@@ -136,7 +136,7 @@ The Gamma-distribution or Schulz-Zimm (Flory) distribution in section \ref{sec:S
 \end{align}
 \begin{multline}
 \label{eq:spheroid_GD}
-  I(q) = \Delta\eta^2 \int_0^1 \frac{8\nu^2}{(qt)^6} \Bigg((A-1) k (k+1)  \left(C^{-\frac{k}{2}-1} \cos (B (k+2))+1\right) \\
+  I(q) = \Delta\eta^2 \int_0^1 \frac{8\pi^2\nu^2}{(qt)^6} \Bigg((A-1) k (k+1)  \left(C^{-\frac{k}{2}-1} \cos (B (k+2))+1\right) \\
                            -2 k qt\theta C^{-\frac{k}{2}-\frac{1}{2}} \sin (B(k+1))-C^{-k/2} \cos (B k)+1\Bigg) \mathrm{d}y
 \end{multline}
 with
@@ -175,6 +175,8 @@ sphere, and $\nu>1$ a prolate ellipsoids. The plot show both the analytically in
 
 \uline{Note:}
 \begin{itemize}
+\item The prefactor of eq.\ \ref{eq:spheroid_GD} is $8\pi^2\nu^2$ ($\pi^2$ was missing in earlier versions of this
+manual).
 \item the width parameter needs to be larger than 1, $k>1$. The most probable size and the size parameter $\theta$ are related by $R_\mathrm{e} = (k-1) \theta$ and the variance of the distribution is $\sigma^2 = k \theta^2$
 \item The stretching factor $\nu$ needs to be a nonzero positive number $\nu>0$ as well as the equatorial axis $R_\mathrm{e}>0$.
 \item compared to the numerical integration over the size distribution this analytical one is especially much faster for large $q$-values which is in the numerical variant an integration over an oscillating function and numerically more demanding.

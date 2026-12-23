@@ -10,7 +10,7 @@
 \end{center}
 \caption{Sphere with diameter $2R$} \label{fig:Sketch_sphere}
 \end{figure}
-The scattering intensity and scattering amplitude of a homogeneous sphere with a small relative refraction index is given by \cite{Rayleigh1914}
+The scattering intensity and scattering amplitude of a homogeneous sphere with a small relative refraction index is given by \cite{Rayleigh1910}
 \begin{subequations}
 \begin{align} 
 I_\text{Sphere}(Q,R) = K^2(Q,R,\Delta\eta) \label{eq:I_sphere}
@@ -324,27 +324,42 @@ $\int\mathrm{LogNorm}(t_\text{sol};N\!=\!1,\sigma\!=\!0.3,p\!=\!1,R\!=\!10) I(q,
 \label{fig:randomMultiLamellarVesicle}
 \end{figure}
 \begin{align}
-I_\text{RndMLV}(Q) &= \Delta\eta ^2 \sum_{i=1}^{N} F_i^2(q,R_i,t_{sh,i}) \nonumber \\
-&+ \Delta\eta ^2 \sum_{i<j}^{N} 2 F_i(q,R_i,t_{sh,i}) F_j(q,R_j,t_{sh,j}) \frac{\sin qr_{ij}}{qr_{ij}}
+I_\text{RndMLV}(Q) &= \sum_{i=1}^{N} F_i^2(q,R_i,t_{sh,i})
++ \sum_{i<j}^{N} 2 F_i(q,R_i,t_{sh,i}) F_j(q,R_j,t_{sh,j}) \left\langle\frac{\sin qr_{ij}}{qr_{ij}}\right\rangle
 \end{align}
 with
 \begin{subequations}
 \begin{align}
-r_{ij} & = \abs{\mathbf{R}_i-\mathbf{R}_j} \\
-F_i(q,R_i,t_{sol,i}) &= K(q,R_i+t_{sol,i},\Delta\eta)-K(q,R_i,\Delta\eta)\\
+r_{ij} & = \abs{\mathbf{c}_i-\mathbf{c}_j} \\
+F_i(q,R_i,t_{sh,i}) &= K(q,R_i+t_{sh,i},\Delta\eta)-K(q,R_i,\Delta\eta)\\
 K(q,R,\Delta\eta) &= \frac{4}{3}\pi R^3 \Delta\eta \, 3 \frac{\sin qR - qR \cos qR}{(qR)^3}
 \end{align}
 \end{subequations}
-
 \begin{subequations}
 \begin{align}
-R_1 &= \textrm{ran}_{lognormal}\left(\log(R_c),\sigma_{R_c}\right) \\
-\Delta R_{i} &= \textrm{ran}_{gaussian}\left(\sigma_{t_{sol}}\right) \\
-R_i &= R_{i-1}+t_{sh,i-1}+\Delta R_{i}\\
-\mathbf{R}_i &= R_i \; \textbf{ran}_{dir,3D}
-                       \text{ran}_{uniform} \; \Delta t_{sol}
+R_1 &= \textrm{ran}_{lognormal}\left(\log(R_c),\sigma_{c}\right) \\
+t_{sh,i} &= t_{sh}+\textrm{ran}_{gaussian}\left(\sigma_{sh}\right), \qquad
+t_{sol,i} = t_{sol}+\textrm{ran}_{gaussian}\left(\sigma_{sol}\right) \\
+R_i &= R_{i-1}+t_{sh,i-1}+t_{sol,i-1}\\
+\mathbf{c}_{i} &= \mathbf{c}_{i-1} + a_{i-1}\,\textbf{ran}_{dir,3D}, \qquad a_{i} = \textrm{ran}_{uniform}\left(0,\Delta t_{sol}\,t_{sol,i}\right)
 \end{align}
 \end{subequations}
+The centres $\mathbf{c}_i$ of the shells perform a random walk with independent steps, so that the average over the
+displacements is exact,
+\begin{align}
+\left\langle\frac{\sin qr_{ij}}{qr_{ij}}\right\rangle &= \prod_{k=i}^{j-1} D_k, \qquad
+D_k = \frac{\mathrm{Si}(q\,\Delta t_{sol}t_{sol,k})}{q\,\Delta t_{sol}t_{sol,k}}
+\end{align}
+(for $\Delta t_{sol}<0$ the step length is fixed to $\abs{\Delta t_{sol}}t_{sol,k}$ and $D_k=\sin(qa_k)/(qa_k)$; for
+$\Delta t_{sol}=0$ the shells are concentric). The number of shells $N$ follows a log-normal distribution (median $n$,
+width $\sigma_n$), the core radius a log-normal distribution, and the thicknesses truncated Gaussian distributions.
+For $\sigma_{sh}=\sigma_{sol}=0$ the averages over $N$ and $R_c$ are done by quadrature, otherwise the configurations
+are sampled by Monte Carlo. This is the implementation in the plugin \texttt{sphericalshells}
+(\texttt{rnd multilamellar vesicle 2}, 2026). The earlier template of the core library used $t_{sol}$ instead of $t_{sh}$
+as the shell thickness in $F_i$, a wrong index for the displacements, and truncated the size distribution at
+$\pm 2\sigma$. The variant \texttt{rnd multilamellar vesicle} has $N=\lfloor n\rfloor$ equidistant shells
+($t_{sh}$, $t_{sol}$, Gaussian distributions of $R_c$ and $t_{sol}$ averaged by Gauss-Hermite quadrature) and the same
+exact displacement average.
 
 
 \hspace{1mm}\\
@@ -358,7 +373,8 @@ R_i &= R_{i-1}+t_{sh,i-1}+\Delta R_{i}\\
 \item[\texttt{n}] average number of surfactant layers $n$
 \item[\texttt{s\_n}] lognormal distribution of the number of surfactant layers with a width of $\sigma_n$
 \item[\texttt{t\_sol}] average thickness of solvent layer $t_\text{sol}$
-\item[\texttt{s\_sol}] lognormal thickness distribution of solvent layer with a width of $\sigma_\text{sol}$
+\item[\texttt{s\_sol}] Gaussian thickness distribution of solvent layer with a width of $\sigma_\text{sol}$
+\item[\texttt{Dt\_sol}] relative maximum displacement $\Delta t_\text{sol}$ of the shell centres per solvent layer
 \item[\texttt{Deta\_sh}] scattering length density contrast $\Delta\eta$ between surfactant layer and solvent
 \end{description}
 

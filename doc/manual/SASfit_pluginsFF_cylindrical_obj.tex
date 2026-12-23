@@ -415,6 +415,9 @@ I_\text{ellCylShell2}(q) = \frac{2}{\pi}\int_0^{\frac{\pi}{2}} \!\!  \int_0^{\fr
  &  K_\text{ellCyl}\left(q,\eta_\text{core}\mathord-\eta_\text{shell},R,\epsilon,L,0,\phi,\alpha\right) \\
 +&  K_\text{ellCyl}\left(q,\eta_\text{shell}\mathord-\eta_\text{sol},R,\epsilon,L\mathord+2t,t,\phi,\alpha\right) \biggr)^2 \sin(\alpha) \,d\alpha \,d\phi  \nonumber
 \end{align}
+The factor $2/\pi$ and $\sin\alpha\,d\alpha$ make both integrals averages over all orientations (until 2026 the code
+weighted with $\sin\alpha/(4\pi)$ for $\epsilon\neq 1$, i.e.\ about $4\pi$ too small, and jumped at $\epsilon=1$). The
+volume of \texttt{ellCylShell2} includes the caps, $\pi(R+t)(\epsilon R+t)(L+2t)$.
 
 
 \vspace{5mm}
@@ -455,7 +458,7 @@ combined with the structure factor \texttt{P'(Q):Rod}.
 The implemented approximation is the following
 \begin{align}
   I_\text{Long\_ellCylShell}(q) = & P'(q) P_\text{cs}(q) \\
-  P'(q)  = & 2 \frac{\text{Si}(q L)}{qL} - \left(\frac{\sin(qL/2)}{qL/2}\right) \\
+  P'(q)  = & 2 \frac{\text{Si}(q L)}{qL} - \left(\frac{\sin(qL/2)}{qL/2}\right)^2 \\
   \text{Si}(x) & = \int_0^x\!\frac{\sin t}{t}\,\,dt \\
   r(R,\epsilon,t,\phi) &= \sqrt{(R+t)^2\sin^2(\phi)+(\epsilon R+t)^2\cos^2(\phi)}\\
   P_\text{cs}(q)  =  \frac{2}{\pi} \int_0^{\frac{\pi}{2}}& \biggl(

@@ -6,7 +6,7 @@ For charged colloidal dispersions analytical structure factors have been found i
 \begin{align}
 u^\mathrm{Y}(r,K,Z) &= k_BT \begin{cases}
                              \infty, & \mbox{if } 0\leq r < \sigma \\
-                             -\frac{K}{r/\sigma}\exp(-Z (r/\sigma-1)), & r\leq \sigma.
+                             -\frac{K}{r/\sigma}\exp(-Z (r/\sigma-1)), & r\geq \sigma.
                             \end{cases}
 \end{align}
 In the limit of no screening, i.e. $Z=0$ the interaction is a purely Coloumb interaction proportional to $1/r$.
@@ -17,7 +17,7 @@ To describe a short range attractive and long range repulsive interaction Liu et
 \begin{align}\label{eq:SQ2Ypotential}
 \frac{u^\mathrm{2Y}(r,\ldots)}{k_BT} &= \begin{cases}
                              \infty, & \mbox{if }  r < \sigma \\
-                             -K_1\frac{\exp\left(-Z_1 \left(\frac{r}{\sigma}-1\right)\right)}{r/\sigma} -K_2\frac{\exp\left(-Z_2 \left(\frac{r}{\sigma}-1\right)\right)}{r/\sigma}, & r\leq \sigma.
+                             -K_1\frac{\exp\left(-Z_1 \left(\frac{r}{\sigma}-1\right)\right)}{r/\sigma} -K_2\frac{\exp\left(-Z_2 \left(\frac{r}{\sigma}-1\right)\right)}{r/\sigma}, & r\geq \sigma.
                             \end{cases}
 \end{align}
 \begin{figure}[htb]
@@ -63,7 +63,7 @@ The repulsive potential used is that one between two identical spherical macroio
   K&=q\sigma\\
   k_bT&: \mbox{ thermal energy}\\
   \gamma &=\frac{\pi\epsilon_0\epsilon\sigma}{k_BT}\Psi_0^2  \exp(k) \mbox{ dimensionless coupling constant} \\
-  \gamma \exp(-k) & \mbox{  contact potential for macroion pair in unit of $k_B T$}
+  \gamma \exp(-k) & \mbox{  contact potential for macroion pair in unit of $k_B T$} \\
   \Psi_0 &= z e/(\pi\epsilon\epsilon_0 R(2+\kappa R)) \mbox{surface potential of the particle} \\
   \kappa&=1/\lambda \mbox{ inverse screening length with } \kappa^2=4\pi\lambda_B\sum_i n_iz_i\\
   \lambda_B&= \frac{e^2}{4\pi\epsilon_0\epsilon_r k_BT} \mbox{ Bjerrum length}

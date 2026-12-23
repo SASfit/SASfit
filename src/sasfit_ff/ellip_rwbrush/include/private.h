@@ -30,6 +30,7 @@
 
 #include <gsl/gsl_math.h>
 #include <gsl/gsl_sf.h>
+#include <string.h>
 #include "../../include/sasfit_ff_utils.h"
 #include "utils.h"
 
@@ -80,19 +81,27 @@ typedef enum
 
 #define V       param->p
 
+// 2026-12-23: the intermediate values RC ... Q (p[10..15]) are kept in a local copy of the parameters; they were
+// written into the parameters of the caller (not reentrant, not thread safe). After the HEADER, param points to
+// the local copy and caller to the parameters passed in; errors of the copy are passed on in the BODY.
 #define ELLIP_RWBRUSH_HEADER \
 \
 	scalar r_core, r_chain, p36; \
+	sasfit_param sub, *caller; \
 \
 	SASFIT_ASSERT_PTR(param); \
 \
-	V[Q] = q; \
-\
-	SASFIT_CHECK_COND1((V[Q] < 0.0), param, "q(%lg) < 0",V[Q]); \
+	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q); \
 	SASFIT_CHECK_COND1((V[V_BRUSH] < 0.0), param, "V_brush(%lg) < 0",V[V_BRUSH]); \
 	SASFIT_CHECK_COND1((V[RG] < 0.0), param, "Rg(%lg) < 0",V[RG]); \
 	SASFIT_CHECK_COND1((V[XSOLV_CORE] == 1.0), param, "xsolv_core(%lg) == 1",V[XSOLV_CORE]); \
-	SASFIT_CHECK_COND1((V[EPSILON] <= 0.0), param, "epsilon(%lg) <= 0",V[EPSILON])
+	SASFIT_CHECK_COND1((V[EPSILON] <= 0.0), param, "epsilon(%lg) <= 0",V[EPSILON]); \
+\
+	sasfit_init_param(&sub); \
+	memcpy(sub.p, param->p, sizeof(sub.p)); \
+	caller = param; \
+	param = &sub; \
+	V[Q] = q
 
 
 #define ELLIP_RWBRUSH_BODY \
@@ -105,6 +114,10 @@ typedef enum
         p36 = p36 + V[NAGG]*(V[NAGG]-1.0)*r_chain*r_chain*sasfit_integrate(0.0, M_PI_2, sasfit_ff_ellip_rwbrush_scc_core, param)*((V[NAGG] < 1) ?  0 : 1); \
         p36 = p36 + 2.0*V[NAGG]*r_core*r_chain*sasfit_integrate(0.0, M_PI_2, sasfit_ff_ellip_rwbrush_ssc_core, param); \
 \
+        if (sub.errStatus) { \
+                sasfit_param_set_err(caller, "%s", sub.errStr); \
+                return 0.0; \
+        } \
         return p36
 
 #endif

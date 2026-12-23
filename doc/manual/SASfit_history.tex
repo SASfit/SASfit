@@ -15,6 +15,21 @@
     \item Supplied (randomized) quasi Monte Carlo (R)QMC integration routines using the quasi number generators from gsl. (R)QMC integration might converge faster than MC integration.
     \item Scrambled quasi random numbers for RQMC has been implemented using routines from B. Burley http://jcgt.org/published/0009/04/01/
     \item re-parametrized plugins "parallelepiped (OPO,random)" and "superellipsoid (OPO,random)"
+    \item many plugins corrected (November--December 2026, found while porting them to Python; see the list of bugs in the
+          pySASfit manual). The thin ellipsoidal shell (\texttt{P'(Q): thin ellipsoidal shell}, \texttt{EllSh+SD+*}) now uses the
+          thin limit of the ellipsoidal shell, the spheroid surface was corrected in several places, and the
+          local planar and local cylindrical micelles are implemented as plugins.
+    \item manual corrected where formulas did not agree with the (corrected) code: thin ellipsoidal shell, local planar
+          shape factors, ellipsoidal micelles (surface), rod micelles with $r^{-\alpha}$ corona (self term), spherical
+          $r^{-\alpha}$ corona (normalisation), star polymers (Benoit, rigid rods, semi-flexible arms, excluded volume,
+          polydisperse, Dozier2), ring polymers (Dawson function, $R_{g,1r}$), worm-like chains PS3 with excluded volume,
+          Kholodenko asymptote, branched polymers (f-functional polycondensates, hyperbranched polymers, combs,
+          ideal dendrimer), Grundke-Henderson and Percus-Yevick hard spheres, multi-lamellar structure factors,
+          mass fractal with nearest neighbours, DLCA/RLCA, Yukawa potentials, HSH network with retraction, polymers and
+          rings under shear flow (averages, two-stage form factor), spheroid with Gamma distribution, elliptical
+          cylindrical shells, cross-section of the elliptical cylindrical shell, clipped random fields (two-cut model),
+          random multilamellar vesicle, Kumaraswamy, Pearson VII and log-logistic peaks; references of the sphere form
+          factor and of the Voigt width approximation.
     \end{itemize}
 \item[2023-01-07] \SASfit 0.94.12
     \begin{itemize}

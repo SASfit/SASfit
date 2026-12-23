@@ -84,7 +84,8 @@ The Boolean (union model) the structure is described as random positioned overla
   \gamma(r) &= \frac{\exp\left(\theta K_\mathrm{LN}(r)\right)-1}{\exp\left(\theta K_\mathrm{LN}(0)\right)-1} \\
             &= \frac{\exp\left(\theta K_\mathrm{LN}(r)\right)-1}{\frac{1}{\phi_0}-1}
 \end{align}
-where $\phi_0=1-\phi_1=\exp(-\theta K_\mathrm{LN}(0))$ is the volume fraction of pores.
+where $\phi_0=1-\phi_1=\exp(-\theta K_\mathrm{LN}(0))$ is the volume fraction of pores. (Until 2026 the code used
+$\exp\left(\theta K_\mathrm{LN}(r)-1\right)$ in the numerator.)
 
 \begin{figure}[htb]
 \begin{subfigure}[b]{.48\textwidth}
@@ -163,7 +164,7 @@ from which the scattering intensity can be calculates as
 \paragraph*{\textbf{Two-cut model:}}\hspace{1pt} \\
 In the two-cut model, a solid phase is assumed where the random field has values between $-\alpha$ and $\alpha$
 \begin{align}
-  \rho(\mathbf{r}) & = (\rho_1-\rho_0) \Theta(S(\mathbf{r})-\alpha) \Theta(\alpha-S(\mathbf{r}))+ \rho_0
+  \rho(\mathbf{r}) & = (\rho_1-\rho_0) \Theta(S(\mathbf{r})+\alpha) \Theta(\alpha-S(\mathbf{r}))+ \rho_0
 \end{align}
  The volume fraction $\phi'_1$ of the solid phase with the scattering length density $\rho_1$ is then given
 by
@@ -173,8 +174,12 @@ by
 The covariance $C'_{11}(r)$ is defined as the probability that two gaussian fields S(r) and S(r+x) takes values
 between $\pm \alpha$ which is equivalent to
 \begin{align}\label{eq:C11twocut}
-  C'_{11}(r) &= \frac{1}{\pi} \int_0^{\arcsin(g_S(r))} \exp\left[\frac{-\alpha^2}{1+\sin\theta}\right] + \exp\left[\frac{-\alpha^2}{1-\sin\theta}\right]\mathrm{d}\theta + (\phi'_1)^2
+  C'_{11}(r) &= \frac{1}{\pi} \int_0^{\arcsin(g_S(r))} \left(\exp\left[\frac{-\alpha^2}{1+\sin\theta}\right] - \exp\left[\frac{-\alpha^2}{1-\sin\theta}\right]\right)\mathrm{d}\theta \nonumber\\
+  &\quad + (\phi'_1)^2
 \end{align}
+and $\gamma(r)=\left(C'_{11}(r)-(\phi'_1)^2\right)/\left(\phi'_1(1-\phi'_1)\right)$, with $\gamma(0)=1$. (Until 2026 the code,
+like earlier versions of this manual, added the two exponentials and used the prefactor $1/(2\pi)$, so that
+$\gamma(0)\neq 1$; the one-cut model subtracted $\phi_1^2$ once more, so that $\gamma(\infty)\neq 0$.)
 
 \hspace{1pt} \\
 \paragraph*{Two-cut intersection model:}\hspace{1pt} \\
@@ -183,9 +188,14 @@ In case of a two-cut intersection model one assumes that two independent clipped
   \phi_1 &=  \left(\phi'_1\right)^2
 \end{align}
 and
-\begin{align}\label{eq:C11twocut}
+\begin{align}\label{eq:C11twocutintersection}
   C_{11}(r) &=  \left(C'_{11}(r)\right)^2
 \end{align}
+where $\phi'_1=\sqrt{\phi_1}$ is the volume fraction of each of the two fields, and
+\begin{align}
+\gamma(r)&=\frac{C_{11}(r)-\phi_1^2}{\phi_1(1-\phi_1)}
+\end{align}
+(until 2026 the code used $C_{11}^2/(2\pi)-\phi_1^2$).
 
 To calculate the scattering intensity $I_Q(q)$ the spectral function $f(q)$ is assumed to be known as a parameterised function as well as its Fourier transformation, i.e. the two-point correlation function $g_S(r)$. In \SASfit four parametrisation of the two-point correlation function $g_S(r)$  have been implemented, a simplified two parameter function $ g_{S,1}(r;\xi,d)$ \cite{Gommes2008,Gommes2018} and three 3-parameter functions. For this see e.g. \cite{Quintanilla2003,Roberts1997} $g_{S,2}(r;\xi,d,r_c)$ and \cite{Pieruschka1992} $g_{S,3}(r;\xi,d,r_c)$, \cite{Jinnai2000} $ g_{S,4}(r;\xi,d,r_c)$, or \cite{Chen1998}  $g_{S,5}(r;\xi,d,r_c)$.
 \begin{align}

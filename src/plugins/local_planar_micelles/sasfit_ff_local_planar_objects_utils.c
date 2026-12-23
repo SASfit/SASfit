@@ -18,7 +18,10 @@
  * of libsasfit, DISC+Chains(RW)). P'(q) is the form factor of the infinitely thin mid surface, P'(0) = 1:
  *   disc (diameter D):           2/(qR)^2 (1 - J1(2qR)/(qR)), R = D/2
  *   spherical ULV (radius R):    (sin(qR)/(qR))^2
- *   ellipsoidal ULV (R, eps):    int_0^pi/2 [sin(q r)/(q r)]^2 sin(a) da, r = R sqrt(sin^2(a) + eps^2 cos^2(a))
+ *   ellipsoidal ULV (R, eps):    int_0^pi/2 [F(q, a)/F(0, a)]^2 sin(a) da, F the amplitude per thickness of the thin
+ *                                spheroidal shell of ff_ellipsoidal_shell_0 (thin limit t -> 0 of the shell between
+ *                                (R, R, eps R) and (R+t, R+t, eps R+t), as ThinEllShell; 2026-12-23, was the
+ *                                homothetic [sin(q r)/(q r)]^2, r = R sqrt(sin^2(a) + eps^2 cos^2(a)))
  *   cylindrical ULV (R, L):      int_0^pi/2 XI^2 sin(a) da, closed cylinder: XI = R/(R+L) 2 J1(x)/x cos(y)
  *                                + L/(R+L) J0(x) sin(y)/y, x = qR sin(alpha), y = qL cos(alpha)/2
  * (thin-shell amplitudes as ThinSphShell, ThinEllShell and ThinCylShell of libsasfit).
@@ -74,12 +77,29 @@ scalar lpm_surface(int shape, scalar a, scalar b)
 
 // integrands over the angle a between the symmetry axis and q (in mu = cos(a) the phase of J(qR sin a) is
 // singular at mu = 1)
+// 2026-12-23: amplitude of the thin spheroidal shell (R, R, eps R) normalised to 1 at q = 0, the thin limit of the
+// shell (R, R, eps R) -> (R+t, R+t, eps R+t) of ff_ellipsoidal_shell_0 (as ThinEllShell of libsasfit and the plugin
+// thin_objects): [(1 + 2 eps) Phi(x) + 3 eps (eps cos^2 + sin^2)/(sin^2 + eps^2 cos^2) (sin x/x - Phi(x))]/(1 + 2 eps),
+// Phi(x) = 3 (sin x - x cos x)/x^3, x = q R sqrt(sin^2 + eps^2 cos^2); series for x < 0.1 (sin x/x - Phi cancels).
+// It replaces sin(x)/x, the thin limit of a homothetic shell. Compared with the P' of a thin layer of uniform
+// thickness on the spheroid, the old form was up to a factor 2 off near the first minimum; this one is within 3 %
+// for 0.5 <= eps <= 1.25 and within about 10 % (eps = 0.3, 2) to 16 % (eps = 3) near the first minimum.
 static scalar lpm_ell_core(scalar a, sasfit_param * sub)
 {
-	scalar q = sub->p[0], R = sub->p[1], eps = sub->p[2], u;
-	u = q*R*sqrt(gsl_pow_2(sin(a))+gsl_pow_2(eps*cos(a)));
-	if (u == 0.0) return sin(a);
-	return gsl_pow_2(sin(u)/u)*sin(a);
+	scalar q = sub->p[0], R = sub->p[1], eps = sub->p[2], s2, g2, x, x2, phi, w, A;
+	s2 = gsl_pow_2(sin(a));
+	g2 = s2 + gsl_pow_2(eps*cos(a));
+	x = q*R*sqrt(g2);
+	if (fabs(x) < 0.1) {
+		x2 = x*x;
+		phi = 1.0 + x2*(-1.0/10.0 + x2*(1.0/280.0 + x2*(-1.0/15120.0 + x2*(1.0/1330560.0 - x2/172972800.0))));
+		w = x2*(-1.0/15.0 + x2*(1.0/210.0 + x2*(-1.0/7560.0 + x2*(1.0/498960.0 - x2/51891840.0))));
+	} else {
+		phi = 3.0*(sin(x) - x*cos(x))/(x*x*x);
+		w = sin(x)/x - phi;
+	}
+	A = phi + 3.0*eps*(eps*(1.0 - s2) + s2)/(g2*(1.0 + 2.0*eps))*w;
+	return A*A*sin(a);
 }
 
 static scalar lpm_cyl_core(scalar a, sasfit_param * sub)

@@ -33,8 +33,9 @@ scalar sasfit_ff_ellip_rwbrush_nagg(scalar q, sasfit_param * param)
 
 	V[NAGG]		= V[PARAM0];
 	V[V_CORE]	= V[PARAM1];
-	SASFIT_CHECK_COND1((V[V_CORE] < 0.0), param, "V_core(%lg) < 0",V[V_CORE]);
-	V[R]  = pow(fabs(V[NAGG]*(V[V_CORE]/(1.0-V[XSOLV_CORE]))/(4/3*M_PI*V[EPSILON])), 1.0/3.0);
+	SASFIT_CHECK_COND1((V[V_CORE] < 0.0), caller, "V_core(%lg) < 0",V[V_CORE]);	// param is the local copy here
+	// 2026-12-23: 4.0/3.0 (the integer division 4/3 = 1 gave R_core (4/3)^(1/3) too large)
+	V[R]  = pow(fabs(V[NAGG]*(V[V_CORE]/(1.0-V[XSOLV_CORE]))/(4.0/3.0*M_PI*V[EPSILON])), 1.0/3.0);
 
 	ELLIP_RWBRUSH_BODY;
 }

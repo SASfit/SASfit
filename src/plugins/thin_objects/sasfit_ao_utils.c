@@ -160,9 +160,33 @@ scalar thinF1(scalar q, scalar r, scalar epsilon, scalar alpha)
 }
 
 
+// 2026-12-23: amplitude per unit thickness of a thin spheroidal shell (semi-axes r, r, epsilon r) as the thin limit
+// t -> 0 of the shell between (r, r, epsilon r) and (r+t, r+t, epsilon r+t) of ff_ellipsoidal_shell_0:
+//   d/dt [V(t) Phi(q r(t))] = V' Phi(x) + 3 V (r'/r) (sin x/x - Phi(x)),   Phi(x) = 3 (sin x - x cos x)/x^3,
+//   V = 4pi/3 epsilon r^3, V' = 4pi/3 r^2 (1 + 2 epsilon), r(alpha) = r sqrt(sin^2 + epsilon^2 cos^2), x = q r(alpha).
+// It replaces S j0(q r(alpha)), the thin limit of a scaled (homothetic) shell, which differs from ff_ellipsoidal_shell_0
+// by up to a factor 2 near the minima for epsilon != 1 (identical for the sphere); S itself was wrong (epsilon/e
+// instead of epsilon^2/e, ae/tan instead of ae/sin). Value at q = 0: V' (volume per thickness of that shell).
+static scalar thinEll_amp(scalar q, scalar r, scalar epsilon, scalar alpha)
+{
+	scalar s2, g2, x, x2, phi, w;
+	s2 = gsl_pow_2(sin(alpha));
+	g2 = s2 + gsl_pow_2(epsilon*cos(alpha));
+	x = q*r*sqrt(g2);
+	if (fabs(x) < 0.1) {	// series: Phi and sin x/x - Phi (which cancels)
+		x2 = x*x;
+		phi = 1.0 + x2*(-1.0/10.0 + x2*(1.0/280.0 + x2*(-1.0/15120.0 + x2*(1.0/1330560.0 - x2/172972800.0))));
+		w = x2*(-1.0/15.0 + x2*(1.0/210.0 + x2*(-1.0/7560.0 + x2*(1.0/498960.0 - x2/51891840.0))));
+	} else {
+		phi = 3.0*(sin(x) - x*cos(x))/(x*x*x);
+		w = sin(x)/x - phi;
+	}
+	return 4.0*M_PI/3.0*r*r*((1.0 + 2.0*epsilon)*phi + 3.0*epsilon*(epsilon*(1.0 - s2) + s2)/g2*w);
+}
+
 scalar thinEll_P_core(scalar alpha, sasfit_param * param)
 {
-	scalar S, ae, lEPSILON, lR,lQ;
+	scalar lEPSILON, lR,lQ;
 
 	lEPSILON = param->p[1];
 	lQ		 = param->p[MAXPAR-1];
@@ -170,25 +194,12 @@ scalar thinEll_P_core(scalar alpha, sasfit_param * param)
 
 	SASFIT_ASSERT_PTR(param);
 
-	if (lEPSILON < 1.)
-	{
-		ae = acos(lEPSILON);
-		S = 2.*M_PI*lR*lR*(1.+lEPSILON*gsl_atanh(sin(ae))/sin(ae));
-	}
-	else if (lEPSILON > 1.)
-	{
-		ae = acos(1./lEPSILON);
-		S = 2.*M_PI*lR*lR*(1.+lEPSILON*ae/tan(ae));
-	} else
-	{
-		S = 4.*M_PI*lR*lR;
-	}
-	return  pow(S * thinF1(lQ, lR, lEPSILON, alpha),2.0)*sin(alpha);
+	return  gsl_pow_2(thinEll_amp(lQ, lR, lEPSILON, alpha))*sin(alpha);	// 2026-12-23: was (S j0(q r(alpha)))^2
 }
 
 scalar thinEll_FtoP(sasfit_param * param)
 {
-	scalar S, ae, lEPSILON, lR,lQ;
+	scalar lEPSILON, lR,lQ;
 
 	lEPSILON = EPSILON_SQ_ELLSH;
 	lQ		 = Q;
@@ -196,20 +207,7 @@ scalar thinEll_FtoP(sasfit_param * param)
 
 	SASFIT_ASSERT_PTR(param);
 
-	if (lEPSILON < 1.)
-	{
-		ae = acos(lEPSILON);
-		S = 2.*M_PI*lR*lR*(1.+lEPSILON*gsl_atanh(sin(ae))/sin(ae));
-	}
-	else if (lEPSILON > 1.)
-	{
-		ae = acos(1./lEPSILON);
-		S = 2.*M_PI*lR*lR*(1.+lEPSILON*ae/tan(ae));
-	} else
-	{
-		S = 4.*M_PI*lR*lR;
-	}
-	return  LNDISTR1*gsl_pow_int(S * thinF1(lQ, lR, lEPSILON, ALPHA),lround(P))*sin(ALPHA);
+	return  LNDISTR1*gsl_pow_int(thinEll_amp(lQ, lR, lEPSILON, ALPHA),lround(P))*sin(ALPHA);	// 2026-12-23: was S j0
 }
 
 int thin_ellip_shell_cubature(unsigned ndim, const double *x, void *pam,
@@ -386,15 +384,16 @@ scalar ThinEllShell_R_core(scalar x, sasfit_param * param)
 scalar r0(scalar epsilon, scalar s0)
 {
 	scalar r0, ae;
+	// 2026-12-23: surface area of the spheroid (r, r, epsilon r) (was epsilon/e and ae/tan)
 	if (epsilon < 1.)
 	{
 		ae = acos(epsilon);
-		r0 = sqrt(s0/(1.+epsilon*gsl_atanh(sin(ae))/sin(ae)) / (2.*M_PI));
+		r0 = sqrt(s0/(1.+epsilon*epsilon*gsl_atanh(sin(ae))/sin(ae)) / (2.*M_PI));
 	}
 	else if (epsilon > 1.)
 	{
 		ae = acos(1./epsilon);
-		r0 = sqrt(s0/(1.+epsilon*ae/tan(ae)) / (2.*M_PI));
+		r0 = sqrt(s0/(1.+epsilon*ae/sin(ae)) / (2.*M_PI));
 	} else
 	{
 		r0 = sqrt(s0 / 4./M_PI);

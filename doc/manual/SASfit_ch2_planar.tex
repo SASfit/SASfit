@@ -18,7 +18,8 @@ already have a polydispersity parameter included.
 \label{subsubsect:ShapeFactor}
 \hspace{1pt} \\
 The shape form factor $P'(Q)$ are normalized for $Q\rightarrow 0$ on the squared surface area
-$S$ ($\lim_{Q\rightarrow 0} P'(Q) = S^2$) and can be that of an infinitely thin disc,
+$S$ ($\lim_{Q\rightarrow 0} P'(Q) = S^2$; for the elliptical shell on the squared volume per thickness $V'^2$, see
+below) and can be that of an infinitely thin disc,
 spherical shell, elliptical shell, or cylindrical shell:
 The shape factors are  accessible as a structure factor under \verb"[anisotropic obj.|P'(Q):local planar geometry|P'(Q) xxx]"
 and using the monodisperse approximation. Actually these shape factors are foreseen to be used with the cross-section factors
@@ -48,16 +49,28 @@ P'_\text{sph. shell}(Q,R) &= \left(4\pi R^2\frac{\sin QR}{QR}\right)^2 \\
 \subsubsection{Infinitesimal thin elliptical shell}
 \label{subsubsect:ThinEllShell}
 \hspace{1pt} \\
+The amplitude is the limit $t\to 0$ of the amplitude of the ellipsoidal shell between the spheroids $(R,R,\epsilon R)$
+and $(R+t,R+t,\epsilon R+t)$ (form factor \texttt{Ellipsoidal Shell}), divided by $t$:
 \begin{align}
-P'_\text{ell. shell}(Q,R,\epsilon) &= S^2 \int_0^{\pi/2}
-\left(\,\frac{\sin\left( QR\sqrt{\sin^2\alpha+\epsilon^2\cos^2\alpha}\right)}{QR\sqrt{\sin^2\alpha+\epsilon^2\cos^2\alpha}}\right)^2 \sin(\alpha) \;\mathrm{d}\alpha \\
-\mbox{with } \quad S &=
+P'_\text{ell. shell}(Q,R,\epsilon) &= \int_0^{\pi/2} F^2(Q,R,\epsilon,\alpha) \sin(\alpha) \;\mathrm{d}\alpha \\
+F(Q,R,\epsilon,\alpha) &= \frac{4\pi}{3}R^2\Bigg[(1+2\epsilon)\,\Phi(u) \nonumber\\
+ &\qquad + \frac{3\epsilon\left(\epsilon\cos^2\alpha+\sin^2\alpha\right)}{\sin^2\alpha+\epsilon^2\cos^2\alpha}\left(\frac{\sin u}{u}-\Phi(u)\right)\Bigg] \\
+u &= QR\sqrt{\sin^2\alpha+\epsilon^2\cos^2\alpha}, \qquad \Phi(u) = 3\,\frac{\sin u-u\cos u}{u^3}
+\end{align}
+$F(0)=V'=\frac{4\pi}{3}R^2(1+2\epsilon)$ is the volume per thickness of this shell (for a sphere $V'=4\pi R^2$). The
+surface of the spheroid, used in \texttt{EllSh+SD+homoXS(S)} to convert the surface $S_0$ into $R_0$, is
+\begin{align}
+S &=
 \begin{cases}
 4\pi R^2 & \mbox{for } \epsilon = 1 \\
-2 \pi R^2 \left(1+\epsilon \frac{\arccos(1/\epsilon)}{\tan\left(\arccos(1/\epsilon)\right)} \right)& \mbox{for } \epsilon > 1 \\
-2 \pi R^2 \left(1+\epsilon \frac{\mathrm{arctanh}\left(\sin(\arccos(\epsilon))\right)}{\sin\left(\arccos(\epsilon)\right)} \right)& \mbox{for } \epsilon < 1
+2 \pi R^2 \left(1+\epsilon \frac{\arccos(1/\epsilon)}{\sin\left(\arccos(1/\epsilon)\right)} \right)& \mbox{for } \epsilon > 1 \\
+2 \pi R^2 \left(1+\epsilon^2 \frac{\mathrm{arctanh}\left(\sin(\arccos(\epsilon))\right)}{\sin\left(\arccos(\epsilon)\right)} \right)& \mbox{for } \epsilon < 1
 \end{cases}
 \end{align}
+Until 2026 the amplitude was $S\,\sin u/u$ (thin limit of a shell whose thickness grows in proportion to the radius,
+up to a factor of 2 different from the form factor \texttt{Ellipsoidal Shell} near the minima), and $S$ contained
+$\epsilon$ instead of $\epsilon^2$ ($\epsilon<1$) and $\tan$ instead of $\sin$ ($\epsilon>1$). The variant with the
+surface distribution returned 0 for $\sigma_S=0$.
 
 \subsubsection{Infinitesimal thin cylindrical shell}
 \label{subsubsect:ThinCylShell}

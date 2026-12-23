@@ -111,10 +111,13 @@ with
 In a work of \cite{Ariane2004} an additional retraction coefficient $\gamma(t)$ has been included so that the final equation for the HSH model reads as
 \begin{multline}
 \label{eq:SQ_HSH_retraction}
-S^\mathrm{HSH}(\mathbf{q},R_g,\lambda,\nu,\gamma,d_0) =  2\int_0^1\mathrm{d}x\: (1-x) \exp\Bigg(\sum_{\mu} Q_\mu^2\left[-\lambda_\mu^2\frac{x}{\gamma(t)}- \right. \\
-\left. \xi_\phi\left\{1-e^{\left(-\frac{x}{\xi_\phi\gamma(t)}\right)}\right\} +\lambda_\mu^2\xi_\phi\left\{1-e^{\left(-\frac{x}{\xi_\phi}\right)}\right\} \right]\Bigg)
+S^\mathrm{HSH}(\mathbf{q},R_g,\lambda,\nu,\gamma,d_0) =  2\int_0^1\mathrm{d}x\: (1-x) \exp\Bigg(\sum_{\mu} Q_\mu^2\left[-\lambda_\mu^2\frac{x}{\gamma(t)} + \right. \\
+\left. \lambda_\mu^2\xi_\phi\left\{1-e^{\left(-\frac{x}{\xi_\phi\gamma(t)}\right)}\right\} - \xi_\phi\left\{1-e^{\left(-\frac{x}{\xi_\phi}\right)}\right\} \right]\Bigg)
 \end{multline}
 The retraction coefficient is for short times $\gamma(t=0)=1$ and becomes larger for increasing relaxation times $\gamma(t>0)>1$.
+For $\gamma=1$ eq.\ \ref{eq:SQ_HSH_retraction} is the HSH model above, and for small $x$ the exponent is $-\sum_\mu Q_\mu^2x$
+for any $\gamma$ (the local structure stays that of the undeformed coil). Earlier versions of this manual had
+$\gamma(t)$ in the other exponential, which does not have this limit; the code was always as written here.
 
 \begin{figure}[htb]
 \begin{center}
@@ -269,10 +272,13 @@ with $f\in (0,1)$. Depending on the orientation of the sample one probes in a ce
 \end{align}
 The form factor for such a slope in the MSD is given by
 \begin{multline}\label{eq:slopes_bc_PQ}
-P_\mathrm{lin,2}(q,R_g,\alpha,\beta,\gamma,A,B,\mathit{\Gamma}) = \frac{2}{b^2}\Bigg(b-1+\exp\left(-fb\right) \times \\
-    \left\{1+\left[\frac{b^2}{c^2}-1\right]\exp\left((f-1)c\right)+(1-f)\frac{b(b-c)}{c}\right\}\Bigg)
+P_\mathrm{lin,2}(q,R_g,\alpha,\beta,\gamma,A,B,\mathit{\Gamma}) = 2\int_0^1(1-x)\,e^{-g(x)}\,\mathrm{d}x \\
+= 2\Bigg(\frac{1-e^{-bf}}{b}-\frac{1-(1+bf)e^{-bf}}{b^2}
+    +e^{-bf}\left[\frac{1-f}{c}-\frac{1-e^{-c(1-f)}}{c^2}\right]\Bigg)
 \end{multline}
-with a radius of gyration $R_{g,\mathrm{lin}}$
+with $g(x)=bx$ for $x<f$ and $g(x)=bf+c(x-f)$ otherwise (eq.\ \ref{eq:2straightlines}). The expression printed in
+earlier versions of this manual did not equal this integral. For small $b$ and $c$ the code uses a form without
+cancellation ($P_\mathrm{lin,2}\to 1$ for $q\to 0$). Its radius of gyration $R_{g,\mathrm{lin}}$ is
 \begin{align}\label{eq:Rglin_straight}
   R_{g,\mathrm{lin,2}} &= R_{g}\sqrt{c+(b-c)\left(3f-3f^2+f^3\right)}
 \end{align}
@@ -306,13 +312,13 @@ At least for the cases 1 and 2 mentioned at the beginning this allows to simply 
 
 For the case 1 the axis are shown in fig.\ \ref{fig:EulerCase1}. In this setup the sample is already placed with its gradient direction parallel to the beam. The aperture in front of the sample has only aperture opening of sector with for example $\Delta\varphi=45^\circ=\pi/4$. As the two sectors are not aligned to the $x$-axis but turned by $\varphi_0$ the aperture smearing can be included by
 \begin{align}\label{eq:case1}
-  I_{\mathrm{lin},2,\mathrm{a}}(\mathbf{q}) & = 2\int_{\varphi_0-\Delta\varphi/2}^{\varphi_0+\Delta\varphi/2} P_\mathrm{lin,2}(q,R_g,\alpha,\beta,\gamma,A,B,\mathit{\Gamma},\varphi,\theta=0,\psi=0) \;\mathrm{d}\varphi
+  I_{\mathrm{lin},2,\mathrm{a}}(\mathbf{q}) & = \frac{1}{\Delta\varphi}\int_{\varphi_0-\Delta\varphi/2}^{\varphi_0+\Delta\varphi/2} P_\mathrm{lin,2}(q,R_g,\alpha,\beta,\gamma,A,B,\mathit{\Gamma},\varphi,\theta=0,\psi=0) \;\mathrm{d}\varphi
 \end{align}
-As the scattering intensity is symmetric and the second sector is turned by $\pi$ it produces the same scattering contribution as the first one.
+As the scattering intensity is symmetric and the second sector is turned by $\pi$ it produces the same scattering contribution as the first one, so that the mean over one sector is the mean over both ($I\to I_0$ for $q\to 0$).
 
 Also the second case, where the sample has been rotated in the beam by an angle $\theta_0$ can easily be described. In that case the aperture in front of the sample has a full circular opening as shown in fig.\ \ref{fig:EulerCase2}, but is turned in the beam around the vertical $y$-axis by $\theta_0$. Therefore the scattering intensity for case 2 is given by
 \begin{align}\label{eq:case1}
-  I_{\mathrm{lin},2,\mathrm{b}}(\mathbf{q}) & = \int_{0}^{2\pi} P_\mathrm{lin,2}(q,R_g,\alpha,\beta,\gamma,A,B,\mathit{\Gamma},\varphi=0,\theta=\theta_0,\psi) \;\mathrm{d}\psi
+  I_{\mathrm{lin},2,\mathrm{b}}(\mathbf{q}) & = \frac{1}{2\pi}\int_{0}^{2\pi} P_\mathrm{lin,2}(q,R_g,\alpha,\beta,\gamma,A,B,\mathit{\Gamma},\varphi=0,\theta=\theta_0,\psi) \;\mathrm{d}\psi
 \end{align}
 The intensity for $\theta=0$ should not depend on the azimuthal angle $\psi$. However, in some case a certain anisotropy has been seen like shown in fig.\  \ref{fig:offcentered}.
 \begin{figure}[htb]
@@ -324,44 +330,51 @@ The intensity for $\theta=0$ should not depend on the azimuthal angle $\psi$. Ho
 
 To account for a possible off-centered sample the azimuthal integration would need to be done including a certain orientation probability distribution $p(\psi,\psi_0,S_2,S_4)$ of the flow direction.
 \begin{align}\label{eq:case1offcentered}
-  I_2(\mathbf{q}) & = \frac{1}{2\pi}\int_{0}^{2\pi}  f(\psi-\psi_0,S_2,S_4) \; P_\mathrm{lin}(q,R_g,\alpha,\beta,\gamma,A,B,\mathit{\Gamma},\varphi=0,\theta,\psi) \;\mathrm{d}\psi
+  I_2(\mathbf{q}) & = \frac{\displaystyle\int_{0}^{\pi}  f(\psi-\psi_0,S_2,S_4) \; P_\mathrm{lin,2}(q,R_g,\alpha,\beta,\gamma,A,B,\mathit{\Gamma},\varphi=0,\theta=\theta_0,\psi) \;\mathrm{d}\psi}{\displaystyle\int_{0}^{\pi}  f(\psi-\psi_0,S_2,S_4)\;\mathrm{d}\psi}
 \end{align}
 The orientation distribution function is simply described in terms of Legendre polynomials.
 \begin{align}
-f(\psi) &= \sum_l c_l P_l(\cos\psi) = \sum_l \frac{2l+1}{2} S_l P_l(\cos\psi)
+f(\psi) &= \sum_{l=0,2,4} \frac{2l+1}{2} S_l P_l(\cos\psi) \propto 1 + \frac52 S_2 P_2(\cos\psi) + \frac92 S_4 P_4(\cos\psi)
 \end{align}
-with the first three Legendre polynomials defined by
+with the Legendre polynomials
 \begin{subequations}
 \begin{align}
 P_0(\cos\psi) &= 1\\
-P_1(\cos\psi) &= \cos\psi\ \\
-P_2(\cos\psi) &= \frac{1}{2}\left(3\cos^2\psi-1\right)
+P_2(\cos\psi) &= \frac{1}{2}\left(3\cos^2\psi-1\right)\\
+P_4(\cos\psi) &= \frac{1}{8}\left(35\cos^4\psi-30\cos^2\psi+3\right)
 \end{align}
 \end{subequations}
-As the orientation distribution was assumed to be symmetric to $\psi_0$ only odd terms have been considered. In practice the off centered alignment could be sufficiently good corrected for using just the $P_0(\cos\psi)$ and $P_2(\cos\psi)$ with $c_0=1$ and $c_2$ and $\psi_0$ being fit parameters.
+As the orientation distribution was assumed to be symmetric to $\psi_0$ only even terms have been considered, with $S_2$, $S_4$ and $\psi_0$ being fit parameters. The weights are normalised for $\sin\psi\,\mathrm{d}\psi$; averaged over $\psi\in[0,\pi]$ with $\mathrm{d}\psi$ their mean is $1+\frac58S_2+\frac{81}{128}S_4$, by which eq.\ \ref{eq:case1offcentered} is divided, so that $I_2(0)=I_0$ (until 2026 this division was missing).
 
 \begin{itemize}
-\item  a semi-empirical 3-parameter formula $(B_x,B_y,\xi)$ to have a similar shape then the piecewise linear MSD function above.
+\item  a semi-empirical 3-parameter formula $(B_x,B_z,\xi)$ (\texttt{polymer\_under\_shearflow1}) to have a similar shape then the piecewise linear MSD function above.
     \begin{multline}
     \frac{\langle(\mathbf{q}\cdot\mathbf{r}_{nm})^2\rangle}{2} =\left(qR_g\right)^2 \times \\
     \left\{
-      \abs{\frac{n-m}{N}} + \left[B_x^2\cos^2(\psi-\phi_0)-B_y^2\sin^2(\psi-\phi_0)\right]\abs{\frac{n-m}{N}}^\xi
+      \abs{\frac{n-m}{N}} + \left[\mathrm{sgn}(B_x)B_x^2\cos^2\psi+\mathrm{sgn}(B_z)B_z^2\sin^2\psi\right]\abs{\frac{n-m}{N}}^\xi
     \right\}
     \end{multline}
-    To get the same endpoints than the piecewise linear MSD function the amplitudes should be $B_x=\sqrt{\nu\alpha^2+(1-\nu)\gamma^2}$ and $B_y=\sqrt{\nu\beta^2+(1-\nu)\delta^2}$.
+    $\psi$ is the direction of $\mathbf{q}$ on the detector relative to the flow direction; negative $B_x$ or $B_z$ give a compression.
+    To get the same endpoints than the piecewise linear MSD function the amplitudes should be $B_x=\sqrt{\nu\alpha^2+(1-\nu)\gamma^2}$ and $B_z=\sqrt{\nu\beta^2+(1-\nu)\delta^2}$.
     After making use of the identity \ref{eq:2D1D_int_identity} the scattering intensity is than given by
     \begin{multline}
-      P(\mathbf{q}) = 2 \int_0^1 (1-x) \exp\Bigg( \left(qR_g\right)^2\\
+      I(\mathbf{q}) = I_0\, 2 \int_0^1 (1-x) \exp\Bigg( -\left(qR_g\right)^2\\
       \left(
-      x + \left(B_x^2q^2\cos^2(\psi-\phi_0)+B_y^2q^2\sin^2(\psi-\phi_0)\right)x^\xi
-      \right)\Bigg)
+      x + \left(\mathrm{sgn}(B_x)B_x^2\cos^2\psi+\mathrm{sgn}(B_z)B_z^2\sin^2\psi\right)x^\xi
+      \right)\Bigg)\mathrm{d}x
     \end{multline}
+    (until 2026 the code had no $I_0$ and read $\psi$ from a wrong parameter).
 \item by applying the Rouse model \cite{Korolkovas2019} the MSD which reads as
     \begin{multline}\label{eq:MSDlinearShearFlow}
     \frac{\langle(\mathbf{q}\cdot\mathbf{r}_{nm})^2\rangle}{2} = \left(qR_g\right)^2 \times \\ \left[ x+\frac{\left(\cos(\psi-\phi_0)\pi^2\operatorname{Wi}_\mathrm{lin}\right)^2}{180} x^2\left(1+x-x^2/4-2x^3+x^4\right) \right]
     \end{multline}
     with $x=\abs{\frac{n-m}{N}}$ and the Weissenberg number $\operatorname{Wi}_\mathrm{lin}=\tau_1\dot{\gamma}$.
 \end{itemize}
+The functions \texttt{polymer\_under\_shearflow}, \texttt{polymer\_under\_shearflow2} and the corresponding ring functions
+average the intensity over the aperture sector $\theta_0\pm\Delta\theta_0/2$ (mean value). Until 2026 \texttt{polymer\_under\_shearflow} and
+\texttt{ring\_under\_shearflow} used the sector $\theta_0\pm\Delta\theta_0/4$, the result of
+\texttt{polymer\_under\_shearflow} was divided by $2\Delta\theta_0$ instead of $\Delta\theta_0$ (half the intensity), and
+\texttt{ring\_under\_shearflow2} was not divided by the sector width.
 
 \subsection{Ring polymer under shear flow}~\\
 \label{sect:RingPolymerShearFlow}
@@ -375,6 +388,14 @@ with $\mu=x(1-x)$, $x=\abs{\frac{n-m}{N}}$, $\operatorname{Wi}_\mathrm{ring}=\ta
 \begin{align}
  P(\mathbf{q}) & = 2\int_0^1 (1-x) \exp\left(-\frac{\langle(\mathbf{q}\cdot\mathbf{r}_{nm})^2\rangle}{2}\right) \mathrm{d}x
 \end{align}
+The semi-empirical ring variant \texttt{ring\_under\_shearflow1} uses
+\begin{align}
+ I(\mathbf{q}) & = I_0\, 2\int_0^1 (1-x) \exp\left(-\left(qR_g\right)^2 r(x)\,r(1-x)\right) \mathrm{d}x \nonumber\\
+ r(\mu) &= \mu + \mu^\xi\left(B_x^2\cos^2\psi-B_z^2\sin^2\psi\right) \nonumber
+\end{align}
+where $R_g$ is the radius of gyration of the linear chain of the same length (the ring has $R_g/\sqrt{2}$); the other
+ring functions take the radius of gyration $R_{g,\mathrm{ring}}$ of the ring. (Until 2026 \texttt{ring\_under\_shearflow1}
+had the weight $(1-x)$ instead of $2(1-x)$ and no $I_0$.)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
 
@@ -545,7 +566,7 @@ The scattering amplitude of an ellispoid of revolution is given by
 \begin{align}
 K_\text{Ell}(Q,\Delta\eta,R_\mathrm{e},R_\mathrm{p},\gamma) & = 4\pi R_\mathrm{e}^2 R_{p} \Delta\eta \frac{j_1(Qs)}{Qs}
 \end{align}
-with $s = \sqrt{R_\mathrm{p}\cos^2\gamma + R_\mathrm{e}\sin^2\gamma}$ and $j_1(x)$ being the spherical bessel function of first kind. $R_\mathrm{e}$ and $R_{p}$ are the equatorial and polar semi-axes of the spheroid, respectively.
+with $s = \sqrt{R_\mathrm{p}^2\cos^2\gamma + R_\mathrm{e}^2\sin^2\gamma}$ and $j_1(x)$ being the spherical bessel function of first kind. $R_\mathrm{e}$ and $R_{p}$ are the equatorial and polar semi-axes of the spheroid, respectively.
 The scattering amplitude of an ellipsoidal shell is given by
 \begin{align}
 \begin{split}

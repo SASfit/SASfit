@@ -1455,7 +1455,7 @@ x_\text{mode} &= \left(\frac{\alpha-1}{\alpha\beta-1}\right)^{1/\alpha}
 \begin{align}
 y(x) & =
 \begin{cases}
-\frac{A\alpha \beta \left(\frac{x+x_\text{min}}{x_\text{max}-x_\text{min}}\right)^{\alpha-1}{ \left(1-\left(\frac{x+x_\text{min}}{x_\text{max}-x_\text{min}}\right)^\alpha\right)}^{\beta-1}}{\alpha \beta x_\text{mode}^{\alpha-1}{ (1-x_\text{mode}^\alpha)}^{\beta-1}}
+\frac{A\alpha \beta \left(\frac{x-x_\text{min}}{x_\text{max}-x_\text{min}}\right)^{\alpha-1}{ \left(1-\left(\frac{x-x_\text{min}}{x_\text{max}-x_\text{min}}\right)^\alpha\right)}^{\beta-1}}{\alpha \beta x_\text{mode}^{\alpha-1}{ (1-x_\text{mode}^\alpha)}^{\beta-1}}
 +c_0 & \mbox{for } x \in [x_\text{min},x_\text{max}] \\
 c_0 & \mbox{for } x \notin [x_\text{min},x_\text{max}]
 \end{cases}
@@ -1493,7 +1493,7 @@ c_0 & \mbox{for } x \notin [x_\text{min},x_\text{max}]
 \begin{align}
 y(x) & =
 \begin{cases}
-\frac{A\alpha \beta \left(\frac{x+x_\text{min}}{x_\text{max}-x_\text{min}}\right)^{\alpha-1}{ \left(1-\left(\frac{x+x_\text{min}}{x_\text{max}-x_\text{min}}\right)^\alpha\right)}^{\beta-1}} {x_\text{max}-x_\text{min}}
+\frac{A\alpha \beta \left(\frac{x-x_\text{min}}{x_\text{max}-x_\text{min}}\right)^{\alpha-1}{ \left(1-\left(\frac{x-x_\text{min}}{x_\text{max}-x_\text{min}}\right)^\alpha\right)}^{\beta-1}} {x_\text{max}-x_\text{min}}
 +c_0 & \mbox{for } x \in [x_\text{min},x_\text{max}] \\
 c_0 & \mbox{for } x \notin [x_\text{min},x_\text{max}]
 \end{cases}
@@ -1811,7 +1811,7 @@ The mode of the \texttt{LogLogistic} distribution, if $\sigma < 1$, is given by:
 \begin{align}
 y(x) &=
 \begin{cases}
-A \frac{ \left(\frac{x-x_0}{\mu}\right)^{-1/\sigma} } { \left(x-x_0\right)\sigma\left[ 1+\left(\frac{x-x_0}{\mu}\right)^{-1/\sigma} \right]^2 } +c_0 & \mbox{for } x \geq x_0\\
+A \, \frac{p(x-x_0;\mu,\sigma)}{p(\mathrm{mode};\mu,\sigma)} +c_0 & \mbox{for } x \geq x_0\\
 c_0 & \mbox{for } x<x_0
 \end{cases}
 \end{align}
@@ -2351,7 +2351,7 @@ m =& \frac52+\frac{3}{\gamma_2} \\
 It is also possible to express the Pearson distribution in terms of the full width of half maximum $\omega_\mathrm{FWHM}$ by substituting $\alpha=\omega_\mathrm{FWHM}/\left(2\sqrt{2^{1/m}-1}\right)$. This leads to
 \begin{align}
     p(x) &= \frac{2\sqrt{2^{1/m}-1}}{\omega_\mathrm{FWHM}\,\mathrm{B}\!\left(m-\frac12, \frac12\right)}
-        \left[1 + 4\left(\sqrt{2^{1/m}-1}\right)\left(\frac{x-\lambda}{\omega_\mathrm{FWHM}}\right)^{\!2\,} \right]^{-m}
+        \left[1 + 4\left(2^{1/m}-1\right)\left(\frac{x-\lambda}{\omega_\mathrm{FWHM}}\right)^{\!2\,} \right]^{-m}
 \end{align}
 
 \clearpage
