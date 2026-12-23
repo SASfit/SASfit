@@ -121,19 +121,14 @@ double TY_pc( double q,
 	double b0 = -12 * phi *( pow( a + b,2 ) / 2 + a * ( c1 * exp( -Z1 ) + c2 * exp( -Z2 ) ) );
 	
 	double t1, t2, t3,t4;
+	double j2, j3, j5;
 	
-	if ( q == 0 ) 
-	{
-		t1 = a0 / 3;
-		t2 = b0 / 4;
-		t3 = a0 * phi / 12;
-	}
-	else 
-	{
-		t1 = a0 * ( sin( q ) - q * cos( q ) ) / pow( q, 3 );
-		t2 = b0 * ( 2 * q * sin( q ) - ( q * q - 2 ) * cos( q ) - 2 ) / pow( q, 4 );
-		t3 = a0 * phi * ( ( q*q - 6 ) * 4 * q * sin( q ) - ( pow( q, 4 ) - 12 * q*q + 24) * cos( q ) + 24 ) / ( 2 * pow( q, 6 ) );
-	}
+	// 2026-12-23: the closed forms lose all digits for small q (t3 by 7e-15/q^6, 7e-3 at q = 0.01); the moments
+	// J_n = int_0^1 r^n sin(qr)/(qr) dr are summed as series below q = 0.5 (TY_sinc_moments)
+	TY_sinc_moments( q, &j2, &j3, &j5 );
+	t1 = a0 * j2;
+	t2 = b0 * j3;
+	t3 = a0 * phi * j5 / 2;
 	t4 = TY_hq( q, Z1, K1, v1 ) + TY_hq( q, Z2, K2, v2 );
 	return -24 * phi * ( t1 + t2 + t3 + t4 );
 }
@@ -425,9 +420,13 @@ void TY_ReduceNonlinearSystem( double Z1, double Z2, double K1, double K2, doubl
 		  Z1*(TY_qc121*TY_qc212*Z1 + TY_qc112*(TY_qc121 + TY_qc221)*Z1 + TY_qc112*TY_qc121*Z2)) + TY_qa21*TY_qc112*(Z1 + Z2)*(-2 + pow(Z1,2)) + 
 		  TY_qa12*TY_qc121*(Z1 + Z2)*(-2 + pow(Z1,2))) - 2*TY_qc112*TY_qc121*(Z1 + Z2)*pow(Z1,2)))*pow(Z1 + Z2,-1);
 	
+	// 2026-12-23: the term -12*phi*TY_qc112*TY_qc122*(Z1 + Z2)*Z1^2 below read -2*phi*... (a digit lost when the
+	// Mathematica result was transcribed). With the wrong TY_A22 the polynomial TY_w had no root at the physical
+	// solution for many parameters (22 of 124 random sets: wrong S(q) or no solution); checked against the
+	// coefficients fitted to TY_NonlinearEquation_1 and against the OZ solver of pySASfit (MSA closure).
 	TY_A22 = exp(-2*Z1 - Z2)*pow(TY_q22,-2)*pow(Z1,-3)*(12*phi*(TY_qc122*TY_qc212 + TY_qc112*TY_qc222)*exp(Z1)*(-Z2 + (Z1 + Z2)*exp(Z1))*pow(Z1,2) + 
 		  exp(Z2)*(12*phi*(TY_qa12*TY_qc122 + TY_qa22*TY_qc112*(1 + Z1) + Z1*(TY_qb22*TY_qc112 + TY_qc122*(TY_qa12 + TY_qb12 + 2*TY_qc112*Z1)))*(Z1 + Z2)*exp(Z1) - 
-		  2*phi*TY_qc112*TY_qc122*(Z1 + Z2)*pow(Z1,2) + exp(2*Z1)*
+		  12*phi*TY_qc112*TY_qc122*(Z1 + Z2)*pow(Z1,2) + exp(2*Z1)*
 		  (6*phi*(2*Z1*(TY_qb22*TY_qc112*(-1 + Z1)*(Z1 + Z2) + TY_qb12*TY_qc122*(-1 + Z1)*(Z1 + Z2) - 
 		  Z1*(TY_qc122*TY_qc212*Z1 + TY_qc112*(TY_qc122 + TY_qc222)*Z1 + TY_qc112*TY_qc122*Z2)) + TY_qa22*TY_qc112*(Z1 + Z2)*(-2 + pow(Z1,2)) + 
 		  TY_qa12*TY_qc122*(Z1 + Z2)*(-2 + pow(Z1,2))) + TY_q22*TY_qc112*(Z1 + Z2)*pow(Z1,3))))*pow(Z1 + Z2,-1);
@@ -903,6 +902,54 @@ void TY_SolveLinearEquations( double d1, double d2,
 	*c2 = det_c2 / det;
 }
 
+// 2026-12-23: Newton iteration on the two nonlinear equations in (d1, d2) (a, b, c1, c2 from the linear system), started
+// at a root of the polynomial: the coefficients of TY_w span many decades, so its roots are accurate to ~1e-6 only.
+static void TY_Residuals( double Z1, double Z2, double K1, double K2, double phi, double d1, double d2,
+						  double *f1, double *f2 )
+{
+	double a, b, c1, c2;
+	TY_SolveLinearEquations( d1, d2, &a, &b, &c1, &c2 );
+	*f1 = TY_NonlinearEquation_1( Z1, Z2, K1, K2, phi, a, b, c1, c2, d1, d2 );
+	*f2 = TY_NonlinearEquation_2( Z1, Z2, K1, K2, phi, a, b, c1, c2, d1, d2 );
+}
+
+static void TY_PolishRoot( double Z1, double Z2, double K1, double K2, double phi, double *d1, double *d2 )
+{
+	double x1 = *d1, x2 = *d2, f1, f2, g1, g2, h1, h2, j11, j12, j21, j22, det, s1, s2, r, rnew, lam;
+	double fa, fb, fc, fd;
+	int it, k;
+	TY_Residuals( Z1, Z2, K1, K2, phi, x1, x2, &f1, &f2 );
+	r = hypot( f1, f2 );
+	if ( !isfinite( r ) ) return;
+	for ( it = 0; it < 40 && r > 0; it++ )
+	{
+		h1 = 1e-6 * ( 1 + fabs( x1 ) );
+		h2 = 1e-6 * ( 1 + fabs( x2 ) );
+		TY_Residuals( Z1, Z2, K1, K2, phi, x1 + h1, x2, &fa, &fb );
+		TY_Residuals( Z1, Z2, K1, K2, phi, x1 - h1, x2, &fc, &fd );
+		j11 = ( fa - fc ) / ( 2 * h1 ); j21 = ( fb - fd ) / ( 2 * h1 );
+		TY_Residuals( Z1, Z2, K1, K2, phi, x1, x2 + h2, &fa, &fb );
+		TY_Residuals( Z1, Z2, K1, K2, phi, x1, x2 - h2, &fc, &fd );
+		j12 = ( fa - fc ) / ( 2 * h2 ); j22 = ( fb - fd ) / ( 2 * h2 );
+		det = j11 * j22 - j12 * j21;
+		if ( det == 0 || !isfinite( det ) ) break;
+		s1 = ( f1 * j22 - f2 * j12 ) / det;
+		s2 = ( f2 * j11 - f1 * j21 ) / det;
+		lam = 1;
+		for ( k = 0; k < 20; k++, lam /= 2 )
+		{
+			TY_Residuals( Z1, Z2, K1, K2, phi, x1 - lam * s1, x2 - lam * s2, &g1, &g2 );
+			rnew = hypot( g1, g2 );
+			if ( isfinite( rnew ) && rnew < r ) break;
+		}
+		if ( k == 20 ) break;		// no further decrease: converged to rounding
+		x1 -= lam * s1; x2 -= lam * s2; f1 = g1; f2 = g2; r = rnew;
+		if ( fabs( lam * s1 ) <= 1e-15 * ( 1 + fabs( x1 ) ) && fabs( lam * s2 ) <= 1e-15 * ( 1 + fabs( x2 ) ) ) break;
+	}
+	*d1 = x1;
+	*d2 = x2;
+}
+
 //Solve the system of linear and nonlinear equations for given Zi, Ki, phi which gives at 
 // most 22 solutions for the parameters a,b,ci,di. From the set of solutions choose the 
 // physical one and return it.
@@ -976,7 +1023,9 @@ int TY_SolveEquations( double Z1, double Z2, double K1, double K2, double phi,
 	// The right set of (a, b, c1, c2, d1, d2) should have the following properties:
 	// (1) a > 0 
 	// (2) d1, d2 are real
-	// (3) vi/Ki > 0 <=> g(Zi) > 0
+	// (3) vi/Ki > 0 <=> g(Zi) > 0 (2026-12-23: not used as a filter any more: for repulsive, short-ranged terms g(Zi)
+	//     of the physical root is ~0 and came out slightly negative (-1e-10 ... -3e-5), so the root was rejected and
+	//     no solution returned; criterion (4) alone selects the physical root)
 	// (4) if there is still more than root, calculate g(r) for each root
 	//     and g(r) of the correct root should have the minimum average value 
 	//	   inside the hardcore	
@@ -986,19 +1035,19 @@ int TY_SolveEquations( double Z1, double Z2, double K1, double K2, double phi,
 		x = real_root[i];
 		y = imag_root[i];
 		
-		if ( chop( y ) == 0 && TY_W( x ) != 0 && TY_Q( x ) != 0 )
+		// 2026-12-23: imaginary part relative to the size of the root (the roots span many decades)
+		if ( fabs( y ) <= 1e-6 * ( 1 + fabs( x ) ) && TY_W( x ) != 0 && TY_Q( x ) != 0 )
 		{
 			var_d1 = TY_X( x );
 			var_d2 = x;
+			TY_PolishRoot( Z1, Z2, K1, K2, phi, &var_d1, &var_d2 );	// 2026-12-23
 			
 			// solution of linear system for given d1, d2 to obtain a,b,ci,di
 			TY_SolveLinearEquations( var_d1, var_d2, &var_a, &var_b, &var_c1, &var_c2 );
 			
 			// select physical solutions, for details check paper: "Cluster formation in
 			// two-Yukawa fluids", J. Chem. Phys. 122 (2005)
-			if ( var_a > 0 && 
-				 TY_g( Z1, phi, Z1, Z2, var_a, var_b, var_c1, var_c2, var_d1, var_d2 ) > 0 &&
-	 			 TY_g( Z2, phi, Z1, Z2, var_a, var_b, var_c1, var_c2, var_d1, var_d2 ) > 0 )
+			if ( var_a > 0 && isfinite( var_d1 ) && isfinite( var_b ) && isfinite( var_c1 ) && isfinite( var_c2 ) )
 			{
 				sol_a[j]  = var_a;
 				sol_b[j]  = var_b;

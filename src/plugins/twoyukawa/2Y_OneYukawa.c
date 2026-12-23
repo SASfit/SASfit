@@ -79,19 +79,13 @@ double Y_pc( double q,
 	double b0 = -12 * phi *( pow( a + b,2 ) / 2 + a * c * exp( -Z ) );
 	
 	double t1, t2, t3, t4;
+	double j2, j3, j5;
 	
-	if ( q == 0 ) 
-	{
-		t1 = a0 / 3;
-		t2 = b0 / 4;
-		t3 = a0 * phi / 12;
-	}
-	else 
-	{
-		t1 = a0 * ( sin( q ) - q * cos( q ) ) / pow( q, 3 );
-		t2 = b0 * ( 2 * q * sin( q ) - ( q * q - 2 ) * cos( q ) - 2 ) / pow( q, 4 );
-		t3 = a0 * phi * ( ( q*q - 6 ) * 4 * q * sin( q ) - ( pow( q, 4 ) - 12 * q*q + 24) * cos( q ) + 24 ) / ( 2 * pow( q, 6 ) );
-	}
+	// 2026-12-23: series below q = 0.5 instead of the closed forms, which lose all digits for small q (TY_sinc_moments)
+	TY_sinc_moments( q, &j2, &j3, &j5 );
+	t1 = a0 * j2;
+	t2 = b0 * j3;
+	t3 = a0 * phi * j5 / 2;
 	t4 = Y_hq( q, Z, K, v );
 	return -24 * phi * ( t1 + t2 + t3 + t4 );
 }

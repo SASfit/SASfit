@@ -9,3 +9,4 @@
 #include <math.h>
 
 double chop( double x );
+void TY_sinc_moments( double x, double *j2, double *j3, double *j5 );
