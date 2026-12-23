@@ -12,7 +12,7 @@
 
 scalar guwelop_planar_Pcs(scalar x, sasfit_param *param) {
 	scalar fsp,eta;
-	eta = 1-sasfit_sd_p_guwelop_f(x, param);
+	eta = guwelop_eta(x, param)/N;	// 2026-12-23: 1 - F (was 1 - N F)
 	fsp = N*eta*2*cos(Q*x);
 	return fsp;
 }
@@ -34,26 +34,17 @@ scalar sasfit_ff_guwelop_planar_Pcs(scalar q, sasfit_param * param) {
 
 scalar sasfit_ff_guwelop_planar_Pcs_f(scalar q, sasfit_param * param)
 {
-    scalar xstart,xend;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	// insert your code here
-	Q=q;
-	xstart=0;
-	param->p[1]=xstart;
-	xend=GSL_MIN(BU,sasfit_sd_p_guwelop_v(1-sasfit_eps_get_nriq(),param,DISTRIBUTION_QUANTILE));
-	return sasfit_integrate(xstart,xend,&guwelop_planar_Pcs,param);
+	// 2026-12-23: quantile panels (guwelop_fourier) instead of sasfit_integrate up to Q(1 - nriq); profile N (1 - F)
+	// (was N (1 - N F) since 2026-11-24); p[1] and q are no longer written into the caller's parameters
+	return guwelop_fourier(q, param, 1);
 }
 
 scalar sasfit_ff_guwelop_planar_Pcs_v(scalar q, sasfit_param * param, int dist)
 {
-    scalar xstart,xend;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	// insert your code here
-	xstart=0;
-	xend=sasfit_sd_p_guwelop_v(1-sasfit_eps_get_nriq(),param,DISTRIBUTION_QUANTILE);
-	Q=0;
-	return sasfit_integrate(xstart,xend,&guwelop_planar_Pcs,param);
+	// 2026-12-23: the amplitude at q = 0 (the profile cut at bu as in the amplitude; was up to Q(1 - nriq))
+	return guwelop_fourier(0.0, param, 1);
 }
-

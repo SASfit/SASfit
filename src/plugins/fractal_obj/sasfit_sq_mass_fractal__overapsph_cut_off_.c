@@ -25,10 +25,14 @@ scalar sq_MassFractOverlapSph_core(scalar x, sasfit_param * param)
 }
 
 
+static scalar mf_ov_f(scalar x, const scalar *c)
+{
+	return c[0]*(1.0+x/(4.0*c[1]))*gsl_pow_2(1.0-x/(2.0*c[1]));	// c = {D/r0^D, xi}
+}
+
 scalar sasfit_sq_mass_fractal__overapsph_cut_off_(scalar q, sasfit_param * param)
 {
-    scalar res, C;
-	sasfit_param sub;
+	scalar c[2];
 
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
@@ -38,24 +42,11 @@ scalar sasfit_sq_mass_fractal__overapsph_cut_off_(scalar q, sasfit_param * param
 	SASFIT_CHECK_COND1((D <= 1.0), param, "D(%lg) <= 1",D);
 	SASFIT_CHECK_COND1((D > 3.0), param, "D(%lg) > 3",D);
 
-	// 2026-12-13: q of the integrand in a local copy of the parameters (was written into param->p[MAXPAR-1] of the
-	// caller); errors of the integration are passed on
-	sasfit_init_param(&sub);
-	memcpy(sub.p, param->p, sizeof(sub.p));
-	if (q*XI > 50.) {
-		sub.p[MAXPAR-1] = 50./XI;
-		res = sasfit_integrate(0.0, 2.0*XI, sq_MassFractOverlapSph_core, &sub);
-		C = res*pow(sub.p[MAXPAR-1]*XI,D);
-		res = C*pow(q*XI,-D);
-	} else {
-		sub.p[MAXPAR-1] = q;
-		res = sasfit_integrate(0.0, 2.0*XI, sq_MassFractOverlapSph_core, &sub);
-	}
-	if (sub.errStatus) {
-		sasfit_param_set_err(param, "%s", sub.errStr);
-		return 0.0;
-	}
-	return 1.0+res;
+	// 2026-12-13: q not written into the caller's parameters, errors passed on.
+	// 2026-12-23: the integral by panels (sasfit_fractal_oscillatory) at all q; C extrapolated the power law
+	// (q xi)^-D from q xi = 50 before.
+	c[0] = D/pow(R0,D); c[1] = XI;
+	return 1.0 + sasfit_fractal_oscillatory(q, mf_ov_f, c, 2.0*XI, D-1.0, GSL_POSINF, 0);
 }
 
 scalar sasfit_sq_mass_fractal__overapsph_cut_off__f(scalar q, sasfit_param * param)

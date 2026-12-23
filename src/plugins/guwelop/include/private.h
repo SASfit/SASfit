@@ -50,5 +50,10 @@
 
 #define Q       param->p[MAXPAR-1]
 
+// 2026-12-23: radial profile N (1 - F(x)) and its Fourier integrals (sasfit_ff_guwelop_profile.c);
+// kernel 3: 4 pi x^2 j0(qx) (sphere), 2: 2 pi x J0(qx) (cylinder), 1: 2 cos(qx) (planar)
+scalar guwelop_eta(scalar x, sasfit_param *param);
+scalar guwelop_fourier(scalar q, sasfit_param *param, int kernel);
+
 #endif // end of file
 

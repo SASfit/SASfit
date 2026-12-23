@@ -4,6 +4,7 @@
  */
 
 #include "include/private.h"
+#include <gsl/gsl_integration.h>
 #include <sasfit_error_ff.h>
 
 // define shortcuts for local parameters/variables
@@ -71,12 +72,68 @@ scalar Acap_cubature(const double *x, size_t ndim,  void *pam) {
 	return LNR*LNL*Acapped(x,param);
 }
 
+// 2026-12-23: the averages over the log-normal distributions of R and L (median R, L; widths sigma_R, sigma_L) by
+// 48-point Gauss-Hermite quadrature in ln R and ln L and the orientation and cap integrals by Gauss-Legendre (as the
+// Python port, opo.py). Before, sasfit_cubature integrated over find_LogNorm_int_range (99.9 % ranges, very slow).
+// As before, the caps have the radius hypot(h, R) of the nominal R and only the cylinder radius is distributed.
+static scalar capped_cylinder_avg(scalar q, sasfit_param *param, int power)
+{
+	const int n = 48;
+	gsl_integration_fixed_workspace *gh;
+	gsl_integration_glfixed_table *ta, *tt;
+	const double *z, *wz;
+	scalar Rc, t0, nuRmax, nuLmax, sum, al, wa, ca, sa, t, wt, lj, ri, Acap, Acyl, A, wl, sR, sL;
+	scalar nuR[48], wR[48], nuL[48], wL[48];
+	int i, j, k, m, na, nt;
+
+	sR = fabs(SIGMA_R); sL = fabs(SIGMA_L);
+	gh = gsl_integration_fixed_alloc(gsl_integration_fixed_hermite, n, 0.0, 0.5, 0.0, 0.0);	// weight exp(-z^2/2)
+	z = gsl_integration_fixed_nodes(gh);
+	wz = gsl_integration_fixed_weights(gh);
+	nuRmax = nuLmax = 0;
+	for (i = 0; i < n; i++) {
+		nuR[i] = exp(sR*z[i]); wR[i] = wz[i]/sqrt(2.0*M_PI); nuRmax = GSL_MAX(nuRmax, nuR[i]);
+		nuL[i] = exp(sL*z[i]); wL[i] = wz[i]/sqrt(2.0*M_PI); nuLmax = GSL_MAX(nuLmax, nuL[i]);
+	}
+	gsl_integration_fixed_free(gh);
+
+	Rc = gsl_hypot(H, R);
+	na = (int) GSL_MIN(400.0, 40.0 + 1.5*q*(R*nuRmax + L*nuLmax + 2.0*Rc));
+	nt = (int) GSL_MIN(400.0, 30.0 + q*Rc);
+	ta = gsl_integration_glfixed_table_alloc(na);
+	tt = gsl_integration_glfixed_table_alloc(nt);
+	t0 = (Rc == 0) ? 1.0 : -H/Rc;
+	sum = 0;
+	for (k = 0; k < na; k++) {
+		gsl_integration_glfixed_point(0.0, M_PI_2, k, &al, &wa, ta);
+		ca = cos(al); sa = sin(al);
+		for (j = 0; j < n; j++) {
+			lj = L*nuL[j];
+			Acap = 0;
+			if (Rc != 0 && t0 != 1.0) {
+				for (m = 0; m < nt; m++) {
+					gsl_integration_glfixed_point(t0, 1.0, m, &t, &wt, tt);
+					Acap += wt*cos(q*ca*(Rc*t + H + lj/2.0))*(1.0 - t*t)
+					        *sasfit_jinc(q*Rc*sa*sqrt(GSL_MAX(1.0 - t*t, 0.0)));
+				}
+				Acap *= 4.0*M_PI*Rc*Rc*Rc;
+			}
+			wl = wL[j]*wa*sa;
+			for (i = 0; i < n; i++) {
+				ri = R*nuR[i];
+				Acyl = M_PI*ri*ri*lj*gsl_sf_bessel_j0(q*lj/2.0*ca)*2.0*sasfit_jinc(q*ri*sa);
+				A = ETA*(Acyl + Acap);
+				sum += wR[i]*wl*((power == 1) ? A : A*A);
+			}
+		}
+	}
+	gsl_integration_glfixed_table_free(ta);
+	gsl_integration_glfixed_table_free(tt);
+	return sum;
+}
+
 scalar sasfit_ff_capped_cylinder(scalar q, sasfit_param * param)
 {
-    int ndim;
-    scalar Rcap, res, err;
-    scalar cubxmin[3], cubxmax[3];
-
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
@@ -85,42 +142,18 @@ scalar sasfit_ff_capped_cylinder(scalar q, sasfit_param * param)
 	SASFIT_CHECK_COND1((L < 0.0), param, "L(%lg) < 0",L); // modify condition to your needs
 	SASFIT_CHECK_COND1((SIGMA_L <= 0.0), param, "sigma_L(%lg) <= 0",SIGMA_L); // modify condition to your needs
 
-	// insert your code here
-	RCAP = gsl_hypot(H,R);
-	Q=q;
-	P=2;
-	ALPHA=0;
-	ndim=3;
-	cubxmin[0]=0; cubxmax[0]=M_PI_2;
-	find_LogNorm_int_range(4,1,SIGMA_R,&cubxmin[1], &cubxmax[1], param);
-	find_LogNorm_int_range(2,1,SIGMA_L,&cubxmin[2], &cubxmax[2], param);
-	sasfit_cubature(3,cubxmin,cubxmax,&Acap_cubature,param,sasfit_eps_get_nriq(),&res, &err);
-	return res;
-//	return sasfit_integrate(0,M_PI_2,&Acapped, param);
+	return capped_cylinder_avg(q, param, 2);
 }
 
 scalar sasfit_ff_capped_cylinder_f(scalar q, sasfit_param * param)
 {
-    int ndim;
-	scalar Rcap, res, err;
-    scalar cubxmin[3], cubxmax[3];
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
 	SASFIT_CHECK_COND1((R < 0.0), param, "r(%lg) < 0",R); // modify condition to your needs
 	SASFIT_CHECK_COND1((L < 0.0), param, "L(%lg) < 0",L); // modify condition to your needs
 
-	// insert your code here
-	RCAP = gsl_hypot(H,R);
-	Q=q;
-	P=1;
-	ALPHA=0;
-	ndim=3;
-	cubxmin[0]=0; cubxmax[0]=M_PI_2;
-	find_LogNorm_int_range(4,1,SIGMA_R,&cubxmin[1], &cubxmax[1], param);
-	find_LogNorm_int_range(2,1,SIGMA_L,&cubxmin[2], &cubxmax[2], param);
-	sasfit_cubature(3,cubxmin,cubxmax,&Acap_cubature,param,sasfit_eps_get_nriq(),&res, &err);
-	return res;
+	return capped_cylinder_avg(q, param, 1);
 }
 
 scalar sasfit_ff_capped_cylinder_v(scalar q, sasfit_param * param, int dist)

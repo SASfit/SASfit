@@ -17,6 +17,11 @@
 // mandatory, no adjustments necessary
 #include <sasfit_common.h>
 
+// 2026-12-23: panel quadrature of int_0^xmax x^beta f(x) sin(qx)/(qx) dx (sasfit_fractal_utils.c); f(x, c) is smooth
+typedef scalar (*sasfit_fractal_fun)(scalar x, const scalar *c);
+scalar sasfit_fractal_oscillatory(scalar q, sasfit_fractal_fun f, const scalar *c, scalar xmax, scalar beta,
+                                  scalar hmax, int grade);
+
 // mandatory, no adjustments necessary
 #ifdef MAKE_SASFIT_PLUGIN
   // mandatory, no adjustments necessary

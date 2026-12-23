@@ -4,6 +4,7 @@
  */
 
 #include "include/private.h"
+#include <gsl/gsl_integration.h>
 #include <sasfit_error_ff.h>
 
 // define shortcuts for local parameters/variables
@@ -54,9 +55,25 @@ scalar lesser_gFF2_core(scalar x, sasfit_param *param) {
 	return LNdistr*Pcs;
 }
 
+// 2026-12-23: log-normal average over a (median A, width sigma_a) by 48-point Gauss-Hermite quadrature in ln x
+// (as the Python port); before, the integral was cut at find_LogNorm_int_range and integrated adaptively.
+static scalar lesser_gFF2_lognormal(sasfit_param *param, scalar (*fun)(scalar, sasfit_param *))
+{
+	gsl_integration_fixed_workspace *w;
+	const double *z, *wt;
+	scalar s = 0;
+	int i, n = 48;
+	w = gsl_integration_fixed_alloc(gsl_integration_fixed_hermite, n, 0.0, 0.5, 0.0, 0.0);	// weight exp(-z^2/2)
+	z = gsl_integration_fixed_nodes(w);
+	wt = gsl_integration_fixed_weights(w);
+	for (i = 0; i < n; i++) s += wt[i]*fun(A*exp(SIGMA_A*z[i]), param);
+	gsl_integration_fixed_free(w);
+	return s/sqrt(2.0*M_PI);
+}
+
 scalar sasfit_ff_lesser_generalized_form_factor2(scalar q, sasfit_param * param)
 {
-    scalar gFF, Astart, Aend;
+    scalar gFF;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
@@ -75,8 +92,7 @@ scalar sasfit_ff_lesser_generalized_form_factor2(scalar q, sasfit_param * param)
     if (SIGMA_A==0) {
         gFF=lesser_gFF2(A,param);
     } else {
-        find_LogNorm_int_range(2*DIM,A,SIGMA_A,&Astart,&Aend,param);
-		gFF = sasfit_integrate(Astart, Aend, &lesser_gFF2_core, param);
+        gFF = lesser_gFF2_lognormal(param, &lesser_gFF2);
     }
 
 	return gFF;
@@ -84,7 +100,7 @@ scalar sasfit_ff_lesser_generalized_form_factor2(scalar q, sasfit_param * param)
 
 scalar sasfit_ff_lesser_generalized_form_factor2_f(scalar q, sasfit_param * param)
 {
-    scalar gFF, Astart, Aend;
+    scalar gFF;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	// insert your code here
@@ -99,8 +115,7 @@ scalar sasfit_ff_lesser_generalized_form_factor2_f(scalar q, sasfit_param * para
     if (SIGMA_A==0) {
         gFF=lesser_gFF2(A,param);
     } else {
-        find_LogNorm_int_range(DIM,A,SIGMA_A,&Astart,&Aend,param);
-		gFF = sasfit_integrate(Astart, Aend, &lesser_gFF2_core, param);
+        gFF = lesser_gFF2_lognormal(param, &lesser_gFF2);
     }
 
 	return gFF;

@@ -19,6 +19,15 @@
 #define Q	param->p[MAXPAR-1]
 #define PSI	param->p[MAXPAR-2]
 
+// 2026-12-23: one term of ln K, -a tau1 (u - 1 + e^{-u}) - z2 tau2 (1 - e^{-s/tau2}) with u = s/tau1, written with expm1
+// (the former -a s + a tau1 (1 - e^{-u}) cancelled for s << tau1); tau -> 0 limits: a s and 0 (as the Python port)
+static scalar tube_term(scalar a, scalar tau1, scalar z2, scalar tau2, scalar s)
+{
+	scalar first, second;
+	first = (tau1 > 0) ? tau1*(s/tau1 + expm1(-s/tau1)) : s;
+	second = (tau2 > 0) ? -tau2*expm1(-s/tau2) : 0.0;
+	return -a*first - z2*second;
+}
 scalar tube_model_HSHring(scalar x, sasfit_param *param) {
 	scalar Zmu[3], lambda_mu[3], xi[3], dpsi,xi_psi, Prod, ij;
 	int i;
@@ -33,10 +42,7 @@ scalar tube_model_HSHring(scalar x, sasfit_param *param) {
 	xi_psi=gsl_pow_2(dpsi/RG)/(2.*sqrt(6.));
 	Prod=0.;
 	for (i=0;i<3;i++) {
-		Prod=Prod
-			   -gsl_pow_2(Zmu[i]*lambda_mu[i])*ij/GAMA
-		       +gsl_pow_2(Zmu[i]*lambda_mu[i])*xi_psi*(1-exp(-ij/(GAMA*xi_psi)))
-               -gsl_pow_2(Zmu[i]             )*xi_psi*(1-exp(-ij/(     xi_psi))) ;
+		Prod += tube_term(gsl_pow_2(Zmu[i]*lambda_mu[i])/GAMA, GAMA*xi_psi, gsl_pow_2(Zmu[i]), xi_psi, ij);
 	}
 	return 2*(1-x)*exp(Prod);
 }

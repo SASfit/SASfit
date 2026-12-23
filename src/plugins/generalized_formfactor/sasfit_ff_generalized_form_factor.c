@@ -4,6 +4,7 @@
  */
 
 #include "include/private.h"
+#include <gsl/gsl_integration.h>
 #include <sasfit_error_ff.h>
 
 // define shortcuts for local parameters/variables
@@ -22,22 +23,25 @@ static scalar gFF_one(scalar x, sasfit_param * param) {
 	return pow(x*Q,2*NU-BETA)*pow(4,-NU)*gsl_pow_2(gsl_sf_hyperg_0F1(NU+1,-Q*x*Q*x/4.)/gsl_sf_gamma(NU+1))*pow(x,2*ALPHA);
 }
 
-static scalar gFF_core(scalar x, sasfit_param * param) {
-	sasfit_param subParam;
-	scalar LNdistr;
-	sasfit_init_param( &subParam );
-	subParam.p[0] = 1.0;
-	subParam.p[1] = SIGMA_A;
-	subParam.p[2] = 1.0;
-	subParam.p[3] = A;
-	LNdistr = sasfit_sd_LogNorm(x, &subParam);
-	SASFIT_CHECK_SUB_ERR(param, subParam);
-	return LNdistr*gFF_one(x, param);
+// 2026-12-23: log-normal average over a (median A, width sigma_a) by 48-point Gauss-Hermite quadrature in ln x
+// (as the Python port); before, the integral was cut at find_LogNorm_int_range and integrated adaptively.
+static scalar gFF_lognormal(sasfit_param *param, scalar (*fun)(scalar, sasfit_param *))
+{
+	gsl_integration_fixed_workspace *w;
+	const double *z, *wt;
+	scalar s = 0;
+	int i, n = 48;
+	w = gsl_integration_fixed_alloc(gsl_integration_fixed_hermite, n, 0.0, 0.5, 0.0, 0.0);	// weight exp(-z^2/2)
+	z = gsl_integration_fixed_nodes(w);
+	wt = gsl_integration_fixed_weights(w);
+	for (i = 0; i < n; i++) s += wt[i]*fun(A*exp(SIGMA_A*z[i]), param);
+	gsl_integration_fixed_free(w);
+	return s/sqrt(2.0*M_PI);
 }
 
 scalar sasfit_ff_generalized_form_factor(scalar q, sasfit_param * param)
 {
-    scalar i0, m2, Astart, Aend;
+    scalar i0, m2;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
@@ -55,9 +59,8 @@ scalar sasfit_ff_generalized_form_factor(scalar q, sasfit_param * param)
     }
     if (SIGMA_A==0) {
         i0=pow(A*q,2*NU-BETA)*pow(4,-NU)*gsl_pow_2(gsl_sf_hyperg_0F1(NU+1,-Q*A*Q*A/4.)/gsl_sf_gamma(NU+1));
-    } else { // log-normal distribution of a (median a, width sigma_a); was uninitialised
-        find_LogNorm_int_range(2*ALPHA+2*NU-BETA,A,SIGMA_A,&Astart,&Aend,param);
-        return sasfit_integrate(Astart, Aend, &gFF_core, param)*ETA*ETA;
+    } else { // log-normal distribution of a (median a, width sigma_a); was uninitialised until 2026-11-18
+        return gFF_lognormal(param, &gFF_one)*ETA*ETA;
     }
 
 	return i0*m2*ETA*ETA;

@@ -36,7 +36,10 @@ scalar sasfit_ff_disc_rwbrush_lc(scalar q, sasfit_param * param)
 	SASFIT_CHECK_COND1((LC < 0.0), param, "Lc(%lg) < 0",LC);
 	SASFIT_CHECK_COND1((V_CORE < 0.0), param, "V_core(%lg) < 0",V_CORE);
 
-	N_AGG = LC * (1.0-XSOLV_CORE)/V_CORE;
+	// 2026-12-23: chains on both faces (Nagg = 2 S n_agg in DISC_RWBRUSH_BODY), so the core of thickness L_core
+	// holds 2 n_agg core blocks per face area: L_core (1 - xsolv_core) = 2 n_agg V_core, as in DISC+Chains(RW);
+	// the factor 2 was missing (_Lc: twice too many chains, I(0) 4x; _nagg: core half as thick)
+	N_AGG = LC * (1.0-XSOLV_CORE)/(2.0*V_CORE);
 
 	DISC_RWBRUSH_BODY;
 }

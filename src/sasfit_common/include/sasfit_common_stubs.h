@@ -161,7 +161,7 @@ typedef struct
 	scalar (*sasfit_sd_LogNorm) (scalar value, sasfit_param * param); /* 79 */
 	int (*sasfit_miev0) (real * xx, complex * crefin, logical * perfct, real * mimcut, logical * anyang, integer * numang, real * xmu, integer * nmom, integer * ipolzn, integer * momdim, logical * prnt, real * qext, real * qsca, real * gqsc, real * pmom, complex * sforw, complex * sback, complex * s1, complex * s2, complex * tforw, complex * tback, real * spike); /* 80 */
 	int (*sasfit_dmilay) (real * rcore, real * rshell, real * wvno, complex * rindsh, complex * rindco, real * mu, integer * numang, real * qext, real * qsca, real * qbs, real * gqsc, real * m1, real * m2, real * s21, real * d21, integer * maxang); /* 81 */
-	doublereal (*sasfit_th36) (real * x, sasfit_param * param, char * thnam, char * parnam, integer * npar, integer * ini, ftnlen thnam_len, ftnlen parnam_len); /* 82 */
+	doublereal (*sasfit_th36) (doublereal * x, sasfit_param * param, char * thnam, char * parnam, integer * npar, integer * ini, ftnlen thnam_len, ftnlen parnam_len); /* 82 */
 	int (*sasfit_f2c_errmsg_) (char * messag, logical * fatal, ftnlen messag_len); /* 83 */
 	logical (*sasfit_f2c_tstbad_) (char * varnam, real * relerr, ftnlen varnam_len); /* 84 */
 	logical (*sasfit_f2c_wrtbad_) (char * varnam, ftnlen varnam_len); /* 85 */

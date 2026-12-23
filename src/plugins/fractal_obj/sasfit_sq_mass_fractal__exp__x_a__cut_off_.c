@@ -26,30 +26,23 @@ scalar sq_MassFractExp_mpow_x_a_core(scalar x, sasfit_param * param)
 	return D/pow(R0,D)*pow(x,D-3.)* h * x*x*sin(Q*x)/(Q*x);
 }
 
-// 2026-12-13: the integration variable q is kept in a local copy of the parameters (it was written into
-// param->p[MAXPAR-1] of the caller, a race when threads share the parameter block); errors of the integration are
-// passed on.
+static scalar mf_exp_f(scalar x, const scalar *c)
+{
+	return c[0]*exp(-pow(x/c[1], c[2]));	// c = {D/r0^D, xi, alpha}
+}
+
+// 2026-12-13: errors of the integration are passed on, q not written into the caller's parameters.
+// 2026-12-23: the integral by panels (sasfit_fractal_oscillatory) at all q; C extrapolated the power law (q xi)^-D
+// from q xi = 100 before (cut-off corrections ~(q xi)^-alpha were lost).
 static scalar mass_fractal_exp_x_a(scalar q, sasfit_param * param)
 {
-	scalar res, C;
-	sasfit_param sub;
+	scalar c[3], xmax, hmax;
 
-	sasfit_init_param(&sub);
-	memcpy(sub.p, param->p, sizeof(sub.p));
-	if (q*XI > 100.) {
-		sub.p[MAXPAR-1] = 100./XI;
-		res = sasfit_integrate(0.0, GSL_POSINF, sq_MassFractExp_mpow_x_a_core, &sub);
-		C = res*pow(sub.p[MAXPAR-1]*XI,D);
-		res = C*pow(q*XI,-D);
-	} else {
-		sub.p[MAXPAR-1] = q;
-		res = sasfit_integrate(0.0, GSL_POSINF, sq_MassFractExp_mpow_x_a_core, &sub);
-	}
-	if (sub.errStatus) {
-		sasfit_param_set_err(param, "%s", sub.errStr);
-		return 0.0;
-	}
-	return 1.0+res;
+	c[0] = D/pow(R0,D); c[1] = XI; c[2] = ALPHA;
+	if (q == 0) return 1.0 + c[0]*pow(XI,D)*gsl_sf_gamma(D/ALPHA)/ALPHA;
+	xmax = XI*pow(40.0, 1.0/ALPHA);	// exp(-(x/xi)^alpha) < exp(-40) beyond
+	hmax = 2.0*XI/GSL_MAX(1.0, ALPHA*pow(40.0, (ALPHA-1.0)/ALPHA));
+	return 1.0 + sasfit_fractal_oscillatory(q, mf_exp_f, c, xmax, D-1.0, hmax, ALPHA != round(ALPHA));
 }
 
 scalar sasfit_sq_MassFractExp_mpow_x_a(scalar q, sasfit_param * param)

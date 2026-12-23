@@ -51,8 +51,8 @@ scalar sasfit_ff_MLVesicleFrielinghaus(scalar q, sasfit_param * param)
 	static char thnam[8];
 	static char parnam[8*20];
 	static integer ini;
-	static real mlv;
-	real Q = (real)q;
+	doublereal mlv;	/* 2026-12-23: double (was static real) */
+	doublereal Q = q;	/* 2026-12-23: double (was real) */
 
 	SASFIT_ASSERT_PTR(param);
 /*
@@ -74,7 +74,7 @@ scalar sasfit_ff_MLVesicleFrielinghaus(scalar q, sasfit_param * param)
 	param->p[MAXPAR-1] = 0.0;	// background
 
 	ini = 0;
-	mlv = (real)sasfit_th36(&Q, param, thnam, parnam, &npar, &ini, 8L, 8L);
+	mlv = sasfit_th36(&Q, param, thnam, parnam, &npar, &ini, 8L, 8L);
 	ini = 1;
 
 	npar = 12;					
@@ -92,7 +92,7 @@ scalar sasfit_ff_MLVesicleFrielinghaus(scalar q, sasfit_param * param)
 		  parnam(11)= 'Rshift'! Maximum possible shift
 		  parnam(12)= 'bckgr' ! background
  */
-	mlv = (real)sasfit_th36(&Q, param, thnam, parnam, &npar, &ini, 8L, 8L);
+	mlv = sasfit_th36(&Q, param, thnam, parnam, &npar, &ini, 8L, 8L);
 
 	return mlv;
 }

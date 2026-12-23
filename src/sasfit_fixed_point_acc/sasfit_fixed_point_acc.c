@@ -6,6 +6,7 @@
  */
 #include <stdio.h>
 #include <stdlib.h>
+#include <float.h>
 #include <sasfit_fixed_point_acc.h>
 #include <bool.h>
 #include "../sasfit_old/include/sasfit.h"
@@ -2400,8 +2401,11 @@ void sasfit_invert_step() {
                     ipar.vguess = gsl_root_fsolver_root (ipar.s);
                     y_lo = gsl_root_fsolver_x_lower (ipar.s);
                     y_hi = gsl_root_fsolver_x_upper (ipar.s);
+                    // 2026-12-23: full double precision (was the relative width eps_aniso, GUI default 1e-5: with
+                    // y in [0, 1] the survival 1 - F of quantile-defined distributions had absolute errors ~1e-5,
+                    // e.g. metalog/t_r_y profiles N (1 - F) levelled off at ~7e-6 N); absolute floor scaled to the range
                     ipar.status = gsl_root_test_interval (y_lo, y_hi,
-                                       0, sasfit_eps_get_aniso());
+                                       4*DBL_EPSILON*fabs(ipar.bu-ipar.bl), 4*DBL_EPSILON);
                     break;
         case ROOTALG_SECANT:
         case ROOTALG_NEWTON:

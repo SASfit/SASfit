@@ -12,7 +12,7 @@
 
 scalar guwelop_sphere(scalar x, sasfit_param *param) {
 	scalar fsp,eta;
-	eta = 1-sasfit_sd_p_guwelop_f(x, param);
+	eta = guwelop_eta(x, param)/N;	// 2026-12-23: 1 - F (was 1 - N F)
 	fsp = N*eta*4*M_PI*x*x*gsl_sf_bessel_j0(Q*x);
 	return fsp;
 }
@@ -34,15 +34,11 @@ scalar sasfit_ff_guwelop_sphere(scalar q, sasfit_param * param) {
 
 scalar sasfit_ff_guwelop_sphere_f(scalar q, sasfit_param * param)
 {
-    scalar xstart,xend;
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
-	// insert your code here
-	Q=q;
-	xstart=0;
-	param->p[1]=xstart;
-	xend=GSL_MIN(BU,sasfit_sd_p_guwelop_v(1-sasfit_eps_get_nriq(),param,DISTRIBUTION_QUANTILE));
-	return sasfit_integrate(xstart,xend,&guwelop_sphere,param);
+	// 2026-12-23: quantile panels (guwelop_fourier) instead of sasfit_integrate up to Q(1 - nriq); profile N (1 - F)
+	// (was N (1 - N F) since 2026-11-24); p[1] and q are no longer written into the caller's parameters
+	return guwelop_fourier(q, param, 3);
 }
 
 scalar sasfit_ff_guwelop_sphere_v(scalar q, sasfit_param * param, int dist)

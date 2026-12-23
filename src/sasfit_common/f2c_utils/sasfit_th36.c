@@ -97,7 +97,8 @@ static integer c__4 = 4;
 static integer c__0 = 0;
 
 //doublereal sasfit_th36(real * x, real * pa, char * thnam, char * parnam, integer * npar, integer * ini, ftnlen thnam_len, ftnlen parnam_len)
-doublereal sasfit_th36(real * x, sasfit_param * param, char * thnam, char * parnam, integer * npar, integer * ini, ftnlen thnam_len, ftnlen parnam_len)
+/* 2026-12-23: computed in double precision, q (*x) passed as doublereal (was real; stub table entry 82) */
+doublereal sasfit_th36(doublereal * x, sasfit_param * param, char * thnam, char * parnam, integer * npar, integer * ini, ftnlen thnam_len, ftnlen parnam_len)
 {
     /* Format strings */
     static char fmt_1[] = "(\002 theory: \002,a8,\002 no of parameters=\002,\
@@ -105,7 +106,7 @@ i8,\002 exceeds current max. = \002,i8)";
 
     /* System generated locals */
     integer i__1;
-    real ret_val;
+    doublereal ret_val;	/* 2026-12-23: double (was real: the result was rounded to single precision) */
 
     /* Builtin functions */
     /*
@@ -243,7 +244,7 @@ i8,\002 exceeds current max. = \002,i8)";
 	vespar4_1.drho2 = rho2 - rhow;
 
 	if (vespar4_1.zz <= -.99) {
-	    ret_val = (real) invesicle4a_(&vespar4_1.rmain);
+	    ret_val = invesicle4a_(&vespar4_1.rmain);
 	} else {
 	    /* 2026-12-10: no clamp rshift >= rmain/2 (only needed by the old closed form) */
 /*       delta = 1.177410023d0 * (sig1+sig2) */
@@ -303,7 +304,7 @@ a*q)) */
 /*       irule = 1 */
 /*       call DQDAG(inVesicle4a,bmin,bmax,eps,epsrel,irule,aint,er
 rest) */
-	    ret_val = (real) aint;
+	    ret_val = aint;
 	}
 
     }
@@ -582,7 +583,7 @@ doublereal s14abf_(doublereal * x, integer * ifail)
 {
 
     /* Local variables */
-    real pda_lngam__;
+    doublereal pda_lngam__;	/* 2026-12-23: double (was real: ln Gamma rounded to single precision) */
 
     if (*x <= 0.) {
 	*ifail = 1;
@@ -592,7 +593,7 @@ doublereal s14abf_(doublereal * x, integer * ifail)
 	pda_lngam__ = (float)0.;
     } else {
 	*ifail = 0;
-	pda_lngam__ = (real)dlgama_(x);
+	pda_lngam__ = dlgama_(x);
     }
     return pda_lngam__;
 }

@@ -267,7 +267,7 @@ declare 81 generic {
 	int sasfit_dmilay(real *rcore, real *rshell, real *wvno, complex *rindsh, complex *rindco, real *mu, integer *numang, real *qext, real *qsca, real *qbs, real *gqsc, real *m1, real *m2, real *s21, real *d21, integer *maxang)
 }
 declare 82 generic {
-	doublereal sasfit_th36(real * x, sasfit_param * param, char * thnam, char * parnam, integer * npar, integer * ini, ftnlen thnam_len, ftnlen parnam_len)
+	doublereal sasfit_th36(doublereal * x, sasfit_param * param, char * thnam, char * parnam, integer * npar, integer * ini, ftnlen thnam_len, ftnlen parnam_len)
 }
 declare 83 generic {
 	int sasfit_f2c_errmsg_(char *messag, logical *fatal, ftnlen messag_len)

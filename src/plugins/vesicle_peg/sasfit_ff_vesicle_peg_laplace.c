@@ -4,6 +4,7 @@
  */
 
 #include "include/private.h"
+#include <gsl/gsl_integration.h>
 #include <sasfit_error_ff.h>
 # include <float.h>
 # include <math.h>
@@ -1027,14 +1028,40 @@ scalar vesicle_pegulated_laplace_kernel_dQT(scalar x, sasfit_param * param)
 }
 
 
+// 2026-12-23: the averages over the log-normal distributions of R and t (median R, t; widths sigma_R, sigma_t) by
+// 48-point Gauss-Hermite quadrature in ln R and ln t (as the Python port, leftovers.py). Before, sasfit_integrate /
+// sasfit_cubature integrated over the truncated ranges of find_LogNorm_int_range.
+static scalar vesicle_peg_laplace_avg(sasfit_param *param)
+{
+	const int n = 48;
+	gsl_integration_fixed_workspace *gh;
+	const double *z, *wz;
+	double v[2];
+	scalar sum = 0, wr, wt;
+	int i, j, nr, nt;
+
+	gh = gsl_integration_fixed_alloc(gsl_integration_fixed_hermite, n, 0.0, 0.5, 0.0, 0.0);	// weight exp(-z^2/2)
+	z = gsl_integration_fixed_nodes(gh);
+	wz = gsl_integration_fixed_weights(gh);
+	nr = (SIGMA_R == 0) ? 1 : n;
+	nt = (SIGMA_T == 0) ? 1 : n;
+	for (i = 0; i < nr; i++) {
+		v[0] = (nr == 1) ? R : R*exp(SIGMA_R*z[i]);
+		wr = (nr == 1) ? 1.0 : wz[i]/sqrt(2.0*M_PI);
+		for (j = 0; j < nt; j++) {
+			v[1] = (nt == 1) ? T : T*exp(SIGMA_T*z[j]);
+			wt = (nt == 1) ? 1.0 : wz[j]/sqrt(2.0*M_PI);
+			sum += wr*wt*vesicle_pegulated_laplace(v, 2, param);
+			if (param->errStatus) break;
+		}
+	}
+	gsl_integration_fixed_free(gh);
+	return sum;
+}
+
 scalar sasfit_ff_vesicle_peg_laplace(scalar q, sasfit_param * param)
 {
-    int lenaw = 4000;
-    scalar *aw;
-    scalar res, err;
-    double v[2],intstart[2],intend[2], res2D, err2D;
-    scalar RStart,REnd, TStart,TEnd;
-    int nintervals;
+    double v[2];
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	SASFIT_CHECK_COND1((q < 0.0), param, "q(%lg) < 0",q);
@@ -1047,42 +1074,14 @@ scalar sasfit_ff_vesicle_peg_laplace(scalar q, sasfit_param * param)
 	SASFIT_CHECK_COND1((F_PEG_O > 1.0), param, "f_PEG_o(%lg) > 1",F_PEG_O); // modify condition to your needs
 	SASFIT_CHECK_COND1((V_PEG < 0.0), param, "V_PEG(%lg) < 0",V_PEG); // modify condition to your needs
 	SASFIT_CHECK_COND1((V_HEAD < 0.0), param, "V_head(%lg) < 0",V_HEAD); // modify condition to your needs
-	SASFIT_CHECK_COND1((V_TAIL < 0.0), param, "V_tail(%lg) < 0",V_TAIL); // modify condition to your needs
+	SASFIT_CHECK_COND1((V_TAIL <= 0.0), param, "V_tail(%lg) <= 0",V_TAIL); // 2026-12-23: V_tail = 0 hung (NaN start of zero_rc)
 
 	// insert your code here
 	Q=q;
 	v[0]=R;
 	v[1]=T;
-	if (SIGMA_R==0) {
-        RStart = R;
-        REnd=RStart;
-	} else {
-        find_LogNorm_int_range(4, R, SIGMA_R, &RStart, &REnd, param);
-	}
-	if (SIGMA_T==0) {
-        TStart = T;
-        TEnd=TStart;
-	} else {
-        find_LogNorm_int_range(2, T, SIGMA_T, &TStart, &TEnd, param);
-	}
-	if (RStart==REnd && TStart==TEnd) return vesicle_pegulated_laplace(v,2,param);
-    if (RStart==REnd ) return sasfit_integrate(TStart,TEnd,vesicle_pegulated_laplace_kernel_dQT,param);
-    if (TStart==TEnd) return sasfit_integrate(RStart,REnd,vesicle_pegulated_laplace_kernel_dQR,param);
-
-    intstart[0]=RStart;
-    intend[0]  =REnd;
-    intstart[1]=TStart;
-    intend[1]=TEnd;
-	sasfit_cubature(2,
-			intstart,
-			intend,
-			&vesicle_pegulated_laplace_kernel,
-			param,
-			sasfit_eps_get_nriq(),
-			&res2D,
-			&err2D);
-    return res2D;
-
+	if (SIGMA_R==0 && SIGMA_T==0) return vesicle_pegulated_laplace(v,2,param);
+	return vesicle_peg_laplace_avg(param);
 }
 
 scalar sasfit_ff_vesicle_peg_laplace_f(scalar q, sasfit_param * param)
