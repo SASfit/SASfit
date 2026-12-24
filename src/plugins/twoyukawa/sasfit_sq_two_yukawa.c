@@ -38,8 +38,10 @@ int twoyukawa_reduced_params(sasfit_param * param, scalar *phi, scalar *Z1, scal
 	*K2 = PK2;
     if (fabs(*Z1) < 0.001) *Z1 = 0.001;			// values near zero are very bad for the calculation
 	if (fabs(*Z2) < 0.001) *Z2 = 0.001;
-	if (fabs(*K1) < 0.001) *K1 = (*K1 < 0) ? -0.001 : 0.001;	// keeps the sign (was +0.001 for any small K)
-	if (fabs(*K2) < 0.001) *K2 = (*K2 < 0) ? -0.001 : 0.001;
+	// keeps the sign (was +0.001 for any small K); 2026-12-23: |K| >= 1e-4 (was 1e-3: two Yukawa with K2 -> 0 then
+	// differed from one Yukawa by 2 %, now 0.2 %; sasmodels uses 1e-4 too)
+	if (fabs(*K1) < 1e-4) *K1 = (*K1 < 0) ? -1e-4 : 1e-4;
+	if (fabs(*K2) < 1e-4) *K2 = (*K2 < 0) ? -1e-4 : 1e-4;
 	if (*Z2 > *Z1) {
         tmp=*Z1; *Z1=*Z2; *Z2=tmp;
         tmp=*K1; *K1=*K2; *K2=tmp;

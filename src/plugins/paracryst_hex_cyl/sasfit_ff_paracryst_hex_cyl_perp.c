@@ -113,7 +113,9 @@ scalar calc_f( scalar R, sasfit_param * param ){
 	subParam.p[0] = 1;
 	subParam.p[1] = DRADIUS;
 	subParam.p[2] = RADIUS;
-    return GaussPDF(R,&subParam) * gsl_pow_int(M_PI*gsl_pow_2(R) * sasfit_jinc(qR),lround(N)); // divide( j1(qR), qR )
+    // 2026-12-24: cross-section amplitude 2 pi int_0^R rho J0(q rho) d rho = pi R^2 2 J1(qR)/(qR); the factor 2 was
+    // missing (sasfit_jinc(x) = J1(x)/x), so the intensity was 1/4 of the cross section of a homogeneous cylinder
+    return GaussPDF(R,&subParam) * gsl_pow_int(2.0*M_PI*gsl_pow_2(R) * sasfit_jinc(qR),lround(N));
 }
 
 scalar Iperp(sasfit_param * param) {

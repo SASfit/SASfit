@@ -182,8 +182,9 @@ int Y_SolveEquations( double Z, double K, double phi, double* a, double* b, doub
 	int degree,i,j,n_roots;
 	double x,y;
 	int n,selected_root;
-	double qmax,q,dq,min,sum,dr;
+	double qmax,q,dq,sum,dr;
 	double *sq,*gr;
+	double crit[4], size[4];	// 2026-12-23: g(r) criterion and |d| of each candidate
 	
 	
 	A[0] = -(exp(3*Z)*pow(K,2)*pow(-1 + phi,2)*pow(Z,3) / zeta );
@@ -255,7 +256,8 @@ int Y_SolveEquations( double Z, double K, double phi, double* a, double* b, doub
 //	XOPNotice(buf);	
 	
 	// if there is still more than one root left, than choose the one with the minimum
-	// average value inside the hardcore
+	// average value inside the hardcore (2026-12-23: within the noise level of the hard-sphere S(q) the one with
+	// the smallest |d|, TY_SelectRoot)
 	
 	
 	
@@ -279,7 +281,6 @@ int Y_SolveEquations( double Z, double K, double phi, double* a, double* b, doub
 		gr = malloc( sizeof( double ) * n );
 		
 		// loop over all remaining roots
-		min = 1e99;
 		selected_root=0;	
 		
 //		sprintf(buf, "after malloc: n,dq = %d  %g\r",n,dq);
@@ -325,14 +326,20 @@ int Y_SolveEquations( double Z, double K, double phi, double* a, double* b, doub
 //			sprintf(buf, "after hard core: sum, min = %g %g\r",sum,min);
 //			XOPNotice(buf);
 			
-			if ( sum < min )
-			{
-				min = sum;
-				selected_root = j;
-			}
+			crit[j] = sum;	// 2026-12-23: selection after the loop
+			size[j] = fabs( sol_d[j] );
 			
 			
 		}	
+		// 2026-12-23: the same sum for the hard-sphere S(q) is the noise level of the criterion; candidates below
+		// TY_TIE times that are decided by the size of d (TY_SelectRoot in 2Y_utility.c)
+		for ( i = 0; i < n; i++ )
+			sq[i] = TY_SqHardSpherePY( dq * i, phi );
+		PairCorrelation( phi, dq, sq, &dr, gr, n );
+		sum = 0;
+		for ( i = 0; i < floor( 1. / dr ); i++ )
+			sum += fabs( gr[i] );
+		selected_root = TY_SelectRoot( n_roots, crit, sum, size );
 		free( gr );
 		free( sq );
 		

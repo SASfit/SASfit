@@ -567,15 +567,15 @@ I(Q) &=P'(Q) P_{cs}(Q).
 \end{align}
 The cross section term for cylinder-symmetric structures is the zero order Hankel transform of the radial scattering length density profile $\eta(\rho)$
 \begin{align}\label{eq:PcsHankel}
-  P_{cs}(Q) & \abs{\int_0^\infty \eta(\rho) \rho\operatorname{J}_0(Q\rho)}^2
+  P_{cs}(Q) & = \abs{2\pi\int_0^\infty \eta(\rho) \rho\operatorname{J}_0(Q\rho)\,\mathrm{d}\rho}^2
 \end{align}
 The cross-section term alone describes the scattering perpendicular to the cylinder axes and has to be used if the cylinder axis is perfectly aligned to the beam direction, i.e.\ perpendicular to the scattering vector, as e.g.\ done in \cite{Penttilae2019} to analyse textured wood samples.
 In \cite{Hashimoto1994,Penttilae2019} the cross section term $P_{cs}(Q)$ is named $P_{cs}=I_\mathrm{cyl}(Q)$. The given model assumes, that also for the aligned cases only the cylinder axis are aligned to the beam axis but otherwise random orientations around that axis is assumed.
 \begin{subequations}
 \begin{align}
-  I_\mathrm{cyl}(Q) &= \frac{1}{2\pi}\int_0^\infty I_\perp(Q,\psi) \mathrm{d}\psi \label{eq:paracystalHEXcylperp} \\
+  I_\mathrm{cyl}(Q) &= \frac{1}{2\pi}\int_0^{2\pi} I_\perp(Q,\psi) \mathrm{d}\psi \label{eq:paracystalHEXcylperp} \\
   I_\perp(Q,\psi) &= \langle \abs{F_\mathrm{cs}(Q)^2}\rangle + \abs{\langle F_\mathrm{cs}(Q)\rangle}^2 \left(S(Q)-1\right)\\
-  F_\mathrm{cs}(Q,R) &= \int_0^\infty \eta(\rho) \rho\operatorname{J}_0(Q\rho) \mathrm{d}\rho = \pi R^2 \frac{\operatorname{J}_1(Qr)}{QR} \\
+  F_\mathrm{cs}(Q,R) &= 2\pi\int_0^R \rho\operatorname{J}_0(Q\rho) \mathrm{d}\rho = \pi R^2 \frac{2\operatorname{J}_1(QR)}{QR} \\
   S(Q) &= Z_1 Z_2  \\
   Z_k &= \frac{1-\abs{F_k}^2}{1-2\abs{F_k}\cos\left(\mathbf{Q}\mathbf{a}_k\right) + \abs{F_k}^2}  \label{eq:paraHEXZkvers_1} \\
   F_k &= \exp\left( -\frac12 \left(\frac{\Delta a}{a}\right)^2\left[\left(\mathbf{Q}\mathbf{a}_1\right)^2 + \left(\mathbf{Q}\mathbf{a}_2\right)^2\right]\right) \\
@@ -583,6 +583,10 @@ In \cite{Hashimoto1994,Penttilae2019} the cross section term $P_{cs}(Q)$ is name
   \mathbf{Q}\mathbf{a}_2 &=  aQ\sin\left(\psi\right)
 \end{align}
 \end{subequations}
+$F_\mathrm{cs}$ is the cross-section amplitude of a homogeneous cylinder with unit contrast, so that without
+lattice order ($S(Q)=1$) $I_\perp$ equals $P_{cs}(Q)$ of eq.\ \ref{eq:PcsHankel}. Until 2026-12-24 the plugin used
+$\pi R^2\operatorname{J}_1(QR)/(QR)$, half this amplitude, i.e.\ 1/4 of the intensity, and the manual gave the
+integral without the factor $2\pi$ for it.
 The lattice constant $a$ is assumed to have a certain paracrystalline distortion quantified by $\Delta a$. The structure factor of the hexagonal lattice has been introduced using the decoupling approach \cite{Kotlarchyk1983}, which involves two averages $\langle \abs{F_\mathrm{cs}(Q)^2}\rangle$ and $\abs{\langle F_\mathrm{cs}(Q)\rangle}^2$ of the cross-section amplitude. In case of a Gaussian distribution (see \ref{sec:GaussSD}) of cylinder radii with $\overline{R}$ being the maximum of the Gaussian distribution and $\Delta R=\sigma$ the width parameter according to eq.\ \ref{eq:GaussDistribution} so that
 \begin{align}
 \langle F_\mathrm{cs}(Q)\rangle &= \int_0^\infty \text{Gauss}(R,1,\Delta R,\overline{R}) F_\mathrm{cs}(Q,R) \mathrm{d}R \\

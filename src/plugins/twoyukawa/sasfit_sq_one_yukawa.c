@@ -46,7 +46,7 @@ scalar sasfit_sq_one_yukawa(scalar q, sasfit_param * param)
 	Z = 1./LAMBDA1;
 	K = K1;
     if (fabs(Z) < 0.001) Z = 0.001;			// values near zero are very bad for the calculation
-	if (fabs(K) < 0.001) K = (K < 0) ? -0.001 : 0.001;	// keeps the sign (was +0.001 for any small K)
+	if (fabs(K) < 1e-4) K = (K < 0) ? -1e-4 : 1e-4;	// keeps the sign (was +0.001 for any small K); 2026-12-23: 1e-4 (was 1e-3)
 
     for (i=0;i<ncache;i++) {
         if (cache[i].K == K && cache[i].Z == Z && cache[i].phi == phi) {

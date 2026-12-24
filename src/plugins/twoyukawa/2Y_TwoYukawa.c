@@ -979,8 +979,9 @@ int TY_SolveEquations( double Z1, double Z2, double K1, double K2, double phi,
 	int j = 0;
 	
 	int n_roots,n,selected_root;
-	double dr,qmax,q,dq,min,sum;
+	double dr,qmax,q,dq,sum;
 	double *sq,*gr;
+	double crit[22], size[22];	// 2026-12-23: g(r) criterion and |d1| + |d2| of each candidate
 	double Pi = 3.14159265358979323846264338327950288;   /* pi */
 	
 	
@@ -1028,6 +1029,8 @@ int TY_SolveEquations( double Z1, double Z2, double K1, double K2, double phi,
 	//     no solution returned; criterion (4) alone selects the physical root)
 	// (4) if there is still more than root, calculate g(r) for each root
 	//     and g(r) of the correct root should have the minimum average value 
+	//     (2026-12-23: within the noise level of the hard-sphere S(q) the one with the smallest |d1| + |d2|, the
+	//     branch that ends in hard spheres for K1, K2 -> 0; TY_SelectRoot in 2Y_utility.c)
 	//	   inside the hardcore	
 
 	for ( i = 0; i < degree; i++ )
@@ -1100,7 +1103,6 @@ int TY_SolveEquations( double Z1, double Z2, double K1, double K2, double phi,
 		gr = malloc( sizeof( double ) * n );
 		
 		// loop over all remaining roots
-		min = 1e99;
 		selected_root = 10;	
 		sum = 0;
 		for ( j = 0; j < n_roots; j++) 
@@ -1135,12 +1137,18 @@ int TY_SolveEquations( double Z1, double Z2, double K1, double K2, double phi,
 */				
 			}
 
-			if ( sum < min )
-			{
-				min = sum;
-				selected_root = j;
-			}
+			crit[j] = sum;	// 2026-12-23: selection after the loop
+			size[j] = fabs( sol_d1[j] ) + fabs( sol_d2[j] );
 		}	
+		// 2026-12-23: the same sum for the hard-sphere S(q) is the noise level of the criterion; candidates below
+		// TY_TIE times that are decided by the size of d (TY_SelectRoot in 2Y_utility.c)
+		for ( i = 0; i < n; i++ )
+			sq[i] = TY_SqHardSpherePY( dq * i, phi );
+		PairCorrelation( phi, dq, sq, &dr, gr, n );
+		sum = 0;
+		for ( i = 0; i < floor( 1. / dr ); i++ )
+			sum += fabs( gr[i] );
+		selected_root = TY_SelectRoot( n_roots, crit, sum, size );
 		free( gr );
 		free( sq );
 		

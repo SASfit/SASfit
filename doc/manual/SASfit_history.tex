@@ -28,8 +28,15 @@
           mass fractal with nearest neighbours, DLCA/RLCA, Yukawa potentials, HSH network with retraction, polymers and
           rings under shear flow (averages, two-stage form factor), spheroid with Gamma distribution, elliptical
           cylindrical shells, cross-section of the elliptical cylindrical shell, clipped random fields (two-cut model),
-          random multilamellar vesicle, Kumaraswamy, Pearson VII and log-logistic peaks; references of the sphere form
-          factor and of the Voigt width approximation.
+          random multilamellar vesicle, Kumaraswamy, Pearson VII and log-logistic peaks, cross-section amplitude of
+          the paracrystalline hexagonal cylinders; references of the sphere form factor and of the Voigt width
+          approximation.
+    \item paracrystalline hexagonal cylinders (\texttt{paracryst\_hex\_cyl\_perp}, \texttt{\_rnd}): the cylinder
+          amplitude was half the cross-section amplitude, $\pi R^2 J_1(qR)/(qR)$ instead of $\pi R^2\, 2J_1(qR)/(qR)$,
+          so the intensity was 4 times too small.
+    \item one- and two-Yukawa structure factors: small strengths are clipped at $\pm 10^{-4}$ instead of $\pm 10^{-3}$,
+          and for small strengths the root of the MSA equations that goes over into the hard-sphere solution is used
+          (before, a spurious root was often taken for $|K| \lesssim 10^{-3}$).
     \end{itemize}
 \item[2023-01-07] \SASfit 0.94.12
     \begin{itemize}

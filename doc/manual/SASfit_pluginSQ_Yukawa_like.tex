@@ -44,6 +44,14 @@ To describe a short range attractive and long range repulsive interaction Liu et
 \begin{itemize}
   \item The code in \SASfit is based on Matlab code supplied by Yun Liu. The XOP version of this function is based in parts on c-code supplied by Marcus Henning and used for the implementation of this plugin.
   \item For nonphysical or no solution an error message is returned.
+  \item Strengths $|K_i| < 10^{-4}$ are set to $\pm 10^{-4}$ (the sign is kept; until 2026-12-23 $\pm 10^{-3}$, with which
+        $K_2 \to 0$ differed from the single Yukawa result by up to 1\,\%). The same holds for the single Yukawa
+        structure factor.
+  \item Of the real roots of the MSA equations the one with $g(r) \approx 0$ inside the hard core is used. For small
+        $|K_i|$ several roots give a $g(r)$ that cannot be told apart within the accuracy of the numerical Fourier
+        transform; since 2026-12-23 the root that goes over continuously into the hard-sphere (Percus-Yevick) solution
+        for $K_i \to 0$ is taken then (before, a spurious root was often chosen for $|K_i| \lesssim 10^{-3}$). The same
+        holds for the single Yukawa structure factor.
   \item For values close to $Z_1=Z_2$ the separately implemented structure factor a single Yukawa interaction potential should be used.
 \end{itemize} 
 

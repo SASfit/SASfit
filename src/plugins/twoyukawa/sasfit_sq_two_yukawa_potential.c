@@ -34,8 +34,8 @@ scalar sasfit_sq_two_yukawa_potential(scalar r, sasfit_param * param)
 	k2 = K2;
     if (fabs(Z1) < 0.001) Z1 = 0.001;
 	if (fabs(Z2) < 0.001) Z2 = 0.001;
-	if (fabs(k1) < 0.001) k1 = (k1 < 0) ? -0.001 : 0.001;
-	if (fabs(k2) < 0.001) k2 = (k2 < 0) ? -0.001 : 0.001;
+	if (fabs(k1) < 1e-4) k1 = (k1 < 0) ? -1e-4 : 1e-4;	// 2026-12-23: 1e-4 as in sq_two_yukawa (was 1e-3)
+	if (fabs(k2) < 1e-4) k2 = (k2 < 0) ? -1e-4 : 1e-4;
 	x = fabs(r)/(2*R);
 	if (x < 1) return 1e42;
 	return (-k1*exp(-Z1*(x-1))-k2*exp(-Z2*(x-1)))/x;
