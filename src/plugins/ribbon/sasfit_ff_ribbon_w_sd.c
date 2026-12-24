@@ -4,7 +4,7 @@
  */
 
 #include "include/private.h"
-#include <sasfit_error_peaks.h>
+#include <sasfit_error_ff.h>
 #include <math.h>
 #include <stdlib.h>
 
@@ -111,7 +111,7 @@ static scalar ribbon_schulz_b2f(scalar q, scalar bm, scalar sig)
     return 2.0*tot;
 }
 
-scalar sasfit_peaks_ribbon_w_sd(scalar q, sasfit_param * param)
+scalar sasfit_ff_ribbon_w_sd(scalar q, sasfit_param * param)
 {
     scalar rod, ResA, ResB, ka, tha, ua, lg, ph;
     sasfit_param subParam;
@@ -153,14 +153,14 @@ scalar sasfit_peaks_ribbon_w_sd(scalar q, sasfit_param * param)
 	return rod*ResA*ResB;
 }
 
-scalar sasfit_peaks_ribbon_w_sd_f(scalar q, sasfit_param * param)
+scalar sasfit_ff_ribbon_w_sd_f(scalar q, sasfit_param * param)
 {
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 
 	return 0.0;
 }
 
-scalar sasfit_peaks_ribbon_w_sd_v(scalar q, sasfit_param * param, int dist)
+scalar sasfit_ff_ribbon_w_sd_v(scalar q, sasfit_param * param, int dist)
 {
 	SASFIT_ASSERT_PTR(param); // assert pointer param is valid
 

@@ -34,6 +34,9 @@
     \item paracrystalline hexagonal cylinders (\texttt{paracryst\_hex\_cyl\_perp}, \texttt{\_rnd}): the cylinder
           amplitude was half the cross-section amplitude, $\pi R^2 J_1(qR)/(qR)$ instead of $\pi R^2\, 2J_1(qR)/(qR)$,
           so the intensity was 4 times too small.
+    \item \texttt{peaks\_ribbon\_w\_sd} renamed to \texttt{ff\_ribbon\_w\_sd} (a form factor, in the menu group of the
+          parallelepipeds and \texttt{ribbon\_mono}); ribbon formulas in the manual corrected (factor 1/2, average
+          over the thickness).
     \item one- and two-Yukawa structure factors: small strengths are clipped at $\pm 10^{-4}$ instead of $\pm 10^{-3}$,
           and for small strengths the root of the MSA equations that goes over into the hard-sphere solution is used
           (before, a spurious root was often taken for $|K| \lesssim 10^{-3}$).

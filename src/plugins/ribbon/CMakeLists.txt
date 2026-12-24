@@ -10,7 +10,7 @@ set(LIBS_EXT
 
 # source files
 set(SOURCE_${PRJ_NAME}
-	sasfit_peaks_ribbon_w_sd.c
+	sasfit_ff_ribbon_w_sd.c
 	sasfit_ff_ribbon_mono.c
 	interface.c
 )

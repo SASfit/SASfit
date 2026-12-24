@@ -36,9 +36,9 @@
 // - brief description
 // - description of parameters in HTML table-style
 
-/* ################ start peaks_ribbon_w_sd ################ */
+/* ################ start ff_ribbon_w_sd ################ */
 /** 
- * \defgroup peaks_ribbon_w_sd ribbon_w_sd
+ * \defgroup ff_ribbon_w_sd ribbon_w_sd
  * \ingroup ff_plugins_polyhedra
  *
  * \brief ribbon (thin rod of length C, rectangular cross section A x B, A << B) with Schulz distributions of A and B
@@ -50,6 +50,8 @@
  * \f$K(w)=\frac{2}{\pi}[\ln\frac{1+\sqrt{1-w^2}}{w}-\sqrt{1-w^2}]\f$, \f$k=B^2/\sigma_B^2\f$, \f$\theta=\sigma_B^2/B\f$
  * (exact; until 2026-11-18 the 3F2 was evaluated with sasfit_pfq and replaced by the asymptote 2B/q at large q).
  * \f$I(0) = \eta^2 C^2 (A^2+\sigma_A^2)(B^2+\sigma_B^2)\f$.
+ *
+ * Called peaks_ribbon_w_sd until 2026-12-24 (the prefix filed this form factor among the peaks).
  *
  *
  * \par Required parameters:
@@ -92,26 +94,26 @@
  */
 
 /**
- * \ingroup peaks_ribbon_w_sd
+ * \ingroup ff_ribbon_w_sd
  *
  * \sa sasfit_ribbon.h, ff_plugins_polyhedra
  */
-sasfit_ribbon_DLLEXP scalar sasfit_peaks_ribbon_w_sd(scalar q, sasfit_param * p);
+sasfit_ribbon_DLLEXP scalar sasfit_ff_ribbon_w_sd(scalar q, sasfit_param * p);
 
 /**
- * \ingroup peaks_ribbon_w_sd
+ * \ingroup ff_ribbon_w_sd
  *
  * \sa sasfit_ribbon.h, ff_plugins_polyhedra
  */
-sasfit_ribbon_DLLEXP scalar sasfit_peaks_ribbon_w_sd_f(scalar q, sasfit_param * p);
+sasfit_ribbon_DLLEXP scalar sasfit_ff_ribbon_w_sd_f(scalar q, sasfit_param * p);
 
 /**
- * \ingroup peaks_ribbon_w_sd
+ * \ingroup ff_ribbon_w_sd
  *
  * \sa sasfit_ribbon.h, ff_plugins_polyhedra
  */
-sasfit_ribbon_DLLEXP scalar sasfit_peaks_ribbon_w_sd_v(scalar q, sasfit_param * p, int dist);
-/* ################ stop peaks_ribbon_w_sd ################ */
+sasfit_ribbon_DLLEXP scalar sasfit_ff_ribbon_w_sd_v(scalar q, sasfit_param * p, int dist);
+/* ################ stop ff_ribbon_w_sd ################ */
 
 /* ################ start ff_ribbon_mono ################ */
 /** 

@@ -8,7 +8,7 @@
 
 // functions to mark for export
 SASFIT_PLUGIN_EXP_BEGIN(2)
-SASFIT_PLUGIN_EXP_ADD( peaks_ribbon_w_sd )
+SASFIT_PLUGIN_EXP_ADD( ff_ribbon_w_sd )
 SASFIT_PLUGIN_EXP_ADD( ff_ribbon_mono )
 
 SASFIT_PLUGIN_EXP_END
