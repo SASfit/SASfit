@@ -424,7 +424,7 @@ The Hankel transform calculated by \texttt{sasfit\_hankel()} is defined by
 F(q) &= \mathcal{H}_n\left[f(q)\right](r)  = \int_0^\infty \mathrm{J}_n(qr) f(r) r \mathrm{d}r
 \end{align}
 This means an upper unbounded integral over the oscillating Bessel function $\mathrm{J}_n()$ has to be solved numerically.
-Thos strategies already available for functions with an strictly periodic $\cos()$ or $\sin()$ term (Fourier type) can not be directly been used as only for large arguments of the bessel function in behaves as $\mathrm{J}_n(x)\approx \sqrt{\frac{2}{\pi x}}\cos\left(x-\frac{\pi}{2}n-\frac{\pi}{4}\right)$.
+Those strategies already available for functions with a strictly periodic $\cos()$ or $\sin()$ term (Fourier type) can not be used directly, as only for large arguments the Bessel function behaves as $\mathrm{J}_n(x)\approx \sqrt{\frac{2}{\pi x}}\cos\left(x-\frac{\pi}{2}n-\frac{\pi}{4}\right)$.
 \begin{description}
 \item[\texttt{QWE}] Quadrature With Extrapolation computes an
 infinite integral using the partial sum of quadrature terms
@@ -441,7 +441,7 @@ $I = \int_a^{+\infty} \mathrm{d}x g(x)
 \cos{(\omega x)}
 \end{array}
 \right\}$
-By defining $g(r)= rf(r) \frac{\mathrm{J}_n(qr)}{\cos\left(qr-\frac{\pi}{2}n-\frac{\pi}{4}\right)}$ we convert the Hankel transform in \ref{eq:HT} into a $\cos$-Fourier type transform after an additional substitutions of $r'=r-\frac{\pi}{2}\frac{n}{q}-\frac{1}{q}\frac{\pi}{4}$.
+By defining $g(r)= rf(r) \frac{\mathrm{J}_n(qr)}{\cos\left(qr-\frac{\pi}{2}n-\frac{\pi}{4}\right)}$ we convert the Hankel transform in \ref{eq:HT} into a $\cos$-Fourier type transform after the additional substitution $u=qr-\frac{\pi}{2}n-\frac{\pi}{4}$. The routine of the gsl library assumes that the integrand varies on a scale of about 1, and its error limit is an absolute one. With $u$ as integration variable and a limit relative to the size of the integral the result does not depend on the units of $q$ and $f$.
 \end{description}
 Next to the quadrature algorithms above also fast digital filters for Hankel transform have been developed. A few of these have been supplied in SASfit for testing
 \begin{description}
@@ -450,9 +450,15 @@ Next to the quadrature algorithms above also fast digital filters for Hankel tra
 \item[\texttt{KEY\_51}, \texttt{KEY\_101}, \texttt{KEY\_201}] Digital linear filter operators from \cite{Key2012,Werthmueller2019}
 \item[\texttt{ANDERSON\_801}] Digital linear filter operators from \cite{Anderson1989,Werthmueller2019}
 \end{description}
-\cite{Ogata2005,Kong2007,Kang2021}: \\
-\texttt{OGATA\_2005}, \texttt{FBT0}, \texttt{FBT1}, \texttt{FBT2}
-Other interesting references are: \cite{GuizarSicairos2004,Diehl2024a,Diehl2024,Malinka2021,Baddour2017}
+Further strategies are
+\begin{description}
+\item[\texttt{OGATA\_2005}, \texttt{FBT0}, \texttt{FBT1}, \texttt{FBT2}] Quadrature formulas with the zeros of the Bessel function as nodes \cite{Ogata2005,Kong2007,Kang2021}.
+\item[\texttt{SINC\_SEO}] Trapezoidal rule after the substitution $\varphi(t)=t/\left(1-\mathrm{e}^{-t}\right)$, a single exponential variant of the double exponential formula \cite{Ooura_1991}. The nodes approach the zeros of the Bessel function.
+\item[\texttt{BESTLIME}] Levin's integration method of the library BestLime \cite{Diehl2024a,Diehl2024}, only for $\mathrm{J}_0$ and $\mathrm{J}_1$.
+\item[\texttt{FFTLOG}] Fast Fourier transform on a logarithmic grid \cite{Hamilton2000}, only for $\mathrm{J}_0$ and $\mathrm{J}_1$. The whole curve is calculated at once and then interpolated.
+\item[\texttt{QDHT}] Quasi-discrete Hankel transform, a Fourier-Bessel series \cite{GuizarSicairos2004,Malinka2021}, only for $\mathrm{J}_0$ and $\mathrm{J}_1$. The whole curve is calculated at once, too. See also \cite{Baddour2017}.
+\end{description}
+For SESANS the difference $F(q)-F(0)$ is needed. For values of $q$ which are much smaller than the inverse width of $f$ it is much smaller than $F(0)$ itself and can not be obtained as a difference of two integrals. \texttt{SASfit} calculates it there as one integral, see section \ref{ch:pluginsSESANS}.
 
 \clearpage
 \section{Fitting strategies}

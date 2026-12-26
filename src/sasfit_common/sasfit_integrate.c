@@ -798,6 +798,7 @@ scalar sasfit_integrate_ctm(scalar int_start,
 	        case LOBATTO: {
 	            res = sasfit_GaussLobattoInt(&Kernel_1D,
                             int_start,int_end,epsabs,epsrel, limit,&ferr[0],&cubstruct);
+                break;
 	        }
 	        case TANHSINH_1: {
 	            res = TanhSinhQuad(&Kernel_1D, &cubstruct,
@@ -980,21 +981,20 @@ double intdeo_FBT(double r, void *FBTparams) {
     return r*gsl_sf_bessel_Jnu(FBT_param->nu,FBT_param->Q*r) * FBT_param->function(r,FBT_param->fparams);
 }
 
-double intQAWF_FBT(double x, void *FBTparams) {
-    scalar phi0;
+// integrand of the Hankel transform divided by cos(u), with u = Q*r-phi0 as integration variable
+double intQAWF_FBT(double u, void *FBTparams) {
+    scalar phi0, r;
     sasfit_param_FBT *FBT_param;
     FBT_param = (sasfit_param_FBT *) FBTparams;
     phi0 = M_PI_4*(1.+FBT_param->nu*2.);
-    if (gsl_finite(1./cos(x*FBT_param->Q))) {
-        return (x+phi0/FBT_param->Q)*FBT_param->function((x+phi0/FBT_param->Q),FBT_param->fparams)
-            * gsl_sf_bessel_Jnu(FBT_param->nu,FBT_param->Q*x+phi0)
-            / cos(x*FBT_param->Q);
+    r = (u+phi0)/FBT_param->Q;
+    if (gsl_finite(1./cos(u))) {
+        return r*FBT_param->function(r,FBT_param->fparams)/FBT_param->Q
+            * gsl_sf_bessel_Jnu(FBT_param->nu,u+phi0) / cos(u);
     } else {
-        return (x+phi0/FBT_param->Q)*FBT_param->function((x+phi0/FBT_param->Q),FBT_param->fparams)
-            * ( gsl_sf_bessel_Jnu(FBT_param->nu,FBT_param->Q*x+phi0+1e-6)
-                    / cos(x*FBT_param->Q+1e-6) +
-                gsl_sf_bessel_Jnu(FBT_param->nu,FBT_param->Q*x+phi0-1e-6)
-                    / cos(x*FBT_param->Q-1e-6) )/2.;
+        return r*FBT_param->function(r,FBT_param->fparams)/FBT_param->Q
+            * ( gsl_sf_bessel_Jnu(FBT_param->nu,u+phi0+1e-6) / cos(u+1e-6) +
+                gsl_sf_bessel_Jnu(FBT_param->nu,u+phi0-1e-6) / cos(u-1e-6) )/2.;
     }
 }
 
@@ -1249,6 +1249,7 @@ scalar sasfit_hankel(double nu, double (*f)(double, void *), double x, void *fpa
     FBTparam.nu=nu;
     FBTparam.Q=x;
     FBTparams_static = &FBTparam;
+    nv = fabs(nu);
 
     switch (sasfit_get_hankel_strategy()) {
         case HANKEL_OOURA_DEO: {
@@ -1270,7 +1271,6 @@ scalar sasfit_hankel(double nu, double (*f)(double, void *), double x, void *fpa
         }
         case HANKEL_OGATA_2005: {
             sum = 0.0;
-            nv = fabs(nu);
             h = sasfit_get_h_Ogata();
             for (i=1;i<=sasfit_get_N_Ogata();i++) {
                 zeros_PI = gsl_sf_bessel_zero_Jnu(nv,i) / M_PI;
@@ -1322,8 +1322,23 @@ scalar sasfit_hankel(double nu, double (*f)(double, void *), double x, void *fpa
             F.function = (double (*) (double, void*)) &intQAWF_FBT;
             gsl_integration_workspace * w = gsl_integration_workspace_alloc (limit);
             gsl_integration_workspace * w_cycle = gsl_integration_workspace_alloc (limit);
-            gsl_integration_qawo_table * wf=gsl_integration_qawo_table_alloc (FBTparam.Q, 1.0, GSL_INTEG_COSINE, 200);
-            status = gsl_integration_qawf (&F,a-phi0/FBTparam.Q,eps_nriq*10,limit,w, w_cycle, wf, &res, &abserr);
+            gsl_integration_qawo_table * wf=gsl_integration_qawo_table_alloc (1.0, 1.0, GSL_INTEG_COSINE, 200);
+            // gsl_integration_qawf assumes that the function varies on a scale of about 1, and its error limit is an absolute one.
+            // Therefore u = Q*r-phi0 is the integration variable, and the limit is relative to the size of the integral, for which the
+            // maximum of f(r)*r^2 (the integrand on a logarithmic scale) is taken. A second run is only needed if this size is much
+            // smaller than 1.
+            scalar scale = fabs(res0);
+            for (i=0;i<=30;i++) {
+                lambda = pow(10.,(i-20.)/5.)/x;
+                scale = GSL_MAX(scale,fabs((*f)(lambda,fparams))*lambda*lambda);
+            }
+            scalar epsabs = eps_nriq*10*GSL_MAX(scale,1);
+            for (i=0;i<2;i++) {
+                status = gsl_integration_qawf (&F,a*FBTparam.Q-phi0,epsabs,limit,w, w_cycle, wf, &res, &abserr);
+                scale = GSL_MAX(scale,fabs(res));
+                if (!(scale > 0) || epsabs <= 1000*eps_nriq*scale) break;
+                epsabs = eps_nriq*10*scale;
+            }
             if (status != GSL_SUCCESS) sasfit_out("Q:%lf\n",FBTparam.Q);
             gsl_integration_qawo_table_free (wf);
             gsl_integration_workspace_free(w);
@@ -1389,7 +1404,7 @@ scalar sasfit_hankel(double nu, double (*f)(double, void *), double x, void *fpa
                 res = 0;
                 for (i=0;i<47;i++) {
                     lambda =pow(10.0E0,(aJ1Fast + i*sJ1Fast))/x;
-                    res = res+(*f)(lambda,fparams)*lambda*WJ0Fast[i]/x;
+                    res = res+(*f)(lambda,fparams)*lambda*WJ1Fast[i]/x;
                 }
             }
             break;
@@ -1495,14 +1510,14 @@ scalar sasfit_hankel(double nu, double (*f)(double, void *), double x, void *fpa
             break;
         }
         case HANKEL_QWE: {
-            res = sasfit_qwe(0, f, x, fparams,
+            res = sasfit_qwe(nv, f, x, fparams,
                              sasfit_get_N_Ogata(),
                              sasfit_eps_get_nriq()*10,
                              DBL_MIN);
             break;
         }
         case HANKEL_CHAVE: {
-            res = sasfit_HankelChave(0, f,x, fparams,
+            res = sasfit_HankelChave(nv, f,x, fparams,
                                      sasfit_get_N_Ogata(),
                                      sasfit_eps_get_nriq()*10,
                                      DBL_MIN);

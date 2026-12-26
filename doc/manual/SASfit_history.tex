@@ -9,6 +9,12 @@
     \item implemented form factor of two more oriented primitive objects, one of a rhombic dodecahedron and a second one of an octahedron together with their random oriented variant.
     \item corrected scaling factor of parallelepiped plugins to get proper absolute scaled values.
     \item bugfix in Chawe and QWE algorithm to calculate Hankel transform
+    \item Hankel transforms: $\tilde{G}(\delta)-\tilde{G}(0)$ is calculated as one integral for spin-echo lengths much smaller than the
+          structure, where the difference of two integrals had no correct digits left; \texttt{GSL\_QAWF} depended on the units and missed the
+          integral beyond the second zero of the Bessel function for large structures given in nm; \texttt{QWE} returned infinity for
+          intensities which vanish at large $Q$; \texttt{CHAVE} did not free its memory; $P/P_0$ at the spin-echo length 0 is 1;
+          transforms of order 1 with \texttt{QWE}, \texttt{CHAVE} and \texttt{GUPTASARMA\_97\_FAST} (not used by \SASfit itself);
+          the integration strategy \texttt{LOBATTO} returned the result of \texttt{TANHSINH\_1}.
     \item added a routine for optimized Frolov sparse-grids to extend the algorithm for sasfit\_cubature (https://ins.uni-bonn.de/content/software-frolov)
     \item keep memory of previous sparse grid and only renew it if neccessary
     \item Supplied several spars-grid quadrature routines to sasfit\_cubature

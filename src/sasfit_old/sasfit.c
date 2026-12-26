@@ -1621,6 +1621,23 @@ scalar IQ4HT_Hankel(scalar Q, sasfit_param *param) {
         return IQ4HT(Q,param)*Q*bessj0(Q*param4int->z);
 }
 
+/*
+ * J0(x)-1, for small x from its power series (no cancellation)
+ */
+static scalar J0m1(scalar x) {
+    scalar y;
+    if (fabs(x) > 1.0) return bessj0(x)-1.0;
+    y = -0.25*x*x;
+    return y*(1+y/4*(1+y/9*(1+y/16*(1+y/25*(1+y/36*(1+y/49*(1+y/64)))))));
+}
+
+scalar IQ4HT_J0m1(scalar Q, sasfit_param *param) {
+        sasfit_param4int *param4int;
+        param4int = ( sasfit_param4int *) param->moreparam;
+        if (Q==0) return 0;
+        return IQ4HT(Q,param)*Q*J0m1(Q*param4int->z);
+}
+
 scalar IQ4HTvoid(scalar Q, void *fparam) {
     sasfit_param *param;
     param = (sasfit_param *) fparam;
@@ -1760,8 +1777,35 @@ static void sasfit_h0_cache_insert(sasfit_h0_cache *cache, const sasfit_h0_key *
     cache->slots[target].valid = 1;
 }
 
+/*
+ * TRUE if the spin-echo length r is much smaller than the structure. (2*H0/I(0))^(1/2) is the width of I(Q); instead of
+ * I(0) the largest of five intensities below 1/r is taken (structure factor, form factors that cannot be calculated at Q=0).
+ */
+static int small_spin_echo_length(scalar r, sasfit_param *param) {
+    static const scalar x[5] = {1e-3, 1e-2, 0.03, 0.1, 0.3};
+    sasfit_param4int *param4int;
+    scalar I, Imax;
+    int i;
+    param4int = ( sasfit_param4int *) param->moreparam;
+    if (!(param4int->H0 > 0)) return 0; /* H0 does not exist if I(Q) falls more slowly than Q^-2 */
+    Imax = 0;
+    for (i = 0; i < 5; i++) {
+        I = IQ4HT(x[i]/r,param);
+        if (I > Imax) Imax = I;
+    }
+    return 2*param4int->H0*r*r < 0.5*Imax;
+}
+
+/*
+ * G(r)-G(0) = 1/(2 pi) int_0^inf I(Q) [J0(Q r)-1] Q dQ
+ *
+ * For spin-echo lengths r much smaller than the structure this is only about (r/size)^2 of G(0), so nothing is left of it in the
+ * difference Hz-H0 of two integrals, each with its own error. It is then calculated as one integral. For larger r the oscillations
+ * of J0 matter and the strategies of sasfit_hankel are used. With a limited Q range (resolution option) it is always one integral.
+ */
 scalar Gztransform(scalar r, sasfit_param *param){
     sasfit_param4int *param4int;
+    scalar dH;
     param4int = ( sasfit_param4int *) param->moreparam;
     if (param4int->res<=0 || sasfit_get_iq_or_gz()==3) {
         sasfit_h0_key key;
@@ -1776,17 +1820,22 @@ scalar Gztransform(scalar r, sasfit_param *param){
             sasfit_h0_cache_insert(cache, &key, param4int->H0);
         }
         param4int->z = r;
-        param4int->Hz = sasfit_hankel(0,&IQ4HTvoid,r,param);
+        if (sasfit_get_iq_or_gz()!=3 && small_spin_echo_length(r,param)) {
+            /* error 1e-4 of the difference, or 1e-8 of H0 where the difference is nearly 0 */
+            dH = sasfit_integrate_ctm(0,GSL_POSINF,&IQ4HT_J0m1,param,10000,1e-8*param4int->H0,GSL_MAX(sasfit_eps_get_aniso(),1e-4));
+            param4int->Hz = param4int->H0+dH;
+        } else {
+            param4int->Hz = sasfit_hankel(0,&IQ4HTvoid,r,param);
+            dH = param4int->Hz-param4int->H0;
+        }
     } else {
-        param4int->z = 0;
-        param4int->H0 = sasfit_integrate(0,param4int->res,&IQ4HT_Hankel,param);
         param4int->z = r;
-        param4int->Hz = sasfit_integrate(0,param4int->res,&IQ4HT_Hankel,param);
+        dH = sasfit_integrate(0,param4int->res,&IQ4HT_J0m1,param);
     }
     if (sasfit_get_iq_or_gz() == 1) {
-        return exp( (param4int->Hz-param4int->H0)/(2*M_PI) );
+        return exp( dH/(2*M_PI) );
     } else {
-        return (param4int->Hz-param4int->H0)/(2*M_PI);
+        return dH/(2*M_PI);
     }
 }
 
@@ -2237,7 +2286,7 @@ scalar integral_IQ_incl_Gztransform( Tcl_Interp *interp,
             break;}
         case 1: /* Exp(H{...}/2pi*/
         case 2:{ /* H{...}/2pi */
-            if (Q==0) return 0;
+            if (Q==0) return (sasfit_get_iq_or_gz()==1) ? 1 : 0;
             param4int.interp=interp;
             param4int.dF_dpar=dF_dpar;
             param4int.l=l;

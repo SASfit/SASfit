@@ -34,6 +34,23 @@ There are several possible definitions of a Hankel transform $\mathcal{H}_\nu\le
 }
 Experimentally the differential cross-section is only measured up to a maximum scattering angle $\Theta_\mathrm{max}$. Because of this \SASfit supplies is clipping the Hankel transform of the model of the differential cross-section if the experimental data supplied with a fourth column containing the maximum scattering vector for each spin echo length $Q_\mathrm{max}=\frac{4\pi}{\lambda}\sin (\Theta_\mathrm{max}/2)$. This clipping is activated by activating the resolution option.
 
+The clipped transform in the exponent describes weak scattering. If a neutron is scattered more than about 0.2 times on average, the clipping has to act on the multiply scattered intensity $\frac{\mathrm{d}\sigma_m}{\mathrm{d}\Omega}(Q)$ of eq.\ \ref{eq:MSAS_SchmatzSchelten} together with the direct beam \cite{Kusmin2017}:
+\begin{align}
+\frac{P_n(\delta)}{P_{n0}(\delta)} &= \frac{\mathrm{e}^{-\tau}+\frac{2\pi t}{k_0^2}\int_0^{Q_\mathrm{max}} \frac{\mathrm{d}\sigma_m}{\mathrm{d}\Omega}(Q)\, J_0(Q\delta)\, Q\,\mathrm{d}Q}
+{\mathrm{e}^{-\tau}+\frac{2\pi t}{k_0^2}\int_0^{Q_\mathrm{max}} \frac{\mathrm{d}\sigma_m}{\mathrm{d}\Omega}(Q)\, Q\,\mathrm{d}Q}, & \tau &= \lambda^2 t\, \tilde{G}(0)
+\end{align}
+This is not yet implemented in \SASfitd
+
+For spin-echo lengths much smaller than the size $D$ of the structure the difference $\tilde{G}(\delta)-\tilde{G}(0)$ is only of the order of $(\delta/D)^2\,\tilde{G}(0)$. If both terms were calculated separately, their numerical errors would be larger than the difference. For
+\begin{align}
+2\delta^2\int_0^\infty Q\, \frac{\mathrm{d}\sigma(Q)}{\mathrm{d}\Omega}\, \mathrm{d}Q &< \frac{1}{2}\, \frac{\mathrm{d}\sigma(0)}{\mathrm{d}\Omega}
+\end{align}
+(for a sphere of diameter $D$ this means $\delta<D/6$) and always if the transform is clipped at $Q_\mathrm{max}$, \SASfit therefore calculates it as one integral
+\begin{align}
+\tilde{G}(\delta)-\tilde{G}(0) &= \frac{1}{2\pi}\int_0^{\infty\ \mathrm{or}\ Q_\mathrm{max}} Q \left[J_0(Q\delta)-1\right] \frac{\mathrm{d}\sigma(Q)}{\mathrm{d}\Omega}\,\mathrm{d}Q
+\end{align}
+For larger spin-echo lengths the selected Hankel transform strategy is used.
+
 The instrument independent projected sample correlation function $\tilde{G}(\delta)$ can also be calculated via the Abel transform $\mathcal{A}$ of the scattering length density autocorrelation function $\tilde{\gamma}(\mathbf{r})=\int \rho(\mathbf{r'})\rho(\mathbf{r'-r})\mathrm{d}\mathbf{r'}$.
 \begin{align}
 \tilde{G}(\delta) &= 2 \int_z^\infty \frac{\tilde{\gamma}(r) r}{\sqrt{r^2-z^2}} \mathrm{d}r = \mathcal{A}\left[\tilde{\gamma}(r)\right](\delta)
@@ -202,7 +219,7 @@ and the unnormalised SESANS correlation function
 \end{align}
 
 \hspace{1pt}\\
-\uline{Input Parameters for model \texttt{G\_DAB(delta)}}:}\\
+\uline{Input Parameters for model \texttt{G\_DAB(delta)}:}\\
 \begin{description}
 \item[\texttt{xi}] correlation length $\xi$
 \item[\texttt{dummy}] not used

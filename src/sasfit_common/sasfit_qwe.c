@@ -190,9 +190,9 @@ scalar sasfit_qwe(double nu, double (*f)(double, void *), double x, void *fparam
 	int nDelay;
 	int nTerms, i,k,n;
 	scalar *S, *extrap, *relErr, *absErr;
-	scalar prev,amin,amax,rmin, Fi, aux2, aux1, ddff,res;
+	scalar prev,amin,amax,rmin, Fi, total, aux2, aux1, ddff,res;
 	sasfit_param param;
-	bool converged;
+	bool converged, vanished;
 	param.function = f;
 	param.more_p[0] = nu;
 	param.more_p[1] = x;
@@ -210,12 +210,30 @@ scalar sasfit_qwe(double nu, double (*f)(double, void *), double x, void *fparam
 	relErr = calloc(nTerms+1,sizeof(scalar));
 	absErr = calloc(nTerms+1,sizeof(scalar));
     converged = FALSE;
+    vanished = FALSE;
+	total = prev;
+	res = prev;
+	n = 0;
 	for (i=nDelay+1;i<=nTerms;i++) {
         amin=amax;
         amax=gsl_sf_bessel_zero_Jnu(nu,i)/param.more_p[1];
         Fi = sasfit_integrate_ctm(amin,amax,&FrJnu,&param, 10000, atol, rtol);
 
-        n = i-nDelay;
+        // the terms up to now are negligible (e.g. a narrow peak at larger r): the extrapolation starts again
+        if (fabs(Fi) > 1e10*fabs(total)) {
+            prev = total;
+            S[1] = 0;
+            n = 0;
+        }
+        // a term that does not change the sum (the function has vanished) would lead to differences of 0 in the epsilon algorithm
+        total = total+Fi;
+        vanished = (fabs(Fi) <= DBL_EPSILON*fabs(total));
+        if (vanished) {
+            res = total;
+            continue;
+        }
+
+        n = n+1;
         S[n+1] = S[n]+Fi;
         aux2 = 0.0;
         for (k=n+1;k>=2;k--) {
@@ -238,6 +256,7 @@ scalar sasfit_qwe(double nu, double (*f)(double, void *), double x, void *fparam
         }
         if (converged) break;
     }
+    if (vanished) converged = TRUE;
 	free(S);
 	free(extrap);
 	free(relErr);
@@ -305,10 +324,10 @@ scalar Zeroj(int nzero,scalar order) {
             Zero = beta + t/b;
             return Zero;
         } else if (order == 1) {
-            t = -0.362804405737084 + 0.120341279038597*gsl_pow_3(beta)+
+            t = -0.362804405737084 + 0.120341279038597*gsl_pow_2(beta)+
                 0.0439454547101171*gsl_pow_4(beta) + 0.00159340088474713*gsl_pow_6(beta);
             b = beta - 0.325641790801361*gsl_pow_3(beta) -
-                0.117453445968927*gsl_pow_5(beta) - 0.424906902601794*gsl_pow_7(beta);
+                0.117453445968927*gsl_pow_5(beta) - 0.00424906902601794*gsl_pow_7(beta);
             Zero = beta + t/b;
             return Zero;
         }
@@ -323,7 +342,7 @@ scalar Zeroj(int nzero,scalar order) {
             beta = (nzero + 0.25)*M_PI;
             Zero = beta - 3.0/(8.0*beta) + 36.0/(1536.0*gsl_pow_3(beta)) -
                 113184.0/(491520.0*gsl_pow_5(beta)) +
-                1951209.0/(220200960.0*gsl_pow_7(beta));
+                374632128.0/(220200960.0*gsl_pow_7(beta));
             return Zero;
         }
     }
@@ -412,9 +431,9 @@ scalar sasfit_HankelChave(scalar order, double (*f)(double, void *), scalar r, v
 //%Sum--computed integral
 //%
 //%Functions required: Zeroj, Padesum
-    scalar Sum,a,b,last,*s;
-    int nzero,i;
-	bool converged;
+    scalar Sum,a,b,last,term,total,first,*s;
+    int nzero,n;
+	bool converged, vanished;
 	sasfit_param param;
 	converged = FALSE;
 	param.function = f;
@@ -424,18 +443,38 @@ scalar sasfit_HankelChave(scalar order, double (*f)(double, void *), scalar r, v
     b=0;
     b=Zeroj(1,order)/r*rerr;
     last=0;
+    Sum=0;
+    total=0;
+    first=0;
+    n=0;
+    vanished = FALSE;
     s=calloc(nIntervalsMax+1,sizeof(scalar));
     for (nzero = 1;nzero<=nIntervalsMax;nzero++) { //%upper limit is arbitrary and should never be reached
         a = b;
         b = Zeroj(nzero,order)/r;
-        s[nzero] = sasfit_integrate_ctm(a, b,&FrJnu,&param, 10000, aerr, rerr);
-        Sum = Padesum(s,nzero);
+        term = sasfit_integrate_ctm(a, b,&FrJnu,&param, 10000, aerr, rerr);
+        // see sasfit_qwe: a new start after negligible terms, and terms that do not change the sum are left out
+        if (fabs(term) > 1e10*fabs(total)) {
+            first = total;
+            last = 0;
+            n = 0;
+        }
+        total = total+term;
+        vanished = (fabs(term) <= DBL_EPSILON*fabs(total));
+        if (vanished) {
+            Sum = total;
+            continue;
+        }
+        n = n+1;
+        s[n] = term;
+        Sum = first+Padesum(s,n);
         if (fabs(Sum - last) <= rerr*fabs(Sum) + aerr) {
             converged = TRUE;
-            return Sum;
+            break;
         }
         last=Sum;
     }
+    if (vanished) converged = TRUE;
     free(s);
     if (!converged) sasfit_err("HankelChave algorithm did not converged after maximum allowed intervals: %d\n",nIntervalsMax);
     return Sum;
