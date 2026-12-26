@@ -265,6 +265,12 @@ if(NOT bestlime_FOUND)
 endif()
 message(STATUS "bestlime INCLUDES:  ${bestlime_INCLUDE_DIRS}")
 message(STATUS "bestlime LIBRARIES: ${bestlime_LIBRARIES}")
+if(NOT bestlime_LIBRARIES)
+    # On Linux the sasfit library would be linked without any error message,
+    # but could not be loaded afterwards.
+    message(FATAL_ERROR "The bestlime library was not built, see the messages "
+                        "after 'Building BESTLIME' above.")
+endif()
 
 
 add_definitions(

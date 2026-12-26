@@ -125,7 +125,11 @@ macro(dbg_cmake_vars)
     sasfit_print_variables(CMAKE_EXTRA_SHARED_LIBRARY_SUFFIXES)
     sasfit_print_variables(CMAKE_C_COMPILER_LAUNCHER)
     message(STATUS "ENV:")
-    execute_process(COMMAND "env" COMMAND "sort")
+    # The build logs on AppVeyor are public: leave out the decrypted 'secure'
+    # variables of appveyor.yml and everything else that looks like a secret.
+    execute_process(COMMAND "env"
+                    COMMAND "grep" -viE "^[^=]*(token|key|secret|passw|bt_api)[^=]*="
+                    COMMAND "sort")
 endmacro()
 
 # Prints out all optional arguments conveniently formatted one per line
@@ -645,14 +649,26 @@ function(run_cmake CURRENT_DIR CONFIG_OPTIONS)
     message(STATUS "Running ${PCKG_NAME} cmake with options:\n"
                    "   '${CONFIG_OPTIONS}'")
 
-    execute_process(COMMAND ${CMAKE_COMMAND} -G "${CMAKE_GENERATOR}" ${CONFIG_OPTIONS} ..
+    execute_process(COMMAND ${CMAKE_COMMAND} -G "${CMAKE_GENERATOR}"
+                            "-DCMAKE_MAKE_PROGRAM=${CMAKE_MAKE_PROGRAM}"
+                            ${CONFIG_OPTIONS} ..
                     WORKING_DIRECTORY ${WORK_DIR})
 
-    # run make, i.e. build the library and install it in this local path
+    # Build the library in this local path with the program that belongs to
+    # the generator (make, ninja, ...). Do not call 'make' here: with -G Ninja
+    # there is no Makefile, nothing would be built, and the missing library
+    # would only show up later, on Linux not before libsasfit.so is loaded.
     message(STATUS "Building ${PCKG_NAME} ...")
-    get_make_job_count(jobcount)
-    execute_process(COMMAND make ${jobcount} all
-                    WORKING_DIRECTORY ${WORK_DIR})
+    set(parallel)
+    if("$ENV{NUM_LOGICAL_CORES}" GREATER 1)
+        set(parallel --parallel $ENV{NUM_LOGICAL_CORES})
+    endif()
+    execute_process(COMMAND ${CMAKE_COMMAND} --build . ${parallel}
+                    WORKING_DIRECTORY ${WORK_DIR}
+                    RESULT_VARIABLE result)
+    if(NOT "${result}" STREQUAL "0")
+        message(WARNING "Building ${PCKG_NAME} ended with: '${result}'")
+    endif()
 endfunction()
 
 function(run_configure CURRENT_DIR CONFIG_OPTIONS)

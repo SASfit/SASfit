@@ -1250,6 +1250,7 @@ scalar sasfit_hankel(double nu, double (*f)(double, void *), double x, void *fpa
     FBTparam.Q=x;
     FBTparams_static = &FBTparam;
     nv = fabs(nu);
+    gsl_set_error_handler_off();
 
     switch (sasfit_get_hankel_strategy()) {
         case HANKEL_OOURA_DEO: {

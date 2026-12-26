@@ -44,6 +44,8 @@ export HOMEBREW_NO_AUTO_UPDATE=1
 # ever installs for its gcc formulas anyway (rolling or pinned alike).
 brew install --overwrite cmake gcc@12 gsl fftw zlib boost libomp  # GCC for xquartz libstc++ compat.
 brew link --force libomp
+# separate call: should this fail, 4_build.sh builds with make instead
+brew install ninja
 brew install --cask xquartz
 
 # vim: set ts=4 sw=4 sts=4 tw=0 et:

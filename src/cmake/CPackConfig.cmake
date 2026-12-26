@@ -20,7 +20,7 @@
 # Author(s) of this file:
 #   Ingo Bressler (ingo.bressler@bam.de)
 
-set(CPACK_CMAKE_GENERATOR "MSYS Makefiles")
+set(CPACK_CMAKE_GENERATOR "Ninja")
 set(CPACK_PACKAGE_DESCRIPTION_FILE "../Readme.md")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "SASfit is a SAS tool")
 set(CPACK_PACKAGE_EXECUTABLES "sasfit")
@@ -30,8 +30,8 @@ set(CPACK_PACKAGE_VENDOR "PSI")
 set(CPACK_PACKAGE_VERSION "0.94.7")
 set(CPACK_PACKAGE_VERSION_MAJOR "0")
 set(CPACK_PACKAGE_VERSION_MINOR "94.7")
-set(CPACK_INSTALLED_DIRECTORIES "Y:/shared/SASfit-230307170424-windows64;.")
-set(CPACK_PACKAGE_FILE_NAME "SASfit-230307170424-windows64")
+set(CPACK_INSTALLED_DIRECTORIES "C:/Users/kohlbrecher/switchdrive/SASfitGit/../SASfit-261224054551-windows64;.")
+set(CPACK_PACKAGE_FILE_NAME "SASfit-261224054551-windows64")
 set(CPACK_GENERATOR "ZIP")
 
 # vim: set ts=4 sw=4 sts=4 tw=0:

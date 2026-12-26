@@ -5,7 +5,7 @@ echo "## Starting build on '$(uname -s)' ..."
 echo
 
 NUM_LOGICAL_CORES=1
-CMAKE_GENERATOR='Unix Makefiles'
+MAKE_GENERATOR='Unix Makefiles' # used where ninja is not installed, see below
 
 scriptdir="$(cd "$(dirname "$0")" && pwd -P)"
 findCmdInPath="$scriptdir/../scripts/findCmdInPath.sh"
@@ -20,7 +20,7 @@ then
             | cut -d= -f2 \
             | tr -d '[:space:]' )"
     fi
-    CMAKE_GENERATOR='MSYS Makefiles'
+    MAKE_GENERATOR='MSYS Makefiles'
 else # macOS or Linux
     # determine number of computing cores
     if [ "$(uname -s)" = "Darwin" ]; then # on macOS
@@ -68,10 +68,24 @@ else # macOS or Linux
 fi
 
 echo "Determined $NUM_LOGICAL_CORES logical cores."
+export NUM_LOGICAL_CORES # for packages built by CMake itself (src/bestlime)
+
+# Build with ninja where it is installed, with make otherwise. To force one of
+# them set CMAKE_GENERATOR in the environment, e.g. in appveyor.yml:
+# "Ninja", "Unix Makefiles" or, on Windows, "MSYS Makefiles".
+# make is needed in both cases, Tcl and saskit are built with it.
+if [ -z "$CMAKE_GENERATOR" ]; then
+    if command -v ninja >/dev/null 2>&1; then
+        CMAKE_GENERATOR='Ninja'
+    else
+        CMAKE_GENERATOR="$MAKE_GENERATOR"
+    fi
+fi
+echo "Using the CMake generator '$CMAKE_GENERATOR'."
 
 ([ -z "$APPVEYOR_BUILD_FOLDER" ] || cd "$APPVEYOR_BUILD_FOLDER") && \
-mkdir -p build && cd build && cmake -G "$CMAKE_GENERATOR" -DCREATE_BINARY=TRUE "$scriptdir/.." && make -j$NUM_LOGICAL_CORES
+mkdir -p build && cd build && cmake -G "$CMAKE_GENERATOR" -DCREATE_BINARY=TRUE "$scriptdir/.." && cmake --build . --parallel $NUM_LOGICAL_CORES
 
-#mkdir -p build && cd build && cmake -G "$CMAKE_GENERATOR" -DCREATE_BINARY=TRUE -DDEBUG=TRUE "$scriptdir/.." && make -j$NUM_LOGICAL_CORES
+#mkdir -p build && cd build && cmake -G "$CMAKE_GENERATOR" -DCREATE_BINARY=TRUE -DDEBUG=TRUE "$scriptdir/.." && cmake --build . --parallel $NUM_LOGICAL_CORES
 
 # vim: set ts=4 sw=4 sts=4 tw=0 et:
